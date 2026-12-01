@@ -1,6 +1,6 @@
 {
   "automation_enabled": true,
-  "attempted_at": "2026-11-30T04:16:27.200Z",
+  "attempted_at": "2026-12-01T11:53:54.329Z",
   "sources": [
     {
       "id": "netsec",
@@ -11,14 +11,14 @@
         "TLS·DNS·BGP·DDoS 등 네트워크 보안 프리프린트",
         "Preprints on TLS, DNS, BGP, DDoS and network security"
       ],
-      "attempted_at": "2026-11-30T04:16:27.200Z",
-      "last_success": "2026-11-30T04:16:27.200Z",
+      "attempted_at": "2026-12-01T11:53:54.329Z",
+      "last_success": "2026-12-01T11:53:54.329Z",
       "status": "ok",
       "endpoints": [
         {
           "url": "https://export.arxiv.org/api/query?search_query=%28all%3A%22network+security%22+OR+all%3A%22DNS+security%22+OR+all%3ABGP+OR+all%3ADDoS+OR+all%3A%22traffic+analysis%22+OR+all%3A%22intrusion+detection%22+OR+all%3Afirewall+OR+all%3A%22TLS+protocol%22%29+AND+%28all%3Asecurity+OR+all%3Aattack+OR+all%3Aadversarial+OR+all%3Aintrusion+OR+all%3Aspoofing+OR+all%3Avulnerability+OR+all%3Aprivacy%29&start=0&max_results=60&sortBy=submittedDate&sortOrder=descending",
           "status": "ok",
-          "last_success": "2026-11-30T04:16:27.200Z"
+          "last_success": "2026-12-01T11:53:54.329Z"
         }
       ],
       "count": 60
@@ -32,20 +32,82 @@
         "무선·셀룰러·프로토콜·익명 통신 프리프린트",
         "Preprints on wireless, cellular, protocol and anonymity security"
       ],
-      "attempted_at": "2026-11-30T04:16:27.200Z",
-      "last_success": "2026-11-30T04:16:27.200Z",
+      "attempted_at": "2026-12-01T11:53:54.329Z",
+      "last_success": "2026-12-01T11:53:54.329Z",
       "status": "ok",
       "endpoints": [
         {
           "url": "https://export.arxiv.org/api/query?search_query=%28all%3A%225G%22+OR+all%3ALTE+OR+all%3A%22Wi-Fi%22+OR+all%3ABluetooth+OR+all%3A%22wireless+security%22+OR+all%3AQUIC+OR+all%3A%22routing+security%22+OR+all%3ATor+OR+all%3Aanonymity%29+AND+%28all%3Asecurity+OR+all%3Aattack+OR+all%3Aadversarial+OR+all%3Aintrusion+OR+all%3Aspoofing+OR+all%3Avulnerability+OR+all%3Aprivacy%29&start=0&max_results=60&sortBy=submittedDate&sortOrder=descending",
           "status": "ok",
-          "last_success": "2026-11-30T04:16:27.200Z"
+          "last_success": "2026-12-01T11:53:54.329Z"
         }
       ],
       "count": 60
     }
   ],
   "items": [
+    {
+      "source": "wireless",
+      "title": "The Revision Is the Evidence: Evolution-Aware Retrieval for Auditing 5G Security Standards",
+      "url": "https://arxiv.org/abs/2611.39386v1",
+      "date": "2026-11-29",
+      "published_at": "2026-11-29T06:21:28.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "protocol",
+        "wireless"
+      ],
+      "excerpt": "Standards are versioned corpora: every change to a 3GPP specification is a public Change Request stating what changed, why, and which clauses it touches.",
+      "first_seen": "2026-12-01T11:53:54.329Z"
+    },
+    {
+      "source": "wireless",
+      "title": "Generative Video Anonymization: Whole-Body Identity Suppression with Scene and Action Preservation",
+      "url": "https://arxiv.org/abs/2611.37582v1",
+      "date": "2026-11-27",
+      "published_at": "2026-11-27T15:04:43.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "protocol"
+      ],
+      "excerpt": "Re-identification systems recognize people by body shape, clothing, hair and gait, so anonymizing only the face leaves most of a person's identity in a video.",
+      "first_seen": "2026-12-01T11:53:54.329Z"
+    },
+    {
+      "source": "wireless",
+      "title": "RRC Ping-Pong: Pre-Authentication Denial-of-Service Loops in 4G and 5G",
+      "url": "https://arxiv.org/abs/2611.37545v1",
+      "date": "2026-11-27",
+      "published_at": "2026-11-27T14:41:53.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "wireless",
+        "defense"
+      ],
+      "excerpt": "The availability of 4G and 5G networks underpins critical infrastructure, yet the control plane's pre-authentication signaling remains a potent attack surface.",
+      "first_seen": "2026-12-01T11:53:54.329Z"
+    },
+    {
+      "source": "netsec",
+      "title": "JANUS: Permission-Guided Intrusion Detection in Kubernetes via Cross-Modal Association",
+      "url": "https://arxiv.org/abs/2611.36899v1",
+      "date": "2026-11-27",
+      "published_at": "2026-11-27T05:01:22.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "defense"
+      ],
+      "excerpt": "Kubernetes has become a widely adopted platform for deploying and orchestrating cloud-native applications that support critical services.",
+      "first_seen": "2026-12-01T11:53:54.329Z"
+    },
     {
       "source": "netsec",
       "title": "Resolving Multi-Goal Trade-Offs in Single-Pass Decision Models: Selten's Aspiration Adaptation and the Bartleby Refusal",
@@ -1788,21 +1850,6 @@
       "first_seen": "2026-10-30T02:38:15.383Z"
     },
     {
-      "source": "netsec",
-      "title": "Where AI Vulnerability Discovery Harnesses Go Quiet: Structural False Negatives and Hidden Vulnerabilities",
-      "url": "https://arxiv.org/abs/2610.29379v1",
-      "date": "2026-10-21",
-      "published_at": "2026-10-21T08:05:15.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "defense"
-      ],
-      "excerpt": "LLM-based vulnerability discovery harnesses can miss real, reachable vulnerabilities because of how the harness around the model is built.",
-      "first_seen": "2026-10-22T01:33:15.519Z"
-    },
-    {
       "source": "wireless",
       "title": "MASAR: Multi-stage Attack Surface Analysis and Reasoning Framework for Telecom Networks",
       "url": "https://arxiv.org/abs/2610.29343v1",
@@ -1849,52 +1896,6 @@
       ],
       "excerpt": "In this paper, we present 5uGUE, a large language model (LLM)-driven hardware-in-the-loop agent, which enables the wireless fuzzing of 5G-enabled devices (such as mobile phones).",
       "first_seen": "2026-10-28T02:19:24.715Z"
-    },
-    {
-      "source": "wireless",
-      "title": "Quantum-Seeded Distributed Post-Quantum Group Signatures for 5G V2X Communications",
-      "url": "https://arxiv.org/abs/2610.27316v1",
-      "date": "2026-10-19",
-      "published_at": "2026-10-19T21:37:39.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "wireless",
-        "privacy"
-      ],
-      "excerpt": "Vehicle-to-Everything (V2X) communications rely on elliptic-curve signatures that a quantum adversary breaks and on pseudonym certificates whose anonymity rests on rotation rate, not cryptography.",
-      "first_seen": "2026-10-21T01:38:13.963Z"
-    },
-    {
-      "source": "wireless",
-      "title": "ECHO: Revealing Review-to-Submission Linkage in Anonymous Peer Review",
-      "url": "https://arxiv.org/abs/2610.27044v1",
-      "date": "2026-10-19",
-      "published_at": "2026-10-19T17:48:33.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "privacy"
-      ],
-      "excerpt": "Anonymous peer review protects reviewers from retaliation, yet reviewer anonymity may also be weakened by artifacts released through the review process itself.",
-      "first_seen": "2026-10-21T01:38:13.963Z"
-    },
-    {
-      "source": "wireless",
-      "title": "AeroIntent: A Synchronized Multimodal Benchmark for UAV Mission Intent Recognition",
-      "url": "https://arxiv.org/abs/2610.25869v1",
-      "date": "2026-10-19",
-      "published_at": "2026-10-19T06:23:51.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "protocol"
-      ],
-      "excerpt": "Reliable recognition of mission-level UAV intent from multimodal observations is essential for low-altitude airspace surveillance and security.",
-      "first_seen": "2026-10-21T01:38:13.963Z"
     }
   ]
 }
