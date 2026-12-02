@@ -1,6 +1,6 @@
 {
   "automation_enabled": true,
-  "attempted_at": "2026-12-01T11:53:33.956Z",
+  "attempted_at": "2026-12-02T18:15:14.358Z",
   "sources": [
     {
       "id": "ros",
@@ -11,14 +11,14 @@
         "Open Robotics 커뮤니티 · security 태그",
         "Open Robotics community · security tag"
       ],
-      "attempted_at": "2026-12-01T11:53:33.956Z",
-      "last_success": "2026-12-01T11:53:33.956Z",
+      "attempted_at": "2026-12-02T18:15:14.358Z",
+      "last_success": "2026-12-02T18:15:14.358Z",
       "status": "ok",
       "endpoints": [
         {
           "url": "https://discourse.openrobotics.org/tag/security.rss",
           "status": "ok",
-          "last_success": "2026-12-01T11:53:33.956Z"
+          "last_success": "2026-12-02T18:15:14.358Z"
         }
       ],
       "count": 31
@@ -32,14 +32,14 @@
         "ROS·로봇 보안 관련 프리프린트",
         "Preprints on ROS and robotics security"
       ],
-      "attempted_at": "2026-12-01T11:53:33.956Z",
-      "last_success": "2026-12-01T11:53:33.956Z",
+      "attempted_at": "2026-12-02T18:15:14.358Z",
+      "last_success": "2026-12-02T18:15:14.358Z",
       "status": "ok",
       "endpoints": [
         {
           "url": "https://export.arxiv.org/api/query?search_query=%28ti%3Arobot+OR+ti%3Arobotics+OR+all%3A%22Robot+Operating+System%22+OR+all%3A%22ROS+2%22+OR+all%3ASROS2%29+AND+%28all%3Asecurity+OR+all%3Aattack+OR+all%3Aadversarial+OR+all%3Aintrusion+OR+all%3Aspoofing+OR+all%3Avulnerability%29&start=0&max_results=60&sortBy=submittedDate&sortOrder=descending",
           "status": "ok",
-          "last_success": "2026-12-01T11:53:33.956Z"
+          "last_success": "2026-12-02T18:15:14.358Z"
         }
       ],
       "count": 60
@@ -53,20 +53,68 @@
         "자율주행·차량·센서 보안 프리프린트",
         "Preprints on autonomous vehicles and sensor security"
       ],
-      "attempted_at": "2026-12-01T11:53:33.956Z",
-      "last_success": "2026-12-01T11:53:33.956Z",
+      "attempted_at": "2026-12-02T18:15:14.358Z",
+      "last_success": "2026-12-02T18:15:14.358Z",
       "status": "ok",
       "endpoints": [
         {
           "url": "https://export.arxiv.org/api/query?search_query=%28all%3A%22autonomous+driving%22+OR+all%3A%22autonomous+vehicle%22+OR+all%3A%22connected+vehicle%22+OR+all%3A%22in-vehicle%22+OR+all%3ALiDAR%29+AND+%28all%3Asecurity+OR+all%3Aattack+OR+all%3Aadversarial+OR+all%3Aintrusion+OR+all%3Aspoofing+OR+all%3Avulnerability%29&start=0&max_results=60&sortBy=submittedDate&sortOrder=descending",
           "status": "ok",
-          "last_success": "2026-12-01T11:53:33.956Z"
+          "last_success": "2026-12-02T18:15:14.358Z"
         }
       ],
       "count": 60
     }
   ],
   "items": [
+    {
+      "source": "autonomy",
+      "title": "Joint Adversarial-Reactive Diffusion for Safety-Critical Scenario Generation",
+      "url": "https://arxiv.org/abs/2612.01195v1",
+      "date": "2026-12-01",
+      "published_at": "2026-12-01T07:42:06.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "security",
+        "autonomy"
+      ],
+      "excerpt": "Safety-critical scenarios are essential for evaluating and improving autonomous driving systems, yet they are scarce in real-world driving data.",
+      "first_seen": "2026-12-02T18:15:14.358Z"
+    },
+    {
+      "source": "robotics",
+      "title": "LumiBench: Benchmarking Illumination Robustness in Robotic Manipulation Policies",
+      "url": "https://arxiv.org/abs/2612.01180v1",
+      "date": "2026-12-01",
+      "published_at": "2026-12-01T07:31:43.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "security"
+      ],
+      "excerpt": "Illumination shifts can substantially degrade the performance of robotic manipulation policies, yet existing benchmarks typically treat illumination as a single perturbation factor, leaving its internal…",
+      "first_seen": "2026-12-02T18:15:14.358Z"
+    },
+    {
+      "source": "autonomy",
+      "title": "StealthDrift: Stealthy Physical Mislocation Attack against Vision-based Autonomous Driving Systems",
+      "url": "https://arxiv.org/abs/2612.00358v1",
+      "date": "2026-11-30",
+      "published_at": "2026-11-30T21:00:29.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "security",
+        "autonomy",
+        "sensors"
+      ],
+      "excerpt": "Spatiotemporal consistency defenses aim to detect physical adversarial attacks on vision-based autonomous driving systems using reconstructed object components, triangulated scene geometry, or ego-vehicle kinematics.",
+      "first_seen": "2026-12-02T18:15:14.358Z"
+    },
     {
       "source": "autonomy",
       "title": "Deterministic Runtime-Adaptive CAN Routing Diversity for Replay Attack Mitigation",
@@ -276,6 +324,21 @@
       ],
       "excerpt": "Adversarial imitation learning enables agents to acquire skills from expert demonstrations, but early discriminator saturation can leave policies with uninformative rewards.",
       "first_seen": "2026-12-01T11:53:33.956Z"
+    },
+    {
+      "source": "robotics",
+      "title": "PDM: Improved Adversarial Imitation Learning for Legged Robots via Parallel-Policy Distribution Matching",
+      "url": "https://arxiv.org/abs/2611.37622v2",
+      "date": "2026-11-27",
+      "published_at": "2026-11-27T15:37:59.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "security"
+      ],
+      "excerpt": "Adversarial imitation learning enables agents to acquire skills from expert demonstrations, but early discriminator saturation can leave policies with uninformative rewards.",
+      "first_seen": "2026-12-02T18:15:14.358Z"
     },
     {
       "source": "autonomy",
@@ -1315,39 +1378,6 @@
       "first_seen": "2026-10-31T02:26:07.684Z"
     },
     {
-      "source": "autonomy",
-      "title": "A Minimally Informed Black-Box Fake-Report Attack on DRL Traffic-Signal Control",
-      "url": "https://arxiv.org/abs/2610.38557v1",
-      "date": "2026-10-28",
-      "published_at": "2026-10-28T09:53:39.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "security",
-        "autonomy",
-        "sensors"
-      ],
-      "excerpt": "Deep reinforcement learning (DRL) traffic-signal controllers may use vehicle-to-infrastructure (V2I) reports, exposing their perception layer to false-data injection.",
-      "first_seen": "2026-10-30T02:38:10.028Z"
-    },
-    {
-      "source": "autonomy",
-      "title": "Efficient Joint Trajectory Optimization and Resource Allocation for Secure UAV Networks: A Deep Reinforcement Learning Approach",
-      "url": "https://arxiv.org/abs/2610.37897v1",
-      "date": "2026-10-27",
-      "published_at": "2026-10-27T19:36:27.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "security",
-        "autonomy"
-      ],
-      "excerpt": "Unmanned Aerial Vehicles (UAVs) are increasingly deployed in wireless networks; however, ensuring secure communication and efficient energy usage remains challenging.",
-      "first_seen": "2026-10-30T02:38:10.028Z"
-    },
-    {
       "source": "robotics",
       "title": "Program-Level Adversarial Co-Adaptive Self-Play for Robotic Security",
       "url": "https://arxiv.org/abs/2610.36143v1",
@@ -1968,37 +1998,6 @@
         "ros"
       ],
       "excerpt": "The Robot Operating System 2 (ROS2) has become a widely adopted framework for the development of distributed robotic systems.",
-      "first_seen": "2026-09-11T01:08:01.377Z"
-    },
-    {
-      "source": "robotics",
-      "title": "Fiber Bragg Grating Whiskers for Bioinspired Hydrodynamic Perception on Underwater Robots",
-      "url": "https://arxiv.org/abs/2608.24724v1",
-      "date": "2026-08-25",
-      "published_at": "2026-08-25T15:37:33.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "security",
-        "sensors"
-      ],
-      "excerpt": "Harbor seals track hydrodynamic trails with their vibrissae, enabling passive perception of moving targets in dark or turbid water.",
-      "first_seen": "2026-09-11T01:08:01.377Z"
-    },
-    {
-      "source": "robotics",
-      "title": "Whose readiness counts? Disagreement within and between sectors in perceived AI and robotics preparedness",
-      "url": "https://arxiv.org/abs/2608.23406v1",
-      "date": "2026-08-24",
-      "published_at": "2026-08-24T15:52:18.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "security"
-      ],
-      "excerpt": "AI and Industry 4.0 readiness assessments often summarise preparedness using a single score for an organisation, application domain or sector.",
       "first_seen": "2026-09-11T01:08:01.377Z"
     },
     {
