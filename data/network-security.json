@@ -1,6 +1,6 @@
 {
   "automation_enabled": true,
-  "attempted_at": "2026-12-03T22:08:11.821Z",
+  "attempted_at": "2026-12-04T11:33:18.307Z",
   "sources": [
     {
       "id": "netsec",
@@ -11,14 +11,14 @@
         "TLS·DNS·BGP·DDoS 등 네트워크 보안 프리프린트",
         "Preprints on TLS, DNS, BGP, DDoS and network security"
       ],
-      "attempted_at": "2026-12-03T22:08:11.821Z",
-      "last_success": "2026-12-02T18:15:28.066Z",
-      "status": "error",
+      "attempted_at": "2026-12-04T11:33:18.307Z",
+      "last_success": "2026-12-04T11:33:18.307Z",
+      "status": "ok",
       "endpoints": [
         {
           "url": "https://export.arxiv.org/api/query?search_query=%28all%3A%22network+security%22+OR+all%3A%22DNS+security%22+OR+all%3ABGP+OR+all%3ADDoS+OR+all%3A%22traffic+analysis%22+OR+all%3A%22intrusion+detection%22+OR+all%3Afirewall+OR+all%3A%22TLS+protocol%22%29+AND+%28all%3Asecurity+OR+all%3Aattack+OR+all%3Aadversarial+OR+all%3Aintrusion+OR+all%3Aspoofing+OR+all%3Avulnerability+OR+all%3Aprivacy%29&start=0&max_results=60&sortBy=submittedDate&sortOrder=descending",
           "status": "ok",
-          "last_success": "2026-12-02T18:15:28.066Z"
+          "last_success": "2026-12-04T11:33:18.307Z"
         }
       ],
       "count": 60
@@ -32,20 +32,254 @@
         "무선·셀룰러·프로토콜·익명 통신 프리프린트",
         "Preprints on wireless, cellular, protocol and anonymity security"
       ],
-      "attempted_at": "2026-12-03T22:08:11.821Z",
-      "last_success": "2026-12-02T18:15:28.066Z",
-      "status": "error",
+      "attempted_at": "2026-12-04T11:33:18.307Z",
+      "last_success": "2026-12-04T11:33:18.307Z",
+      "status": "ok",
       "endpoints": [
         {
           "url": "https://export.arxiv.org/api/query?search_query=%28all%3A%225G%22+OR+all%3ALTE+OR+all%3A%22Wi-Fi%22+OR+all%3ABluetooth+OR+all%3A%22wireless+security%22+OR+all%3AQUIC+OR+all%3A%22routing+security%22+OR+all%3ATor+OR+all%3Aanonymity%29+AND+%28all%3Asecurity+OR+all%3Aattack+OR+all%3Aadversarial+OR+all%3Aintrusion+OR+all%3Aspoofing+OR+all%3Avulnerability+OR+all%3Aprivacy%29&start=0&max_results=60&sortBy=submittedDate&sortOrder=descending",
           "status": "ok",
-          "last_success": "2026-12-02T18:15:28.066Z"
+          "last_success": "2026-12-04T11:33:18.307Z"
         }
       ],
       "count": 60
     }
   ],
   "items": [
+    {
+      "source": "wireless",
+      "title": "XBOM-based Cross-Layer Context Discovery for Cloud Continuum Security",
+      "url": "https://arxiv.org/abs/2612.05880v1",
+      "date": "2026-12-03",
+      "published_at": "2026-12-03T15:11:03.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "wireless"
+      ],
+      "excerpt": "Security orchestration in the cloud continuum requires a current, machine-processable view of resources and their dependencies.",
+      "first_seen": "2026-12-04T11:33:18.307Z"
+    },
+    {
+      "source": "wireless",
+      "title": "NASReplayLab: An Experimental Analysis of Downlink NAS Replay Protection in the srsRAN 4G UE",
+      "url": "https://arxiv.org/abs/2612.05449v1",
+      "date": "2026-12-03",
+      "published_at": "2026-12-03T10:46:19.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "wireless"
+      ],
+      "excerpt": "Once NAS security is active, LTE signalling between a device (UE) and the Mobility Management Entity (MME) is integrity protected, and the receiver should accept…",
+      "first_seen": "2026-12-04T11:33:18.307Z"
+    },
+    {
+      "source": "wireless",
+      "title": "A Secure, End-to-End Encrypted Protocol for Item Tracking via BLE Beacons",
+      "url": "https://arxiv.org/abs/2612.05430v1",
+      "date": "2026-12-03",
+      "published_at": "2026-12-03T10:30:13.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "protocol",
+        "wireless",
+        "privacy"
+      ],
+      "excerpt": "Crowdsourced Bluetooth Low Energy (BLE) beacon networks allow lost or stolen items to be located by leveraging nearby observer devices, such as smartphones and smart…",
+      "first_seen": "2026-12-04T11:33:18.307Z"
+    },
+    {
+      "source": "wireless",
+      "title": "Context discovery for digital service chain with OpenC2",
+      "url": "https://arxiv.org/abs/2612.05353v1",
+      "date": "2026-12-03",
+      "published_at": "2026-12-03T09:41:50.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "protocol",
+        "wireless"
+      ],
+      "excerpt": "Recent management paradigms for software-defined infrastructures bring more agility in the creation and operation of digital services, but also introduce new cyber-security issues due to…",
+      "first_seen": "2026-12-04T11:33:18.307Z"
+    },
+    {
+      "source": "wireless",
+      "title": "Enacting Authenticated-OCI in WPA2, can you KRACK?",
+      "url": "https://arxiv.org/abs/2612.05034v1",
+      "date": "2026-12-03",
+      "published_at": "2026-12-03T05:40:55.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "protocol",
+        "wireless"
+      ],
+      "excerpt": "The WPA2 security protocol suite in Wi-Fi suffers from an attack called Key Reinstallation Attack (KRACK) since 2017 and its severity has led to the…",
+      "first_seen": "2026-12-04T11:33:18.307Z"
+    },
+    {
+      "source": "netsec",
+      "title": "GenWebSec: Adaptive Web Application Firewall Hardening with Co-Evolving LLM Attack and Defense Agents",
+      "url": "https://arxiv.org/abs/2612.04641v1",
+      "date": "2026-12-02",
+      "published_at": "2026-12-02T21:17:36.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "defense"
+      ],
+      "excerpt": "Large language models (LLMs) enable attackers to rapidly generate and adapt exploit payloads in response to defensive updates, outpacing manual web application firewall (WAF) rule…",
+      "first_seen": "2026-12-04T11:33:18.307Z"
+    },
+    {
+      "source": "wireless",
+      "title": "SPiDER: A Hop-by-Hop Secure and Privacy-Preserving DNS Extension",
+      "url": "https://arxiv.org/abs/2612.03940v1",
+      "date": "2026-12-02",
+      "published_at": "2026-12-02T14:45:14.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "protocol"
+      ],
+      "excerpt": "The traditional Domain Name System (DNS) resolves queries in plaintext over UDP port 53, making it vulnerable to eavesdropping and tampering.",
+      "first_seen": "2026-12-04T11:33:18.307Z"
+    },
+    {
+      "source": "netsec",
+      "title": "A Systematization of Synthetic Network Data Augmentation",
+      "url": "https://arxiv.org/abs/2612.03911v1",
+      "date": "2026-12-02",
+      "published_at": "2026-12-02T14:28:43.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "defense"
+      ],
+      "excerpt": "The scarcity of high-quality labeled data has significantly challenged the training of robust models for networking applications, such as resource optimization, performance prediction, and intrusion…",
+      "first_seen": "2026-12-04T11:33:18.307Z"
+    },
+    {
+      "source": "netsec",
+      "title": "SuriTrain: A Platform to Train Network Intrusion Detection Rule Engineers",
+      "url": "https://arxiv.org/abs/2612.03796v1",
+      "date": "2026-12-02",
+      "published_at": "2026-12-02T13:12:40.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "defense"
+      ],
+      "excerpt": "Security Operations Centers (SOCs) rely on rule-based detection methods like Suricata, whose rule quality significantly affects both alert volume and a SOC's effectiveness against evolving…",
+      "first_seen": "2026-12-04T11:33:18.307Z"
+    },
+    {
+      "source": "netsec",
+      "title": "Right Intent, Malicious Action: Intent-Bound Authorization for Model Context Protocol Tool Calls",
+      "url": "https://arxiv.org/abs/2612.03586v1",
+      "date": "2026-12-02",
+      "published_at": "2026-12-02T10:41:49.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "protocol"
+      ],
+      "excerpt": "An LLM agent that follows instructions hidden in a tool result can misuse a tool it is authorized to call.",
+      "first_seen": "2026-12-04T11:33:18.307Z"
+    },
+    {
+      "source": "netsec",
+      "title": "Can AI Coding Agents Automate the Generation of Intrusion Detection Datasets for SDNs?",
+      "url": "https://arxiv.org/abs/2612.03566v1",
+      "date": "2026-12-02",
+      "published_at": "2026-12-02T10:22:40.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "defense"
+      ],
+      "excerpt": "Traditionally, creating a realistic intrusion detection dataset requires significant effort to prepare a testbed with appropriate per-device configurations.",
+      "first_seen": "2026-12-04T11:33:18.307Z"
+    },
+    {
+      "source": "netsec",
+      "title": "ZeroSphere: Multi-Evidence Open-Set Recognition for Wi-Fi Intrusion Detection",
+      "url": "https://arxiv.org/abs/2612.03530v1",
+      "date": "2026-12-02",
+      "published_at": "2026-12-02T09:52:26.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "protocol",
+        "wireless",
+        "defense"
+      ],
+      "excerpt": "Machine-learning-based wireless intrusion detection systems (WIDS) achieve near-perfect accuracy on IEEE 802.11 benchmarks under closed-set evaluation, yet unseen attack families remain hard to detect in…",
+      "first_seen": "2026-12-04T11:33:18.307Z"
+    },
+    {
+      "source": "wireless",
+      "title": "ZeroSphere: Multi-Evidence Open-Set Recognition for Wi-Fi Intrusion Detection",
+      "url": "https://arxiv.org/abs/2612.03530v1",
+      "date": "2026-12-02",
+      "published_at": "2026-12-02T09:52:26.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "protocol",
+        "wireless",
+        "defense"
+      ],
+      "excerpt": "Machine-learning-based wireless intrusion detection systems (WIDS) achieve near-perfect accuracy on IEEE 802.11 benchmarks under closed-set evaluation, yet unseen attack families remain hard to detect in…",
+      "first_seen": "2026-12-04T11:33:18.307Z"
+    },
+    {
+      "source": "netsec",
+      "title": "An Adaptive Proximal Federated LSTM Framework for Intrusion Detection in IoT Wireless Sensor Networks",
+      "url": "https://arxiv.org/abs/2612.03245v1",
+      "date": "2026-12-02",
+      "published_at": "2026-12-02T06:18:41.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "routing",
+        "defense"
+      ],
+      "excerpt": "Wireless Sensor Networks and the Internet of Things are increasingly vulnerable to routing attacks.",
+      "first_seen": "2026-12-04T11:33:18.307Z"
+    },
+    {
+      "source": "netsec",
+      "title": "QuickSign: Translating Network Intrusion Detection Models into Signature Rules",
+      "url": "https://arxiv.org/abs/2612.02701v1",
+      "date": "2026-12-01",
+      "published_at": "2026-12-01T20:10:18.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "defense"
+      ],
+      "excerpt": "Neural Networks (NNs) are state-of-the-art in Network Intrusion Detection Systems (NIDSs).",
+      "first_seen": "2026-12-04T11:33:18.307Z"
+    },
     {
       "source": "wireless",
       "title": "Heracles: An AI-Enabled Hybrid Cyber Range for OT Security",
@@ -136,6 +370,21 @@
       ],
       "excerpt": "In this article, we introduce a novel quantum algorithm that exploits multipartite entanglement to enable one group of participants, the Senders, to collectively convey information…",
       "first_seen": "2026-12-02T18:15:28.066Z"
+    },
+    {
+      "source": "netsec",
+      "title": "Energy-Aware Intrusion Detection Granularity for IoT Gateways",
+      "url": "https://arxiv.org/abs/2612.02529v1",
+      "date": "2026-12-01",
+      "published_at": "2026-12-01T07:37:40.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "defense"
+      ],
+      "excerpt": "As IoT deployments grow, network intrusion detection has become critical to edge security, and a gateway detector can output a binary alarm, an attack family,…",
+      "first_seen": "2026-12-04T11:33:18.307Z"
     },
     {
       "source": "wireless",
@@ -1535,22 +1784,6 @@
       "first_seen": "2026-11-03T03:56:38.654Z"
     },
     {
-      "source": "wireless",
-      "title": "VeilFL: Two-Stage Accountability for Anonymous Federated Learning",
-      "url": "https://arxiv.org/abs/2611.01082v1",
-      "date": "2026-10-31",
-      "published_at": "2026-10-31T16:18:08.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "protocol",
-        "privacy"
-      ],
-      "excerpt": "Anonymous credentials can hide which registered client participates in federated learning, but their unlinkability also makes repeated misconduct difficult to associate.",
-      "first_seen": "2026-11-03T03:56:38.654Z"
-    },
-    {
       "source": "netsec",
       "title": "Adversarial Robustness Is Not Zero-Day Generalization: A Controlled Evaluation of Flow-Based Intrusion Detectors on Corrected CIC-IDS2017",
       "url": "https://arxiv.org/abs/2611.00713v1",
@@ -1579,52 +1812,6 @@
       ],
       "excerpt": "Machine learning-based network intrusion detection systems can recognize complex traffic patterns, but often require substantial labelled attack data, degrade under deployment shift, and provide limited…",
       "first_seen": "2026-11-03T03:56:38.654Z"
-    },
-    {
-      "source": "wireless",
-      "title": "OrionLink: Single Sign-On with Oblivious Identity Brokers",
-      "url": "https://arxiv.org/abs/2610.41323v1",
-      "date": "2026-10-30",
-      "published_at": "2026-10-30T06:37:40.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "protocol"
-      ],
-      "excerpt": "Single Sign-On (SSO) is a federated authentication mechanism that improves user experience by enabling access to multiple services, or Relying Parties (RPs), through a single…",
-      "first_seen": "2026-11-03T03:56:38.654Z"
-    },
-    {
-      "source": "wireless",
-      "title": "An Incentive-Aligned Trust-Centric Coordination Layer for Heterogeneous Blockchain Interoperability",
-      "url": "https://arxiv.org/abs/2610.41032v1",
-      "date": "2026-10-29",
-      "published_at": "2026-10-29T22:23:22.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "protocol",
-        "privacy"
-      ],
-      "excerpt": "The interoperability between permissioned and public blockchains is hampered by asymmetric privacy, trust, and governance assumptions.",
-      "first_seen": "2026-11-02T02:33:31.899Z"
-    },
-    {
-      "source": "wireless",
-      "title": "Integrating of Attack Patterns and Threat Modeling to Support Security Analysis in the Automotive Domain",
-      "url": "https://arxiv.org/abs/2610.40944v1",
-      "date": "2026-10-29",
-      "published_at": "2026-10-29T20:22:13.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "wireless"
-      ],
-      "excerpt": "The increasing connectivity of cyber-physical systems in the automotive domain demands systematic approaches for identifying and mitigating cybersecurity threats.",
-      "first_seen": "2026-11-02T02:33:31.899Z"
     },
     {
       "source": "netsec",
@@ -1715,188 +1902,6 @@
       ],
       "excerpt": "Quantum computers are now available through cloud platforms, and recent work has proposed using them to detect network intrusions.",
       "first_seen": "2026-11-02T02:33:31.899Z"
-    },
-    {
-      "source": "wireless",
-      "title": "STAR: Scalable TEE-based Anonymous Rate-limiter",
-      "url": "https://arxiv.org/abs/2610.38602v1",
-      "date": "2026-10-28",
-      "published_at": "2026-10-28T10:26:23.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "protocol"
-      ],
-      "excerpt": "Protecting Internet services from attacks such as TLS/HTTP floods requires rate limiting, yet identifying users to enforce these limits can compromise their privacy.",
-      "first_seen": "2026-10-30T02:38:15.383Z"
-    },
-    {
-      "source": "wireless",
-      "title": "Measuring Users' Security and Privacy Concerns About Third-Party Community Bots on Discord",
-      "url": "https://arxiv.org/abs/2610.36626v1",
-      "date": "2026-10-27",
-      "published_at": "2026-10-27T04:31:30.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "protocol",
-        "privacy"
-      ],
-      "excerpt": "Third-party community-based bots are central to how social platforms such as Discord work.",
-      "first_seen": "2026-10-28T02:19:24.715Z"
-    },
-    {
-      "source": "netsec",
-      "title": "Recall or Relearn? A Mixture of In-Context Experts for Recurring Concept Drift",
-      "url": "https://arxiv.org/abs/2610.36585v1",
-      "date": "2026-10-27",
-      "published_at": "2026-10-27T03:42:18.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "defense"
-      ],
-      "excerpt": "Tabular foundation models (TFMs) are being applied to Web data streams such as network intrusion detection, where they adapt by updating the labelled rows of…",
-      "first_seen": "2026-10-28T02:19:24.715Z"
-    },
-    {
-      "source": "netsec",
-      "title": "False-Alarm Improvements and Detection Trade-Offs in Quantum Machine Learning for Intrusion Detection: A Reproducible Secondary Analysis",
-      "url": "https://arxiv.org/abs/2610.35235v2",
-      "date": "2026-10-26",
-      "published_at": "2026-10-26T11:21:27.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "defense"
-      ],
-      "excerpt": "Published results in quantum machine learning for intrusion detection (QML-IDS) require joint interpretation of false-positive rate (FPR), attack true-positive rate (TPR), and evaluation provenance.",
-      "first_seen": "2026-10-28T02:19:24.715Z"
-    },
-    {
-      "source": "netsec",
-      "title": "Reconstructing False Alarm and Detection Rates in Quantum Machine Learning for Intrusion Detection",
-      "url": "https://arxiv.org/abs/2610.35235v3",
-      "date": "2026-10-26",
-      "published_at": "2026-10-26T11:21:27.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "defense"
-      ],
-      "excerpt": "Published results in quantum machine learning for intrusion detection (QML-IDS) require joint interpretation of false-positive rate (FPR), attack true-positive rate (TPR), and evaluation provenance.",
-      "first_seen": "2026-11-18T04:25:51.358Z"
-    },
-    {
-      "source": "netsec",
-      "title": "SoK: Timestamps Are Not a Time Model: Rethinking Temporal Reasoning in Host-Based Intrusion Detection",
-      "url": "https://arxiv.org/abs/2610.35151v1",
-      "date": "2026-10-26",
-      "published_at": "2026-10-26T10:16:56.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "defense"
-      ],
-      "excerpt": "Host-based intrusion detectors order events, window audit streams and sequence attack stages by their timestamps.",
-      "first_seen": "2026-10-28T02:19:24.715Z"
-    },
-    {
-      "source": "wireless",
-      "title": "Garlic in a Box: I2P Network Emulator",
-      "url": "https://arxiv.org/abs/2610.34004v1",
-      "date": "2026-10-25",
-      "published_at": "2026-10-25T02:33:34.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "routing",
-        "privacy"
-      ],
-      "excerpt": "The Invisible Internet Project (I2P) is a peer-to-peer anonymity network whose routing and peer-selection mechanics underlie a growing family of state-sponsored covert relay architectures.",
-      "first_seen": "2026-10-28T02:19:24.715Z"
-    },
-    {
-      "source": "netsec",
-      "title": "The Conditional Value of Costly Information in Collective-Risk Dilemmas",
-      "url": "https://arxiv.org/abs/2610.33895v1",
-      "date": "2026-10-24",
-      "published_at": "2026-10-24T20:12:28.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "defense"
-      ],
-      "excerpt": "Many high-stakes collective problems, e.g., climate mitigation and pandemic response, share a structure in which risk materializes unless a group threshold is met.",
-      "first_seen": "2026-10-28T02:19:24.715Z"
-    },
-    {
-      "source": "netsec",
-      "title": "Iterative Behavioral Identification for Covert Misappropriation Attacks",
-      "url": "https://arxiv.org/abs/2610.32662v1",
-      "date": "2026-10-23",
-      "published_at": "2026-10-23T14:06:32.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "defense"
-      ],
-      "excerpt": "We present a data-driven, three-phase framework for covert misappropriation attacks on closed-loop networked control systems.",
-      "first_seen": "2026-10-28T02:19:24.715Z"
-    },
-    {
-      "source": "netsec",
-      "title": "Benchmarking Classical and Quantum Machine Learning for Intrusion Detection Across Multiple Datasets",
-      "url": "https://arxiv.org/abs/2610.33119v1",
-      "date": "2026-10-23",
-      "published_at": "2026-10-23T05:48:29.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "defense"
-      ],
-      "excerpt": "Intrusion detection is examined through a comparative benchmark of classical and quantum machine learning models on three datasets: NSL-KDD, UNSW-NB15, and MQTTEEB-D2025.",
-      "first_seen": "2026-10-28T02:19:24.715Z"
-    },
-    {
-      "source": "netsec",
-      "title": "Benchmarking Classical and Quantum Machine Learning for Intrusion Detection Across Multiple Datasets",
-      "url": "https://arxiv.org/abs/2610.33119v2",
-      "date": "2026-10-23",
-      "published_at": "2026-10-23T05:48:29.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "defense"
-      ],
-      "excerpt": "Intrusion detection is examined through a comparative benchmark of classical and quantum machine learning models on three datasets: NSL-KDD, UNSW-NB15, and MQTTEEB-D2025.",
-      "first_seen": "2026-11-04T03:01:30.332Z"
-    },
-    {
-      "source": "netsec",
-      "title": "Model-Free Generative Stealthy Attacks on Safety-Critical Vehicle Cyber-Physical Systems",
-      "url": "https://arxiv.org/abs/2610.31864v1",
-      "date": "2026-10-22",
-      "published_at": "2026-10-22T19:53:24.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "defense"
-      ],
-      "excerpt": "Existing stealthy attacks presuppose white- or grey-box access to the target system, unrealistic in practice.",
-      "first_seen": "2026-10-26T01:13:57.845Z"
     }
   ]
 }
