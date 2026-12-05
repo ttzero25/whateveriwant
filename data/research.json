@@ -1,20 +1,20 @@
 {
   "automation_enabled": true,
-  "attempted_at": "2026-12-04T11:32:52.238Z",
+  "attempted_at": "2026-12-05T04:24:24.818Z",
   "sources": [
     {
       "id": "openai",
       "name": "OpenAI",
       "url": "https://openai.com/news/rss.xml",
       "home": "https://openai.com/news/",
-      "attempted_at": "2026-12-04T11:32:52.238Z",
-      "last_success": "2026-12-04T11:32:52.238Z",
+      "attempted_at": "2026-12-05T04:24:24.818Z",
+      "last_success": "2026-12-05T04:24:24.818Z",
       "status": "ok",
       "endpoints": [
         {
           "url": "https://openai.com/news/rss.xml",
           "status": "ok",
-          "last_success": "2026-12-04T11:32:52.238Z"
+          "last_success": "2026-12-05T04:24:24.818Z"
         }
       ],
       "count": 60
@@ -28,7 +28,7 @@
         "https://www.anthropic.com/news"
       ],
       "home": "https://www.anthropic.com/news",
-      "attempted_at": "2026-12-04T11:32:52.238Z",
+      "attempted_at": "2026-12-05T04:24:24.818Z",
       "last_success": "2026-10-20T01:51:40.669Z",
       "status": "error",
       "endpoints": [
@@ -50,20 +50,36 @@
       "name": "arXiv",
       "url": "https://rss.arxiv.org/rss/cs.CR+cs.AI+cs.LG",
       "home": "https://arxiv.org/list/cs.CR/recent",
-      "attempted_at": "2026-12-04T11:32:52.238Z",
-      "last_success": "2026-12-04T11:32:52.238Z",
+      "attempted_at": "2026-12-05T04:24:24.818Z",
+      "last_success": "2026-12-05T04:24:24.818Z",
       "status": "ok",
       "endpoints": [
         {
           "url": "https://rss.arxiv.org/rss/cs.CR+cs.AI+cs.LG",
           "status": "ok",
-          "last_success": "2026-12-04T11:32:52.238Z"
+          "last_success": "2026-12-05T04:24:24.818Z"
         }
       ],
       "count": 150
     }
   ],
   "items": [
+    {
+      "source": "openai",
+      "title": "Expanding AI access for California’s public servants",
+      "url": "https://openai.com/index/expanding-ai-access-california-government",
+      "published_at": "2026-12-04T16:00:00.000Z",
+      "category": "Global Affairs",
+      "channel": "news",
+      "date": "2026-12-04",
+      "date_kind": "published",
+      "kind": "official",
+      "tags": [
+        "research"
+      ],
+      "excerpt": "Eligible California state and local agencies can get ChatGPT Enterprise with no monthly platform fee per user and 50% off usage.",
+      "first_seen": "2026-12-05T04:24:24.818Z"
+    },
     {
       "source": "arxiv",
       "title": "3AGameFactory-VFX: Recovering Executable Effect Trees from Text and Video",
@@ -2634,6 +2650,22 @@
     },
     {
       "source": "openai",
+      "title": "Sierra completes 3 months of work in 2 days with Codex",
+      "url": "https://openai.com/business/customer-stories/sierra-internal-ai-codex",
+      "published_at": "2026-12-04T00:00:00.000Z",
+      "category": "Startup",
+      "channel": "news",
+      "date": "2026-12-04",
+      "date_kind": "published",
+      "kind": "official",
+      "tags": [
+        "research"
+      ],
+      "excerpt": "Sierra uses Codex to build and scale an internal AI platform that helps employees find answers, prepare for meetings, ship code, and more.",
+      "first_seen": "2026-12-05T04:24:24.818Z"
+    },
+    {
+      "source": "openai",
       "title": "Intuit and OpenAI build NightFalcon to secure complex workflows",
       "url": "https://openai.com/business/customer-stories/intuit",
       "published_at": "2026-12-03T14:00:00.000Z",
@@ -3558,38 +3590,6 @@
         "research"
       ],
       "excerpt": "Built primarily on OpenAI models, Amplitude’s proactive product agent, Wave, identifies what to build, helps teams ship changes with coding agents, and measures the impact.",
-      "first_seen": "2026-11-13T03:25:49.010Z"
-    },
-    {
-      "source": "openai",
-      "title": "Gondola doubles revenue as its team builds more with Codex",
-      "url": "https://openai.com/business/customer-stories/gondola",
-      "published_at": "2026-11-12T12:00:00.000Z",
-      "category": "Startup",
-      "channel": "news",
-      "date": "2026-11-12",
-      "date_kind": "published",
-      "kind": "official",
-      "tags": [
-        "research"
-      ],
-      "excerpt": "Gondola helps creatives get credit and get hired, with Codex raising its lead engineer’s output by 50% and ChatGPT simplifying daily work.",
-      "first_seen": "2026-11-13T03:25:49.010Z"
-    },
-    {
-      "source": "openai",
-      "title": "Holiday Extras is rethinking what it can build with Codex",
-      "url": "https://openai.com/business/customer-stories/holidays-extras-codex",
-      "published_at": "2026-11-12T09:30:00.000Z",
-      "category": "",
-      "channel": "news",
-      "date": "2026-11-12",
-      "date_kind": "published",
-      "kind": "official",
-      "tags": [
-        "research"
-      ],
-      "excerpt": "With Codex, Holiday Extras is turning customer expertise into better apps, higher booking conversion and new possibilities for growth.",
       "first_seen": "2026-11-13T03:25:49.010Z"
     },
     {
