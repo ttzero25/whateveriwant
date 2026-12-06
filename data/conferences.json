@@ -65,8 +65,8 @@
       }
     ],
     "status": "ok",
-    "attempted_at": "2026-12-05T04:24:25.836Z",
-    "last_success": "2026-12-05T04:24:25.836Z"
+    "attempted_at": "2026-12-06T03:58:28.351Z",
+    "last_success": "2026-12-06T03:58:28.351Z"
   },
   {
     "id": "usenix-security",
@@ -134,8 +134,8 @@
       }
     ],
     "status": "ok",
-    "attempted_at": "2026-12-05T04:24:25.836Z",
-    "last_success": "2026-12-05T04:24:25.836Z"
+    "attempted_at": "2026-12-06T03:58:28.351Z",
+    "last_success": "2026-12-06T03:58:28.351Z"
   },
   {
     "id": "acm-ccs",
@@ -143,7 +143,6 @@
     "group": "security",
     "year": 2026,
     "url": "https://www.sigsac.org/ccs/CCS2026/program/accepted-papers.html",
-    "matched_count": 63,
     "items": [
       {
         "id": "acm-ccs:2026:9b589a53fd423e4f",
@@ -202,8 +201,9 @@
         "excerpt": ""
       }
     ],
-    "status": "ok",
-    "attempted_at": "2026-12-05T04:24:25.836Z",
+    "matched_count": 63,
+    "status": "error",
+    "attempted_at": "2026-12-06T03:58:28.351Z",
     "last_success": "2026-12-05T04:24:25.836Z"
   },
   {
@@ -272,8 +272,8 @@
       }
     ],
     "status": "ok",
-    "attempted_at": "2026-12-05T04:24:25.836Z",
-    "last_success": "2026-12-05T04:24:25.836Z"
+    "attempted_at": "2026-12-06T03:58:28.351Z",
+    "last_success": "2026-12-06T03:58:28.351Z"
   },
   {
     "id": "icml",
@@ -342,7 +342,7 @@
       }
     ],
     "status": "ok",
-    "attempted_at": "2026-12-05T04:24:25.836Z",
-    "last_success": "2026-12-05T04:24:25.836Z"
+    "attempted_at": "2026-12-06T03:58:28.351Z",
+    "last_success": "2026-12-06T03:58:28.351Z"
   }
 ]
