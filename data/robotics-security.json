@@ -1,6 +1,6 @@
 {
   "automation_enabled": true,
-  "attempted_at": "2026-12-06T03:58:36.837Z",
+  "attempted_at": "2026-12-07T04:17:46.852Z",
   "sources": [
     {
       "id": "ros",
@@ -11,14 +11,14 @@
         "Open Robotics 커뮤니티 · security 태그",
         "Open Robotics community · security tag"
       ],
-      "attempted_at": "2026-12-06T03:58:36.837Z",
-      "last_success": "2026-12-06T03:58:36.837Z",
+      "attempted_at": "2026-12-07T04:17:46.852Z",
+      "last_success": "2026-12-07T04:17:46.852Z",
       "status": "ok",
       "endpoints": [
         {
           "url": "https://discourse.openrobotics.org/tag/security.rss",
           "status": "ok",
-          "last_success": "2026-12-06T03:58:36.837Z"
+          "last_success": "2026-12-07T04:17:46.852Z"
         }
       ],
       "count": 31
@@ -32,14 +32,14 @@
         "ROS·로봇 보안 관련 프리프린트",
         "Preprints on ROS and robotics security"
       ],
-      "attempted_at": "2026-12-06T03:58:36.837Z",
-      "last_success": "2026-12-06T03:58:36.837Z",
+      "attempted_at": "2026-12-07T04:17:46.852Z",
+      "last_success": "2026-12-07T04:17:46.852Z",
       "status": "ok",
       "endpoints": [
         {
           "url": "https://export.arxiv.org/api/query?search_query=%28ti%3Arobot+OR+ti%3Arobotics+OR+all%3A%22Robot+Operating+System%22+OR+all%3A%22ROS+2%22+OR+all%3ASROS2%29+AND+%28all%3Asecurity+OR+all%3Aattack+OR+all%3Aadversarial+OR+all%3Aintrusion+OR+all%3Aspoofing+OR+all%3Avulnerability%29&start=0&max_results=60&sortBy=submittedDate&sortOrder=descending",
           "status": "ok",
-          "last_success": "2026-12-06T03:58:36.837Z"
+          "last_success": "2026-12-07T04:17:46.852Z"
         }
       ],
       "count": 60
@@ -53,20 +53,51 @@
         "자율주행·차량·센서 보안 프리프린트",
         "Preprints on autonomous vehicles and sensor security"
       ],
-      "attempted_at": "2026-12-06T03:58:36.837Z",
-      "last_success": "2026-12-06T03:58:36.837Z",
+      "attempted_at": "2026-12-07T04:17:46.852Z",
+      "last_success": "2026-12-07T04:17:46.852Z",
       "status": "ok",
       "endpoints": [
         {
           "url": "https://export.arxiv.org/api/query?search_query=%28all%3A%22autonomous+driving%22+OR+all%3A%22autonomous+vehicle%22+OR+all%3A%22connected+vehicle%22+OR+all%3A%22in-vehicle%22+OR+all%3ALiDAR%29+AND+%28all%3Asecurity+OR+all%3Aattack+OR+all%3Aadversarial+OR+all%3Aintrusion+OR+all%3Aspoofing+OR+all%3Avulnerability%29&start=0&max_results=60&sortBy=submittedDate&sortOrder=descending",
           "status": "ok",
-          "last_success": "2026-12-06T03:58:36.837Z"
+          "last_success": "2026-12-07T04:17:46.852Z"
         }
       ],
       "count": 60
     }
   ],
   "items": [
+    {
+      "source": "autonomy",
+      "title": "Ambulance Dispatching Under Urban Flooding: An integrated simulation framework and MIP-Inspired Sequential Heuristic",
+      "url": "https://arxiv.org/abs/2612.07477v1",
+      "date": "2026-12-04",
+      "published_at": "2026-12-04T13:42:54.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "security",
+        "autonomy"
+      ],
+      "excerpt": "Urban flooding severely disrupts road networks, undermining the operational assumptions on which emergency medical service (EMS) dispatching is built.",
+      "first_seen": "2026-12-07T04:17:46.852Z"
+    },
+    {
+      "source": "robotics",
+      "title": "From Expert Paths to Task Failure: Visual Backdoors in MoE Robot Policies",
+      "url": "https://arxiv.org/abs/2612.07000v1",
+      "date": "2026-12-04",
+      "published_at": "2026-12-04T07:29:44.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "security"
+      ],
+      "excerpt": "Mixture-of-experts (MoE) vision-language-action (VLA) policies use input-dependent expert routing to generate robot actions.",
+      "first_seen": "2026-12-07T04:17:46.852Z"
+    },
     {
       "source": "robotics",
       "title": "StyleWarp: Phase-Aligned Gait Models for Stylized, Velocity-Controllable Robot Locomotion",
@@ -99,6 +130,22 @@
       "first_seen": "2026-12-04T11:33:02.567Z"
     },
     {
+      "source": "robotics",
+      "title": "Robot Control Does Not Make Agents More Robust to Visual Attacks",
+      "url": "https://arxiv.org/abs/2612.03452v2",
+      "date": "2026-12-02",
+      "published_at": "2026-12-02T09:14:17.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "security",
+        "sensors"
+      ],
+      "excerpt": "General-purpose agents can now control robot arms without task-specific training.",
+      "first_seen": "2026-12-07T04:17:46.852Z"
+    },
+    {
       "source": "autonomy",
       "title": "ACAT: Adaptive Cryptography with Audit Trails for Secure Unmanned Aerial Vehicle Communication",
       "url": "https://arxiv.org/abs/2612.03390v1",
@@ -129,6 +176,22 @@
       ],
       "excerpt": "Safety-critical scenarios are essential for evaluating and improving autonomous driving systems, yet they are scarce in real-world driving data.",
       "first_seen": "2026-12-02T18:15:14.358Z"
+    },
+    {
+      "source": "autonomy",
+      "title": "Joint Adversarial-Reactive Diffusion for Safety-Critical Scenario Generation",
+      "url": "https://arxiv.org/abs/2612.01195v2",
+      "date": "2026-12-01",
+      "published_at": "2026-12-01T07:42:06.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "security",
+        "autonomy"
+      ],
+      "excerpt": "Safety-critical scenarios are essential for evaluating and improving autonomous driving systems, yet they are scarce in real-world driving data.",
+      "first_seen": "2026-12-07T04:17:46.852Z"
     },
     {
       "source": "robotics",
@@ -1362,38 +1425,6 @@
       "first_seen": "2026-11-04T03:01:19.557Z"
     },
     {
-      "source": "autonomy",
-      "title": "Domain-Aware Hierarchical Federated Learning for UAV Swarms Across Heterogeneous Environments",
-      "url": "https://arxiv.org/abs/2611.01812v1",
-      "date": "2026-11-01",
-      "published_at": "2026-11-01T11:28:04.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "security",
-        "autonomy"
-      ],
-      "excerpt": "Hierarchical federated learning (HFL) enables communication-efficient training in unmanned aerial vehicle (UAV) swarms, but performance degrades under changing and heterogeneous environments.",
-      "first_seen": "2026-11-04T03:01:19.557Z"
-    },
-    {
-      "source": "autonomy",
-      "title": "Communication-Efficient Private Federated Reinforcement Learning with Post-Quantum Authentication for Vehicular Networks",
-      "url": "https://arxiv.org/abs/2610.41055v1",
-      "date": "2026-10-29",
-      "published_at": "2026-10-29T22:52:45.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "security",
-        "autonomy"
-      ],
-      "excerpt": "Federated reinforcement learning supports cooperative vehicular routing without centralizing trajectory data, but model updates may reveal private information and incur communication overhead over intermittent vehicle-to-infrastructure…",
-      "first_seen": "2026-11-02T02:33:28.226Z"
-    },
-    {
       "source": "robotics",
       "title": "Gym-Anything for Robotics: Scaling physical simulations with digital agents",
       "url": "https://arxiv.org/abs/2610.40565v1",
@@ -1965,38 +1996,6 @@
         "sensors"
       ],
       "excerpt": "For embodied systems, predictive agreement alone does not determine whether evidence warrants action; evidential origin matters.",
-      "first_seen": "2026-09-11T01:08:01.377Z"
-    },
-    {
-      "source": "robotics",
-      "title": "Not All Agreement Counts as Corroboration: Provenance-Conserving Multi-View Fusion for Typed Action Admission in Human-Robot Collaboration",
-      "url": "https://arxiv.org/abs/2609.01662v2",
-      "date": "2026-08-31",
-      "published_at": "2026-08-31T21:21:35.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "security",
-        "sensors"
-      ],
-      "excerpt": "Better probability scores do not establish that evidence has been counted correctly.",
-      "first_seen": "2026-09-17T01:27:59.290Z"
-    },
-    {
-      "source": "robotics",
-      "title": "AGRICAM: A Track-Mounted Crop Pollination Monitoring Robot",
-      "url": "https://arxiv.org/abs/2608.29237v1",
-      "date": "2026-08-29",
-      "published_at": "2026-08-29T12:49:54.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "security",
-        "sensors"
-      ],
-      "excerpt": "Insect pollination is critical for global food production, yet monitoring pollinators at commercial farm scale remains a challenge.",
       "first_seen": "2026-09-11T01:08:01.377Z"
     },
     {

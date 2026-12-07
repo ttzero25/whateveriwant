@@ -1,6 +1,6 @@
 {
   "automation_enabled": true,
-  "attempted_at": "2026-12-06T03:58:49.431Z",
+  "attempted_at": "2026-12-07T04:17:59.701Z",
   "sources": [
     {
       "id": "netsec",
@@ -11,14 +11,14 @@
         "TLS·DNS·BGP·DDoS 등 네트워크 보안 프리프린트",
         "Preprints on TLS, DNS, BGP, DDoS and network security"
       ],
-      "attempted_at": "2026-12-06T03:58:49.431Z",
-      "last_success": "2026-12-06T03:58:49.431Z",
+      "attempted_at": "2026-12-07T04:17:59.701Z",
+      "last_success": "2026-12-07T04:17:59.701Z",
       "status": "ok",
       "endpoints": [
         {
           "url": "https://export.arxiv.org/api/query?search_query=%28all%3A%22network+security%22+OR+all%3A%22DNS+security%22+OR+all%3ABGP+OR+all%3ADDoS+OR+all%3A%22traffic+analysis%22+OR+all%3A%22intrusion+detection%22+OR+all%3Afirewall+OR+all%3A%22TLS+protocol%22%29+AND+%28all%3Asecurity+OR+all%3Aattack+OR+all%3Aadversarial+OR+all%3Aintrusion+OR+all%3Aspoofing+OR+all%3Avulnerability+OR+all%3Aprivacy%29&start=0&max_results=60&sortBy=submittedDate&sortOrder=descending",
           "status": "ok",
-          "last_success": "2026-12-06T03:58:49.431Z"
+          "last_success": "2026-12-07T04:17:59.701Z"
         }
       ],
       "count": 60
@@ -32,20 +32,68 @@
         "무선·셀룰러·프로토콜·익명 통신 프리프린트",
         "Preprints on wireless, cellular, protocol and anonymity security"
       ],
-      "attempted_at": "2026-12-06T03:58:49.431Z",
-      "last_success": "2026-12-06T03:58:49.431Z",
+      "attempted_at": "2026-12-07T04:17:59.701Z",
+      "last_success": "2026-12-07T04:17:59.701Z",
       "status": "ok",
       "endpoints": [
         {
           "url": "https://export.arxiv.org/api/query?search_query=%28all%3A%225G%22+OR+all%3ALTE+OR+all%3A%22Wi-Fi%22+OR+all%3ABluetooth+OR+all%3A%22wireless+security%22+OR+all%3AQUIC+OR+all%3A%22routing+security%22+OR+all%3ATor+OR+all%3Aanonymity%29+AND+%28all%3Asecurity+OR+all%3Aattack+OR+all%3Aadversarial+OR+all%3Aintrusion+OR+all%3Aspoofing+OR+all%3Avulnerability+OR+all%3Aprivacy%29&start=0&max_results=60&sortBy=submittedDate&sortOrder=descending",
           "status": "ok",
-          "last_success": "2026-12-06T03:58:49.431Z"
+          "last_success": "2026-12-07T04:17:59.701Z"
         }
       ],
       "count": 60
     }
   ],
   "items": [
+    {
+      "source": "netsec",
+      "title": "One Model Does Not Fit All Attacks: Sparse Expert Specialization for IEEE 802.11 Intrusion Detection",
+      "url": "https://arxiv.org/abs/2612.07101v1",
+      "date": "2026-12-04",
+      "published_at": "2026-12-04T08:55:26.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "protocol",
+        "routing",
+        "wireless",
+        "defense"
+      ],
+      "excerpt": "Wireless Intrusion Detection Systems (WIDS) for IEEE 802.11 enterprise networks face two coupled challenges: severe class imbalance across attack families, and structural heterogeneity of the…",
+      "first_seen": "2026-12-07T04:17:59.701Z"
+    },
+    {
+      "source": "wireless",
+      "title": "AquaCSI: Water Conductivity from a Phone and a Commodity Wi-Fi Access Point",
+      "url": "https://arxiv.org/abs/2612.06978v1",
+      "date": "2026-12-04",
+      "published_at": "2026-12-04T07:07:22.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "wireless"
+      ],
+      "excerpt": "Saltwater intrusion and flooding are degrading drinking-water sources across densely populated deltas and coasts.",
+      "first_seen": "2026-12-07T04:17:59.701Z"
+    },
+    {
+      "source": "netsec",
+      "title": "Should LLM Agents Override a Strong Intrusion Detector? Measuring Corrections and Harms",
+      "url": "https://arxiv.org/abs/2612.06885v1",
+      "date": "2026-12-04",
+      "published_at": "2026-12-04T05:11:41.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "defense"
+      ],
+      "excerpt": "Large language model (LLM) agents are increasingly used in cybersecurity, but their ability to improve intrusion detection remains unclear.",
+      "first_seen": "2026-12-07T04:17:59.701Z"
+    },
     {
       "source": "wireless",
       "title": "XBOM-based Cross-Layer Context Discovery for Cloud Continuum Security",
@@ -1736,24 +1784,6 @@
       "first_seen": "2026-11-04T03:01:30.332Z"
     },
     {
-      "source": "wireless",
-      "title": "TrafficInstruct: A Multi-Task Network Traffic Dataset and Benchmark for Instruction Tuning",
-      "url": "https://arxiv.org/abs/2611.03319v1",
-      "date": "2026-11-02",
-      "published_at": "2026-11-02T15:44:53.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "protocol",
-        "defense",
-        "traffic",
-        "privacy"
-      ],
-      "excerpt": "Instruction tuning for multi-task network traffic analysis requires data with clearly defined sources, supervision targets, and evaluation conditions.",
-      "first_seen": "2026-11-04T03:01:30.332Z"
-    },
-    {
       "source": "netsec",
       "title": "Exposure-Length Trade-off Optimization for Obstacle-Aware Intrusion Paths in Heterogeneous Wireless Sensor Networks",
       "url": "https://arxiv.org/abs/2611.01606v1",
@@ -1872,36 +1902,6 @@
       ],
       "excerpt": "Anomaly-based network intrusion detection systems (NIDS) can detect previously unseen attacks by identifying deviations from benign traffic.",
       "first_seen": "2026-10-31T02:26:11.450Z"
-    },
-    {
-      "source": "netsec",
-      "title": "Auditable Belief Updates as a Missing Safety Layer for LLM-Powered Multi-Agent Systems",
-      "url": "https://arxiv.org/abs/2610.38869v1",
-      "date": "2026-10-28",
-      "published_at": "2026-10-28T20:40:33.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "defense"
-      ],
-      "excerpt": "Large Language Models (LLMs) are increasingly being used as cognitive interfaces that shape how users interpret evidence, communicate, and make decisions.",
-      "first_seen": "2026-10-31T02:26:11.450Z"
-    },
-    {
-      "source": "netsec",
-      "title": "FGSM Attack Transferability from Simulation to Quantum Hardware in Network Intrusion Detection",
-      "url": "https://arxiv.org/abs/2610.40701v1",
-      "date": "2026-10-28",
-      "published_at": "2026-10-28T19:49:41.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "defense"
-      ],
-      "excerpt": "Quantum computers are now available through cloud platforms, and recent work has proposed using them to detect network intrusions.",
-      "first_seen": "2026-11-02T02:33:31.899Z"
     }
   ]
 }
