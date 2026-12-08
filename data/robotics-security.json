@@ -1,6 +1,6 @@
 {
   "automation_enabled": true,
-  "attempted_at": "2026-12-07T04:17:46.852Z",
+  "attempted_at": "2026-12-08T08:15:17.572Z",
   "sources": [
     {
       "id": "ros",
@@ -11,14 +11,14 @@
         "Open Robotics 커뮤니티 · security 태그",
         "Open Robotics community · security tag"
       ],
-      "attempted_at": "2026-12-07T04:17:46.852Z",
-      "last_success": "2026-12-07T04:17:46.852Z",
+      "attempted_at": "2026-12-08T08:15:17.572Z",
+      "last_success": "2026-12-08T08:15:17.572Z",
       "status": "ok",
       "endpoints": [
         {
           "url": "https://discourse.openrobotics.org/tag/security.rss",
           "status": "ok",
-          "last_success": "2026-12-07T04:17:46.852Z"
+          "last_success": "2026-12-08T08:15:17.572Z"
         }
       ],
       "count": 31
@@ -32,14 +32,14 @@
         "ROS·로봇 보안 관련 프리프린트",
         "Preprints on ROS and robotics security"
       ],
-      "attempted_at": "2026-12-07T04:17:46.852Z",
-      "last_success": "2026-12-07T04:17:46.852Z",
+      "attempted_at": "2026-12-08T08:15:17.572Z",
+      "last_success": "2026-12-08T08:15:17.572Z",
       "status": "ok",
       "endpoints": [
         {
           "url": "https://export.arxiv.org/api/query?search_query=%28ti%3Arobot+OR+ti%3Arobotics+OR+all%3A%22Robot+Operating+System%22+OR+all%3A%22ROS+2%22+OR+all%3ASROS2%29+AND+%28all%3Asecurity+OR+all%3Aattack+OR+all%3Aadversarial+OR+all%3Aintrusion+OR+all%3Aspoofing+OR+all%3Avulnerability%29&start=0&max_results=60&sortBy=submittedDate&sortOrder=descending",
           "status": "ok",
-          "last_success": "2026-12-07T04:17:46.852Z"
+          "last_success": "2026-12-08T08:15:17.572Z"
         }
       ],
       "count": 60
@@ -53,20 +53,115 @@
         "자율주행·차량·센서 보안 프리프린트",
         "Preprints on autonomous vehicles and sensor security"
       ],
-      "attempted_at": "2026-12-07T04:17:46.852Z",
-      "last_success": "2026-12-07T04:17:46.852Z",
+      "attempted_at": "2026-12-08T08:15:17.572Z",
+      "last_success": "2026-12-08T08:15:17.572Z",
       "status": "ok",
       "endpoints": [
         {
           "url": "https://export.arxiv.org/api/query?search_query=%28all%3A%22autonomous+driving%22+OR+all%3A%22autonomous+vehicle%22+OR+all%3A%22connected+vehicle%22+OR+all%3A%22in-vehicle%22+OR+all%3ALiDAR%29+AND+%28all%3Asecurity+OR+all%3Aattack+OR+all%3Aadversarial+OR+all%3Aintrusion+OR+all%3Aspoofing+OR+all%3Avulnerability%29&start=0&max_results=60&sortBy=submittedDate&sortOrder=descending",
           "status": "ok",
-          "last_success": "2026-12-07T04:17:46.852Z"
+          "last_success": "2026-12-08T08:15:17.572Z"
         }
       ],
       "count": 60
     }
   ],
   "items": [
+    {
+      "source": "autonomy",
+      "title": "Peekaboo: Visibility-Adaptive World-Action Models for Occlusion-Robust UAV Tracking",
+      "url": "https://arxiv.org/abs/2612.11224v1",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T14:50:15.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "security",
+        "autonomy"
+      ],
+      "excerpt": "Unmanned aerial vehicle (UAV) active tracking has shown promise in applications such as public security, search and rescue, and wildlife conservation.",
+      "first_seen": "2026-12-08T08:15:17.572Z"
+    },
+    {
+      "source": "robotics",
+      "title": "PhysicalHarm: Safety Testing of Foundation Models for Robotics",
+      "url": "https://arxiv.org/abs/2612.10080v1",
+      "date": "2026-12-06",
+      "published_at": "2026-12-06T22:56:35.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "security",
+        "sensors"
+      ],
+      "excerpt": "Foundation models are increasingly used for robot control, with language models as robot coding agents and vision-language-action (VLA) policies turning camera images and an instruction…",
+      "first_seen": "2026-12-08T08:15:17.572Z"
+    },
+    {
+      "source": "autonomy",
+      "title": "Replay Resilience in Vehicle Networks - Freshness and Recovery Across ECU Resets and Software Updates",
+      "url": "https://arxiv.org/abs/2612.10023v1",
+      "date": "2026-12-06",
+      "published_at": "2026-12-06T21:20:38.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "security",
+        "autonomy"
+      ],
+      "excerpt": "Replay protection depends on trustworthy receiver context that can be disturbed by resets, software updates, gateway changes, and key rotation.",
+      "first_seen": "2026-12-08T08:15:17.572Z"
+    },
+    {
+      "source": "autonomy",
+      "title": "Towards Zero-Trust Security in the Network Slicing for 6G Autonomous Vehicular Systems",
+      "url": "https://arxiv.org/abs/2612.09923v1",
+      "date": "2026-12-06",
+      "published_at": "2026-12-06T18:04:01.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "security",
+        "autonomy",
+        "sensors"
+      ],
+      "excerpt": "The 6G networks will enable fully autonomous vehicles (AVs) by providing hyperconnectivity.",
+      "first_seen": "2026-12-08T08:15:17.572Z"
+    },
+    {
+      "source": "robotics",
+      "title": "EMG-Robust: A Lightweight Stress-Testing Toolkit for EMG-Based Human-Robot Interfaces",
+      "url": "https://arxiv.org/abs/2612.08524v1",
+      "date": "2026-12-05",
+      "published_at": "2026-12-05T03:44:40.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "security"
+      ],
+      "excerpt": "Surface electromyography (EMG) is increasingly used to infer human intent for prostheses, wearable robots, and other human-robot interfaces, yet EMG models are usually evaluated on…",
+      "first_seen": "2026-12-08T08:15:17.572Z"
+    },
+    {
+      "source": "robotics",
+      "title": "Jailbreaking Robot Coding Agents via Sequential Decomposition Attacks",
+      "url": "https://arxiv.org/abs/2612.08233v1",
+      "date": "2026-12-04",
+      "published_at": "2026-12-04T19:26:37.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "security"
+      ],
+      "excerpt": "Foundation models (FMs) are increasingly used for robotic control.",
+      "first_seen": "2026-12-08T08:15:17.572Z"
+    },
     {
       "source": "autonomy",
       "title": "Ambulance Dispatching Under Urban Flooding: An integrated simulation framework and MIP-Inspired Sequential Heuristic",
@@ -192,6 +287,22 @@
       ],
       "excerpt": "Safety-critical scenarios are essential for evaluating and improving autonomous driving systems, yet they are scarce in real-world driving data.",
       "first_seen": "2026-12-07T04:17:46.852Z"
+    },
+    {
+      "source": "autonomy",
+      "title": "Joint Adversarial-Reactive Diffusion for Safety-Critical Scenario Generation",
+      "url": "https://arxiv.org/abs/2612.01195v3",
+      "date": "2026-12-01",
+      "published_at": "2026-12-01T07:42:06.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "security",
+        "autonomy"
+      ],
+      "excerpt": "Safety-critical scenarios are essential for evaluating and improving autonomous driving systems, yet they are scarce in real-world driving data.",
+      "first_seen": "2026-12-08T08:15:17.572Z"
     },
     {
       "source": "robotics",
@@ -1344,39 +1455,6 @@
       "first_seen": "2026-11-10T04:38:21.295Z"
     },
     {
-      "source": "autonomy",
-      "title": "From Roadside Sensing to Risk-Informed Safety Control: Surrogate Safety Measures as a Cyber-Physical Interface",
-      "url": "https://arxiv.org/abs/2611.04988v1",
-      "date": "2026-11-03",
-      "published_at": "2026-11-03T14:39:00.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "security",
-        "autonomy",
-        "sensors"
-      ],
-      "excerpt": "Proactive intersection safety analysis depends on trajectory data whose reliability varies by sensing modality, yet infrastructure-perception and surrogate safety measure (SSM) research have only recently…",
-      "first_seen": "2026-11-05T03:30:58.029Z"
-    },
-    {
-      "source": "autonomy",
-      "title": "Attack-Aware Intrusion Risk Monitoring for Aerial Surveillance via Probabilistic Signal Temporal Logic",
-      "url": "https://arxiv.org/abs/2611.04252v1",
-      "date": "2026-11-03",
-      "published_at": "2026-11-03T03:44:01.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "security",
-        "autonomy"
-      ],
-      "excerpt": "This paper considers online intrusion-risk assessment and graded warning for unmanned aerial vehicles under bounded measurement attacks.",
-      "first_seen": "2026-11-04T03:01:19.557Z"
-    },
-    {
       "source": "robotics",
       "title": "Self-governed access control in open robot swarms using a blockchain-based DAO",
       "url": "https://arxiv.org/abs/2611.03975v1",
@@ -1389,39 +1467,6 @@
         "security"
       ],
       "excerpt": "Robot swarms harness simple, local interactions among many individually limited robots to produce complex, coordinated collective behavior, making them valuable across domains from agriculture to…",
-      "first_seen": "2026-11-04T03:01:19.557Z"
-    },
-    {
-      "source": "autonomy",
-      "title": "Vehicle Speed-Aware Jammer-Resilient Receiver for Multi-User MIMO V2X Systems",
-      "url": "https://arxiv.org/abs/2611.02552v1",
-      "date": "2026-11-02",
-      "published_at": "2026-11-02T05:26:08.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "security",
-        "autonomy"
-      ],
-      "excerpt": "Vehicle-to-everything (V2X) communication plays a crucial role in enabling connected and autonomous driving by supporting the reliable exchange of safety-critical information among vehicles and infrastructure.",
-      "first_seen": "2026-11-04T03:01:19.557Z"
-    },
-    {
-      "source": "autonomy",
-      "title": "Green Learning-Based Signal-Level Detection of RIS Spoofing Attacks in Vehicular ISAC Systems",
-      "url": "https://arxiv.org/abs/2611.01881v1",
-      "date": "2026-11-01",
-      "published_at": "2026-11-01T13:21:35.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "security",
-        "autonomy",
-        "sensors"
-      ],
-      "excerpt": "Integrated sensing and communication (ISAC) enables wireless infrastructure to jointly support communication and environmental sensing, but also introduces new physical-layer security threats.",
       "first_seen": "2026-11-04T03:01:19.557Z"
     },
     {
@@ -1949,53 +1994,6 @@
         "security"
       ],
       "excerpt": "Grasping and holding tools while using them presents a considerable challenge not only for robots but also for humans.",
-      "first_seen": "2026-09-11T01:08:01.377Z"
-    },
-    {
-      "source": "robotics",
-      "title": "Seeing Less Is Not Seeing Safely: Privacy Leakage from Task-Scoped Robot Perception Exports",
-      "url": "https://arxiv.org/abs/2609.03055v1",
-      "date": "2026-09-02",
-      "published_at": "2026-09-02T18:29:08.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "security",
-        "sensors"
-      ],
-      "excerpt": "Domestic robots rely on rich perception to operate in private homes, but privacy risk persists even when raw sensor data remain local.",
-      "first_seen": null
-    },
-    {
-      "source": "robotics",
-      "title": "Silent Sabotage: Internal State Triggered Backdoor Attacks on LLM-Powered Robotic Systems",
-      "url": "https://arxiv.org/abs/2609.26184v1",
-      "date": "2026-09-02",
-      "published_at": "2026-09-02T00:18:12.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "security"
-      ],
-      "excerpt": "The integration of Large Language Models (LLMs) into robotic control systems is enabling a new generation of autonomous agents capable of complex reasoning and planning.",
-      "first_seen": "2026-09-23T01:31:44.534Z"
-    },
-    {
-      "source": "robotics",
-      "title": "Not All Agreement Counts as Corroboration: Provenance-Conserving Multi-View Fusion for Typed Action Admission in Human-Robot Collaboration",
-      "url": "https://arxiv.org/abs/2609.01662v1",
-      "date": "2026-08-31",
-      "published_at": "2026-08-31T21:21:35.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "security",
-        "sensors"
-      ],
-      "excerpt": "For embodied systems, predictive agreement alone does not determine whether evidence warrants action; evidential origin matters.",
       "first_seen": "2026-09-11T01:08:01.377Z"
     },
     {

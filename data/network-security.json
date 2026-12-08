@@ -1,6 +1,6 @@
 {
   "automation_enabled": true,
-  "attempted_at": "2026-12-07T04:17:59.701Z",
+  "attempted_at": "2026-12-08T08:15:32.244Z",
   "sources": [
     {
       "id": "netsec",
@@ -11,14 +11,14 @@
         "TLS·DNS·BGP·DDoS 등 네트워크 보안 프리프린트",
         "Preprints on TLS, DNS, BGP, DDoS and network security"
       ],
-      "attempted_at": "2026-12-07T04:17:59.701Z",
-      "last_success": "2026-12-07T04:17:59.701Z",
+      "attempted_at": "2026-12-08T08:15:32.244Z",
+      "last_success": "2026-12-08T08:15:32.244Z",
       "status": "ok",
       "endpoints": [
         {
           "url": "https://export.arxiv.org/api/query?search_query=%28all%3A%22network+security%22+OR+all%3A%22DNS+security%22+OR+all%3ABGP+OR+all%3ADDoS+OR+all%3A%22traffic+analysis%22+OR+all%3A%22intrusion+detection%22+OR+all%3Afirewall+OR+all%3A%22TLS+protocol%22%29+AND+%28all%3Asecurity+OR+all%3Aattack+OR+all%3Aadversarial+OR+all%3Aintrusion+OR+all%3Aspoofing+OR+all%3Avulnerability+OR+all%3Aprivacy%29&start=0&max_results=60&sortBy=submittedDate&sortOrder=descending",
           "status": "ok",
-          "last_success": "2026-12-07T04:17:59.701Z"
+          "last_success": "2026-12-08T08:15:32.244Z"
         }
       ],
       "count": 60
@@ -32,20 +32,96 @@
         "무선·셀룰러·프로토콜·익명 통신 프리프린트",
         "Preprints on wireless, cellular, protocol and anonymity security"
       ],
-      "attempted_at": "2026-12-07T04:17:59.701Z",
-      "last_success": "2026-12-07T04:17:59.701Z",
+      "attempted_at": "2026-12-08T08:15:32.244Z",
+      "last_success": "2026-12-08T08:15:32.244Z",
       "status": "ok",
       "endpoints": [
         {
           "url": "https://export.arxiv.org/api/query?search_query=%28all%3A%225G%22+OR+all%3ALTE+OR+all%3A%22Wi-Fi%22+OR+all%3ABluetooth+OR+all%3A%22wireless+security%22+OR+all%3AQUIC+OR+all%3A%22routing+security%22+OR+all%3ATor+OR+all%3Aanonymity%29+AND+%28all%3Asecurity+OR+all%3Aattack+OR+all%3Aadversarial+OR+all%3Aintrusion+OR+all%3Aspoofing+OR+all%3Avulnerability+OR+all%3Aprivacy%29&start=0&max_results=60&sortBy=submittedDate&sortOrder=descending",
           "status": "ok",
-          "last_success": "2026-12-07T04:17:59.701Z"
+          "last_success": "2026-12-08T08:15:32.244Z"
         }
       ],
       "count": 60
     }
   ],
   "items": [
+    {
+      "source": "netsec",
+      "title": "Deployment-Efficiency Claims in Federated IoT Intrusion Detection: Evidence, Complexity, and Cost Trade-offs",
+      "url": "https://arxiv.org/abs/2612.11430v1",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T16:33:31.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "defense"
+      ],
+      "excerpt": "Federated learning (FL) enables intrusion-detection models to be trained across distributed IoT and IIoT sites without centralizing raw traffic, but practical deployment depends on more…",
+      "first_seen": "2026-12-08T08:15:32.244Z"
+    },
+    {
+      "source": "netsec",
+      "title": "IoT-PRISM: CICIoT2023, CICIoMT2024 and CIC IIoT 2025 Rebuilt from Their Packet Captures, with Sender-Derived Labels, Leakage-Controlled Splits and Flow Features for Intrusion Detection",
+      "url": "https://arxiv.org/abs/2612.10484v1",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T07:18:10.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "defense"
+      ],
+      "excerpt": "CICIoT2023, CICIoMT2024 and CIC IIoT 2025 are widely used intrusion detection benchmarks for IoT, medical-IoT and industrial-IoT networks.",
+      "first_seen": "2026-12-08T08:15:32.244Z"
+    },
+    {
+      "source": "wireless",
+      "title": "Towards Zero-Trust Security in the Network Slicing for 6G Autonomous Vehicular Systems",
+      "url": "https://arxiv.org/abs/2612.09923v1",
+      "date": "2026-12-06",
+      "published_at": "2026-12-06T18:04:01.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "wireless"
+      ],
+      "excerpt": "The 6G networks will enable fully autonomous vehicles (AVs) by providing hyperconnectivity.",
+      "first_seen": "2026-12-08T08:15:32.244Z"
+    },
+    {
+      "source": "netsec",
+      "title": "CLW-HFL: Task-Decomposed Hierarchical Federated Learning for Privacy-Preserving Network Intrusion Detection",
+      "url": "https://arxiv.org/abs/2612.09677v1",
+      "date": "2026-12-06",
+      "published_at": "2026-12-06T12:30:09.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "routing",
+        "defense"
+      ],
+      "excerpt": "Accurate cyberattack classification is central to network security, yet centralized machine learning requires transmitting sensitive traffic logs to a single server, creating privacy and bandwidth…",
+      "first_seen": "2026-12-08T08:15:32.244Z"
+    },
+    {
+      "source": "wireless",
+      "title": "CONSENSUS: Secure Cooperative Positioning for Autonomous Systems",
+      "url": "https://arxiv.org/abs/2612.09281v1",
+      "date": "2026-12-06",
+      "published_at": "2026-12-06T00:55:02.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "wireless"
+      ],
+      "excerpt": "Large fleets of autonomous devices require frequent and secure position updates.",
+      "first_seen": "2026-12-08T08:15:32.244Z"
+    },
     {
       "source": "netsec",
       "title": "One Model Does Not Fit All Attacks: Sparse Expert Specialization for IEEE 802.11 Intrusion Detection",
@@ -78,6 +154,21 @@
       ],
       "excerpt": "Saltwater intrusion and flooding are degrading drinking-water sources across densely populated deltas and coasts.",
       "first_seen": "2026-12-07T04:17:59.701Z"
+    },
+    {
+      "source": "netsec",
+      "title": "Unsupervised Deep LSTM-Autoencoder for Anomaly Detection in GOOSE-Based Digital Substation",
+      "url": "https://arxiv.org/abs/2612.08172v1",
+      "date": "2026-12-04",
+      "published_at": "2026-12-04T05:45:11.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "defense"
+      ],
+      "excerpt": "Modern digital substations increasingly integrate information and communication technologies (ICT) and cyber-physical systems (CPS) to enhance monitoring and control capabilities.",
+      "first_seen": "2026-12-08T08:15:32.244Z"
     },
     {
       "source": "netsec",
@@ -1719,38 +1810,7 @@
       "first_seen": "2026-11-05T03:31:02.191Z"
     },
     {
-      "source": "wireless",
-      "title": "CORA: Teacher-Guided Causal O-RAN Adaptation for Jamming Detection",
-      "url": "https://arxiv.org/abs/2611.04330v1",
-      "date": "2026-11-03",
-      "published_at": "2026-11-03T05:14:00.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "wireless"
-      ],
-      "excerpt": "In mission-critical networks, a missed jamming event is costlier than a false alarm, so detectors should favor recall, operate causally, and work without labeled attack…",
-      "first_seen": "2026-11-05T03:31:02.191Z"
-    },
-    {
       "source": "netsec",
-      "title": "Federated Lightweight Transformer for Network-Layer Cyberattack Detection in O-RAN",
-      "url": "https://arxiv.org/abs/2611.09992v1",
-      "date": "2026-11-03",
-      "published_at": "2026-11-03T03:51:58.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "wireless",
-        "defense"
-      ],
-      "excerpt": "Open Radio Access Network (O-RAN) improves radio access network flexibility through disaggregation, open interfaces, and programmable RAN Intelligent Controllers (RICs).",
-      "first_seen": "2026-11-10T04:38:24.325Z"
-    },
-    {
-      "source": "wireless",
       "title": "Federated Lightweight Transformer for Network-Layer Cyberattack Detection in O-RAN",
       "url": "https://arxiv.org/abs/2611.09992v1",
       "date": "2026-11-03",
@@ -1842,66 +1902,6 @@
       ],
       "excerpt": "Machine learning-based network intrusion detection systems can recognize complex traffic patterns, but often require substantial labelled attack data, degrade under deployment shift, and provide limited…",
       "first_seen": "2026-11-03T03:56:38.654Z"
-    },
-    {
-      "source": "netsec",
-      "title": "DYNAS: A Dynamic Network Penetration Testing Framework Using Deep Hierarchical Reinforcement Learning",
-      "url": "https://arxiv.org/abs/2610.40214v1",
-      "date": "2026-10-29",
-      "published_at": "2026-10-29T14:58:32.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "defense"
-      ],
-      "excerpt": "As network scale and uncertainty complicate automated penetration testing, reinforcement learning (RL) environments must support controlled evaluation under defensive and non-stationary conditions.",
-      "first_seen": "2026-10-31T02:26:11.450Z"
-    },
-    {
-      "source": "netsec",
-      "title": "Integrating Perception, Comprehension, and Projection for Alert Validation: A Unified Cyber Situational Awareness Framework",
-      "url": "https://arxiv.org/abs/2610.39849v1",
-      "date": "2026-10-29",
-      "published_at": "2026-10-29T11:30:03.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "defense"
-      ],
-      "excerpt": "Security Operation Centres (SOCs) must validate large volumes of alerts with limited analyst resources, yet alerts often lack sufficient context to determine whether suspicious activity…",
-      "first_seen": "2026-10-31T02:26:11.450Z"
-    },
-    {
-      "source": "netsec",
-      "title": "Uncertainty-Guided Cross-Modal Alignment for Diffusion-Based IoT Intrusion Detection",
-      "url": "https://arxiv.org/abs/2610.39117v1",
-      "date": "2026-10-29",
-      "published_at": "2026-10-29T01:01:47.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "defense"
-      ],
-      "excerpt": "Diffusion models evolve noisy states toward a learned data distribution, so their sampling behavior depends on the geometry of the representation in which denoising occurs.",
-      "first_seen": "2026-10-31T02:26:11.450Z"
-    },
-    {
-      "source": "netsec",
-      "title": "IDSForge: Self-Explaining Network Intrusion Detection Through Neural Behavioral Rule Learning",
-      "url": "https://arxiv.org/abs/2610.38890v1",
-      "date": "2026-10-28",
-      "published_at": "2026-10-28T20:51:18.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "defense"
-      ],
-      "excerpt": "Anomaly-based network intrusion detection systems (NIDS) can detect previously unseen attacks by identifying deviations from benign traffic.",
-      "first_seen": "2026-10-31T02:26:11.450Z"
     }
   ]
 }
