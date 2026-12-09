@@ -1,6 +1,6 @@
 {
   "automation_enabled": true,
-  "attempted_at": "2026-12-08T08:15:32.244Z",
+  "attempted_at": "2026-12-09T07:42:30.298Z",
   "sources": [
     {
       "id": "netsec",
@@ -11,14 +11,14 @@
         "TLS·DNS·BGP·DDoS 등 네트워크 보안 프리프린트",
         "Preprints on TLS, DNS, BGP, DDoS and network security"
       ],
-      "attempted_at": "2026-12-08T08:15:32.244Z",
-      "last_success": "2026-12-08T08:15:32.244Z",
+      "attempted_at": "2026-12-09T07:42:30.298Z",
+      "last_success": "2026-12-09T07:42:30.298Z",
       "status": "ok",
       "endpoints": [
         {
           "url": "https://export.arxiv.org/api/query?search_query=%28all%3A%22network+security%22+OR+all%3A%22DNS+security%22+OR+all%3ABGP+OR+all%3ADDoS+OR+all%3A%22traffic+analysis%22+OR+all%3A%22intrusion+detection%22+OR+all%3Afirewall+OR+all%3A%22TLS+protocol%22%29+AND+%28all%3Asecurity+OR+all%3Aattack+OR+all%3Aadversarial+OR+all%3Aintrusion+OR+all%3Aspoofing+OR+all%3Avulnerability+OR+all%3Aprivacy%29&start=0&max_results=60&sortBy=submittedDate&sortOrder=descending",
           "status": "ok",
-          "last_success": "2026-12-08T08:15:32.244Z"
+          "last_success": "2026-12-09T07:42:30.298Z"
         }
       ],
       "count": 60
@@ -32,20 +32,111 @@
         "무선·셀룰러·프로토콜·익명 통신 프리프린트",
         "Preprints on wireless, cellular, protocol and anonymity security"
       ],
-      "attempted_at": "2026-12-08T08:15:32.244Z",
-      "last_success": "2026-12-08T08:15:32.244Z",
+      "attempted_at": "2026-12-09T07:42:30.298Z",
+      "last_success": "2026-12-09T07:42:30.298Z",
       "status": "ok",
       "endpoints": [
         {
           "url": "https://export.arxiv.org/api/query?search_query=%28all%3A%225G%22+OR+all%3ALTE+OR+all%3A%22Wi-Fi%22+OR+all%3ABluetooth+OR+all%3A%22wireless+security%22+OR+all%3AQUIC+OR+all%3A%22routing+security%22+OR+all%3ATor+OR+all%3Aanonymity%29+AND+%28all%3Asecurity+OR+all%3Aattack+OR+all%3Aadversarial+OR+all%3Aintrusion+OR+all%3Aspoofing+OR+all%3Avulnerability+OR+all%3Aprivacy%29&start=0&max_results=60&sortBy=submittedDate&sortOrder=descending",
           "status": "ok",
-          "last_success": "2026-12-08T08:15:32.244Z"
+          "last_success": "2026-12-09T07:42:30.298Z"
         }
       ],
       "count": 60
     }
   ],
   "items": [
+    {
+      "source": "wireless",
+      "title": "UPPIT: Unlinkable Single Sign-On with Pairwise Pseudonyms and Threshold Support",
+      "url": "https://arxiv.org/abs/2612.13248v1",
+      "date": "2026-12-08",
+      "published_at": "2026-12-08T14:16:56.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "protocol"
+      ],
+      "excerpt": "Single Sign-On (SSO) delegates user authentication to an identity provider (IdP), enabling users to access multiple relying parties (RPs) through a single IdP account.",
+      "first_seen": "2026-12-09T07:42:30.298Z"
+    },
+    {
+      "source": "netsec",
+      "title": "flowlint: Auditing network intrusion detection datasets from the feature table alone",
+      "url": "https://arxiv.org/abs/2612.12931v1",
+      "date": "2026-12-08",
+      "published_at": "2026-12-08T11:03:01.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "defense"
+      ],
+      "excerpt": "Intrusion detection research relies on a few public flow datasets, most produced by some version of CICFlowMeter.",
+      "first_seen": "2026-12-09T07:42:30.298Z"
+    },
+    {
+      "source": "wireless",
+      "title": "Time-optimal dynamic exact size counting in population protocols",
+      "url": "https://arxiv.org/abs/2612.12828v1",
+      "date": "2026-12-08",
+      "published_at": "2026-12-08T09:50:54.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "protocol"
+      ],
+      "excerpt": "The population protocol model describes a network of anonymous agents that interact asynchronously in pairs chosen at random.",
+      "first_seen": "2026-12-09T07:42:30.298Z"
+    },
+    {
+      "source": "wireless",
+      "title": "Predicting transport-induced latency thresholds in post-quantum TLS 1.3 and QUIC handshakes",
+      "url": "https://arxiv.org/abs/2612.12600v1",
+      "date": "2026-12-08",
+      "published_at": "2026-12-08T07:10:23.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "protocol"
+      ],
+      "excerpt": "The integration of post-quantum cryptography into secure communication protocols increases handshake-message sizes and computational demand, but its impact on latency depends on the underlying transport…",
+      "first_seen": "2026-12-09T07:42:30.298Z"
+    },
+    {
+      "source": "netsec",
+      "title": "PIDSBench: Towards Solid Ground for Evaluating Provenance-based Intrusion Detection",
+      "url": "https://arxiv.org/abs/2612.12181v1",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T22:56:10.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "defense"
+      ],
+      "excerpt": "Provenance-based intrusion detection has become an active research area in response to Advanced Persistent Threats (APTs).",
+      "first_seen": "2026-12-09T07:42:30.298Z"
+    },
+    {
+      "source": "netsec",
+      "title": "Toward Realistic Cybersecurity Evaluation in IEC 61850 Digital Substations: A Benchmark Dataset",
+      "url": "https://arxiv.org/abs/2612.12073v1",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T20:55:17.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "protocol",
+        "defense"
+      ],
+      "excerpt": "The increasing adoption of IEC 61850-based digital substations has improved interoperability, automation, and operational efficiency in modern power systems.",
+      "first_seen": "2026-12-09T07:42:30.298Z"
+    },
     {
       "source": "netsec",
       "title": "Deployment-Efficiency Claims in Federated IoT Intrusion Detection: Evidence, Complexity, and Cost Trade-offs",
@@ -1733,37 +1824,6 @@
       "first_seen": "2026-11-06T03:27:36.966Z"
     },
     {
-      "source": "wireless",
-      "title": "PRB Starvation at Slot Time via Rank Indicator Inflation: Attacking Proportional Fair Memory in the Scheduler",
-      "url": "https://arxiv.org/abs/2611.07225v1",
-      "date": "2026-11-04",
-      "published_at": "2026-11-04T23:29:58.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "wireless",
-        "defense"
-      ],
-      "excerpt": "Proportional fair (PF) scheduling in fifth-generation (5G) New Radio (NR) ranks user equipment (UE) by instantaneous rate over an exponentially weighted moving average (EWMA) of…",
-      "first_seen": "2026-11-06T03:27:36.966Z"
-    },
-    {
-      "source": "wireless",
-      "title": "Explainable Anomaly Detection in 5G Networks through Continuous Time Graphs",
-      "url": "https://arxiv.org/abs/2611.06225v1",
-      "date": "2026-11-04",
-      "published_at": "2026-11-04T09:34:47.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "wireless"
-      ],
-      "excerpt": "5G networks increasingly resemble distributed systems in their design.",
-      "first_seen": "2026-11-05T03:31:02.191Z"
-    },
-    {
       "source": "netsec",
       "title": "Network Intrusion Forensic Detection System with Explainable Artificial Intelligence and Digital Chain of Custody",
       "url": "https://arxiv.org/abs/2611.06173v1",
@@ -1792,21 +1852,6 @@
         "defense"
       ],
       "excerpt": "Graph neural networks are increasingly proposed for network intrusion detection, yet many reported results come from protocols in which test flows shape the graph used…",
-      "first_seen": "2026-11-05T03:31:02.191Z"
-    },
-    {
-      "source": "wireless",
-      "title": "Benchmarking Unsupervised Jamming Detection in 5G Open RAN",
-      "url": "https://arxiv.org/abs/2611.04369v1",
-      "date": "2026-11-03",
-      "published_at": "2026-11-03T05:58:35.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "wireless"
-      ],
-      "excerpt": "Radio Frequency (RF) jamming threatens fifth-generation (5G) networks.",
       "first_seen": "2026-11-05T03:31:02.191Z"
     },
     {
@@ -1857,51 +1902,6 @@
       ],
       "excerpt": "Barrier coverage is a key paradigm for intrusion detection and surveillance in IoT-enabled heterogeneous wireless sensor networks, where monitoring quality depends not only on the…",
       "first_seen": "2026-11-04T03:01:30.332Z"
-    },
-    {
-      "source": "netsec",
-      "title": "Enhancing Edge AI System Security with a Stacked Hardware Security Controller for Robust and Energy-Efficient Anomaly Detectio",
-      "url": "https://arxiv.org/abs/2611.01150v1",
-      "date": "2026-10-31",
-      "published_at": "2026-10-31T17:37:00.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "defense"
-      ],
-      "excerpt": "In recent years, the growing adoption of Edge AI systems has been accompanied by a surge in security threats.",
-      "first_seen": "2026-11-03T03:56:38.654Z"
-    },
-    {
-      "source": "netsec",
-      "title": "Adversarial Robustness Is Not Zero-Day Generalization: A Controlled Evaluation of Flow-Based Intrusion Detectors on Corrected CIC-IDS2017",
-      "url": "https://arxiv.org/abs/2611.00713v1",
-      "date": "2026-10-31",
-      "published_at": "2026-10-31T07:11:29.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "defense"
-      ],
-      "excerpt": "Synthetic variants of known attacks, including feature-space adversarial perturbations, are sometimes used as stand-ins for unseen (\"zero-day\") attacks when evaluating machine-learning network intrusion detection systems…",
-      "first_seen": "2026-11-03T03:56:38.654Z"
-    },
-    {
-      "source": "netsec",
-      "title": "DeepWeave: Weaving Neural and Symbolic Evidence for ML-Based Network Intrusion Detection System",
-      "url": "https://arxiv.org/abs/2610.41541v1",
-      "date": "2026-10-30",
-      "published_at": "2026-10-30T10:38:02.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "defense"
-      ],
-      "excerpt": "Machine learning-based network intrusion detection systems can recognize complex traffic patterns, but often require substantial labelled attack data, degrade under deployment shift, and provide limited…",
-      "first_seen": "2026-11-03T03:56:38.654Z"
     }
   ]
 }
