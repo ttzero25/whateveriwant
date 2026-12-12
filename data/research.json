@@ -1,20 +1,20 @@
 {
   "automation_enabled": true,
-  "attempted_at": "2026-12-11T12:03:37.703Z",
+  "attempted_at": "2026-12-12T12:19:58.336Z",
   "sources": [
     {
       "id": "openai",
       "name": "OpenAI",
       "url": "https://openai.com/news/rss.xml",
       "home": "https://openai.com/news/",
-      "attempted_at": "2026-12-11T12:03:37.703Z",
-      "last_success": "2026-12-11T12:03:37.703Z",
+      "attempted_at": "2026-12-12T12:19:58.336Z",
+      "last_success": "2026-12-12T12:19:58.336Z",
       "status": "ok",
       "endpoints": [
         {
           "url": "https://openai.com/news/rss.xml",
           "status": "ok",
-          "last_success": "2026-12-11T12:03:37.703Z"
+          "last_success": "2026-12-12T12:19:58.336Z"
         }
       ],
       "count": 60
@@ -28,7 +28,7 @@
         "https://www.anthropic.com/news"
       ],
       "home": "https://www.anthropic.com/news",
-      "attempted_at": "2026-12-11T12:03:37.703Z",
+      "attempted_at": "2026-12-12T12:19:58.336Z",
       "last_success": "2026-10-20T01:51:40.669Z",
       "status": "error",
       "endpoints": [
@@ -50,20 +50,36 @@
       "name": "arXiv",
       "url": "https://rss.arxiv.org/rss/cs.CR+cs.AI+cs.LG",
       "home": "https://arxiv.org/list/cs.CR/recent",
-      "attempted_at": "2026-12-11T12:03:37.703Z",
-      "last_success": "2026-12-11T12:03:37.703Z",
+      "attempted_at": "2026-12-12T12:19:58.336Z",
+      "last_success": "2026-12-12T12:19:58.336Z",
       "status": "ok",
       "endpoints": [
         {
           "url": "https://rss.arxiv.org/rss/cs.CR+cs.AI+cs.LG",
           "status": "ok",
-          "last_success": "2026-12-11T12:03:37.703Z"
+          "last_success": "2026-12-12T12:19:58.336Z"
         }
       ],
       "count": 150
     }
   ],
   "items": [
+    {
+      "source": "openai",
+      "title": "Introducing GPT‑6.3 Astra",
+      "url": "https://openai.com/index/introducing-gpt-6-3-astra",
+      "published_at": "2026-12-11T19:00:00.000Z",
+      "category": "Product",
+      "channel": "news",
+      "date": "2026-12-11",
+      "date_kind": "published",
+      "kind": "official",
+      "tags": [
+        "research"
+      ],
+      "excerpt": "We’re introducing GPT‑6.3 Astra, our new flagship model for your hardest work.",
+      "first_seen": "2026-12-12T12:19:58.336Z"
+    },
     {
       "source": "arxiv",
       "title": "$\\mathrm{P}^{3}$CDA: Privacy-Preserving and Provably Secure Cross Domain Authentication Scheme for Internet of Drones",
@@ -2628,6 +2644,22 @@
     },
     {
       "source": "openai",
+      "title": "How Mozilla used GPT-6 Cyber to find 146 Firefox bugs",
+      "url": "https://openai.com/business/customer-stories/mozilla-firefox-security",
+      "published_at": "2026-12-11T00:00:00.000Z",
+      "category": "",
+      "channel": "news",
+      "date": "2026-12-11",
+      "date_kind": "published",
+      "kind": "official",
+      "tags": [
+        "security"
+      ],
+      "excerpt": "Mozilla reported finding 146 Firefox bugs in about three weeks of testing with GPT-6 Cyber.",
+      "first_seen": "2026-12-12T12:19:58.336Z"
+    },
+    {
+      "source": "openai",
       "title": "Investing in San Francisco",
       "url": "https://openai.com/index/investing-in-san-francisco-housing",
       "published_at": "2026-12-10T15:00:00.000Z",
@@ -3333,7 +3365,7 @@
     },
     {
       "source": "openai",
-      "title": "The Silent Consensus",
+      "title": "The silent consensus",
       "url": "https://openai.com/index/the-silent-consensus",
       "published_at": "2026-11-18T10:00:00.000Z",
       "category": "Intelligence Age",
@@ -3345,7 +3377,8 @@
         "research"
       ],
       "excerpt": "Dean Ball, Head of Strategic Futures at OpenAI, examines how more capable AI could reshape society and how people can retain control of their institutions.",
-      "first_seen": "2026-11-19T04:13:35.985Z"
+      "first_seen": "2026-11-19T04:13:35.985Z",
+      "updated_at": "2026-12-12T12:19:58.336Z"
     },
     {
       "source": "openai",
@@ -3554,38 +3587,6 @@
       ],
       "excerpt": "New tools, practical guidance, and partnerships will help prevent, detect and respond to online child sexual exploitation and abuse.",
       "first_seen": "2026-11-17T05:05:44.462Z"
-    },
-    {
-      "source": "openai",
-      "title": "Science at the Frontier: How scientists use ChatGPT",
-      "url": "https://openai.com/index/science-at-the-frontier",
-      "published_at": "2026-11-16T12:00:00.000Z",
-      "category": "Research",
-      "channel": "research",
-      "date": "2026-11-16",
-      "date_kind": "published",
-      "kind": "official",
-      "tags": [
-        "research"
-      ],
-      "excerpt": "Explore how more than 1,800 scientists use ChatGPT in research.",
-      "first_seen": "2026-11-17T05:05:44.462Z"
-    },
-    {
-      "source": "openai",
-      "title": "How Revolut raises ambition without lowering the bar",
-      "url": "https://openai.com/business/customer-stories/revolut",
-      "published_at": "2026-11-16T09:30:00.000Z",
-      "category": "",
-      "channel": "news",
-      "date": "2026-11-16",
-      "date_kind": "published",
-      "kind": "official",
-      "tags": [
-        "research"
-      ],
-      "excerpt": "Discover how Revolut uses OpenAI models and Codex to cut coding time by 30–60%, scale financial crime investigations, and innovate without compromising security.",
-      "first_seen": "2026-11-18T04:25:27.974Z"
     },
     {
       "source": "anthropic",
