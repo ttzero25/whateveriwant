@@ -1,6 +1,6 @@
 {
   "automation_enabled": true,
-  "attempted_at": "2026-12-13T10:00:35.297Z",
+  "attempted_at": "2026-12-14T10:47:15.439Z",
   "sources": [
     {
       "id": "netsec",
@@ -11,14 +11,14 @@
         "TLS·DNS·BGP·DDoS 등 네트워크 보안 프리프린트",
         "Preprints on TLS, DNS, BGP, DDoS and network security"
       ],
-      "attempted_at": "2026-12-13T10:00:35.297Z",
-      "last_success": "2026-12-13T10:00:35.297Z",
+      "attempted_at": "2026-12-14T10:47:15.439Z",
+      "last_success": "2026-12-14T10:47:15.439Z",
       "status": "ok",
       "endpoints": [
         {
           "url": "https://export.arxiv.org/api/query?search_query=%28all%3A%22network+security%22+OR+all%3A%22DNS+security%22+OR+all%3ABGP+OR+all%3ADDoS+OR+all%3A%22traffic+analysis%22+OR+all%3A%22intrusion+detection%22+OR+all%3Afirewall+OR+all%3A%22TLS+protocol%22%29+AND+%28all%3Asecurity+OR+all%3Aattack+OR+all%3Aadversarial+OR+all%3Aintrusion+OR+all%3Aspoofing+OR+all%3Avulnerability+OR+all%3Aprivacy%29&start=0&max_results=60&sortBy=submittedDate&sortOrder=descending",
           "status": "ok",
-          "last_success": "2026-12-13T10:00:35.297Z"
+          "last_success": "2026-12-14T10:47:15.439Z"
         }
       ],
       "count": 60
@@ -32,20 +32,66 @@
         "무선·셀룰러·프로토콜·익명 통신 프리프린트",
         "Preprints on wireless, cellular, protocol and anonymity security"
       ],
-      "attempted_at": "2026-12-13T10:00:35.297Z",
-      "last_success": "2026-12-13T10:00:35.297Z",
+      "attempted_at": "2026-12-14T10:47:15.439Z",
+      "last_success": "2026-12-14T10:47:15.439Z",
       "status": "ok",
       "endpoints": [
         {
           "url": "https://export.arxiv.org/api/query?search_query=%28all%3A%225G%22+OR+all%3ALTE+OR+all%3A%22Wi-Fi%22+OR+all%3ABluetooth+OR+all%3A%22wireless+security%22+OR+all%3AQUIC+OR+all%3A%22routing+security%22+OR+all%3ATor+OR+all%3Aanonymity%29+AND+%28all%3Asecurity+OR+all%3Aattack+OR+all%3Aadversarial+OR+all%3Aintrusion+OR+all%3Aspoofing+OR+all%3Avulnerability+OR+all%3Aprivacy%29&start=0&max_results=60&sortBy=submittedDate&sortOrder=descending",
           "status": "ok",
-          "last_success": "2026-12-13T10:00:35.297Z"
+          "last_success": "2026-12-14T10:47:15.439Z"
         }
       ],
       "count": 60
     }
   ],
   "items": [
+    {
+      "source": "netsec",
+      "title": "ResGate: A Category Firewall for Selectively Serving Abliterated Language Models",
+      "url": "https://arxiv.org/abs/2612.18498v1",
+      "date": "2026-12-11",
+      "published_at": "2026-12-11T13:33:49.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "routing",
+        "defense"
+      ],
+      "excerpt": "Standard language models frequently refuse legitimate cybersecurity prompts, leading security researchers to remove refusal directions from open-weight models (\"abliteration\").",
+      "first_seen": "2026-12-14T10:47:15.439Z"
+    },
+    {
+      "source": "wireless",
+      "title": "PQ-DNS over QUIC: An Empirical Analysis",
+      "url": "https://arxiv.org/abs/2612.18118v1",
+      "date": "2026-12-11",
+      "published_at": "2026-12-11T08:00:20.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "protocol"
+      ],
+      "excerpt": "DNSSEC, the security extension of DNS, will suffer from a `maximum message size issue' once NIST's newly selected post-quantum digital signature algorithms are adopted.",
+      "first_seen": "2026-12-14T10:47:15.439Z"
+    },
+    {
+      "source": "wireless",
+      "title": "Demographic-Preserving Face Obfuscation via Constrained Latent Editing",
+      "url": "https://arxiv.org/abs/2612.17895v1",
+      "date": "2026-12-11",
+      "published_at": "2026-12-11T02:50:57.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "privacy"
+      ],
+      "excerpt": "Face obfuscation aims to reduce biometric re-identification risk while retaining utility for downstream use.",
+      "first_seen": "2026-12-14T10:47:15.439Z"
+    },
     {
       "source": "netsec",
       "title": "Enhanced Scalable, Generalizable, and Transferrable Cross-Domain Invariant Network Analysis and Intrusion Detection System Using Deep Learning",
@@ -1750,22 +1796,6 @@
       "first_seen": "2026-11-14T03:20:40.464Z"
     },
     {
-      "source": "netsec",
-      "title": "Protocol-Aware Auditing of Domain-Blind Feature Attribution in Network Intrusion Detection",
-      "url": "https://arxiv.org/abs/2611.16018v1",
-      "date": "2026-11-11",
-      "published_at": "2026-11-11T21:24:44.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "protocol",
-        "defense"
-      ],
-      "excerpt": "Feature-attribution methods can query rule-violating network states through perturbations, coalitions, references, paths, and ablations, making explanations and their evaluation sensitive to model behavior outside the…",
-      "first_seen": "2026-11-14T03:20:40.464Z"
-    },
-    {
       "source": "wireless",
       "title": "On Private Knowledge Retrieval and Private Inference for secure multi-agent systems",
       "url": "https://arxiv.org/abs/2611.13696v1",
@@ -1872,36 +1902,6 @@
       ],
       "excerpt": "The limited computational resources of Internet of Things (IoT) devices present challenges for secure image processing.",
       "first_seen": "2026-11-12T03:49:43.997Z"
-    },
-    {
-      "source": "wireless",
-      "title": "\"I had nobody to turn to\": Why LGBTQ+ People Choose (Not) to Use AI Chatbots for Personal Health and Relationship Advice",
-      "url": "https://arxiv.org/abs/2611.08854v1",
-      "date": "2026-11-06",
-      "published_at": "2026-11-06T01:20:13.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "privacy"
-      ],
-      "excerpt": "While there is an abundance of research into large language model (LLM) biases against LGBTQ+ communities, far less research has examined how and why LGBTQ+…",
-      "first_seen": "2026-11-09T02:41:56.608Z"
-    },
-    {
-      "source": "wireless",
-      "title": "Physical Sensing Verification for Cognitive ISAC against UAV Spoofing via Digital Twins",
-      "url": "https://arxiv.org/abs/2611.08658v1",
-      "date": "2026-11-05",
-      "published_at": "2026-11-05T20:07:33.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "wireless"
-      ],
-      "excerpt": "As integrated sensing and communication (ISAC) lets 5G and 6G base stations detect drones, software agents will soon act on what they sense.",
-      "first_seen": "2026-11-09T02:41:56.608Z"
     }
   ]
 }
