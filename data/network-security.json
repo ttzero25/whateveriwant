@@ -1,6 +1,6 @@
 {
   "automation_enabled": true,
-  "attempted_at": "2026-12-15T16:50:12.129Z",
+  "attempted_at": "2026-12-16T10:12:48.610Z",
   "sources": [
     {
       "id": "netsec",
@@ -11,14 +11,14 @@
         "TLS·DNS·BGP·DDoS 등 네트워크 보안 프리프린트",
         "Preprints on TLS, DNS, BGP, DDoS and network security"
       ],
-      "attempted_at": "2026-12-15T16:50:12.129Z",
-      "last_success": "2026-12-15T16:50:12.129Z",
+      "attempted_at": "2026-12-16T10:12:48.610Z",
+      "last_success": "2026-12-16T10:12:48.610Z",
       "status": "ok",
       "endpoints": [
         {
           "url": "https://export.arxiv.org/api/query?search_query=%28all%3A%22network+security%22+OR+all%3A%22DNS+security%22+OR+all%3ABGP+OR+all%3ADDoS+OR+all%3A%22traffic+analysis%22+OR+all%3A%22intrusion+detection%22+OR+all%3Afirewall+OR+all%3A%22TLS+protocol%22%29+AND+%28all%3Asecurity+OR+all%3Aattack+OR+all%3Aadversarial+OR+all%3Aintrusion+OR+all%3Aspoofing+OR+all%3Avulnerability+OR+all%3Aprivacy%29&start=0&max_results=60&sortBy=submittedDate&sortOrder=descending",
           "status": "ok",
-          "last_success": "2026-12-15T16:50:12.129Z"
+          "last_success": "2026-12-16T10:12:48.610Z"
         }
       ],
       "count": 60
@@ -32,20 +32,66 @@
         "무선·셀룰러·프로토콜·익명 통신 프리프린트",
         "Preprints on wireless, cellular, protocol and anonymity security"
       ],
-      "attempted_at": "2026-12-15T16:50:12.129Z",
-      "last_success": "2026-12-15T16:50:12.129Z",
+      "attempted_at": "2026-12-16T10:12:48.610Z",
+      "last_success": "2026-12-16T10:12:48.610Z",
       "status": "ok",
       "endpoints": [
         {
           "url": "https://export.arxiv.org/api/query?search_query=%28all%3A%225G%22+OR+all%3ALTE+OR+all%3A%22Wi-Fi%22+OR+all%3ABluetooth+OR+all%3A%22wireless+security%22+OR+all%3AQUIC+OR+all%3A%22routing+security%22+OR+all%3ATor+OR+all%3Aanonymity%29+AND+%28all%3Asecurity+OR+all%3Aattack+OR+all%3Aadversarial+OR+all%3Aintrusion+OR+all%3Aspoofing+OR+all%3Avulnerability+OR+all%3Aprivacy%29&start=0&max_results=60&sortBy=submittedDate&sortOrder=descending",
           "status": "ok",
-          "last_success": "2026-12-15T16:50:12.129Z"
+          "last_success": "2026-12-16T10:12:48.610Z"
         }
       ],
       "count": 60
     }
   ],
   "items": [
+    {
+      "source": "wireless",
+      "title": "Securing Private 5G: Subscriber-Attributed Threat Detection and Response in Public Network Integrated Non-Public Networks",
+      "url": "https://arxiv.org/abs/2612.24592v1",
+      "date": "2026-12-15",
+      "published_at": "2026-12-15T14:45:51.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "wireless"
+      ],
+      "excerpt": "Security in private 5G networks is a challenge, as enterprises may lack the tools that public network operators use to monitor and respond to attacks.",
+      "first_seen": "2026-12-16T10:12:48.610Z"
+    },
+    {
+      "source": "netsec",
+      "title": "How Reliable Are SHAP and LIME Explanations for Network Intrusion Detection? Stability, Faithfulness and Manipulability",
+      "url": "https://arxiv.org/abs/2612.24426v1",
+      "date": "2026-12-15",
+      "published_at": "2026-12-15T13:02:34.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "protocol",
+        "defense"
+      ],
+      "excerpt": "Security analysts increasingly receive SHAP or LIME explanations next to each intrusion alert, yet whether those explanations can be trusted is rarely checked.",
+      "first_seen": "2026-12-16T10:12:48.610Z"
+    },
+    {
+      "source": "netsec",
+      "title": "Rethinking Capture for Security-Oriented Provenance",
+      "url": "https://arxiv.org/abs/2612.23988v1",
+      "date": "2026-12-15",
+      "published_at": "2026-12-15T08:17:59.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "defense"
+      ],
+      "excerpt": "Provenance supports security monitoring and forensics by capturing causal relationships between system objects and representing them as provenance graphs.",
+      "first_seen": "2026-12-16T10:12:48.610Z"
+    },
     {
       "source": "wireless",
       "title": "PI-DANN: Physics-Informed Domain-Adversarial Networks for Zero-Shot Cross-Domain Wi-Fi Sensing",
@@ -1808,38 +1854,6 @@
       "first_seen": "2026-11-17T05:05:55.694Z"
     },
     {
-      "source": "netsec",
-      "title": "Stargate: Security Analysis and Mission-Aware Firewall for the CubeSat Space Protocol",
-      "url": "https://arxiv.org/abs/2611.18874v1",
-      "date": "2026-11-13",
-      "published_at": "2026-11-13T19:23:49.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "protocol",
-        "defense"
-      ],
-      "excerpt": "The CubeSat Space Protocol (CSP) is widely used for communication in CubeSat missions, yet its security model and attack surface remain largely unexplored.",
-      "first_seen": "2026-11-17T05:05:55.694Z"
-    },
-    {
-      "source": "netsec",
-      "title": "Binarization as an Attack Surface in Weightless Neural Networks",
-      "url": "https://arxiv.org/abs/2611.17646v1",
-      "date": "2026-11-13",
-      "published_at": "2026-11-13T01:34:07.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "protocol",
-        "defense"
-      ],
-      "excerpt": "Weightless Neural Networks (WNNs) are lightweight classifiers that binarize their inputs and learn by storing binary patterns in lookup memories, which makes them attractive for…",
-      "first_seen": "2026-11-16T02:46:49.310Z"
-    },
-    {
       "source": "wireless",
       "title": "On Private Knowledge Retrieval and Private Inference for secure multi-agent systems",
       "url": "https://arxiv.org/abs/2611.13696v1",
@@ -1883,21 +1897,6 @@
         "wireless"
       ],
       "excerpt": "With the advancement of beyond-5G networks, privacy-preserving communication and secure computation face critical challenges due to the openness of wireless channels.",
-      "first_seen": "2026-11-11T02:50:03.617Z"
-    },
-    {
-      "source": "wireless",
-      "title": "Split-Ring Couplers for On-Skin Wi-Fi Communication via an SSPP Waveguide Textile",
-      "url": "https://arxiv.org/abs/2611.12036v1",
-      "date": "2026-11-09",
-      "published_at": "2026-11-09T08:15:13.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "wireless"
-      ],
-      "excerpt": "Textile spoof surface plasmon polariton (SSPP) waveguides offer guided on-body links, but their body-facing ground conductors obstruct coupling from on-skin wireless nodes.",
       "first_seen": "2026-11-11T02:50:03.617Z"
     }
   ]
