@@ -1,6 +1,6 @@
 {
   "automation_enabled": true,
-  "attempted_at": "2026-12-16T10:12:48.610Z",
+  "attempted_at": "2026-12-17T03:17:43.163Z",
   "sources": [
     {
       "id": "netsec",
@@ -11,14 +11,14 @@
         "TLS·DNS·BGP·DDoS 등 네트워크 보안 프리프린트",
         "Preprints on TLS, DNS, BGP, DDoS and network security"
       ],
-      "attempted_at": "2026-12-16T10:12:48.610Z",
-      "last_success": "2026-12-16T10:12:48.610Z",
+      "attempted_at": "2026-12-17T03:17:43.163Z",
+      "last_success": "2026-12-17T03:17:43.163Z",
       "status": "ok",
       "endpoints": [
         {
           "url": "https://export.arxiv.org/api/query?search_query=%28all%3A%22network+security%22+OR+all%3A%22DNS+security%22+OR+all%3ABGP+OR+all%3ADDoS+OR+all%3A%22traffic+analysis%22+OR+all%3A%22intrusion+detection%22+OR+all%3Afirewall+OR+all%3A%22TLS+protocol%22%29+AND+%28all%3Asecurity+OR+all%3Aattack+OR+all%3Aadversarial+OR+all%3Aintrusion+OR+all%3Aspoofing+OR+all%3Avulnerability+OR+all%3Aprivacy%29&start=0&max_results=60&sortBy=submittedDate&sortOrder=descending",
           "status": "ok",
-          "last_success": "2026-12-16T10:12:48.610Z"
+          "last_success": "2026-12-17T03:17:43.163Z"
         }
       ],
       "count": 60
@@ -32,20 +32,66 @@
         "무선·셀룰러·프로토콜·익명 통신 프리프린트",
         "Preprints on wireless, cellular, protocol and anonymity security"
       ],
-      "attempted_at": "2026-12-16T10:12:48.610Z",
-      "last_success": "2026-12-16T10:12:48.610Z",
+      "attempted_at": "2026-12-17T03:17:43.163Z",
+      "last_success": "2026-12-17T03:17:43.163Z",
       "status": "ok",
       "endpoints": [
         {
           "url": "https://export.arxiv.org/api/query?search_query=%28all%3A%225G%22+OR+all%3ALTE+OR+all%3A%22Wi-Fi%22+OR+all%3ABluetooth+OR+all%3A%22wireless+security%22+OR+all%3AQUIC+OR+all%3A%22routing+security%22+OR+all%3ATor+OR+all%3Aanonymity%29+AND+%28all%3Asecurity+OR+all%3Aattack+OR+all%3Aadversarial+OR+all%3Aintrusion+OR+all%3Aspoofing+OR+all%3Avulnerability+OR+all%3Aprivacy%29&start=0&max_results=60&sortBy=submittedDate&sortOrder=descending",
           "status": "ok",
-          "last_success": "2026-12-16T10:12:48.610Z"
+          "last_success": "2026-12-17T03:17:43.163Z"
         }
       ],
       "count": 60
     }
   ],
   "items": [
+    {
+      "source": "netsec",
+      "title": "A Network Calculus Framework for Worst-Case Adversarial Defense Guarantees in Lightweight Network Intrusion Detection Systems",
+      "url": "https://arxiv.org/abs/2612.26068v1",
+      "date": "2026-12-16",
+      "published_at": "2026-12-16T07:42:46.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "defense"
+      ],
+      "excerpt": "Machine-learning-based network intrusion detection systems (NIDS) are usually judged by recall and precision.",
+      "first_seen": "2026-12-17T03:17:43.163Z"
+    },
+    {
+      "source": "netsec",
+      "title": "SafeServe: Securing LLM Agents via Introspective Serving",
+      "url": "https://arxiv.org/abs/2612.25579v1",
+      "date": "2026-12-15",
+      "published_at": "2026-12-15T22:33:56.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "defense"
+      ],
+      "excerpt": "LLM agents execute privileged actions over untrusted external inputs, where text-only guardrails struggle to stop attacks such as indirect prompt injection reliably and efficiently.",
+      "first_seen": "2026-12-17T03:17:43.163Z"
+    },
+    {
+      "source": "wireless",
+      "title": "Agent Identity Fabric (AIF): A Distributed Trust Architecture for Agentic AI",
+      "url": "https://arxiv.org/abs/2612.25435v1",
+      "date": "2026-12-15",
+      "published_at": "2026-12-15T20:11:41.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "protocol",
+        "wireless"
+      ],
+      "excerpt": "AI agents increasingly interact with critical systems through tool calls, yet existing authorization mechanisms often rely on transferable bearer tokens, operation-level permissions, and centralized identity…",
+      "first_seen": "2026-12-17T03:17:43.163Z"
+    },
     {
       "source": "wireless",
       "title": "Securing Private 5G: Subscriber-Attributed Threat Detection and Response in Public Network Integrated Non-Public Networks",
@@ -91,6 +137,21 @@
       ],
       "excerpt": "Provenance supports security monitoring and forensics by capturing causal relationships between system objects and representing them as provenance graphs.",
       "first_seen": "2026-12-16T10:12:48.610Z"
+    },
+    {
+      "source": "netsec",
+      "title": "Self-Supervised Open-Set Network Intrusion Detection with Hybrid Masked Spatio-Temporal Transformers",
+      "url": "https://arxiv.org/abs/2612.25874v1",
+      "date": "2026-12-14",
+      "published_at": "2026-12-14T21:12:30.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "defense"
+      ],
+      "excerpt": "This paper proposes HM-STT, a hybrid masked spatio-temporal transformer for flow-based intrusion detection using self-supervised learning.",
+      "first_seen": "2026-12-17T03:17:43.163Z"
     },
     {
       "source": "wireless",
@@ -1778,36 +1839,6 @@
       "first_seen": "2026-11-18T04:25:51.358Z"
     },
     {
-      "source": "netsec",
-      "title": "Replay-Augmented Regularisation for Class-Incremental Network Intrusion Detection: A Three-Dataset Evaluation of EWC and LwF",
-      "url": "https://arxiv.org/abs/2611.20498v1",
-      "date": "2026-11-16",
-      "published_at": "2026-11-16T04:10:11.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "defense"
-      ],
-      "excerpt": "As new attack categories emerge, network intrusion detection models need to be updated; however, when fine-tuned sequentially on new classes, previous classes are forgotten, resulting…",
-      "first_seen": "2026-11-17T05:05:55.694Z"
-    },
-    {
-      "source": "netsec",
-      "title": "Model-Free Stealthy Attack on Vehicle Systems and Its Implications for ISO/SAE 21434 Risk Assessment",
-      "url": "https://arxiv.org/abs/2611.20293v1",
-      "date": "2026-11-15",
-      "published_at": "2026-11-15T22:49:21.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "defense"
-      ],
-      "excerpt": "This paper investigates a model-free stealthy adversary targeting in-vehicle networks and its implications for automotive cybersecurity risk assessment.",
-      "first_seen": "2026-11-17T05:05:55.694Z"
-    },
-    {
       "source": "wireless",
       "title": "Local Order Matters: A Lightweight CPU-Trainable CNN for Website Fingerprinting on Defended Tor Traffic",
       "url": "https://arxiv.org/abs/2611.19864v1",
@@ -1839,21 +1870,6 @@
       "first_seen": "2026-11-17T05:05:55.694Z"
     },
     {
-      "source": "netsec",
-      "title": "ST-GAT: A Leakage-Free Spatio-Temporal Graph Attention Framework for Robust Network Intrusion Detection",
-      "url": "https://arxiv.org/abs/2611.19109v1",
-      "date": "2026-11-14",
-      "published_at": "2026-11-14T02:43:07.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "defense"
-      ],
-      "excerpt": "Intrusion detection systems are a central defence in modern networks.",
-      "first_seen": "2026-11-17T05:05:55.694Z"
-    },
-    {
       "source": "wireless",
       "title": "On Private Knowledge Retrieval and Private Inference for secure multi-agent systems",
       "url": "https://arxiv.org/abs/2611.13696v1",
@@ -1882,21 +1898,6 @@
         "traffic"
       ],
       "excerpt": "Encrypted traffic classification is essential for network security monitoring and traffic management.",
-      "first_seen": "2026-11-11T02:50:03.617Z"
-    },
-    {
-      "source": "wireless",
-      "title": "A Privacy-Preserving UAV-Assisted Secure Wireless Communication and Computing System Based on Fully Homomorphic Encryption",
-      "url": "https://arxiv.org/abs/2611.12064v1",
-      "date": "2026-11-09",
-      "published_at": "2026-11-09T08:39:24.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "wireless"
-      ],
-      "excerpt": "With the advancement of beyond-5G networks, privacy-preserving communication and secure computation face critical challenges due to the openness of wireless channels.",
       "first_seen": "2026-11-11T02:50:03.617Z"
     }
   ]

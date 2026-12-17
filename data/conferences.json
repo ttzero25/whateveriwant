@@ -65,8 +65,8 @@
       }
     ],
     "status": "ok",
-    "attempted_at": "2026-12-16T10:12:26.320Z",
-    "last_success": "2026-12-16T10:12:26.320Z"
+    "attempted_at": "2026-12-17T03:17:20.423Z",
+    "last_success": "2026-12-17T03:17:20.423Z"
   },
   {
     "id": "usenix-security",
@@ -134,8 +134,8 @@
       }
     ],
     "status": "ok",
-    "attempted_at": "2026-12-16T10:12:26.320Z",
-    "last_success": "2026-12-16T10:12:26.320Z"
+    "attempted_at": "2026-12-17T03:17:20.423Z",
+    "last_success": "2026-12-17T03:17:20.423Z"
   },
   {
     "id": "acm-ccs",
@@ -203,8 +203,8 @@
       }
     ],
     "status": "ok",
-    "attempted_at": "2026-12-16T10:12:26.320Z",
-    "last_success": "2026-12-16T10:12:26.320Z"
+    "attempted_at": "2026-12-17T03:17:20.423Z",
+    "last_success": "2026-12-17T03:17:20.423Z"
   },
   {
     "id": "ndss",
@@ -272,8 +272,8 @@
       }
     ],
     "status": "ok",
-    "attempted_at": "2026-12-16T10:12:26.320Z",
-    "last_success": "2026-12-16T10:12:26.320Z"
+    "attempted_at": "2026-12-17T03:17:20.423Z",
+    "last_success": "2026-12-17T03:17:20.423Z"
   },
   {
     "id": "icml",
@@ -342,7 +342,7 @@
       }
     ],
     "status": "ok",
-    "attempted_at": "2026-12-16T10:12:26.320Z",
-    "last_success": "2026-12-16T10:12:26.320Z"
+    "attempted_at": "2026-12-17T03:17:20.423Z",
+    "last_success": "2026-12-17T03:17:20.423Z"
   }
 ]

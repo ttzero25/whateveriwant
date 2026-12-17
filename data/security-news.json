@@ -1,6 +1,6 @@
 {
   "automation_enabled": true,
-  "attempted_at": "2026-12-16T10:12:53.494Z",
+  "attempted_at": "2026-12-17T03:17:48.030Z",
   "sources": [
     {
       "id": "boannews",
@@ -13,8 +13,8 @@
         "www.boannews.com",
         "boannews.com"
       ],
-      "attempted_at": "2026-12-16T10:12:53.494Z",
-      "last_success": "2026-12-16T10:12:53.494Z",
+      "attempted_at": "2026-12-17T03:17:48.030Z",
+      "last_success": "2026-12-17T03:17:48.030Z",
       "status": "ok",
       "count": 150
     },
@@ -29,8 +29,8 @@
         "www.dailysecu.com",
         "dailysecu.com"
       ],
-      "attempted_at": "2026-12-16T10:12:53.494Z",
-      "last_success": "2026-12-16T10:12:53.494Z",
+      "attempted_at": "2026-12-17T03:17:48.030Z",
+      "last_success": "2026-12-17T03:17:48.030Z",
       "status": "ok",
       "count": 150
     },
@@ -44,8 +44,8 @@
       "hosts": [
         "thehackernews.com"
       ],
-      "attempted_at": "2026-12-16T10:12:53.494Z",
-      "last_success": "2026-12-16T10:12:53.494Z",
+      "attempted_at": "2026-12-17T03:17:48.030Z",
+      "last_success": "2026-12-17T03:17:48.030Z",
       "status": "ok",
       "count": 150
     },
@@ -60,13 +60,333 @@
         "www.cisa.gov",
         "cisa.gov"
       ],
-      "attempted_at": "2026-12-16T10:12:53.494Z",
-      "last_success": "2026-12-16T10:12:53.494Z",
+      "attempted_at": "2026-12-17T03:17:48.030Z",
+      "last_success": "2026-12-17T03:17:48.030Z",
       "status": "ok",
-      "count": 145
+      "count": 146
     }
   ],
   "items": [
+    {
+      "source": "dailysecu",
+      "region": "kr",
+      "lang": "ko",
+      "title": "나이스정보통신 해킹 여파로 공주페이 이용자 622명 카드정보 유출 의심",
+      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210298",
+      "published_at": "2026-12-17T02:59:20.000Z",
+      "date": "2026-12-17",
+      "tags": [
+        "incident"
+      ],
+      "excerpt": "나이스정보통신의 지역사랑상품권 운영 시스템 침해사고로 충남 공주시의 지역화폐 ‘공주페이’ 이용자 약 622명의 카드정보가 유출됐을 가능성이 제기됐다.",
+      "first_seen": "2026-12-17T03:17:48.030Z"
+    },
+    {
+      "source": "boannews",
+      "region": "kr",
+      "lang": "ko",
+      "title": "로그인 없이 방화벽 최고 권한 내준다... 시스코 VPN 결함, 이미 공격에 악용",
+      "url": "https://www.boannews.com/news/articleView.html?idxno=148054",
+      "published_at": "2026-12-17T02:30:00.000Z",
+      "date": "2026-12-17",
+      "tags": [
+        "vulnerability",
+        "policy"
+      ],
+      "excerpt": "시스코 방화벽의 가상사설망(VPN) 기능에서 위험도가 가장 높은 등급의 결함이 나왔다.",
+      "first_seen": "2026-12-17T03:17:48.030Z"
+    },
+    {
+      "source": "dailysecu",
+      "region": "kr",
+      "lang": "ko",
+      "title": "나이스정보통신 해킹 여파…온통대전 카드정보 1만2259건 유출 가능성",
+      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210297",
+      "published_at": "2026-12-17T02:24:50.000Z",
+      "date": "2026-12-17",
+      "tags": [
+        "incident"
+      ],
+      "excerpt": "나이스정보통신의 지역사랑상품권 시스템 침해사고로 대전 지역화폐 ‘온통대전’의 카드정보 1만2259건이 유출됐을 가능성이 확인됐다.",
+      "first_seen": "2026-12-17T03:17:48.030Z"
+    },
+    {
+      "source": "dailysecu",
+      "region": "kr",
+      "lang": "ko",
+      "title": "광안이앤씨 해킹 사고 발생…주민등록번호·계좌번호 등 개인정보 유출 가능성",
+      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210296",
+      "published_at": "2026-12-17T01:54:59.000Z",
+      "date": "2026-12-17",
+      "tags": [
+        "incident"
+      ],
+      "excerpt": "전기·정보통신 공사업체 광안이앤씨가 외부 해킹 공격을 받아 주민등록번호와 계좌번호 등 개인정보가 유출됐을 가능성이 있는 것으로 확인됐다.",
+      "first_seen": "2026-12-17T03:17:48.030Z"
+    },
+    {
+      "source": "boannews",
+      "region": "kr",
+      "lang": "ko",
+      "title": "“외부 솔루션 하나로 수십 기업 해킹 도미노”... 2026년 사고 1위 ‘공급망 침해’",
+      "url": "https://www.boannews.com/news/articleView.html?idxno=148062",
+      "published_at": "2026-12-17T01:49:41.000Z",
+      "date": "2026-12-17",
+      "tags": [
+        "incident"
+      ],
+      "excerpt": "올해 국내 침해사고에서는 외부 위탁업체 서비스나 솔루션을 통한 공급망 연쇄 피해 유형이 가장 두드러진 것으로 나타났다.",
+      "first_seen": "2026-12-17T03:17:48.030Z"
+    },
+    {
+      "source": "boannews",
+      "region": "kr",
+      "lang": "ko",
+      "title": "미국 법무부, 사이버 공격에 운영 중단하고 조사",
+      "url": "https://www.boannews.com/news/articleView.html?idxno=148053",
+      "published_at": "2026-12-17T01:30:00.000Z",
+      "date": "2026-12-17",
+      "tags": [
+        "vulnerability"
+      ],
+      "excerpt": "미국 법무부가 사이버 공격을 받아 구형 시스템 운영을 중단하고 조사에 들어갔다.",
+      "first_seen": "2026-12-17T03:17:48.030Z"
+    },
+    {
+      "source": "dailysecu",
+      "region": "kr",
+      "lang": "ko",
+      "title": "VMware Tools 인증 우회 취약점, 랜섬웨어 공격에도 악용…가상머신 보안 주의",
+      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210294",
+      "published_at": "2026-12-17T00:47:37.000Z",
+      "date": "2026-12-17",
+      "tags": [
+        "vulnerability",
+        "malware",
+        "policy"
+      ],
+      "excerpt": "기존 사이버 첩보 활동에 악용됐던 VMware Tools의 인증 우회 취약점이 랜섬웨어 공격에도 사용된 것으로 확인됐다.",
+      "first_seen": "2026-12-17T03:17:48.030Z"
+    },
+    {
+      "source": "dailysecu",
+      "region": "kr",
+      "lang": "ko",
+      "title": "8년간 숨어 있던 리눅스 커널 취약점…일반 사용자도 최고 관리자 권한 획득 가능",
+      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210293",
+      "published_at": "2026-12-17T00:40:31.000Z",
+      "date": "2026-12-17",
+      "tags": [
+        "vulnerability"
+      ],
+      "excerpt": "리눅스 커널에서 일반 사용자 권한으로 시스템에 접근한 공격자가 최고 관리자(root) 권한까지 획득할 수 있는 보안 취약점이 공개됐다.",
+      "first_seen": "2026-12-17T03:17:48.030Z"
+    },
+    {
+      "source": "boannews",
+      "region": "kr",
+      "lang": "ko",
+      "title": "15분 만에 허점 뚫고 클라우드 접근... 구글, 방어용 AI ‘티타늄’ 제한적 공개",
+      "url": "https://www.boannews.com/news/articleView.html?idxno=148052",
+      "published_at": "2026-12-17T00:36:20.000Z",
+      "date": "2026-12-17",
+      "tags": [
+        "incident",
+        "vulnerability",
+        "malware"
+      ],
+      "excerpt": "구글이 사이버 방어에 특화한 인공지능(AI) 모델 ‘제미나이 티타늄’을 16일(현지시각) 공개했다.",
+      "first_seen": "2026-12-17T03:17:48.030Z"
+    },
+    {
+      "source": "dailysecu",
+      "region": "kr",
+      "lang": "ko",
+      "title": "VMware v센터 인증 우회 취약점 실제 악용…공격자, 관리자 계정 만들고 서명키 탈취",
+      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210292",
+      "published_at": "2026-12-17T00:28:32.000Z",
+      "date": "2026-12-17",
+      "tags": [
+        "incident",
+        "vulnerability",
+        "policy"
+      ],
+      "excerpt": "미국 사이버보안·인프라보안국(CISA)이 12월 15일 브로드컴(Broadcom)의 VMware vCenter 서버에서 발견된 인증 우회 취약점(CVE-2026-123903)을 실제 악용 취약점 목록(KEV)에 올렸다.",
+      "first_seen": "2026-12-17T03:17:48.030Z"
+    },
+    {
+      "source": "dailysecu",
+      "region": "kr",
+      "lang": "ko",
+      "title": "구글, 사이버보안 AI ‘제미나이 티타늄’ 공개…48시간 만에 제로데이 100건 이상 발견",
+      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210291",
+      "published_at": "2026-12-17T00:11:38.000Z",
+      "date": "2026-12-17",
+      "tags": [
+        "vulnerability"
+      ],
+      "excerpt": "구글이 사이버 방어에 특화된 최첨단 인공지능(AI) 모델 ‘제미나이 티타늄(Gemini Titanium)’을 공개했다.",
+      "first_seen": "2026-12-17T03:17:48.030Z"
+    },
+    {
+      "source": "dailysecu",
+      "region": "kr",
+      "lang": "ko",
+      "title": "기업 교육 플랫폼 겟스마트 해킹…외부 클라우드 접근 키 유출로 회원정보 탈취",
+      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210290",
+      "published_at": "2026-12-16T23:06:31.000Z",
+      "date": "2026-12-16",
+      "tags": [
+        "incident",
+        "vulnerability"
+      ],
+      "excerpt": "기업 교육 플랫폼 겟스마트(GetSmart)가 해킹 공격을 받아 회원들의 개인정보와 기업 내부 인사정보, 교육 이력 등이 유출된 사실이 확인됐다.",
+      "first_seen": "2026-12-17T03:17:48.030Z"
+    },
+    {
+      "source": "dailysecu",
+      "region": "kr",
+      "lang": "ko",
+      "title": "[긴급] 시스코 VPN 최고 위험도 취약점 CVSS 10.0…국내 기업·기관 긴급 패치 및 조사 필요",
+      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210289",
+      "published_at": "2026-12-16T22:34:49.000Z",
+      "date": "2026-12-16",
+      "tags": [
+        "incident",
+        "vulnerability",
+        "malware"
+      ],
+      "excerpt": "시스코의 기업용 방화벽 제품에서 공격자가 별도의 인증 절차 없이 시스템 최고 관리자 권한으로 악성코드를 실행할 수 있는 치명적인 보안 취약점이 발견됐다.",
+      "first_seen": "2026-12-17T03:17:48.030Z"
+    },
+    {
+      "source": "thehackernews",
+      "region": "global",
+      "lang": "en",
+      "title": "New Linux 'Dirty Wrap' Exploit Lets Unprivileged Users Gain Root Across Major Distributions",
+      "url": "https://thehackernews.com/2026/12/new-linux-dirty-wrap-exploit-lets.html",
+      "published_at": "2026-12-16T19:26:51.000Z",
+      "date": "2026-12-16",
+      "tags": [
+        "vulnerability"
+      ],
+      "excerpt": "A newly disclosed flaw in the Linux kernel, called Dirty Wrap, lets an unprivileged local user gain root on affected systems.",
+      "first_seen": "2026-12-17T03:17:48.030Z"
+    },
+    {
+      "source": "thehackernews",
+      "region": "global",
+      "lang": "en",
+      "title": "Cisco Discloses Actively Exploited CVSS 10.0 VPN RCE Flaw in ASA and FTD Firewalls",
+      "url": "https://thehackernews.com/2026/12/cisco-discloses-actively-exploited-cvss.html",
+      "published_at": "2026-12-16T18:49:03.000Z",
+      "date": "2026-12-16",
+      "tags": [
+        "vulnerability"
+      ],
+      "excerpt": "A critical flaw in Cisco Secure Firewall ASA and FTD software has been exploited in the wild, Cisco warned yesterday.",
+      "first_seen": "2026-12-17T03:17:48.030Z"
+    },
+    {
+      "source": "thehackernews",
+      "region": "global",
+      "lang": "en",
+      "title": "Germany Sends Security Alerts to Keenadu-Infected Android Devices Using the Backdoor Itself",
+      "url": "https://thehackernews.com/2026/12/germany-sends-security-alerts-to.html",
+      "published_at": "2026-12-16T17:00:55.000Z",
+      "date": "2026-12-16",
+      "tags": [
+        "malware"
+      ],
+      "excerpt": "Germany's Federal Office for Information Security (BSI) has begun displaying a warning on the screens of Android devices infected with Keenadu, a backdoor that ships…",
+      "first_seen": "2026-12-17T03:17:48.030Z"
+    },
+    {
+      "source": "thehackernews",
+      "region": "global",
+      "lang": "en",
+      "title": "Hackers Breach Julia Programming Language CI Systems, Steal AWS Keys and PyPI Tokens",
+      "url": "https://thehackernews.com/2026/12/hackers-breach-julia-programming.html",
+      "published_at": "2026-12-16T16:56:17.000Z",
+      "date": "2026-12-16",
+      "tags": [
+        "incident"
+      ],
+      "excerpt": "Attackers stole live secrets from the continuous integration (CI) systems that build and ship the Julia programming language, including 4 AWS access keys and 2…",
+      "first_seen": "2026-12-17T03:17:48.030Z"
+    },
+    {
+      "source": "thehackernews",
+      "region": "global",
+      "lang": "en",
+      "title": "New Pendlock Rust Backdoor Runs Only on Attacker-Approved Computers to Evade Detection",
+      "url": "https://thehackernews.com/2026/12/new-pendlock-rust-backdoor-runs-only-on.html",
+      "published_at": "2026-12-16T15:16:11.000Z",
+      "date": "2026-12-16",
+      "tags": [
+        "incident",
+        "malware"
+      ],
+      "excerpt": "Cybersecurity researchers have disclosed details of a new Rust backdoor called Pendlock that executes only on machines the operator has approved.",
+      "first_seen": "2026-12-17T03:17:48.030Z"
+    },
+    {
+      "source": "cisa",
+      "region": "global",
+      "lang": "en",
+      "title": "CISA Adds 22 Known Exploited Vulnerabilities to Catalog",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog",
+      "published_at": "2026-12-16T12:00:00.000Z",
+      "date": "2026-12-16",
+      "tags": [
+        "incident",
+        "vulnerability"
+      ],
+      "excerpt": "CISA has added 22 new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation.",
+      "first_seen": "2026-12-17T03:17:48.030Z"
+    },
+    {
+      "source": "thehackernews",
+      "region": "global",
+      "lang": "en",
+      "title": "Rebuild the planet",
+      "url": "https://thehackernews.com/2026/12/rebuild-planet.html",
+      "published_at": "2026-12-16T11:46:04.000Z",
+      "date": "2026-12-16",
+      "tags": [
+        "vulnerability"
+      ],
+      "excerpt": "For the last twelve months, I’ve worried that I was overestimating how fast this would change.",
+      "first_seen": "2026-12-17T03:17:48.030Z"
+    },
+    {
+      "source": "thehackernews",
+      "region": "global",
+      "lang": "en",
+      "title": "GitLab Patches Critical ExifTool Flaw That Could Enable Code Execution via Crafted Images",
+      "url": "https://thehackernews.com/2026/12/gitlab-patches-critical-exiftool-flaw.html",
+      "published_at": "2026-12-16T11:24:34.000Z",
+      "date": "2026-12-16",
+      "tags": [
+        "vulnerability"
+      ],
+      "excerpt": "GitLab has released security updates for Community Edition (CE) and Enterprise Edition (EE) to address a critical flaw in the Image::ExifTool library that could be…",
+      "first_seen": "2026-12-17T03:17:48.030Z"
+    },
+    {
+      "source": "thehackernews",
+      "region": "global",
+      "lang": "en",
+      "title": "Hackers Exploit CVSS 10.0 SAP NetWeaver Flaw to Target Privileged Accounts",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-sap-netweaver.html",
+      "published_at": "2026-12-16T10:24:02.000Z",
+      "date": "2026-12-16",
+      "tags": [
+        "vulnerability"
+      ],
+      "excerpt": "Threat actors are actively exploiting a now-patched, maximum-severity security flaw impacting the SAP NetWeaver AS ABAP and ABAP Platform, according to Onapsis.",
+      "first_seen": "2026-12-17T03:17:48.030Z"
+    },
     {
       "source": "dailysecu",
       "region": "kr",
@@ -5114,35 +5434,6 @@
       "first_seen": "2026-12-08T08:15:37.044Z"
     },
     {
-      "source": "dailysecu",
-      "region": "kr",
-      "lang": "ko",
-      "title": "파르나스호텔, 9월 이어 또 개인정보 유출…“인수인계 때 누락된 관리자 계정 탈취 추정”",
-      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210059",
-      "published_at": "2026-12-08T00:32:19.000Z",
-      "date": "2026-12-08",
-      "tags": [
-        "incident"
-      ],
-      "excerpt": "파르나스호텔앤리조트가 두 달여 만에 또다시 해킹 피해를 입었다.",
-      "first_seen": "2026-12-08T08:15:37.044Z"
-    },
-    {
-      "source": "dailysecu",
-      "region": "kr",
-      "lang": "ko",
-      "title": "페이소프트 해킹으로 6,694명 개인정보 유출…후원단체·가맹점으로 피해 확산",
-      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210058",
-      "published_at": "2026-12-07T23:23:36.000Z",
-      "date": "2026-12-07",
-      "tags": [
-        "incident",
-        "vulnerability"
-      ],
-      "excerpt": "정기결제 및 고객관리 솔루션 전문기업 페이소프트(대표 이상혁)가 외부 해킹 공격을 받아 납부자 6,694명의 개인정보가 유출됐다.",
-      "first_seen": "2026-12-08T08:15:37.044Z"
-    },
-    {
       "source": "thehackernews",
       "region": "global",
       "lang": "en",
@@ -5154,107 +5445,6 @@
         "incident"
       ],
       "excerpt": "An unknown threat actor has been observed leveraging a large language model (LLM)-assisted workflow to target three different entities, with each attack \"faster and more…",
-      "first_seen": "2026-12-08T08:15:37.044Z"
-    },
-    {
-      "source": "dailysecu",
-      "region": "kr",
-      "lang": "ko",
-      "title": "러시아서 발견된 백도어, 2022년부터 활동…악성코드 세 종류의 연결고리 확인",
-      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210057",
-      "published_at": "2026-12-07T15:47:39.000Z",
-      "date": "2026-12-07",
-      "tags": [
-        "malware"
-      ],
-      "excerpt": "러시아와 벨라루스의 정부·연구·교육기관과 기업을 겨냥한 사이버 첩보 활동에서 서로 다른 이름으로 추적되던 악성코드들이 함께 쓰인 정황이 드러났다.",
-      "first_seen": "2026-12-08T08:15:37.044Z"
-    },
-    {
-      "source": "dailysecu",
-      "region": "kr",
-      "lang": "ko",
-      "title": "젯브레인즈 팀시티 인증 우회 결함 실제 악용 보고…소프트웨어 빌드 환경 점검 필요",
-      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210055",
-      "published_at": "2026-12-07T15:36:37.000Z",
-      "date": "2026-12-07",
-      "tags": [
-        "vulnerability",
-        "policy"
-      ],
-      "excerpt": "소프트웨어를 자동으로 빌드하고 테스트하는 젯브레인즈의 팀시티에서 인증을 우회해 빌드 에이전트를 장악할 수 있는 취약점이 발견됐다.",
-      "first_seen": "2026-12-08T08:15:37.044Z"
-    },
-    {
-      "source": "dailysecu",
-      "region": "kr",
-      "lang": "ko",
-      "title": "일본 109시네마즈, 회원 기록 170만 건 추가 유출 우려…전 극장 휴관 연장",
-      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210054",
-      "published_at": "2026-12-07T15:33:53.000Z",
-      "date": "2026-12-07",
-      "tags": [
-        "incident"
-      ],
-      "excerpt": "일본 영화관 체인 109시네마즈가 공식 웹사이트 침해 사고를 조사하던 중 포인트 회원 기록 약 170만 건이 외부로 유출됐을 가능성이 높다고 밝혔다.",
-      "first_seen": "2026-12-08T08:15:37.044Z"
-    },
-    {
-      "source": "dailysecu",
-      "region": "kr",
-      "lang": "ko",
-      "title": "과기정통부, 한·아세안 사이버보안 협력 강화 추진…8일 아세안 사무총장 면담",
-      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210053",
-      "published_at": "2026-12-07T15:17:29.000Z",
-      "date": "2026-12-07",
-      "tags": [
-        "malware"
-      ],
-      "excerpt": "정부가 동남아시아국가연합(ASEAN·아세안)과 사이버보안 및 인공지능(AI) 분야 협력 강화에 나선다.과학기술정보통신부는 12월 7일 정례브리핑을 통해 까으 끔 후은(Kao Kim Hourn) 아세안 사무총장의 방한을 계기로 8일 부총리 면담을…",
-      "first_seen": "2026-12-08T08:15:37.044Z"
-    },
-    {
-      "source": "dailysecu",
-      "region": "kr",
-      "lang": "ko",
-      "title": "과기정통부, LG에너지솔루션·LG CNS·NHN클라우드 침해사고 조사…민관합동조사단 구성 가능성",
-      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210051",
-      "published_at": "2026-12-07T15:06:29.000Z",
-      "date": "2026-12-07",
-      "tags": [
-        "incident",
-        "malware"
-      ],
-      "excerpt": "국내 대표 배터리 기업의 글로벌 생산시설이 멈추고 대기업 계열사 임직원들의 업무 시스템이 차단됐다.",
-      "first_seen": "2026-12-08T08:15:37.044Z"
-    },
-    {
-      "source": "dailysecu",
-      "region": "kr",
-      "lang": "ko",
-      "title": "NHN클라우드 해킹에 악용된 GPU 드라이버 취약점…KISA, 엔비디아 취약점 3건 보안 업데이트 권고",
-      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210050",
-      "published_at": "2026-12-07T14:44:49.000Z",
-      "date": "2026-12-07",
-      "tags": [
-        "incident",
-        "vulnerability"
-      ],
-      "excerpt": "NHN클라우드 광주 데이터센터에서 엔비디아(NVIDIA) 그래픽처리장치(GPU) 드라이버 취약점을 악용한 해킹 사고가 발생한 가운데 한국인터넷진흥원(KISA)이 엔비디아 GPU 드라이버의 보안 취약점 3건에 대한 업데이트를 권고했다.인공지능 서비스 확산으로 GPU…",
-      "first_seen": "2026-12-08T08:15:37.044Z"
-    },
-    {
-      "source": "dailysecu",
-      "region": "kr",
-      "lang": "ko",
-      "title": "개인정보위, 내년 2월부터 개인정보 본인전송요구권 전 산업 분야로 확대",
-      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210049",
-      "published_at": "2026-12-07T14:39:05.000Z",
-      "date": "2026-12-07",
-      "tags": [
-        "policy"
-      ],
-      "excerpt": "개인정보보호위원회가 2027년 2월 20일부터 개인정보 본인전송요구권을 민간 전 분야로 확대 시행한다.",
       "first_seen": "2026-12-08T08:15:37.044Z"
     },
     {
@@ -6059,35 +6249,6 @@
       "first_seen": "2026-12-03T22:08:38.601Z"
     },
     {
-      "source": "boannews",
-      "region": "kr",
-      "lang": "ko",
-      "title": "계정 하나 뚫린 ‘솔트웨어’… 고객사 AWS 키 유출 가능성",
-      "url": "https://www.boannews.com/news/articleView.html?idxno=147772",
-      "published_at": "2026-12-03T09:20:21.000Z",
-      "date": "2026-12-03",
-      "tags": [
-        "incident"
-      ],
-      "excerpt": "공공기관·대학·기업의 클라우드를 운영하는 관리사업자(MSP) 솔트웨어에서 외부 해킹으로 내부 시스템이 침해됐다.",
-      "first_seen": "2026-12-03T22:08:38.601Z"
-    },
-    {
-      "source": "boannews",
-      "region": "kr",
-      "lang": "ko",
-      "title": "“우리만 안전해선 부족” 네이버, 중소 파트너·수탁사 보안 챙긴다",
-      "url": "https://www.boannews.com/news/articleView.html?idxno=147770",
-      "published_at": "2026-12-03T09:12:35.000Z",
-      "date": "2026-12-03",
-      "tags": [
-        "incident",
-        "policy"
-      ],
-      "excerpt": "개인정보 처리 위탁이 경영관리와 클라우드 전반으로 넓어지면서, 기업 담장 밖 파트너사와 수탁사 보안까지 챙겨야 한다는 현장 해법이 제시됐다.최성준 네이버 데이터 프로텍션 앤 프라이버시 리더는 3일…",
-      "first_seen": "2026-12-03T22:08:38.601Z"
-    },
-    {
       "source": "thehackernews",
       "region": "global",
       "lang": "en",
@@ -6099,35 +6260,6 @@
         "incident"
       ],
       "excerpt": "Artificial intelligence (AI) company Perplexity has disclosed that its infrastructure was the target of an unsuccessful attack conducted by an autonomous large language model (LLM)-driven…",
-      "first_seen": "2026-12-03T22:08:38.601Z"
-    },
-    {
-      "source": "boannews",
-      "region": "kr",
-      "lang": "ko",
-      "title": "개인정보위, 내년 예산 1099억원 확정... 사상 첫 ‘1천억대’",
-      "url": "https://www.boannews.com/news/articleView.html?idxno=147768",
-      "published_at": "2026-12-03T08:40:14.000Z",
-      "date": "2026-12-03",
-      "tags": [
-        "incident",
-        "policy"
-      ],
-      "excerpt": "개인정보보호위원회가 내년도 예산을 올해보다 370억원(50.7%) 늘린 1099억원으로 확정했다고 3일 밝혔다.",
-      "first_seen": "2026-12-03T22:08:38.601Z"
-    },
-    {
-      "source": "boannews",
-      "region": "kr",
-      "lang": "ko",
-      "title": "바른손카드 또 털렸다... 이번엔 신랑·신부·혼주 연락처부터 축의금 계좌번호까지 유출",
-      "url": "https://www.boannews.com/news/articleView.html?idxno=147761",
-      "published_at": "2026-12-03T07:30:00.000Z",
-      "date": "2026-12-03",
-      "tags": [
-        "incident"
-      ],
-      "excerpt": "국내 청첩장 전문기업 바른손카드에서 또다시 개인정보 유출 사고가 발생했다.",
       "first_seen": "2026-12-03T22:08:38.601Z"
     },
     {
@@ -7373,35 +7505,6 @@
       "first_seen": "2026-11-20T04:00:22.234Z"
     },
     {
-      "source": "thehackernews",
-      "region": "global",
-      "lang": "en",
-      "title": "Critical VMware vCenter Zero-Day Flaw Lets Network Attackers Bypass Authentication",
-      "url": "https://thehackernews.com/2026/11/critical-vmware-vcenter-flaw-cvss-98.html",
-      "published_at": "2026-11-19T15:11:06.000Z",
-      "date": "2026-11-19",
-      "tags": [
-        "vulnerability",
-        "policy"
-      ],
-      "excerpt": "A critical flaw in VMware vCenter lets an attacker with network access bypass authentication and gain unauthorized access to the system, Broadcom, which owns VMware,…",
-      "first_seen": "2026-11-20T04:00:22.234Z"
-    },
-    {
-      "source": "thehackernews",
-      "region": "global",
-      "lang": "en",
-      "title": "Drupal Patches Critical Installer Flaw That Could Give Unauthenticated Attackers Control of Sites",
-      "url": "https://thehackernews.com/2026/11/drupal-patches-critical-installer-flaw.html",
-      "published_at": "2026-11-19T14:33:06.000Z",
-      "date": "2026-11-19",
-      "tags": [
-        "vulnerability"
-      ],
-      "excerpt": "Under specific conditions, a critical vulnerability in Drupal core can allow an attacker without login credentials to use the built-in installer to attempt to reinstall…",
-      "first_seen": "2026-11-20T04:00:22.234Z"
-    },
-    {
       "source": "cisa",
       "region": "global",
       "lang": "en",
@@ -7448,93 +7551,6 @@
       ],
       "excerpt": "View CSAF Summary Successful exploitation of this vulnerability could allow a remote attacker to cause a denial of service, memory corruption, or information disclosure.",
       "first_seen": "2026-11-20T04:00:22.234Z"
-    },
-    {
-      "source": "thehackernews",
-      "region": "global",
-      "lang": "en",
-      "title": "Everything Is a Web Application, Including Your Firewall",
-      "url": "https://thehackernews.com/2026/11/everything-is-web-application-including.html",
-      "published_at": "2026-11-19T11:52:23.000Z",
-      "date": "2026-11-19",
-      "tags": [
-        "vulnerability"
-      ],
-      "excerpt": "One of the early targets of PHP2Shell exploitation was the firewall.",
-      "first_seen": "2026-11-20T04:00:22.234Z"
-    },
-    {
-      "source": "thehackernews",
-      "region": "global",
-      "lang": "en",
-      "title": "Hackers Breach N-able Cloud Server, Disrupting Email Security Management Across 3 Regions",
-      "url": "https://thehackernews.com/2026/11/n-able-confirms-hackers-accessed-cloud.html",
-      "published_at": "2026-11-19T09:31:26.000Z",
-      "date": "2026-11-19",
-      "tags": [
-        "incident"
-      ],
-      "excerpt": "N-able on Wednesday disclosed that unknown threat actors gained unauthorized access to one of the servers in the Mail Assure and Spam Experts Hosted Cloud,…",
-      "first_seen": "2026-11-20T04:00:22.234Z"
-    },
-    {
-      "source": "thehackernews",
-      "region": "global",
-      "lang": "en",
-      "title": "Ruby Ships Fixes for 7 Flaws, Including Critical Ruby2Shell, Said to Hit Default Rails Apps Pre-Auth",
-      "url": "https://thehackernews.com/2026/11/ruby-releases-fixes-for-7-regex-and.html",
-      "published_at": "2026-11-19T08:42:11.000Z",
-      "date": "2026-11-19",
-      "tags": [
-        "vulnerability"
-      ],
-      "excerpt": "Ruby contains seven memory-safety flaws in its regular expression engine and its string case-conversion code.",
-      "first_seen": "2026-11-20T04:00:22.234Z",
-      "updated_at": "2026-11-21T04:01:48.429Z"
-    },
-    {
-      "source": "thehackernews",
-      "region": "global",
-      "lang": "en",
-      "title": "CISA Warns of 4 Exploited Flaws Linked to Ransomware, Cryptomining, and LLMjacking Attacks",
-      "url": "https://thehackernews.com/2026/11/cisa-warns-of-4-exploited-flaws-linked.html",
-      "published_at": "2026-11-19T08:00:00.000Z",
-      "date": "2026-11-19",
-      "tags": [
-        "vulnerability",
-        "malware"
-      ],
-      "excerpt": "The U.S.",
-      "first_seen": "2026-11-20T04:00:22.234Z"
-    },
-    {
-      "source": "thehackernews",
-      "region": "global",
-      "lang": "en",
-      "title": "PHP Warns of Critical Security Flaws Affecting All Supported Versions, Fixes Coming November 19",
-      "url": "https://thehackernews.com/2026/11/php-warns-of-critical-security-flaws.html",
-      "published_at": "2026-11-19T04:33:46.000Z",
-      "date": "2026-11-19",
-      "tags": [
-        "vulnerability",
-        "policy"
-      ],
-      "excerpt": "The maintainers of the PHP programming language on Wednesday issued an advisory announcing an upcoming security release that addresses critical flaws.",
-      "first_seen": "2026-11-20T04:00:22.234Z"
-    },
-    {
-      "source": "thehackernews",
-      "region": "global",
-      "lang": "en",
-      "title": "10-Year-Old NGINX HTTP/2 Flaw Lets Unauthenticated Attackers Execute Code on Servers",
-      "url": "https://thehackernews.com/2026/11/10-year-old-nginx-http2-flaw-lets.html",
-      "published_at": "2026-11-18T18:31:17.000Z",
-      "date": "2026-11-18",
-      "tags": [
-        "vulnerability"
-      ],
-      "excerpt": "A flaw in NGINX's HTTP/2 support can allow an attacker to run code on servers with HTTP/2 enabled, without needing to log in.",
-      "first_seen": "2026-11-19T04:14:34.614Z"
     },
     {
       "source": "cisa",
