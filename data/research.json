@@ -1,20 +1,20 @@
 {
   "automation_enabled": true,
-  "attempted_at": "2026-12-17T03:17:19.512Z",
+  "attempted_at": "2026-12-18T02:23:24.619Z",
   "sources": [
     {
       "id": "openai",
       "name": "OpenAI",
       "url": "https://openai.com/news/rss.xml",
       "home": "https://openai.com/news/",
-      "attempted_at": "2026-12-17T03:17:19.512Z",
-      "last_success": "2026-12-17T03:17:19.512Z",
+      "attempted_at": "2026-12-18T02:23:24.619Z",
+      "last_success": "2026-12-18T02:23:24.619Z",
       "status": "ok",
       "endpoints": [
         {
           "url": "https://openai.com/news/rss.xml",
           "status": "ok",
-          "last_success": "2026-12-17T03:17:19.512Z"
+          "last_success": "2026-12-18T02:23:24.619Z"
         }
       ],
       "count": 60
@@ -28,7 +28,7 @@
         "https://www.anthropic.com/news"
       ],
       "home": "https://www.anthropic.com/news",
-      "attempted_at": "2026-12-17T03:17:19.512Z",
+      "attempted_at": "2026-12-18T02:23:24.619Z",
       "last_success": "2026-10-20T01:51:40.669Z",
       "status": "error",
       "endpoints": [
@@ -50,14 +50,14 @@
       "name": "arXiv",
       "url": "https://rss.arxiv.org/rss/cs.CR+cs.AI+cs.LG",
       "home": "https://arxiv.org/list/cs.CR/recent",
-      "attempted_at": "2026-12-17T03:17:19.512Z",
-      "last_success": "2026-12-17T03:17:19.512Z",
+      "attempted_at": "2026-12-18T02:23:24.619Z",
+      "last_success": "2026-12-18T02:23:24.619Z",
       "status": "ok",
       "endpoints": [
         {
           "url": "https://rss.arxiv.org/rss/cs.CR+cs.AI+cs.LG",
           "status": "ok",
-          "last_success": "2026-12-17T03:17:19.512Z"
+          "last_success": "2026-12-18T02:23:24.619Z"
         }
       ],
       "count": 150
@@ -65,2271 +65,2340 @@
   ],
   "items": [
     {
-      "source": "arxiv",
-      "title": "360{\\deg}-JEPA: Latent Prediction Is All You Need",
-      "url": "https://arxiv.org/abs/2612.22573",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.CV cs.AI",
-      "channel": "papers",
-      "date": "2026-12-16",
-      "date_kind": "announced",
-      "kind": "preprint",
+      "source": "openai",
+      "title": "Global post-election report",
+      "url": "https://openai.com/index/global-post-election-report",
+      "published_at": "2026-12-17T17:00:00.000Z",
+      "category": "Global Affairs",
+      "channel": "news",
+      "date": "2026-12-17",
+      "date_kind": "published",
+      "kind": "official",
       "tags": [
         "research"
       ],
-      "excerpt": "Can plain pretrained visual encoders master $360^\\circ$ panoramic geometry through latent prediction alone?",
-      "announcement": "replace-cross",
-      "first_seen": "2026-12-16T10:12:24.732Z"
+      "excerpt": "OpenAI reviews how ChatGPT helped voters find reliable information in 2026.",
+      "first_seen": "2026-12-18T02:23:24.619Z"
     },
     {
       "source": "arxiv",
-      "title": "A Bias-Correction Decentralized Stochastic Gradient Algorithm with Momentum Acceleration",
-      "url": "https://arxiv.org/abs/2501.19082",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.LG cs.DC math.OC stat.ML",
+      "title": "$\\texttt{Multi}^2$: Hierarchical Multi-Agent Decision-Making with LLM-Based Agents in Interactive Environments",
+      "url": "https://arxiv.org/abs/2606.03698",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.LG",
       "channel": "papers",
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "date_kind": "announced",
       "kind": "preprint",
       "tags": [
         "research"
       ],
-      "excerpt": "Decentralized stochastic optimization algorithms can process large-scale data sets in parallel.",
+      "excerpt": "A central goal of large language model (LLM) research is to build agentic systems that can plan, act, and adapt through sustained interaction with dynamic…",
       "announcement": "replace",
-      "first_seen": "2026-12-16T10:12:24.732Z"
+      "first_seen": "2026-12-18T02:23:24.619Z"
     },
     {
       "source": "arxiv",
-      "title": "A Blockchain-Based Confidentiality-Preserving Electronic Voting System, with Negligible-Knowledge Verification",
-      "url": "https://arxiv.org/abs/2612.24681",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.CR cs.CY cs.DC",
+      "title": "3DSceneBench: Can Coding Agents Build Functional and Versatile 3D Worlds?",
+      "url": "https://arxiv.org/abs/2612.25847",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.CV cs.AI cs.GR cs.RO",
       "channel": "papers",
-      "date": "2026-12-16",
-      "date_kind": "announced",
-      "kind": "preprint",
-      "tags": [
-        "security"
-      ],
-      "excerpt": "Electronic voting systems face critical security challenges, including ballot privacy, coercion resistance, and trust centralisation.",
-      "announcement": "new",
-      "first_seen": "2026-12-16T10:12:24.732Z"
-    },
-    {
-      "source": "arxiv",
-      "title": "A Deep Reinforcement Learning Framework for Real-Time Electric Vehicle Charging Management in IoEV-Enabled Smart Cities",
-      "url": "https://arxiv.org/abs/2611.01751",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.LG cs.NI cs.SY eess.SY",
-      "channel": "papers",
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "date_kind": "announced",
       "kind": "preprint",
       "tags": [
         "research"
       ],
-      "excerpt": "The rapid growth of electric vehicles (EVs) in urban environments demands intelligent, decentralised charging management strategies that operate under strict real-time constraints.",
-      "announcement": "replace",
-      "first_seen": "2026-12-16T10:12:24.732Z"
+      "excerpt": "Can coding agents build one simulated world that supports a scene's many activities?",
+      "announcement": "cross",
+      "first_seen": "2026-12-18T02:23:24.619Z"
     },
     {
       "source": "arxiv",
-      "title": "A fast neural model for Bayesian mixed-effects regression",
-      "url": "https://arxiv.org/abs/2510.07473",
-      "published_at": "2026-12-16T05:00:00.000Z",
+      "title": "A Benchmark of Knowing Unknown Things in Multi-Modal Sensor Streams",
+      "url": "https://arxiv.org/abs/2612.25570",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.CV cs.LG",
+      "channel": "papers",
+      "date": "2026-12-17",
+      "date_kind": "announced",
+      "kind": "preprint",
+      "tags": [
+        "evaluation"
+      ],
+      "excerpt": "Reliable autonomous driving requires perception systems to recognize and consistently reason about situations that fall outside their training distribution.",
+      "announcement": "cross",
+      "first_seen": "2026-12-18T02:23:24.619Z"
+    },
+    {
+      "source": "arxiv",
+      "title": "A Closed-Form Per-Frequency Variance Term for the Ancestral Sampler of Blurring Diffusion",
+      "url": "https://arxiv.org/abs/2612.25401",
+      "published_at": "2026-12-17T05:00:00.000Z",
       "category": "cs.LG stat.ML",
       "channel": "papers",
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "date_kind": "announced",
       "kind": "preprint",
       "tags": [
         "research"
       ],
-      "excerpt": "Superseded by arXiv:2609.24422 (Prior-Amortized In-Context Bayesian Inference for Generalized Linear Mixed-Effects Models).",
-      "announcement": "replace",
-      "first_seen": "2026-12-16T10:12:24.732Z"
-    },
-    {
-      "source": "arxiv",
-      "title": "A Faster Algorithm and a Lower Bound for Multiplying a Real Matrix by Its Transpose",
-      "url": "https://arxiv.org/abs/2612.24224",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.DS cs.LG cs.SC",
-      "channel": "papers",
-      "date": "2026-12-16",
-      "date_kind": "announced",
-      "kind": "preprint",
-      "tags": [
-        "research"
-      ],
-      "excerpt": "We study the cost of computing $AA^T$ for a real matrix $A$ relative to the cost of a general matrix product when both are computed…",
-      "announcement": "cross",
-      "first_seen": "2026-12-16T10:12:24.732Z"
-    },
-    {
-      "source": "arxiv",
-      "title": "A Gated MLP Is a Mixture of Rank-1 Experts",
-      "url": "https://arxiv.org/abs/2612.23584",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.LG cs.AI cs.CL",
-      "channel": "papers",
-      "date": "2026-12-16",
-      "date_kind": "announced",
-      "kind": "preprint",
-      "tags": [
-        "research"
-      ],
-      "excerpt": "We show that gated MLPs and mixture-of-experts (MoE) layers, two standard components of modern AI models, are more closely related than commonly recognized.",
+      "excerpt": "The ancestral sampler of a diffusion model draws each reverse step from the posterior of the forward process, with the network's estimate in the place…",
       "announcement": "new",
-      "first_seen": "2026-12-16T10:12:24.732Z"
+      "first_seen": "2026-12-18T02:23:24.619Z"
     },
     {
       "source": "arxiv",
-      "title": "A Geometric and Vertical Assessment of GlobalBuildingAtlas (GBA) Against 3D-BAG in the Netherlands",
-      "url": "https://arxiv.org/abs/2612.23994",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.CV cs.AI cs.CG",
+      "title": "A convolutional framework for detecting event-driven dynamics in energy price series",
+      "url": "https://arxiv.org/abs/2609.00402",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "stat.ML cs.LG stat.ME",
       "channel": "papers",
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "date_kind": "announced",
       "kind": "preprint",
       "tags": [
         "research"
       ],
-      "excerpt": "The growing availability of large-scale 3D building datasets creates new opportunities for urban analysis and geospatial applications.",
-      "announcement": "cross",
-      "first_seen": "2026-12-16T10:12:24.732Z"
+      "excerpt": "This paper develops a general convolutional neural network (CNN) framework for detecting heterogeneous event-driven dynamics in univariate time series windows.",
+      "announcement": "replace-cross",
+      "first_seen": "2026-12-18T02:23:24.619Z"
     },
     {
       "source": "arxiv",
-      "title": "A lag-variance criterion for target network shaping: From linear critic-target dynamics to deep reinforcement learning",
-      "url": "https://arxiv.org/abs/2612.23064",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "stat.ML cs.LG",
+      "title": "A Deconfounded Memory Mechanism for Machine Learning Engineer Agent Systems",
+      "url": "https://arxiv.org/abs/2612.14007",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.LG cs.AI",
       "channel": "papers",
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "date_kind": "announced",
       "kind": "preprint",
       "tags": [
         "research"
       ],
-      "excerpt": "Target networks stabilize bootstrapped reinforcement learning, but standard exponential moving average (EMA) updates use a single rate to control both tracking lag and disturbance transmission.",
-      "announcement": "cross",
-      "first_seen": "2026-12-16T10:12:24.732Z"
+      "excerpt": "The memory mechanisms of large language model (LLM)-based agents enable cross-episode self-improvement, expanding their ability to automate the end-to-end process of machine learning (ML) research…",
+      "announcement": "replace",
+      "first_seen": "2026-12-18T02:23:24.619Z"
     },
     {
       "source": "arxiv",
-      "title": "A Machine Learning Approach to Meteorite Spectral Classification",
-      "url": "https://arxiv.org/abs/2612.24580",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "astro-ph.EP cs.LG",
+      "title": "A Generative Framework for Angles-only Cislunar Orbit Determination",
+      "url": "https://arxiv.org/abs/2612.27035",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.LG cs.SY eess.SY",
       "channel": "papers",
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "date_kind": "announced",
       "kind": "preprint",
       "tags": [
         "research"
       ],
-      "excerpt": "Linking asteroid reflectance spectra to mineralogically characterized meteorite analogs offers a path toward an asteroid classification grounded in composition rather than spectral similarity alone.",
+      "excerpt": "This work advances the field of Generative Astrodynamics by extending generative modeling to the problem of angles-only orbit determination in the cislunar environment.",
+      "announcement": "new",
+      "first_seen": "2026-12-18T02:23:24.619Z"
+    },
+    {
+      "source": "arxiv",
+      "title": "A Hybrid AI Architecture for Cardiac Arrest Early Warning Using Multimodal Foundation",
+      "url": "https://arxiv.org/abs/2612.25180",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "eess.SP cs.CY cs.LG",
+      "channel": "papers",
+      "date": "2026-12-17",
+      "date_kind": "announced",
+      "kind": "preprint",
+      "tags": [
+        "research"
+      ],
+      "excerpt": "Early warning of cardiac arrest remains a critical challenge in continuous patient monitoring.",
       "announcement": "cross",
-      "first_seen": "2026-12-16T10:12:24.732Z"
+      "first_seen": "2026-12-18T02:23:24.619Z"
+    },
+    {
+      "source": "arxiv",
+      "title": "A Hybrid Lightweight DNN Framework for Artificial Degreening Detection in Lemons Leveraging Hyperspectral Imaging",
+      "url": "https://arxiv.org/abs/2612.26969",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.CV cs.LG",
+      "channel": "papers",
+      "date": "2026-12-17",
+      "date_kind": "announced",
+      "kind": "preprint",
+      "tags": [
+        "research"
+      ],
+      "excerpt": "Artificial degreening is used in the fruit supply chain to modify peel colour, raising concerns about the reliability of visual inspection for distinguishing naturally and…",
+      "announcement": "cross",
+      "first_seen": "2026-12-18T02:23:24.619Z"
+    },
+    {
+      "source": "arxiv",
+      "title": "A Laboratory Model for Studying a Simplified Transformer",
+      "url": "https://arxiv.org/abs/2612.25429",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.LG",
+      "channel": "papers",
+      "date": "2026-12-17",
+      "date_kind": "announced",
+      "kind": "preprint",
+      "tags": [
+        "research"
+      ],
+      "excerpt": "A Transformer used in practice is a complex model with many interacting components.",
+      "announcement": "new",
+      "first_seen": "2026-12-18T02:23:24.619Z"
     },
     {
       "source": "arxiv",
       "title": "A mathematical framework to evaluate Artificial Intelligence in science",
       "url": "https://arxiv.org/abs/2612.23914",
-      "published_at": "2026-12-16T05:00:00.000Z",
+      "published_at": "2026-12-17T05:00:00.000Z",
       "category": "cs.AI",
       "channel": "papers",
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "date_kind": "announced",
       "kind": "preprint",
       "tags": [
         "evaluation"
       ],
       "excerpt": "Predictive accuracy is a standard criterion for evaluating artificial intelligence models in scientific applications.",
-      "announcement": "new",
+      "announcement": "replace",
       "first_seen": "2026-12-16T10:12:24.732Z"
     },
     {
       "source": "arxiv",
-      "title": "A Multi-Node Performance Evaluation of Shared Edge AI Inference",
-      "url": "https://arxiv.org/abs/2612.24451",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.DC cs.AI",
+      "title": "A Network Calculus Framework for Worst-Case Adversarial Defense Guarantees in Lightweight Network Intrusion Detection Systems",
+      "url": "https://arxiv.org/abs/2612.26068",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.CR cs.AI",
       "channel": "papers",
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "date_kind": "announced",
       "kind": "preprint",
       "tags": [
-        "evaluation"
+        "security"
       ],
-      "excerpt": "Edge-based Artificial Intelligence (AI) enables latency-sensitive applications by moving inference closer to data sources.",
-      "announcement": "cross",
-      "first_seen": "2026-12-16T10:12:24.732Z"
+      "excerpt": "Machine-learning-based network intrusion detection systems (NIDS) are usually judged by recall and precision.",
+      "announcement": "new",
+      "first_seen": "2026-12-18T02:23:24.619Z"
     },
     {
       "source": "arxiv",
-      "title": "A multi-region AIS dataset with temporally aligned maritime context for vessel trajectory forecasting",
-      "url": "https://arxiv.org/abs/2612.23444",
-      "published_at": "2026-12-16T05:00:00.000Z",
+      "title": "A New Convergence Analysis of Plug-and-Play Proximal Gradient Descent Under Prior Mismatch",
+      "url": "https://arxiv.org/abs/2601.09831",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.LG math.OC",
+      "channel": "papers",
+      "date": "2026-12-17",
+      "date_kind": "announced",
+      "kind": "preprint",
+      "tags": [
+        "research"
+      ],
+      "excerpt": "In this work, we provide a new convergence theory for plug-and-play proximal gradient descent (PnP-PGD) under prior mismatch where the denoiser is trained on a…",
+      "announcement": "replace",
+      "first_seen": "2026-12-18T02:23:24.619Z"
+    },
+    {
+      "source": "arxiv",
+      "title": "A Perfect Formulation for Learning Optimal Classification Trees",
+      "url": "https://arxiv.org/abs/2609.24741",
+      "published_at": "2026-12-17T05:00:00.000Z",
       "category": "cs.LG",
       "channel": "papers",
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "date_kind": "announced",
       "kind": "preprint",
       "tags": [
         "research"
       ],
-      "excerpt": "Automatic Identification System (AIS) archives record maritime traffic at scale, but few are released as forecasting-ready datasets with fixed splits, multiple prediction horizons, sample-aligned context…",
-      "announcement": "new",
-      "first_seen": "2026-12-16T10:12:24.732Z"
-    },
-    {
-      "source": "arxiv",
-      "title": "A multi-sequence MRI foundation model for rectal cancer assessment",
-      "url": "https://arxiv.org/abs/2612.23765",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.AI",
-      "channel": "papers",
-      "date": "2026-12-16",
-      "date_kind": "announced",
-      "kind": "preprint",
-      "tags": [
-        "research"
-      ],
-      "excerpt": "Rectal magnetic resonance imaging (MRI) guides rectal cancer management, yet qualitative interpretation suffers from inter-observer variability, while existing models remain task-specific or lack staging specificity.",
-      "announcement": "new",
-      "first_seen": "2026-12-16T10:12:24.732Z"
-    },
-    {
-      "source": "arxiv",
-      "title": "A negative answer to Linial and Nisan's adaptive approximate inclusion-exclusion question and a sharp threshold for model pool selection",
-      "url": "https://arxiv.org/abs/2612.23797",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.DS cs.CC cs.LG math.CO",
-      "channel": "papers",
-      "date": "2026-12-16",
-      "date_kind": "announced",
-      "kind": "preprint",
-      "tags": [
-        "research"
-      ],
-      "excerpt": "We give a negative answer to Linial and Nisan's question on adaptive approximate inclusion-exclusion.",
-      "announcement": "cross",
-      "first_seen": "2026-12-16T10:12:24.732Z"
-    },
-    {
-      "source": "arxiv",
-      "title": "A Novel Framework for Decentralized Hybrid Federated and Split Learning",
-      "url": "https://arxiv.org/abs/2612.24797",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.NI cs.DC cs.LG",
-      "channel": "papers",
-      "date": "2026-12-16",
-      "date_kind": "announced",
-      "kind": "preprint",
-      "tags": [
-        "research"
-      ],
-      "excerpt": "Split Learning (SL) is a distributed learning framework where a deep learning model is split into parts, and devices (clients) may offload the processing task…",
-      "announcement": "cross",
-      "first_seen": "2026-12-16T10:12:24.732Z"
-    },
-    {
-      "source": "arxiv",
-      "title": "A Scalable Autoregressive Foundation Model for Versatile Cardiovascular Signal Generation",
-      "url": "https://arxiv.org/abs/2612.24164",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.LG cs.AI",
-      "channel": "papers",
-      "date": "2026-12-16",
-      "date_kind": "announced",
-      "kind": "preprint",
-      "tags": [
-        "research"
-      ],
-      "excerpt": "Cardiovascular diseases account for nearly one in three deaths worldwide.",
-      "announcement": "new",
-      "first_seen": "2026-12-16T10:12:24.732Z"
-    },
-    {
-      "source": "arxiv",
-      "title": "A Semi-stochastic Sinkhorn Algorithm for Entropic Optimal Transport in the Imbalanced Support-size Regime",
-      "url": "https://arxiv.org/abs/2612.24791",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "stat.ML cs.LG",
-      "channel": "papers",
-      "date": "2026-12-16",
-      "date_kind": "announced",
-      "kind": "preprint",
-      "tags": [
-        "research"
-      ],
-      "excerpt": "Over the past decade, entropic optimal transport (EOT) has proven to be a versatile tool in a wide range of machine learning applications.",
-      "announcement": "cross",
-      "first_seen": "2026-12-16T10:12:24.732Z"
-    },
-    {
-      "source": "arxiv",
-      "title": "A Shared Vocabulary for Latent Thoughts: Training-Free Cross-Model Transfer of Intermediate Representations via Jacobian-Lens Directions",
-      "url": "https://arxiv.org/abs/2612.24054",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.LG cs.CL",
-      "channel": "papers",
-      "date": "2026-12-16",
-      "date_kind": "announced",
-      "kind": "preprint",
-      "tags": [
-        "research"
-      ],
-      "excerpt": "Can one language model supply an intermediate entity that another model uses to answer a different question?",
-      "announcement": "new",
-      "first_seen": "2026-12-16T10:12:24.732Z"
-    },
-    {
-      "source": "arxiv",
-      "title": "A trainable world-model environment platform for embodied animal simulation",
-      "url": "https://arxiv.org/abs/2612.23869",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.AI",
-      "channel": "papers",
-      "date": "2026-12-16",
-      "date_kind": "announced",
-      "kind": "preprint",
-      "tags": [
-        "research"
-      ],
-      "excerpt": "Current animal simulators lock environmental interactions and sensory physics inside simulator-specific, prewritten modules that do not scale with empirical data or transfer across simulators and…",
-      "announcement": "new",
-      "first_seen": "2026-12-16T10:12:24.732Z"
-    },
-    {
-      "source": "arxiv",
-      "title": "A Unified Taxonomy and Systematic Analysis of Drift Detection Tools",
-      "url": "https://arxiv.org/abs/2612.23108",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "stat.ML cs.LG",
-      "channel": "papers",
-      "date": "2026-12-16",
-      "date_kind": "announced",
-      "kind": "preprint",
-      "tags": [
-        "research"
-      ],
-      "excerpt": "Machine learning models can lose accuracy in production when incoming data differs from training data.",
-      "announcement": "cross",
-      "first_seen": "2026-12-16T10:12:24.732Z"
-    },
-    {
-      "source": "arxiv",
-      "title": "Accelerated Predictive Coding Networks via Direct Kolen-Pollack Feedback Alignment",
-      "url": "https://arxiv.org/abs/2602.15571",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.LG cs.AI",
-      "channel": "papers",
-      "date": "2026-12-16",
-      "date_kind": "announced",
-      "kind": "preprint",
-      "tags": [
-        "safety"
-      ],
-      "excerpt": "Predictive coding (PC) is a brain-inspired optimization algorithm for training neural networks relying on local updates, thereby enabling parallel learning across layers.",
-      "announcement": "cross",
-      "first_seen": "2026-12-16T10:12:24.732Z"
-    },
-    {
-      "source": "arxiv",
-      "title": "Accelerated thermomechanics of polycrystals with symmetry-aware machine learning",
-      "url": "https://arxiv.org/abs/2612.23354",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "physics.comp-ph cond-mat.mtrl-sci cs.LG",
-      "channel": "papers",
-      "date": "2026-12-16",
-      "date_kind": "announced",
-      "kind": "preprint",
-      "tags": [
-        "research"
-      ],
-      "excerpt": "Predicting the bulk thermomechanical response of polycrystalline ceramics is critical for engineering applications in high-temperature environments.",
-      "announcement": "cross",
-      "first_seen": "2026-12-16T10:12:24.732Z"
-    },
-    {
-      "source": "arxiv",
-      "title": "Accelerating the Adoption of Residential Solar Power Systems: Policy Analysis using a Dynamic Structural Model",
-      "url": "https://arxiv.org/abs/2608.23796",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "econ.EM cs.LG stat.AP",
-      "channel": "papers",
-      "date": "2026-12-16",
-      "date_kind": "announced",
-      "kind": "preprint",
-      "tags": [
-        "research"
-      ],
-      "excerpt": "Solar electricity is a strategic component of energy portfolios to meet growing demand and reduce carbon emissions.",
-      "announcement": "replace-cross",
-      "first_seen": "2026-12-16T10:12:24.732Z"
-    },
-    {
-      "source": "arxiv",
-      "title": "Access Control for Agentic AI: From Permissions to Effects",
-      "url": "https://arxiv.org/abs/2611.40914",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.AI cs.CR",
-      "channel": "papers",
-      "date": "2026-12-16",
-      "date_kind": "announced",
-      "kind": "preprint",
-      "tags": [
-        "security"
-      ],
-      "excerpt": "AI agents do not merely request access; they choose what to request.",
+      "excerpt": "Classification trees are widely used in high-stakes settings because decision makers can follow how each prediction is made, but learning an optimal classification tree (OCT)…",
       "announcement": "replace",
-      "first_seen": "2026-12-16T10:12:24.732Z"
+      "first_seen": "2026-12-18T02:23:24.619Z"
     },
     {
       "source": "arxiv",
-      "title": "Accumulating Local Pruning Constraints for Exact Max-SAT",
-      "url": "https://arxiv.org/abs/2612.24367",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.AI",
+      "title": "A Polynomial Linearly-Convergent Ellipsoid Search Algorithm for Riemannian Optimization on Locally Symmetric Manifolds",
+      "url": "https://arxiv.org/abs/2612.25727",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "math.OC cs.LG",
       "channel": "papers",
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "date_kind": "announced",
       "kind": "preprint",
       "tags": [
         "research"
       ],
-      "excerpt": "We introduce \\emph{pruning constraints} as a general technique for accelerating exact branching algorithms for Maximum Satisfiability (Max-SAT).",
-      "announcement": "new",
-      "first_seen": "2026-12-16T10:12:24.732Z"
-    },
-    {
-      "source": "arxiv",
-      "title": "Accurate Sampling from Diffusion Models",
-      "url": "https://arxiv.org/abs/2609.29902",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "hep-lat cond-mat.dis-nn cs.LG",
-      "channel": "papers",
-      "date": "2026-12-16",
-      "date_kind": "announced",
-      "kind": "preprint",
-      "tags": [
-        "research"
-      ],
-      "excerpt": "A new proposal called DM-SMC (Diffusion Model - Sequential Monte Carlo) is investigated, which samples ensembles defined in terms of an action, using diffusion models…",
-      "announcement": "replace-cross",
-      "first_seen": "2026-12-16T10:12:24.732Z"
-    },
-    {
-      "source": "arxiv",
-      "title": "Action as anchor: Constructing global structure through closed loops from the inside-out",
-      "url": "https://arxiv.org/abs/2612.24276",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.AI",
-      "channel": "papers",
-      "date": "2026-12-16",
-      "date_kind": "announced",
-      "kind": "preprint",
-      "tags": [
-        "research"
-      ],
-      "excerpt": "Without an external reference frame, an individual receives only local sensations and its own movements, yet has to form a consistent account of the world…",
-      "announcement": "new",
-      "first_seen": "2026-12-16T10:12:24.732Z"
-    },
-    {
-      "source": "arxiv",
-      "title": "Active Listening: Learning to Move for Embodied Target Speech Extraction",
-      "url": "https://arxiv.org/abs/2612.18140",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.SD cs.AI",
-      "channel": "papers",
-      "date": "2026-12-16",
-      "date_kind": "announced",
-      "kind": "preprint",
-      "tags": [
-        "research"
-      ],
-      "excerpt": "Conventional microphone array processing assumes a fixed sensor configuration and improves signal acquisition primarily by optimizing beamforming coefficients.",
-      "announcement": "replace-cross",
-      "first_seen": "2026-12-16T10:12:24.732Z"
-    },
-    {
-      "source": "arxiv",
-      "title": "AdaELF: Adaptive Sampling for Efficient Embedded Language Flows via Convergence-Aware Early Stopping and $\\hat{x}_0$-Decoding",
-      "url": "https://arxiv.org/abs/2612.23806",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.LG cs.CL",
-      "channel": "papers",
-      "date": "2026-12-16",
-      "date_kind": "announced",
-      "kind": "preprint",
-      "tags": [
-        "research"
-      ],
-      "excerpt": "Embedded Language Flows (ELF) achieve state-of-the-art quality among diffusion-based text generators, yet require 32-64 iterative denoising steps per sample, a 32-64$\\times$ overhead over single-pass models…",
-      "announcement": "new",
-      "first_seen": "2026-12-16T10:12:24.732Z"
-    },
-    {
-      "source": "arxiv",
-      "title": "AdaExplore: Failure-Driven Adaptation and Diversity-Preserving Search for Efficient Kernel Generation",
-      "url": "https://arxiv.org/abs/2604.16625",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.CL cs.AI cs.LG",
-      "channel": "papers",
-      "date": "2026-12-16",
-      "date_kind": "announced",
-      "kind": "preprint",
-      "tags": [
-        "research"
-      ],
-      "excerpt": "Recent large language model (LLM) agents have shown promise in using execution feedback for test-time adaptation.",
-      "announcement": "replace-cross",
-      "first_seen": "2026-12-16T10:12:24.732Z"
-    },
-    {
-      "source": "arxiv",
-      "title": "Adapting Actively on the Fly: Relevance-Guided Sequential with Latent Concepts for Geospatial Discovery",
-      "url": "https://arxiv.org/abs/2602.17605",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.CV cs.AI cs.CY cs.LG",
-      "channel": "papers",
-      "date": "2026-12-16",
-      "date_kind": "announced",
-      "kind": "preprint",
-      "tags": [
-        "research"
-      ],
-      "excerpt": "In environmental monitoring, data collection is often costly, sparse, and shaped by urgent public-health needs.",
-      "announcement": "replace-cross",
-      "first_seen": "2026-12-16T10:12:24.732Z"
-    },
-    {
-      "source": "arxiv",
-      "title": "Adaptive Agents Under Layered Defenses: A Live Empirical Study of Cyber Attacks, Detection, and Investigation",
-      "url": "https://arxiv.org/abs/2612.24947",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.CR",
-      "channel": "papers",
-      "date": "2026-12-16",
-      "date_kind": "announced",
-      "kind": "preprint",
-      "tags": [
-        "security"
-      ],
-      "excerpt": "LLM agents can now scan, exploit, and move across networks at machine speed, yet offensive and defensive systems are still evaluated separately.",
-      "announcement": "new",
-      "first_seen": "2026-12-16T10:12:24.732Z"
-    },
-    {
-      "source": "arxiv",
-      "title": "Adaptive Execution for Out-of-Core LLM Inference",
-      "url": "https://arxiv.org/abs/2612.22987",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.PF cs.LG",
-      "channel": "papers",
-      "date": "2026-12-16",
-      "date_kind": "announced",
-      "kind": "preprint",
-      "tags": [
-        "research"
-      ],
-      "excerpt": "Out-of-core LLM inference enables a single compute platform to run an LLM whose weights exceed its available memory by loading weights from storage during inference.",
+      "excerpt": "We study geodesically convex optimization on locally symmetric Riemannian manifolds.",
       "announcement": "cross",
-      "first_seen": "2026-12-16T10:12:24.732Z"
+      "first_seen": "2026-12-18T02:23:24.619Z"
     },
     {
       "source": "arxiv",
-      "title": "Adaptive Frame-Rate for Real-Time Streaming Vision-Language Models",
-      "url": "https://arxiv.org/abs/2612.18710",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.CV cs.AI",
+      "title": "A Self-Improving Rubric-Generation Agent for Machine Learning Paper Reproduction",
+      "url": "https://arxiv.org/abs/2612.25198",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.AI cs.LG cs.SE",
       "channel": "papers",
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "date_kind": "announced",
       "kind": "preprint",
       "tags": [
         "research"
       ],
-      "excerpt": "Deployment of streaming vision-language models (VLMs), especially on edge devices, is constrained by strict memory, power, and latency budgets.",
-      "announcement": "replace-cross",
-      "first_seen": "2026-12-16T10:12:24.732Z"
-    },
-    {
-      "source": "arxiv",
-      "title": "Adaptive Intrusion Detection System using Transformer-Based Neural Networks and Continual Learning Approach with Adversarial Investigation",
-      "url": "https://arxiv.org/abs/2608.04602",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.CR",
-      "channel": "papers",
-      "date": "2026-12-16",
-      "date_kind": "announced",
-      "kind": "preprint",
-      "tags": [
-        "security"
-      ],
-      "excerpt": "Network intrusion detection systems (IDS) trained on fixed traffic snapshots decay silently after deployment as threat distributions shift.",
-      "announcement": "replace",
-      "first_seen": "2026-12-16T10:12:24.732Z"
-    },
-    {
-      "source": "arxiv",
-      "title": "Adaptive Regime-Aware Stock Price Prediction Using Autoencoder-Gated Dual Node Transformers with Reinforcement Learning Control",
-      "url": "https://arxiv.org/abs/2603.19136",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.LG cs.AI q-fin.ST",
-      "channel": "papers",
-      "date": "2026-12-16",
-      "date_kind": "announced",
-      "kind": "preprint",
-      "tags": [
-        "research"
-      ],
-      "excerpt": "Stock markets exhibit regime-dependent behavior where prediction models optimized for stable conditions often fail during volatile periods.",
-      "announcement": "replace",
-      "first_seen": "2026-12-16T10:12:24.732Z"
-    },
-    {
-      "source": "arxiv",
-      "title": "Advise, Execute, Verify: Pairing Industrial Agents with Exact Solvers Under Drift",
-      "url": "https://arxiv.org/abs/2612.23805",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.AI cs.SE",
-      "channel": "papers",
-      "date": "2026-12-16",
-      "date_kind": "announced",
-      "kind": "preprint",
-      "tags": [
-        "research"
-      ],
-      "excerpt": "Unlike software engineering, where code is ground truth and retries are free, industrial agents operate over long horizons where enterprise records silently drift out of…",
+      "excerpt": "Evaluating agents on long-horizon scientific workflows requires detailed, task-specific criteria that credit meaningful intermediate progress.",
       "announcement": "new",
-      "first_seen": "2026-12-16T10:12:24.732Z"
+      "first_seen": "2026-12-18T02:23:24.619Z"
     },
     {
       "source": "arxiv",
-      "title": "AEGIS: Assay-Aware Protocol Validation and Runtime Monitoring for Open-Source Liquid Handling Robots",
-      "url": "https://arxiv.org/abs/2607.15620",
-      "published_at": "2026-12-16T05:00:00.000Z",
+      "title": "A stable algorithm for smoothness-regularized non-parametric regression",
+      "url": "https://arxiv.org/abs/2612.25804",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "stat.ML cs.LG stat.CO",
+      "channel": "papers",
+      "date": "2026-12-17",
+      "date_kind": "announced",
+      "kind": "preprint",
+      "tags": [
+        "research"
+      ],
+      "excerpt": "Smoothing splines are a natural and convenient method for nonparametric regression.",
+      "announcement": "cross",
+      "first_seen": "2026-12-18T02:23:24.619Z"
+    },
+    {
+      "source": "arxiv",
+      "title": "A stochastic gradient method for trilevel optimization",
+      "url": "https://arxiv.org/abs/2505.06805",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "math.OC cs.LG stat.ML",
+      "channel": "papers",
+      "date": "2026-12-17",
+      "date_kind": "announced",
+      "kind": "preprint",
+      "tags": [
+        "research"
+      ],
+      "excerpt": "With the success that the field of bilevel optimization has seen in recent years, similar methodologies have started being applied to solving more difficult applications…",
+      "announcement": "replace-cross",
+      "first_seen": "2026-12-18T02:23:24.619Z"
+    },
+    {
+      "source": "arxiv",
+      "title": "A Table Is Worth 64 Tokens: Pixel-level Compression for Multi-Table Document Question Answering",
+      "url": "https://arxiv.org/abs/2608.26949",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.AI",
+      "channel": "papers",
+      "date": "2026-12-17",
+      "date_kind": "announced",
+      "kind": "preprint",
+      "tags": [
+        "research"
+      ],
+      "excerpt": "Answering questions over real-world documents requires processing long inputs that interleave text with tables.",
+      "announcement": "replace",
+      "first_seen": "2026-12-18T02:23:24.619Z"
+    },
+    {
+      "source": "arxiv",
+      "title": "A Theory of the Effect of Overparameterization on the Loss of Plasticity in Continual Learning",
+      "url": "https://arxiv.org/abs/2612.25645",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.LG",
+      "channel": "papers",
+      "date": "2026-12-17",
+      "date_kind": "announced",
+      "kind": "preprint",
+      "tags": [
+        "research"
+      ],
+      "excerpt": "The paradigm of continual learning has garnered significant attention due to its inherent characteristics that mirror real-world learning processes.",
+      "announcement": "new",
+      "first_seen": "2026-12-18T02:23:24.619Z"
+    },
+    {
+      "source": "arxiv",
+      "title": "A Universal Policy Wrapper With Guarantees",
+      "url": "https://arxiv.org/abs/2611.02888",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.LG cs.SY eess.SY math.DS",
+      "channel": "papers",
+      "date": "2026-12-17",
+      "date_kind": "announced",
+      "kind": "preprint",
+      "tags": [
+        "research"
+      ],
+      "excerpt": "Many control tasks require driving the system into a prescribed goal set and subsequently keeping it there.",
+      "announcement": "replace",
+      "first_seen": "2026-12-18T02:23:24.619Z"
+    },
+    {
+      "source": "arxiv",
+      "title": "AAAWorld: How Far Are We From Generating AAA Games With a Single Prompt?",
+      "url": "https://arxiv.org/abs/2611.38800",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.AI cs.CV",
+      "channel": "papers",
+      "date": "2026-12-17",
+      "date_kind": "announced",
+      "kind": "preprint",
+      "tags": [
+        "research"
+      ],
+      "excerpt": "As Large Language Models (LLMs) advance in programming, complex game generation has emerged as a challenging testbed for spatial reasoning capability.",
+      "announcement": "replace",
+      "first_seen": "2026-12-18T02:23:24.619Z"
+    },
+    {
+      "source": "arxiv",
+      "title": "ACES: Specializing Query Engines with AI Agents under Assumption Contracts",
+      "url": "https://arxiv.org/abs/2612.26905",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.DB cs.AI cs.MA cs.SE",
+      "channel": "papers",
+      "date": "2026-12-17",
+      "date_kind": "announced",
+      "kind": "preprint",
+      "tags": [
+        "research"
+      ],
+      "excerpt": "LLM coding agents have made it practical to generate fast workload-specialized query engines without high-cost manual engineering.",
+      "announcement": "cross",
+      "first_seen": "2026-12-18T02:23:24.619Z"
+    },
+    {
+      "source": "arxiv",
+      "title": "Act to See: Evolving Articulated Memory for Vision-Language Manipulation",
+      "url": "https://arxiv.org/abs/2612.27082",
+      "published_at": "2026-12-17T05:00:00.000Z",
       "category": "cs.RO cs.AI",
       "channel": "papers",
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "date_kind": "announced",
       "kind": "preprint",
       "tags": [
         "research"
       ],
-      "excerpt": "Self-driving laboratories increasingly rely on low-cost liquid handlers such as the Opentrons OT-2, which ship without the pressure-based aspiration monitoring of Hamilton or Tecan systems…",
-      "announcement": "replace-cross",
-      "first_seen": "2026-12-16T10:12:24.732Z"
-    },
-    {
-      "source": "arxiv",
-      "title": "AGCCD: Agentic Gripper and Controller Co-Design with Causal Failure Tracing",
-      "url": "https://arxiv.org/abs/2612.23116",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.RO cs.AI",
-      "channel": "papers",
-      "date": "2026-12-16",
-      "date_kind": "announced",
-      "kind": "preprint",
-      "tags": [
-        "research"
-      ],
-      "excerpt": "The manipulation capabilities of a robot depend jointly on its gripper design and controller.",
+      "excerpt": "An articulated object's appearance does not fully specify how a robot should interact with it.",
       "announcement": "cross",
-      "first_seen": "2026-12-16T10:12:24.732Z"
+      "first_seen": "2026-12-18T02:23:24.619Z"
     },
     {
       "source": "arxiv",
-      "title": "Agentic AI for Real-World Evidence-Driven Eligibility Optimization in Clinical Trials",
-      "url": "https://arxiv.org/abs/2612.23428",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.AI cs.CL cs.LG",
+      "title": "ADAPT-M: Adaptive Observation-Conditioned Priors for Multi-Task Robotic Manipulation",
+      "url": "https://arxiv.org/abs/2612.25728",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.RO cs.AI cs.LG",
       "channel": "papers",
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "date_kind": "announced",
       "kind": "preprint",
       "tags": [
         "research"
       ],
-      "excerpt": "Objective: To develop and evaluate an agentic AI framework for optimizing clinical trial eligibility by integrating protocol information, real-world feasibility, and treatment-outcome heterogeneity, using Alzheimer's…",
-      "announcement": "new",
-      "first_seen": "2026-12-16T10:12:24.732Z"
-    },
-    {
-      "source": "arxiv",
-      "title": "Agentic-J: An AI Agent for Biological Microscopy Image Analysis",
-      "url": "https://arxiv.org/abs/2606.02080",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.MA cs.AI cs.CV",
-      "channel": "papers",
-      "date": "2026-12-16",
-      "date_kind": "announced",
-      "kind": "preprint",
-      "tags": [
-        "research"
-      ],
-      "excerpt": "Biological image analysis increasingly demands integration across heterogeneous tools, programming environments, and domain knowledge that few researchers can command simultaneously.",
-      "announcement": "replace-cross",
-      "first_seen": "2026-12-16T10:12:24.732Z"
-    },
-    {
-      "source": "arxiv",
-      "title": "Agnosia: Removing Harmful Visual Concepts from VLMs without Fine-tuning",
-      "url": "https://arxiv.org/abs/2612.25035",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.CV cs.AI cs.LG",
-      "channel": "papers",
-      "date": "2026-12-16",
-      "date_kind": "announced",
-      "kind": "preprint",
-      "tags": [
-        "security"
-      ],
-      "excerpt": "Alignment training lets vision-language models (VLMs) refuse requests about harmful visual concepts, such as weapons or gore.",
+      "excerpt": "Conditional variational autoencoder (CVAE) action heads enable single-pass continuous action generation, but have largely been replaced in recent vision-language-action (VLA) systems by diffusion, flow-matching, or…",
       "announcement": "cross",
-      "first_seen": "2026-12-16T10:12:24.732Z"
+      "first_seen": "2026-12-18T02:23:24.619Z"
     },
     {
       "source": "arxiv",
-      "title": "AI as Additional Intelligence: A Measurable Standard for Human Augmentation",
-      "url": "https://arxiv.org/abs/2612.23579",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.AI cs.HC stat.ME",
-      "channel": "papers",
-      "date": "2026-12-16",
-      "date_kind": "announced",
-      "kind": "preprint",
-      "tags": [
-        "research"
-      ],
-      "excerpt": "Artificial intelligence can extend human intelligence, but observed performance gains need not reveal the mechanisms that produce them.",
-      "announcement": "new",
-      "first_seen": "2026-12-16T10:12:24.732Z"
-    },
-    {
-      "source": "arxiv",
-      "title": "AI for Games in the Foundation Model Era",
-      "url": "https://arxiv.org/abs/2609.16679",
-      "published_at": "2026-12-16T05:00:00.000Z",
+      "title": "Adaptive Fusion of Fuzzy and Crisp Regimes for Renewable-Energy Forecasting: A Neutrosophic Random Forest Framework",
+      "url": "https://arxiv.org/abs/2612.16700",
+      "published_at": "2026-12-17T05:00:00.000Z",
       "category": "cs.AI",
       "channel": "papers",
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "date_kind": "announced",
       "kind": "preprint",
       "tags": [
         "research"
       ],
-      "excerpt": "Foundation models, alongside advances in learned game-world models, are reshaping AI across the game lifecycle.",
+      "excerpt": "Accurate solar and wind power forecasts support reserve allocation, storage scheduling, market participation, and grid operation.",
       "announcement": "replace",
-      "first_seen": "2026-12-16T10:12:24.732Z"
+      "first_seen": "2026-12-18T02:23:24.619Z"
     },
     {
       "source": "arxiv",
-      "title": "AI-assisted Validation of Inverter-based Resource Dynamic Models: The AIMS Model Quality Testing Framework",
-      "url": "https://arxiv.org/abs/2612.22971",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "eess.SY cs.AI cs.SY stat.AP",
-      "channel": "papers",
-      "date": "2026-12-16",
-      "date_kind": "announced",
-      "kind": "preprint",
-      "tags": [
-        "research"
-      ],
-      "excerpt": "The rapid growth of inverter-based resources (IBR) has changed transmission interconnection studies.",
-      "announcement": "cross",
-      "first_seen": "2026-12-16T10:12:24.732Z"
-    },
-    {
-      "source": "arxiv",
-      "title": "AID-Guard: Stateful Authorization for Delegated Agent Effects",
-      "url": "https://arxiv.org/abs/2608.21159",
-      "published_at": "2026-12-16T05:00:00.000Z",
+      "title": "AdapTools: Adaptive Tool-based Indirect Prompt Injection Attacks on Agentic LLMs",
+      "url": "https://arxiv.org/abs/2602.20720",
+      "published_at": "2026-12-17T05:00:00.000Z",
       "category": "cs.CR cs.AI",
       "channel": "papers",
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "date_kind": "announced",
       "kind": "preprint",
       "tags": [
         "security"
       ],
-      "excerpt": "A user approves one payment.",
+      "excerpt": "As open-source large language models (LLMs) become increasingly powerful, they are rapidly evolving into Agentic LLMs capable of automating complex daily tasks.",
       "announcement": "replace",
-      "first_seen": "2026-12-16T10:12:24.732Z"
+      "first_seen": "2026-12-18T02:23:24.619Z"
     },
     {
       "source": "arxiv",
-      "title": "AISS: An Ontology for Aircraft Turnaround Operations and Event Confirmation",
-      "url": "https://arxiv.org/abs/2612.24231",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.AI cs.IR",
+      "title": "Adversarial Robustness in One-Stage Learning-to-Defer",
+      "url": "https://arxiv.org/abs/2510.10988",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "stat.ML cs.LG",
       "channel": "papers",
-      "date": "2026-12-16",
+      "date": "2026-12-17",
+      "date_kind": "announced",
+      "kind": "preprint",
+      "tags": [
+        "security",
+        "evaluation"
+      ],
+      "excerpt": "Learning-to-Defer (L2D) enables hybrid decision-making by routing inputs either to a predictor or to external experts.",
+      "announcement": "replace-cross",
+      "first_seen": "2026-12-18T02:23:24.619Z"
+    },
+    {
+      "source": "arxiv",
+      "title": "Agent Identity Fabric (AIF): A Distributed Trust Architecture for Agentic AI",
+      "url": "https://arxiv.org/abs/2612.25435",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.CR cs.AI cs.DC",
+      "channel": "papers",
+      "date": "2026-12-17",
+      "date_kind": "announced",
+      "kind": "preprint",
+      "tags": [
+        "security"
+      ],
+      "excerpt": "AI agents increasingly interact with critical systems through tool calls, yet existing authorization mechanisms often rely on transferable bearer tokens, operation-level permissions, and centralized identity…",
+      "announcement": "new",
+      "first_seen": "2026-12-18T02:23:24.619Z"
+    },
+    {
+      "source": "arxiv",
+      "title": "Agent-Driven Optimization for Semantic Query Plans",
+      "url": "https://arxiv.org/abs/2612.26961",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.DB cs.AI",
+      "channel": "papers",
+      "date": "2026-12-17",
       "date_kind": "announced",
       "kind": "preprint",
       "tags": [
         "research"
       ],
-      "excerpt": "During aircraft turnaround, airport partners need to know which operations can proceed, which resources they require, and what evidence confirms that their prerequisites have been…",
-      "announcement": "new",
-      "first_seen": "2026-12-16T10:12:24.732Z"
+      "excerpt": "Semantic query processing engines use LLM-powered maps, filters, joins, and aggregates to query large unstructured datasets.",
+      "announcement": "cross",
+      "first_seen": "2026-12-18T02:23:24.619Z"
     },
     {
       "source": "arxiv",
-      "title": "Akvan: An AI Worm with no Off Switch --- and No Clear Way to Find One",
+      "title": "Agent-written tapeless adjoints: a rule-constrained writer-reviewer procedure for hand-style reverse-mode automatic differentiation in C++ and CUDA",
+      "url": "https://arxiv.org/abs/2612.26419",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.MS astro-ph.IM cs.AI cs.SE",
+      "channel": "papers",
+      "date": "2026-12-17",
+      "date_kind": "announced",
+      "kind": "preprint",
+      "tags": [
+        "research"
+      ],
+      "excerpt": "Reverse-mode automatic differentiation is central to optimisation, inverse problems and gradient-based inference.",
+      "announcement": "cross",
+      "first_seen": "2026-12-18T02:23:24.619Z"
+    },
+    {
+      "source": "arxiv",
+      "title": "Agentic Red-Teaming for Cyber Fraud Defense: Adversarial Simulation with LLM-Driven Adaptation",
+      "url": "https://arxiv.org/abs/2612.25475",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.CR cs.LG cs.MA",
+      "channel": "papers",
+      "date": "2026-12-17",
+      "date_kind": "announced",
+      "kind": "preprint",
+      "tags": [
+        "security"
+      ],
+      "excerpt": "Financial fraud losses exceeded 12 billion US dollars in 2024, yet widely deployed defenses remain reactive, learning only from historical incidents after losses occur.",
+      "announcement": "new",
+      "first_seen": "2026-12-18T02:23:24.619Z"
+    },
+    {
+      "source": "arxiv",
+      "title": "AgenticGlobalizer: LLM-Assisted Recovery of Global Constraints from MIP Models",
+      "url": "https://arxiv.org/abs/2612.25630",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.AI math.OC",
+      "channel": "papers",
+      "date": "2026-12-17",
+      "date_kind": "announced",
+      "kind": "preprint",
+      "tags": [
+        "research"
+      ],
+      "excerpt": "Global constraints in Constraint Programming (CP) allow users to declare high-level structure which a CP solver handles using specialized algorithms.",
+      "announcement": "new",
+      "first_seen": "2026-12-18T02:23:24.619Z"
+    },
+    {
+      "source": "arxiv",
+      "title": "AgentOrdeal: A Reproducible Benchmark for Security Evaluation of Autonomous AI Agents",
+      "url": "https://arxiv.org/abs/2612.25601",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.CR cs.AI cs.LG",
+      "channel": "papers",
+      "date": "2026-12-17",
+      "date_kind": "announced",
+      "kind": "preprint",
+      "tags": [
+        "security",
+        "evaluation"
+      ],
+      "excerpt": "Agent security results are usually reported as a scanner run: a tool version, a target, and a pass or fail count.",
+      "announcement": "new",
+      "first_seen": "2026-12-18T02:23:24.619Z"
+    },
+    {
+      "source": "arxiv",
+      "title": "AgentTrickster: Adaptive Issue Generation for Vulnerability Induction Through Coding Agents",
+      "url": "https://arxiv.org/abs/2612.26660",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.CR",
+      "channel": "papers",
+      "date": "2026-12-17",
+      "date_kind": "announced",
+      "kind": "preprint",
+      "tags": [
+        "security"
+      ],
+      "excerpt": "Coding agents are increasingly integrated into software development workflows, translating issue reports into code changes.",
+      "announcement": "new",
+      "first_seen": "2026-12-18T02:23:24.619Z"
+    },
+    {
+      "source": "arxiv",
+      "title": "Aggregate Calibration Hides Oversight-Signal Forging in Confidence-Gated LLM Permission Systems",
+      "url": "https://arxiv.org/abs/2612.26080",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.CR",
+      "channel": "papers",
+      "date": "2026-12-17",
+      "date_kind": "announced",
+      "kind": "preprint",
+      "tags": [
+        "security"
+      ],
+      "excerpt": "As AI agents act autonomously on users' behalf, they must decide when to share user data without asking at every step.",
+      "announcement": "new",
+      "first_seen": "2026-12-18T02:23:24.619Z"
+    },
+    {
+      "source": "arxiv",
+      "title": "AI in IR: Replicating International Relations Experiments on Large Language Models",
+      "url": "https://arxiv.org/abs/2612.25204",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.CY cs.AI",
+      "channel": "papers",
+      "date": "2026-12-17",
+      "date_kind": "announced",
+      "kind": "preprint",
+      "tags": [
+        "research"
+      ],
+      "excerpt": "Researchers and foreign-policy practitioners increasingly use large language models.",
+      "announcement": "cross",
+      "first_seen": "2026-12-18T02:23:24.619Z"
+    },
+    {
+      "source": "arxiv",
+      "title": "AI in Science: Early Insights",
+      "url": "https://arxiv.org/abs/2609.28504",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "econ.GN cs.AI q-fin.EC",
+      "channel": "papers",
+      "date": "2026-12-17",
+      "date_kind": "announced",
+      "kind": "preprint",
+      "tags": [
+        "research"
+      ],
+      "excerpt": "Scientific progress is a key driver of economic growth and prosperity.",
+      "announcement": "replace-cross",
+      "first_seen": "2026-12-18T02:23:24.619Z"
+    },
+    {
+      "source": "arxiv",
+      "title": "AI-Powered Prevention and Early Intervention for Stress, Depression, and Anxiety: A Randomized Clinical Trial",
+      "url": "https://arxiv.org/abs/2612.25254",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.CY cs.AI",
+      "channel": "papers",
+      "date": "2026-12-17",
+      "date_kind": "announced",
+      "kind": "preprint",
+      "tags": [
+        "research"
+      ],
+      "excerpt": "Randomized evidence for purpose-built generative AI mental health support remains limited.",
+      "announcement": "cross",
+      "first_seen": "2026-12-18T02:23:24.619Z"
+    },
+    {
+      "source": "arxiv",
+      "title": "AIDE: End-to-end agentic AI for inverse structural design of stretchable electronics",
+      "url": "https://arxiv.org/abs/2612.25217",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.AI cond-mat.mtrl-sci physics.app-ph",
+      "channel": "papers",
+      "date": "2026-12-17",
+      "date_kind": "announced",
+      "kind": "preprint",
+      "tags": [
+        "research"
+      ],
+      "excerpt": "Stretchable electronics enable intimate integration with soft, curvilinear and dynamic biological tissues, but their structural design remains slow and expertise-intensive because features that improve stretchability…",
+      "announcement": "new",
+      "first_seen": "2026-12-18T02:23:24.619Z"
+    },
+    {
+      "source": "arxiv",
+      "title": "AIRun: A Production Framework for Failure-Driven MCP Tool Evolution",
+      "url": "https://arxiv.org/abs/2612.21382",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.SE cs.AI",
+      "channel": "papers",
+      "date": "2026-12-17",
+      "date_kind": "announced",
+      "kind": "preprint",
+      "tags": [
+        "research"
+      ],
+      "excerpt": "AIRun is a production data-access server exposing observability capabilities for eBay's messaging infrastructure through the Model Context Protocol (MCP), used by an existing LLM-based incident…",
+      "announcement": "replace-cross",
+      "first_seen": "2026-12-18T02:23:24.619Z"
+    },
+    {
+      "source": "arxiv",
+      "title": "Akvan: An AI Worm with no Off Switch - and No Clear Way to Find One",
       "url": "https://arxiv.org/abs/2612.24445",
-      "published_at": "2026-12-16T05:00:00.000Z",
+      "published_at": "2026-12-17T05:00:00.000Z",
       "category": "cs.CR cs.AI",
       "channel": "papers",
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "date_kind": "announced",
       "kind": "preprint",
       "tags": [
         "security"
       ],
       "excerpt": "As LLMs become more capable and autonomous, cyber threats are evolving beyond human-assisted attacks to autonomous sandbox escapes, real-world compromises, and even self-replicating LLM-powered worms.",
-      "announcement": "new",
-      "first_seen": "2026-12-16T10:12:24.732Z"
+      "announcement": "replace",
+      "first_seen": "2026-12-16T10:12:24.732Z",
+      "updated_at": "2026-12-18T02:23:24.619Z"
     },
     {
       "source": "arxiv",
-      "title": "Albus: Network-Aware Expert Localization and Dynamic Balancing with Unified Scheduling for MoE Serving",
-      "url": "https://arxiv.org/abs/2612.23026",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.DC cs.AI",
+      "title": "AlignDiag: Stage-Aware Multi-Source Diagnosis for Cross-Hardware Training Migration",
+      "url": "https://arxiv.org/abs/2612.25179",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.DC cs.LG",
       "channel": "papers",
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "date_kind": "announced",
       "kind": "preprint",
       "tags": [
         "research"
       ],
-      "excerpt": "Mixture-of-experts (MoE) models expand the capacity of large language models by increasing the number of expert parameters while activating only a small subset for each…",
+      "excerpt": "Large language model training increasingly spans accelerator generations and vendors as model development outpaces datacenter renewal.",
       "announcement": "cross",
-      "first_seen": "2026-12-16T10:12:24.732Z"
+      "first_seen": "2026-12-18T02:23:24.619Z"
     },
     {
       "source": "arxiv",
-      "title": "ALEX: Adaptive Legal RAG via Complexity-Aware Routing and Coherence-Driven Evidence Optimization",
-      "url": "https://arxiv.org/abs/2612.14550",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.CL cs.AI cs.IR",
+      "title": "Aligning scientific language-model agents at methodological decision points",
+      "url": "https://arxiv.org/abs/2612.25625",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.AI",
       "channel": "papers",
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "date_kind": "announced",
       "kind": "preprint",
       "tags": [
         "research"
       ],
-      "excerpt": "Legal retrieval-augmented generation (RAG) has become an effective paradigm for answering domain-grounded legal questions.",
+      "excerpt": "Scientific agents built from large language models (LLMs) can run a workflow without error and report a plausible result even when the method they chose…",
+      "announcement": "new",
+      "first_seen": "2026-12-18T02:23:24.619Z"
+    },
+    {
+      "source": "arxiv",
+      "title": "Alignment Modulo Prompt Baselines: Learning Best-of-$k$ Selection from One Reward Bit",
+      "url": "https://arxiv.org/abs/2612.26595",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.LG stat.ML",
+      "channel": "papers",
+      "date": "2026-12-17",
+      "date_kind": "announced",
+      "kind": "preprint",
+      "tags": [
+        "safety"
+      ],
+      "excerpt": "Best-of-$k$ inference-time selection depends only on the relative quality of responses to the same prompt, making it invariant to arbitrary prompt-dependent additive score offsets.",
+      "announcement": "new",
+      "first_seen": "2026-12-18T02:23:24.619Z"
+    },
+    {
+      "source": "arxiv",
+      "title": "AlphaFlowTSE: One-Step Generative Target Speaker Extraction via Conditional AlphaFlow",
+      "url": "https://arxiv.org/abs/2603.10701",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.SD cs.AI",
+      "channel": "papers",
+      "date": "2026-12-17",
+      "date_kind": "announced",
+      "kind": "preprint",
+      "tags": [
+        "research"
+      ],
+      "excerpt": "Target speaker extraction (TSE) aims to recover the speech of a specified speaker from a multi-talker mixture using a short enrollment utterance from that speaker.",
       "announcement": "replace-cross",
-      "first_seen": "2026-12-16T10:12:24.732Z"
+      "first_seen": "2026-12-18T02:23:24.619Z"
     },
     {
       "source": "arxiv",
-      "title": "Aligning Autoresearch: Co-Improvement between Agents and Humans",
-      "url": "https://arxiv.org/abs/2610.38882",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.AI",
-      "channel": "papers",
-      "date": "2026-12-16",
-      "date_kind": "announced",
-      "kind": "preprint",
-      "tags": [
-        "research"
-      ],
-      "excerpt": "Autoresearch agents can now attempt long-horizon AI research end-to-end, i.e., self-improvement.",
-      "announcement": "replace",
-      "first_seen": "2026-12-16T10:12:24.732Z"
-    },
-    {
-      "source": "arxiv",
-      "title": "Aligning Human and Machine Skills for Continual Learning",
-      "url": "https://arxiv.org/abs/2612.23431",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.LG cs.AI cs.CL stat.ML",
-      "channel": "papers",
-      "date": "2026-12-16",
-      "date_kind": "announced",
-      "kind": "preprint",
-      "tags": [
-        "research"
-      ],
-      "excerpt": "Humans describe learning in terms of named skills that can be used in combination, while language models learn through high-dimensional parameter updates.",
-      "announcement": "new",
-      "first_seen": "2026-12-16T10:12:24.732Z"
-    },
-    {
-      "source": "arxiv",
-      "title": "AlphaCast: A Diffusion-Based Probabilistic Weather Forecasting System",
-      "url": "https://arxiv.org/abs/2612.23267",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.LG",
-      "channel": "papers",
-      "date": "2026-12-16",
-      "date_kind": "announced",
-      "kind": "preprint",
-      "tags": [
-        "research"
-      ],
-      "excerpt": "We present AlphaCast, a diffusion-based probabilistic weather forecasting system developed from GenCast.",
-      "announcement": "new",
-      "first_seen": "2026-12-16T10:12:24.732Z"
-    },
-    {
-      "source": "arxiv",
-      "title": "Ambiguity-Aware AI Auditing: A Risk-Based Governance Framework for Psychiatric Decision Support",
-      "url": "https://arxiv.org/abs/2612.23553",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.AI",
-      "channel": "papers",
-      "date": "2026-12-16",
-      "date_kind": "announced",
-      "kind": "preprint",
-      "tags": [
-        "safety"
-      ],
-      "excerpt": "Artificial intelligence is increasingly used to support organizational decision making, creating new challenges for governance, accountability, and oversight.",
-      "announcement": "new",
-      "first_seen": "2026-12-16T10:12:24.732Z"
-    },
-    {
-      "source": "arxiv",
-      "title": "AME and PETRA: A Method for Federated Engineering Data Orchestration and Drawing-Based Parameter Extraction",
-      "url": "https://arxiv.org/abs/2612.23045",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.DB cs.LG cs.SE",
-      "channel": "papers",
-      "date": "2026-12-16",
-      "date_kind": "announced",
-      "kind": "preprint",
-      "tags": [
-        "research"
-      ],
-      "excerpt": "Engineering tasks may require information from several structured systems as well as attributes found in source documents.",
-      "announcement": "cross",
-      "first_seen": "2026-12-16T10:12:24.732Z"
-    },
-    {
-      "source": "arxiv",
-      "title": "AMS-LayoutBench: Graded Physical Verification and Mismatch-Aware Evaluation of LLM Agents for Analog and Mixed-Signal Circuit Layout",
-      "url": "https://arxiv.org/abs/2612.24915",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.AR cs.AI",
-      "channel": "papers",
-      "date": "2026-12-16",
-      "date_kind": "announced",
-      "kind": "preprint",
-      "tags": [
-        "evaluation"
-      ],
-      "excerpt": "Binary verification gives no credit for repairing a broken connection if another remains open.",
-      "announcement": "cross",
-      "first_seen": "2026-12-16T10:12:24.732Z"
-    },
-    {
-      "source": "arxiv",
-      "title": "An Adaptive EEG Learning Framework for Early Mild Cognitive Impairment Detection Using Knowledge Distillation",
-      "url": "https://arxiv.org/abs/2612.23001",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "eess.SP cs.AI cs.LG",
-      "channel": "papers",
-      "date": "2026-12-16",
-      "date_kind": "announced",
-      "kind": "preprint",
-      "tags": [
-        "research"
-      ],
-      "excerpt": "Early and accurate detection of Mild Cognitive Impairment and Dementia remains an open issue in electroencephalogram (EEG)-based decision support systems.",
-      "announcement": "cross",
-      "first_seen": "2026-12-16T10:12:24.732Z"
-    },
-    {
-      "source": "arxiv",
-      "title": "An Agent-Assisted Modular Linux Malware Detection Platform Using YARA, eBPF, and Host Telemetry",
-      "url": "https://arxiv.org/abs/2612.23934",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.CR cs.SE",
-      "channel": "papers",
-      "date": "2026-12-16",
-      "date_kind": "announced",
-      "kind": "preprint",
-      "tags": [
-        "security"
-      ],
-      "excerpt": "Linux endpoints are now common in cloud workloads, edge gateways, and developer systems, yet many host defenses still rely on single-source signals and static signatures.",
-      "announcement": "new",
-      "first_seen": "2026-12-16T10:12:24.732Z"
-    },
-    {
-      "source": "arxiv",
-      "title": "An AI Agent Execution Environment to Safeguard User Data",
-      "url": "https://arxiv.org/abs/2604.19657",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.CR cs.AI cs.OS",
-      "channel": "papers",
-      "date": "2026-12-16",
-      "date_kind": "announced",
-      "kind": "preprint",
-      "tags": [
-        "security",
-        "safety"
-      ],
-      "excerpt": "AI agents promise to serve as general-purpose personal assistants for their users, which requires them to have access to private user data.",
-      "announcement": "replace",
-      "first_seen": "2026-12-16T10:12:24.732Z"
-    },
-    {
-      "source": "arxiv",
-      "title": "An AI scientist for verifiable wireless communications research",
-      "url": "https://arxiv.org/abs/2612.23943",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.AI eess.SP",
-      "channel": "papers",
-      "date": "2026-12-16",
-      "date_kind": "announced",
-      "kind": "preprint",
-      "tags": [
-        "research"
-      ],
-      "excerpt": "Automating wireless communications research requires mathematically and physically consistent models, realistic channel simulations, and verifiable results.",
-      "announcement": "new",
-      "first_seen": "2026-12-16T10:12:24.732Z"
-    },
-    {
-      "source": "arxiv",
-      "title": "An Approach to Quantifying the Impact of Artificial Intelligence on the Sciences: Perspectives from Biomedicine",
-      "url": "https://arxiv.org/abs/2612.23016",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.CY cs.LG",
-      "channel": "papers",
-      "date": "2026-12-16",
-      "date_kind": "announced",
-      "kind": "preprint",
-      "tags": [
-        "research"
-      ],
-      "excerpt": "Machine learning (ML) is ubiquitous in biomedical science, yet prior evidence on its implementation relies almost entirely on manual systematic reviews that do not scale…",
-      "announcement": "cross",
-      "first_seen": "2026-12-16T10:12:24.732Z"
-    },
-    {
-      "source": "arxiv",
-      "title": "An ECG-based Biometric Authentication System using Deep Learning",
-      "url": "https://arxiv.org/abs/2612.24620",
-      "published_at": "2026-12-16T05:00:00.000Z",
+      "title": "An Absorbing Problem: Second-Order Key Recovery from the Masked Keccak Absorption of a Unified ML-KEM/ML-DSA FPGA Implementation",
+      "url": "https://arxiv.org/abs/2612.26575",
+      "published_at": "2026-12-17T05:00:00.000Z",
       "category": "cs.CR",
       "channel": "papers",
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "date_kind": "announced",
       "kind": "preprint",
       "tags": [
         "security"
       ],
-      "excerpt": "Biometric authentication systems are critical for safeguarding sensitive user data and securing access to applications.",
+      "excerpt": "The transition to post-quantum cryptography has moved from standardization to deployment, and hardware accelerators for the NIST standards FIPS 203 (ML-KEM) and FIPS 204 (ML-DSA)…",
       "announcement": "new",
-      "first_seen": "2026-12-16T10:12:24.732Z"
+      "first_seen": "2026-12-18T02:23:24.619Z"
     },
     {
       "source": "arxiv",
-      "title": "An Ecient Image Digital Fingerprinting Scheme",
+      "title": "An Efficient Image Digital Fingerprinting Scheme",
       "url": "https://arxiv.org/abs/2612.24340",
-      "published_at": "2026-12-16T05:00:00.000Z",
+      "published_at": "2026-12-17T05:00:00.000Z",
       "category": "cs.CR",
       "channel": "papers",
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "date_kind": "announced",
       "kind": "preprint",
       "tags": [
         "security"
       ],
       "excerpt": "Ensuring the security of multimedia data, particularly visual content, has become increasingly crucial in the digital age.",
+      "announcement": "replace",
+      "first_seen": "2026-12-16T10:12:24.732Z",
+      "updated_at": "2026-12-18T02:23:24.619Z"
+    },
+    {
+      "source": "arxiv",
+      "title": "An Email-Based Marine Data-Science Agent",
+      "url": "https://arxiv.org/abs/2612.26727",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.AI cs.HC physics.ao-ph",
+      "channel": "papers",
+      "date": "2026-12-17",
+      "date_kind": "announced",
+      "kind": "preprint",
+      "tags": [
+        "research"
+      ],
+      "excerpt": "Agents built on large language models (LLMs) can find data, write and run code, and produce figures and reports, but there are concerns about data…",
       "announcement": "new",
-      "first_seen": "2026-12-16T10:12:24.732Z"
+      "first_seen": "2026-12-18T02:23:24.619Z"
     },
     {
       "source": "arxiv",
-      "title": "An Empirical Study of the Nuances in Probe Design for Reward Hacking Monitoring in RL",
-      "url": "https://arxiv.org/abs/2612.23605",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.LG",
+      "title": "An Event-Driven Neuromorphic Engine With Timing-Encoded Power-of-Two Supervised Learning",
+      "url": "https://arxiv.org/abs/2606.06159",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.AR cs.AI cs.NE",
       "channel": "papers",
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "date_kind": "announced",
       "kind": "preprint",
       "tags": [
         "research"
       ],
-      "excerpt": "Studies have shown that under certain conditions, reinforcement learning based fine-tuning of LLMs with a myopic reward policy can incentivize an LLM to reward hack.",
-      "announcement": "new",
-      "first_seen": "2026-12-16T10:12:24.732Z"
-    },
-    {
-      "source": "arxiv",
-      "title": "An Evidence-Constrained Multi-Agent Framework Driven by LLM for Auditable Mechanical Design with Closed-Loop Design-Analysis Verification",
-      "url": "https://arxiv.org/abs/2612.22966",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.AI cs.MA",
-      "channel": "papers",
-      "date": "2026-12-16",
-      "date_kind": "announced",
-      "kind": "preprint",
-      "tags": [
-        "research"
-      ],
-      "excerpt": "To address issues in applying large language model (LLM) agents to long-cycle mechanical design, such as knowledge retrieved via retrieval-augmented generation (RAG) not being enforced…",
-      "announcement": "new",
-      "first_seen": "2026-12-16T10:12:24.732Z"
-    },
-    {
-      "source": "arxiv",
-      "title": "An LLM agent harness for plan-execution question answering in STEP-NC-based CNC machining",
-      "url": "https://arxiv.org/abs/2612.24264",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.CE cs.AI",
-      "channel": "papers",
-      "date": "2026-12-16",
-      "date_kind": "announced",
-      "kind": "preprint",
-      "tags": [
-        "research"
-      ],
-      "excerpt": "Conversational machine monitoring lets operators query the data of computer numerical control (CNC) machine tools in natural language.",
-      "announcement": "cross",
-      "first_seen": "2026-12-16T10:12:24.732Z"
-    },
-    {
-      "source": "arxiv",
-      "title": "Analog Quantum Asynchronous Event-Based Graph Neural Network",
-      "url": "https://arxiv.org/abs/2606.11000",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "quant-ph cs.LG cs.NE",
-      "channel": "papers",
-      "date": "2026-12-16",
-      "date_kind": "announced",
-      "kind": "preprint",
-      "tags": [
-        "research"
-      ],
-      "excerpt": "Asynchronous, event-based graph neural networks (AEGNNs) have recently emerged as an efficient paradigm for processing the sparse and high-temporal-resolution data from event cameras.",
+      "excerpt": "Spiking neural networks (SNNs), regarded as the third generation of neural networks, have attracted increasing attention across a wide range of applications.",
       "announcement": "replace-cross",
-      "first_seen": "2026-12-16T10:12:24.732Z"
+      "first_seen": "2026-12-18T02:23:24.619Z"
     },
     {
       "source": "arxiv",
-      "title": "AnalogTriage: Repair-Routing Orchestration for Analog Circuit Generation with LLM Agents",
-      "url": "https://arxiv.org/abs/2612.23942",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.AR cs.AI",
-      "channel": "papers",
-      "date": "2026-12-16",
-      "date_kind": "announced",
-      "kind": "preprint",
-      "tags": [
-        "research"
-      ],
-      "excerpt": "Natural-language analog-circuit generation must choose both a valid topology and continuous device values, yet simulator-based functional checkers often return only sparse verdicts.",
-      "announcement": "cross",
-      "first_seen": "2026-12-16T10:12:24.732Z"
-    },
-    {
-      "source": "arxiv",
-      "title": "Analysis of Inverse Relation Directionality in Large Language Models",
-      "url": "https://arxiv.org/abs/2608.03512",
-      "published_at": "2026-12-16T05:00:00.000Z",
+      "title": "An evidence-traceable knowledge graph of dengue research cases",
+      "url": "https://arxiv.org/abs/2612.25748",
+      "published_at": "2026-12-17T05:00:00.000Z",
       "category": "cs.AI",
       "channel": "papers",
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "date_kind": "announced",
       "kind": "preprint",
       "tags": [
         "research"
       ],
-      "excerpt": "Large language models (LLMs) have achieved strong performance on text-to-knowledge graph generation and related tasks.",
-      "announcement": "replace",
-      "first_seen": "2026-12-16T10:12:24.732Z"
-    },
-    {
-      "source": "arxiv",
-      "title": "AnaMorph: Efficient Analog-Initialized Latent Transport for Probabilistic Downscaling across Regional Domains",
-      "url": "https://arxiv.org/abs/2612.23252",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.LG cs.AI math-ph math.MP physics.ao-ph",
-      "channel": "papers",
-      "date": "2026-12-16",
-      "date_kind": "announced",
-      "kind": "preprint",
-      "tags": [
-        "research"
-      ],
-      "excerpt": "Operational global forecasts preserve synoptic evolution but do not resolve kilometer- scale regional structure.",
+      "excerpt": "Transmission assessments of infectious diseases often rely on fragmented epidemiological, laboratory, and vector surveillance evidence with varying certainty.",
       "announcement": "new",
-      "first_seen": "2026-12-16T10:12:24.732Z"
+      "first_seen": "2026-12-18T02:23:24.619Z"
     },
     {
       "source": "arxiv",
-      "title": "AnchorOpt: Structured Runtime Optimization in Agent Harnesses",
-      "url": "https://arxiv.org/abs/2612.25069",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.AI cs.CL cs.LG",
+      "title": "An Ontology-Guided Policy Compiler for Verifiable Agentic Security Operations",
+      "url": "https://arxiv.org/abs/2612.26294",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.CR",
       "channel": "papers",
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "date_kind": "announced",
       "kind": "preprint",
       "tags": [
-        "research"
+        "security"
       ],
-      "excerpt": "Agent harnesses govern consequential runtime decisions around language models, including tool invocation, persistent-state modification, and error recovery.",
+      "excerpt": "A security agent can update an asset register correctly and still miss a duty to reassess the asset.",
       "announcement": "new",
-      "first_seen": "2026-12-16T10:12:24.732Z"
+      "first_seen": "2026-12-18T02:23:24.619Z"
     },
     {
       "source": "arxiv",
-      "title": "Ancient stone inscription character recognition using machine learning",
-      "url": "https://arxiv.org/abs/2612.24718",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.CV cs.AI cs.LG",
+      "title": "Anchored Graph Reinforcement Learning with Optimization Guidance for Real-Time Airport Ground Service Vehicle Dispatching under Flight-Time Uncertainty",
+      "url": "https://arxiv.org/abs/2612.26519",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.LG physics.soc-ph",
       "channel": "papers",
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "date_kind": "announced",
       "kind": "preprint",
       "tags": [
         "research"
       ],
-      "excerpt": "This work evaluates a wide selection of recent machine learning models for character recognition in ancient stone inscriptions.",
-      "announcement": "cross",
-      "first_seen": "2026-12-16T10:12:24.732Z"
+      "excerpt": "Uncertain flight timing and evolving fleet availability complicate online coordination of heterogeneous airport ground service vehicles.",
+      "announcement": "new",
+      "first_seen": "2026-12-18T02:23:24.619Z"
     },
     {
       "source": "arxiv",
-      "title": "Approximate Speculative Decoding",
-      "url": "https://arxiv.org/abs/2608.03447",
-      "published_at": "2026-12-16T05:00:00.000Z",
+      "title": "APPA: Adaptive Preference Pluralistic Alignment for Fair Federated RLHF of LLMs",
+      "url": "https://arxiv.org/abs/2604.04261",
+      "published_at": "2026-12-17T05:00:00.000Z",
       "category": "cs.LG cs.AI",
       "channel": "papers",
-      "date": "2026-12-16",
+      "date": "2026-12-17",
+      "date_kind": "announced",
+      "kind": "preprint",
+      "tags": [
+        "safety"
+      ],
+      "excerpt": "Aligning Large Language Models (LLMs) with diverse human preferences requires pluralistic alignment, where a single model must respect the values of multiple distinct groups simultaneously.",
+      "announcement": "replace",
+      "first_seen": "2026-12-18T02:23:24.619Z"
+    },
+    {
+      "source": "arxiv",
+      "title": "Approximation Regret for Combinatorial Bandits via Feasible Linearizations",
+      "url": "https://arxiv.org/abs/2612.26992",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.LG cs.AI math.OC",
+      "channel": "papers",
+      "date": "2026-12-17",
       "date_kind": "announced",
       "kind": "preprint",
       "tags": [
         "research"
       ],
-      "excerpt": "Speculative decoding accelerates autoregressive generation by verifying a draft block with a target model in parallel.",
-      "announcement": "replace",
-      "first_seen": "2026-12-16T10:12:24.732Z"
+      "excerpt": "We study combinatorial bandits in which a learner repeatedly plays a feasible combination of items, such as an independent set of a matroid, and observes…",
+      "announcement": "new",
+      "first_seen": "2026-12-18T02:23:24.619Z"
     },
     {
       "source": "arxiv",
-      "title": "Beyond performance-wise Client Contribution Evaluation in Federated Learning",
-      "url": "https://arxiv.org/abs/2602.22470",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.LG cs.CR",
+      "title": "Apriel Agent Preview: Efficient Post-Training for Enterprise Agents",
+      "url": "https://arxiv.org/abs/2612.25636",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.AI cs.LG",
       "channel": "papers",
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "date_kind": "announced",
       "kind": "preprint",
       "tags": [
-        "security",
+        "research"
+      ],
+      "excerpt": "We introduce Apriel Agent Preview, an open-weight enterprise agent post-trained from google/gemma4-26B-A4B-it.",
+      "announcement": "new",
+      "first_seen": "2026-12-18T02:23:24.619Z"
+    },
+    {
+      "source": "arxiv",
+      "title": "ARAG: Agentic Retrieval Augmented Generation for Personalized Recommendation",
+      "url": "https://arxiv.org/abs/2506.21931",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.IR cs.AI cs.CL cs.MA",
+      "channel": "papers",
+      "date": "2026-12-17",
+      "date_kind": "announced",
+      "kind": "preprint",
+      "tags": [
+        "research"
+      ],
+      "excerpt": "Retrieval-Augmented Generation (RAG) can improve recommendation by adding external context to large language model (LLM) prompts, but existing approaches rely on static retrieval heuristics that…",
+      "announcement": "replace-cross",
+      "first_seen": "2026-12-18T02:23:24.619Z"
+    },
+    {
+      "source": "arxiv",
+      "title": "Architect of Silence: Persona-prompted Large Language Models Make Minority Population and Social Suffering Invisible",
+      "url": "https://arxiv.org/abs/2612.25166",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.CY cs.AI cs.CL",
+      "channel": "papers",
+      "date": "2026-12-17",
+      "date_kind": "announced",
+      "kind": "preprint",
+      "tags": [
+        "research"
+      ],
+      "excerpt": "This study aimed to quantitatively examine whether and to what extent persona-prompted large language models (LLMs) can represent minority identities and simulate the life experiences…",
+      "announcement": "cross",
+      "first_seen": "2026-12-18T02:23:24.619Z"
+    },
+    {
+      "source": "arxiv",
+      "title": "Are LLMs Ready for Scientific Discovery? A Capability-Oriented Benchmark for AI Scientists",
+      "url": "https://arxiv.org/abs/2607.11079",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.AI",
+      "channel": "papers",
+      "date": "2026-12-17",
+      "date_kind": "announced",
+      "kind": "preprint",
+      "tags": [
         "evaluation"
       ],
-      "excerpt": "Federated learning offers a privacy-friendly collaborative learning framework, yet its success, like any joint venture, hinges on the contributions of its participants.",
+      "excerpt": "Existing benchmarks for scientific data analysis evaluate LLMs primarily on code execution or workflow completion, overlooking that scientific analysis serves to support distinct types of…",
       "announcement": "replace",
-      "first_seen": "2026-12-16T10:12:24.732Z"
+      "first_seen": "2026-12-18T02:23:24.619Z"
     },
     {
       "source": "arxiv",
-      "title": "Bounding the security of the FALCON signature scheme in the quantum random oracle model",
-      "url": "https://arxiv.org/abs/2611.33666",
-      "published_at": "2026-12-16T05:00:00.000Z",
+      "title": "Are we aligned yet?",
+      "url": "https://arxiv.org/abs/2612.27075",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.AI cs.CL q-bio.NC",
+      "channel": "papers",
+      "date": "2026-12-17",
+      "date_kind": "announced",
+      "kind": "preprint",
+      "tags": [
+        "research"
+      ],
+      "excerpt": "Large language models (LLMs) are the first artifacts capable of producing open-ended, human-like language.",
+      "announcement": "new",
+      "first_seen": "2026-12-18T02:23:24.619Z"
+    },
+    {
+      "source": "arxiv",
+      "title": "Artificial Intelligence for Mathematical Reasoning: An Integrated Survey of Language Models, Neuro-symbolic Systems, and Verified Discovery",
+      "url": "https://arxiv.org/abs/2606.08728",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.AI cs.CL cs.CV cs.LG",
+      "channel": "papers",
+      "date": "2026-12-17",
+      "date_kind": "announced",
+      "kind": "preprint",
+      "tags": [
+        "research"
+      ],
+      "excerpt": "Mathematical reasoning has become a central frontier of artificial intelligence (AI), yet a correct answer is weak evidence that a problem was understood: a word-problem…",
+      "announcement": "replace",
+      "first_seen": "2026-12-18T02:23:24.619Z"
+    },
+    {
+      "source": "arxiv",
+      "title": "AscendArena: Can Coding Agents Optimize Production-Grade NPU Kernels?",
+      "url": "https://arxiv.org/abs/2612.25206",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.DC cs.AI",
+      "channel": "papers",
+      "date": "2026-12-17",
+      "date_kind": "announced",
+      "kind": "preprint",
+      "tags": [
+        "research"
+      ],
+      "excerpt": "Production kernel optimization aims to improve an existing implementation while preserving its interfaces and tested behavior and controlling performance regressions across workloads.",
+      "announcement": "cross",
+      "first_seen": "2026-12-18T02:23:24.619Z"
+    },
+    {
+      "source": "arxiv",
+      "title": "Ask Me Anything: Towards Designing an Effective Code Chat Agent with Heterogeneous Information Sources",
+      "url": "https://arxiv.org/abs/2612.26015",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.SE cs.AI",
+      "channel": "papers",
+      "date": "2026-12-17",
+      "date_kind": "announced",
+      "kind": "preprint",
+      "tags": [
+        "research"
+      ],
+      "excerpt": "Modern enterprise-scale software development involves rapidly expanding codebases and increasingly heterogeneous ecosystems of artefacts, which makes it progressively harder for developers to understand, maintain, and…",
+      "announcement": "cross",
+      "first_seen": "2026-12-18T02:23:24.619Z"
+    },
+    {
+      "source": "arxiv",
+      "title": "AsmScout: Learning What to Inspect in Assembly Code under an Evidence Budget",
+      "url": "https://arxiv.org/abs/2612.25829",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.LG cs.SE",
+      "channel": "papers",
+      "date": "2026-12-17",
+      "date_kind": "announced",
+      "kind": "preprint",
+      "tags": [
+        "research"
+      ],
+      "excerpt": "A control-flow summary can identify the block that governs a loop's exit.",
+      "announcement": "new",
+      "first_seen": "2026-12-18T02:23:24.619Z"
+    },
+    {
+      "source": "arxiv",
+      "title": "AstraForge: Continual Learning Capability Evolution by Efficient Weight Space Programming",
+      "url": "https://arxiv.org/abs/2612.21586",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.AI",
+      "channel": "papers",
+      "date": "2026-12-17",
+      "date_kind": "announced",
+      "kind": "preprint",
+      "tags": [
+        "research"
+      ],
+      "excerpt": "Weight-space programming enables large language models (LLMs) to write the weights of neural control policies directly from task specifications.",
+      "announcement": "replace",
+      "first_seen": "2026-12-18T02:23:24.619Z"
+    },
+    {
+      "source": "arxiv",
+      "title": "AstralCache: Semantic Caching via Answer Selection and Trusted Reuse with Adaptive Learning",
+      "url": "https://arxiv.org/abs/2612.26411",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.AI cs.LG",
+      "channel": "papers",
+      "date": "2026-12-17",
+      "date_kind": "announced",
+      "kind": "preprint",
+      "tags": [
+        "research"
+      ],
+      "excerpt": "Semantic caching reduces inference costs by reusing previously generated responses for semantically similar requests.",
+      "announcement": "new",
+      "first_seen": "2026-12-18T02:23:24.619Z"
+    },
+    {
+      "source": "arxiv",
+      "title": "Asynchronous Verifiable and Complete Secret Sharing: From Design Patterns to System-Level Trade-offs",
+      "url": "https://arxiv.org/abs/2610.37234",
+      "published_at": "2026-12-17T05:00:00.000Z",
       "category": "cs.CR",
       "channel": "papers",
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "date_kind": "announced",
       "kind": "preprint",
       "tags": [
         "security"
       ],
-      "excerpt": "In 2016, the National Institute of Standards and Technology (NIST) announced their invitation for proposals of public key encryption and signature schemes that are resistant…",
+      "excerpt": "Modern secret sharing protocols promise robust secret sharing in fully asynchronous Byzantine systems, but their practical costs remain difficult to compare across papers, assumptions, and…",
       "announcement": "replace",
-      "first_seen": "2026-12-16T10:12:24.732Z"
+      "first_seen": "2026-12-18T02:23:24.619Z"
     },
     {
       "source": "arxiv",
-      "title": "Can Coding Agents Migrate to Post-Quantum Cryptography?",
-      "url": "https://arxiv.org/abs/2512.12989",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.MA cs.CR",
-      "channel": "papers",
-      "date": "2026-12-16",
-      "date_kind": "announced",
-      "kind": "preprint",
-      "tags": [
-        "security"
-      ],
-      "excerpt": "A program migrated to post-quantum cryptography can verify its own signatures while producing keys or signatures that another implementation rejects.",
-      "announcement": "replace-cross",
-      "first_seen": "2026-12-16T10:12:24.732Z"
-    },
-    {
-      "source": "arxiv",
-      "title": "Certify with Cheap Keys, Attend with Exact Ones: Shadow-Key Mass Certificates for Sparse Attention",
-      "url": "https://arxiv.org/abs/2612.23910",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.CR cs.CL",
-      "channel": "papers",
-      "date": "2026-12-16",
-      "date_kind": "announced",
-      "kind": "preprint",
-      "tags": [
-        "security"
-      ],
-      "excerpt": "Sparse attention can certify the attention mass each query keeps by bounding the mass of the keys it skips, but bounds from a summary of…",
-      "announcement": "new",
-      "first_seen": "2026-12-16T10:12:24.732Z"
-    },
-    {
-      "source": "arxiv",
-      "title": "Chains of Unintelligible Thought: Cryptographic Foundations and Agentic Risks",
-      "url": "https://arxiv.org/abs/2612.00105",
-      "published_at": "2026-12-16T05:00:00.000Z",
+      "title": "Atomicity for Agents: Exposing, Exploiting, and Mitigating TOCTOU Vulnerabilities in Browser-Use Agents",
+      "url": "https://arxiv.org/abs/2603.00476",
+      "published_at": "2026-12-17T05:00:00.000Z",
       "category": "cs.CR cs.AI",
       "channel": "papers",
-      "date": "2026-12-16",
+      "date": "2026-12-17",
+      "date_kind": "announced",
+      "kind": "preprint",
+      "tags": [
+        "security"
+      ],
+      "excerpt": "Browser-use agents automate everyday web tasks through structured DOM interfaces or vision-language models operating on page screenshots.",
+      "announcement": "replace",
+      "first_seen": "2026-12-18T02:23:24.619Z"
+    },
+    {
+      "source": "arxiv",
+      "title": "ATTRACK: Attribution-based Taint Tracking with Provable Bounds for Agent Security",
+      "url": "https://arxiv.org/abs/2612.25451",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.CR cs.AI cs.LG",
+      "channel": "papers",
+      "date": "2026-12-17",
+      "date_kind": "announced",
+      "kind": "preprint",
+      "tags": [
+        "security"
+      ],
+      "excerpt": "Language-model agents act on web pages, emails, and files that may contain indirect prompt injections: instructions planted to redirect agents toward an attacker's goals.",
+      "announcement": "new",
+      "first_seen": "2026-12-18T02:23:24.619Z"
+    },
+    {
+      "source": "arxiv",
+      "title": "Auditing Backdoors in Quantum Learning Models with Queries and State Copies",
+      "url": "https://arxiv.org/abs/2612.25424",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "quant-ph cs.CR cs.LG",
+      "channel": "papers",
+      "date": "2026-12-17",
+      "date_kind": "announced",
+      "kind": "preprint",
+      "tags": [
+        "security"
+      ],
+      "excerpt": "Quantum learning models will for some time be trained by the few providers that own quantum hardware, and a buyer cannot see how a model…",
+      "announcement": "cross",
+      "first_seen": "2026-12-18T02:23:24.619Z"
+    },
+    {
+      "source": "arxiv",
+      "title": "Automated derivation of FAIR cyber risk scenarios through ontology mapping",
+      "url": "https://arxiv.org/abs/2612.26276",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.CR",
+      "channel": "papers",
+      "date": "2026-12-17",
       "date_kind": "announced",
       "kind": "preprint",
       "tags": [
         "security",
         "safety"
       ],
-      "excerpt": "(Abridged) Chain-of-Thought (CoT) monitoring is a prominent method for AI oversight.",
-      "announcement": "replace",
-      "first_seen": "2026-12-16T10:12:24.732Z"
+      "excerpt": "We describe AZWOL, a cyber risk analysis platform that uses a three-layer ontology to derive scenarios under the Factor Analysis of Information Risk (FAIR) taxonomy.",
+      "announcement": "new",
+      "first_seen": "2026-12-18T02:23:24.619Z"
     },
     {
       "source": "arxiv",
-      "title": "Channel-Robust Radio Frequency Fingerprinting Using Low-Cost Commodity Wi-Fi Chips",
-      "url": "https://arxiv.org/abs/2612.23552",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "eess.SP cs.CR",
+      "title": "Balancing the privacy-utility trade-off: How to draw reliable conclusions from private data",
+      "url": "https://arxiv.org/abs/2603.12753",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "stat.ME cs.CR",
       "channel": "papers",
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "date_kind": "announced",
       "kind": "preprint",
       "tags": [
         "security",
         "evaluation"
       ],
-      "excerpt": "Radio frequency fingerprint identification (RFFI) authenticates wireless devices at the physical layer by extracting device-specific transmitter impairments from received signals.",
-      "announcement": "cross",
-      "first_seen": "2026-12-16T10:12:24.732Z"
+      "excerpt": "Absolute anonymization, understood as an irreversible transformation that prevents re-identification and the disclosure of sensitive values, has proven to be a broken promise.",
+      "announcement": "replace-cross",
+      "first_seen": "2026-12-18T02:23:24.619Z"
     },
     {
       "source": "arxiv",
-      "title": "Characterizing and Detecting Harassment in Social Virtual Reality",
-      "url": "https://arxiv.org/abs/2612.09253",
-      "published_at": "2026-12-16T05:00:00.000Z",
+      "title": "Beyond KV Isolation: Cross-Tenant Leakage from Shared Speculative Corpora in LLM Serving",
+      "url": "https://arxiv.org/abs/2612.26615",
+      "published_at": "2026-12-17T05:00:00.000Z",
       "category": "cs.CR",
       "channel": "papers",
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "date_kind": "announced",
       "kind": "preprint",
       "tags": [
         "security"
       ],
-      "excerpt": "Harassment in social virtual reality (VR) is a new form of online abuse, in which harassers target victims through multi-modal channels including voice, gestures, body…",
-      "announcement": "replace",
-      "first_seen": "2026-12-16T10:12:24.732Z"
+      "excerpt": "Speculative decoding reduces large language model (LLM) inference latency by verifying multiple draft tokens in a single target-model pass.",
+      "announcement": "new",
+      "first_seen": "2026-12-18T02:23:24.619Z"
     },
     {
       "source": "arxiv",
-      "title": "Collisions in Context: Detecting HashDoS Risks in C++ Software",
-      "url": "https://arxiv.org/abs/2612.24145",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.CR cs.SE",
+      "title": "Bit-Exact INT8 Requantization with Sparse Corrections",
+      "url": "https://arxiv.org/abs/2612.26065",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.CR",
       "channel": "papers",
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "date_kind": "announced",
       "kind": "preprint",
       "tags": [
-        "security",
-        "safety"
+        "security"
       ],
-      "excerpt": "Hash-collision denial of service (HashDoS) exploits the worst-case behavior of hash tables by using colliding keys to increase computational costs and degrade service availability.",
+      "excerpt": "Integer inference and proof compilers commonly implement requantization with a multiplier and a shift, but a deployed kernel may round a floating-point intermediate before producing…",
       "announcement": "new",
-      "first_seen": "2026-12-16T10:12:24.732Z"
+      "first_seen": "2026-12-18T02:23:24.619Z"
     },
     {
       "source": "arxiv",
-      "title": "CoMaR: Defending Specific Emitter Identification Against Label Noise and Targeted Poisoning via Physics-Preserving Contrastive Margin",
+      "title": "Building Better WebAssembly Decompilers with Large Language Models",
+      "url": "https://arxiv.org/abs/2612.26703",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.CR cs.SE",
+      "channel": "papers",
+      "date": "2026-12-17",
+      "date_kind": "announced",
+      "kind": "preprint",
+      "tags": [
+        "security"
+      ],
+      "excerpt": "WebAssembly is becoming widely used beyond the browser, but the tools available to decompile and understand it, and therefore to recognize malicious or vulnerable modules,…",
+      "announcement": "new",
+      "first_seen": "2026-12-18T02:23:24.619Z"
+    },
+    {
+      "source": "arxiv",
+      "title": "Catch the Ghost: The Analysis Integrity Framework for Multi-Layer Verification of AI-Generated Threat Intelligence",
+      "url": "https://arxiv.org/abs/2612.25989",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.CR cs.AI cs.CL",
+      "channel": "papers",
+      "date": "2026-12-17",
+      "date_kind": "announced",
+      "kind": "preprint",
+      "tags": [
+        "security"
+      ],
+      "excerpt": "AI-generated Cyber Threat Intelligence (CTI) reports are increasingly used in security operations but remain susceptible to fabricated vulnerability identifiers, incorrect threat actor attribution, hallucinated indicators…",
+      "announcement": "new",
+      "first_seen": "2026-12-18T02:23:24.619Z"
+    },
+    {
+      "source": "arxiv",
+      "title": "Claimed Fixed, Merged, but Verified? The Verification Gap in Security Review of Agent-Authored Pull Requests",
+      "url": "https://arxiv.org/abs/2612.25697",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.SE cs.AI cs.CR",
+      "channel": "papers",
+      "date": "2026-12-17",
+      "date_kind": "announced",
+      "kind": "preprint",
+      "tags": [
+        "security"
+      ],
+      "excerpt": "Does a security warning warrant a code change?",
+      "announcement": "cross",
+      "first_seen": "2026-12-18T02:23:24.619Z"
+    },
+    {
+      "source": "arxiv",
+      "title": "CoMaR: Defending Specific Emitter Identification Against Label Noise and Targeted Poisoning via Contrastive Learning and Margin Weighting",
       "url": "https://arxiv.org/abs/2605.04721",
-      "published_at": "2026-12-16T05:00:00.000Z",
+      "published_at": "2026-12-17T05:00:00.000Z",
       "category": "eess.SP cs.CR cs.LG",
       "channel": "papers",
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "date_kind": "announced",
       "kind": "preprint",
       "tags": [
         "security"
       ],
       "excerpt": "Specific Emitter Identification (SEI) provides physical-layer authentication by extracting hardware-intrinsic radio frequency fingerprints from raw baseband waveforms.",
-      "announcement": "cross",
-      "first_seen": "2026-12-16T10:12:24.732Z"
+      "announcement": "replace-cross",
+      "first_seen": "2026-12-16T10:12:24.732Z",
+      "updated_at": "2026-12-18T02:23:24.619Z"
     },
     {
       "source": "arxiv",
-      "title": "Computationally Efficient Nonlinear Encrypted Dynamic Control with Fully Homomorphic Encryption",
-      "url": "https://arxiv.org/abs/2612.06742",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.CR cs.SY eess.SY",
-      "channel": "papers",
-      "date": "2026-12-16",
-      "date_kind": "announced",
-      "kind": "preprint",
-      "tags": [
-        "security"
-      ],
-      "excerpt": "Homomorphic encryption (HE) has been studied extensively for encrypted control.",
-      "announcement": "replace",
-      "first_seen": "2026-12-16T10:12:24.732Z"
-    },
-    {
-      "source": "arxiv",
-      "title": "Confidence-Routed Cascades From Encoders to Large Language Models for Fast Detection of Unsafe and Jailbreak Prompts",
-      "url": "https://arxiv.org/abs/2612.24715",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.CR cs.AI cs.CL",
-      "channel": "papers",
-      "date": "2026-12-16",
-      "date_kind": "announced",
-      "kind": "preprint",
-      "tags": [
-        "security"
-      ],
-      "excerpt": "Guardrails for large language model (LLM) chatbots must catch harmful requests and jailbreaks, avoid refusing safe prompts, and add little latency to every request.",
-      "announcement": "new",
-      "first_seen": "2026-12-16T10:12:24.732Z"
-    },
-    {
-      "source": "arxiv",
-      "title": "Contention Leakage Behind Cache-Aware LLM Routers",
-      "url": "https://arxiv.org/abs/2612.23842",
-      "published_at": "2026-12-16T05:00:00.000Z",
+      "title": "Complementary Internal Responses for Input-Level Backdoor Detection in Text-to-Image Diffusion Models",
+      "url": "https://arxiv.org/abs/2612.25377",
+      "published_at": "2026-12-17T05:00:00.000Z",
       "category": "cs.CR",
       "channel": "papers",
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "date_kind": "announced",
       "kind": "preprint",
       "tags": [
         "security"
       ],
-      "excerpt": "Large LLM inference clusters use routers to distribute requests and steer them to replicas that can reuse cached prefixes.",
+      "excerpt": "Text-to-image (T2I) diffusion models are widely used to generate high-quality images but remain vulnerable to backdoor attacks.",
       "announcement": "new",
-      "first_seen": "2026-12-16T10:12:24.732Z"
+      "first_seen": "2026-12-18T02:23:24.619Z"
     },
     {
       "source": "arxiv",
-      "title": "Creators, Turtles and Puppeteers: Three Axes of Runtime Reflection for Simpler, Safer Computing",
-      "url": "https://arxiv.org/abs/2612.24412",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.PL cs.CR cs.OS cs.SE",
+      "title": "Confidently Noncompliant: Limits of Uncertainty-Based Monitoring for Delegated LLM Agents",
+      "url": "https://arxiv.org/abs/2612.26947",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.AI cs.MA",
       "channel": "papers",
-      "date": "2026-12-16",
-      "date_kind": "announced",
-      "kind": "preprint",
-      "tags": [
-        "security",
-        "safety"
-      ],
-      "excerpt": "Orthogonal persistence, migration of running processes across machines and processor architectures, live reoptimization, dynamic software upgrades and security based on fine-grained capabilities---these features have each…",
-      "announcement": "cross",
-      "first_seen": "2026-12-16T10:12:24.732Z"
-    },
-    {
-      "source": "arxiv",
-      "title": "CyberDualEval: Measuring Dual-Use Cyber Risks in Frontier Language Models",
-      "url": "https://arxiv.org/abs/2611.30533",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.CR cs.AI cs.CL",
-      "channel": "papers",
-      "date": "2026-12-16",
-      "date_kind": "announced",
-      "kind": "preprint",
-      "tags": [
-        "security",
-        "safety"
-      ],
-      "excerpt": "While modern closed- and open-weight language models have become capable cybersecurity agents, they also introduce a dual-use cyber risk: the same capabilities that help defenders…",
-      "announcement": "replace",
-      "first_seen": "2026-12-16T10:12:24.732Z"
-    },
-    {
-      "source": "arxiv",
-      "title": "Debate to Deceive: Poisoning LLM's Fact-Checking via Game-Theoretic Multi-Agent Debate",
-      "url": "https://arxiv.org/abs/2611.08756",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.AI",
-      "channel": "papers",
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "date_kind": "announced",
       "kind": "preprint",
       "tags": [
         "security"
       ],
-      "excerpt": "Knowledge attacks on Large Language Models, such as manipulating fact-checking judgments, pose significant risks to AI reliability.",
-      "announcement": "replace",
-      "first_seen": "2026-12-16T10:12:24.732Z"
-    },
-    {
-      "source": "arxiv",
-      "title": "Defending Agents against Indirect Prompt Injection with an Adaptive Taxonomy",
-      "url": "https://arxiv.org/abs/2612.23993",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.CR cs.AI",
-      "channel": "papers",
-      "date": "2026-12-16",
-      "date_kind": "announced",
-      "kind": "preprint",
-      "tags": [
-        "security"
-      ],
-      "excerpt": "Large language models are used as agents that call external tools and reason over the returned content.",
+      "excerpt": "Delegated LLM agents act for a principal, yet text written by third parties, such as a product listing, can redirect them.",
       "announcement": "new",
-      "first_seen": "2026-12-16T10:12:24.732Z"
+      "first_seen": "2026-12-18T02:23:24.619Z"
     },
     {
       "source": "arxiv",
-      "title": "Defense-in-Depth at the Perception-Reasoning Interface of LLM-Centric Agentic UAV Swarms",
-      "url": "https://arxiv.org/abs/2610.03319",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.CR cs.MA",
-      "channel": "papers",
-      "date": "2026-12-16",
-      "date_kind": "announced",
-      "kind": "preprint",
-      "tags": [
-        "security"
-      ],
-      "excerpt": "Large Language Models (LLMs) are increasingly used to schedule Uncrewed Aerial Vehicle (UAV) swarms: the model reads structured sensor reports and decides which sensors to…",
-      "announcement": "replace",
-      "first_seen": "2026-12-16T10:12:24.732Z"
-    },
-    {
-      "source": "arxiv",
-      "title": "DP-Prefix: Differentially Private Prefix Cache Sharing on LLM Serving Systems",
-      "url": "https://arxiv.org/abs/2612.23651",
-      "published_at": "2026-12-16T05:00:00.000Z",
+      "title": "Control Protocols for Mitigating Covert Malicious Fine-tuning Attacks from Internally Deployed Agents",
+      "url": "https://arxiv.org/abs/2612.26858",
+      "published_at": "2026-12-17T05:00:00.000Z",
       "category": "cs.CR cs.LG",
       "channel": "papers",
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "date_kind": "announced",
       "kind": "preprint",
       "tags": [
         "security"
       ],
-      "excerpt": "Prefix caching allows large language model (LLM) serving systems to reuse key-value (KV) states computed for previous queries, reducing redundant prefill computation.",
+      "excerpt": "Frontier AI agents are being internally deployed at AI companies to automate AI R&D.",
       "announcement": "new",
-      "first_seen": "2026-12-16T10:12:24.732Z"
+      "first_seen": "2026-12-18T02:23:24.619Z"
     },
     {
       "source": "arxiv",
-      "title": "Evaluating Confidence Scores for LLM Entity Extraction from Cyber Threat Reports",
-      "url": "https://arxiv.org/abs/2610.20417",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.CL cs.AI",
-      "channel": "papers",
-      "date": "2026-12-16",
-      "date_kind": "announced",
-      "kind": "preprint",
-      "tags": [
-        "security",
-        "evaluation"
-      ],
-      "excerpt": "Analysts reviewing a vulnerability mentioned in a threat report need to know how it relates to the incident.",
-      "announcement": "replace-cross",
-      "first_seen": "2026-12-16T10:12:24.732Z"
-    },
-    {
-      "source": "arxiv",
-      "title": "Evaluating the Faithfulness and Reliability of Latent Harm Monitors beyond In-Distribution Benchmarks",
-      "url": "https://arxiv.org/abs/2610.30727",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.AI",
-      "channel": "papers",
-      "date": "2026-12-16",
-      "date_kind": "announced",
-      "kind": "preprint",
-      "tags": [
-        "security",
-        "evaluation"
-      ],
-      "excerpt": "A deployed language model should not answer every request: it has to tell harmful requests from benign ones and refuse only the harmful ones, yet…",
-      "announcement": "replace",
-      "first_seen": "2026-12-16T10:12:24.732Z"
-    },
-    {
-      "source": "arxiv",
-      "title": "Evidence-Bound Is Not Evidence-Sufficient: Quote-Gated Findings and In-Code Scope Enforcement in an LLM Security-Testing Agent",
-      "url": "https://arxiv.org/abs/2612.23195",
-      "published_at": "2026-12-16T05:00:00.000Z",
+      "title": "Control What Enters, Unlearn What Persists: MUTE for Memory-Augmented LLM Agents",
+      "url": "https://arxiv.org/abs/2612.25873",
+      "published_at": "2026-12-17T05:00:00.000Z",
       "category": "cs.CR cs.AI",
       "channel": "papers",
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "date_kind": "announced",
       "kind": "preprint",
       "tags": [
         "security"
       ],
-      "excerpt": "Agents built on large language models (LLMs) now run security tools against live systems.",
+      "excerpt": "Memory-augmented LLM agents may retain user-/institution-specific information via two distinct but compositionally coupled paths: adapted model parameters and external-memory records retrieved into the model context.",
       "announcement": "new",
-      "first_seen": "2026-12-16T10:12:24.732Z"
+      "first_seen": "2026-12-18T02:23:24.619Z"
     },
     {
       "source": "arxiv",
-      "title": "FIWARE-Based Internet of Robotic Things (IoRT) Platform for Secure, Scalable, and Remote Clinical Monitoring of Neurodegenerative Patients",
-      "url": "https://arxiv.org/abs/2612.24852",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.RO cs.AI cs.SE cs.SY eess.SY",
+      "title": "Correctable Means Corruptible: How the Reasoning Chain Moves the Actions of Vision-Language-Action Policies",
+      "url": "https://arxiv.org/abs/2607.17786",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.RO cs.AI cs.CR cs.LG",
       "channel": "papers",
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "date_kind": "announced",
       "kind": "preprint",
       "tags": [
         "security"
       ],
-      "excerpt": "The increasing prevalence of neurodegenerative diseases and the aging population demand innovative solutions for continuous patient monitoring and remote healthcare.",
-      "announcement": "cross",
-      "first_seen": "2026-12-16T10:12:24.732Z"
+      "excerpt": "Vision-language-action policies map camera images and natural-language instructions to a robot's motor actions.",
+      "announcement": "replace-cross",
+      "first_seen": "2026-12-18T02:23:24.619Z"
     },
     {
       "source": "arxiv",
-      "title": "From Natural-Language Questions to Auditable Packet Evidence with an Agentic LLM",
-      "url": "https://arxiv.org/abs/2612.24427",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.NI cs.AI cs.CR",
+      "title": "CORTEX: Role and Context Aware Explanations for AI-Driven Security Operations Centers",
+      "url": "https://arxiv.org/abs/2503.02065",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.CR cs.AI cs.IR",
       "channel": "papers",
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "date_kind": "announced",
       "kind": "preprint",
       "tags": [
         "security"
       ],
-      "excerpt": "Interpreting packet captures involves manually selecting protocol views, inspecting fields, and correlating packets, a process that becomes increasingly impractical as alert volumes grow.",
-      "announcement": "cross",
-      "first_seen": "2026-12-16T10:12:24.732Z"
-    },
-    {
-      "source": "arxiv",
-      "title": "From Runnable to Verifiable: An Independent Reproducibility Study of LLM/Agent-Driven Vulnerability Validation Artifacts",
-      "url": "https://arxiv.org/abs/2608.09567",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.CR",
-      "channel": "papers",
-      "date": "2026-12-16",
-      "date_kind": "announced",
-      "kind": "preprint",
-      "tags": [
-        "security"
-      ],
-      "excerpt": "Security research artifacts---repositories, PoC exploits, and validation pipelines---are increasingly produced by LLM/agent-driven vulnerability workflows, yet the gap between \\emph{publicly available}, \\emph{runnable}, \\emph{signal-producing}, and \\emph{semantically confirmed}…",
+      "excerpt": "Explainable AI (XAI) holds significant promise for enhancing transparency in AI-assisted threat detection, yet its utility in high-stakes environments like Security Operations Centers (SOCs) remains…",
       "announcement": "replace",
-      "first_seen": "2026-12-16T10:12:24.732Z"
+      "first_seen": "2026-12-18T02:23:24.619Z"
     },
     {
       "source": "arxiv",
-      "title": "HeavyWater and SimplexWater: Distortion-Free LLM Watermarks for Low-Entropy Next-Token Predictions",
-      "url": "https://arxiv.org/abs/2506.06409",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.CR cs.AI cs.CL cs.CY cs.IT cs.LG math.IT",
+      "title": "Cross-Client Skill Poisoning in Federated Agent Systems",
+      "url": "https://arxiv.org/abs/2612.26296",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.CR cs.MA",
       "channel": "papers",
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "date_kind": "announced",
       "kind": "preprint",
       "tags": [
         "security"
       ],
-      "excerpt": "Large language model (LLM) watermarks enable authentication of text provenance, curb misuse of machine-generated text, and promote trust in AI systems.",
-      "announcement": "replace",
-      "first_seen": "2026-12-16T10:12:24.732Z"
-    },
-    {
-      "source": "arxiv",
-      "title": "HiMAR: Rethinking CVE-to-CWE Mapping as Multi-Label Hierarchical Retrieval",
-      "url": "https://arxiv.org/abs/2612.23344",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.CR",
-      "channel": "papers",
-      "date": "2026-12-16",
-      "date_kind": "announced",
-      "kind": "preprint",
-      "tags": [
-        "security"
-      ],
-      "excerpt": "Accurate mapping from Common Vulnerabilities and Exposures (CVEs) to Common Weakness Enumeration (CWE) categories supports vulnerability triage, remediation, and security automation.",
+      "excerpt": "Federated agents reuse knowledge across clients through shared skills.",
       "announcement": "new",
-      "first_seen": "2026-12-16T10:12:24.732Z"
+      "first_seen": "2026-12-18T02:23:24.619Z"
     },
     {
       "source": "arxiv",
-      "title": "How Reliable Are SHAP and LIME Explanations for Network Intrusion Detection? Stability, Faithfulness and Manipulability",
-      "url": "https://arxiv.org/abs/2612.24426",
-      "published_at": "2026-12-16T05:00:00.000Z",
+      "title": "CyberMaze: Automatically Crafting Multi-Host CTF Scenarios for AI Agents",
+      "url": "https://arxiv.org/abs/2612.27096",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.AI cs.CR",
+      "channel": "papers",
+      "date": "2026-12-17",
+      "date_kind": "announced",
+      "kind": "preprint",
+      "tags": [
+        "security"
+      ],
+      "excerpt": "Single-target benchmarks offer limited insight into how LLM-based penetration testing agents combine exploration and exploitation across hosts.",
+      "announcement": "new",
+      "first_seen": "2026-12-18T02:23:24.619Z"
+    },
+    {
+      "source": "arxiv",
+      "title": "Defining Software Development Pipeline Code Attacks",
+      "url": "https://arxiv.org/abs/2612.25355",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.SE cs.CR",
+      "channel": "papers",
+      "date": "2026-12-17",
+      "date_kind": "announced",
+      "kind": "preprint",
+      "tags": [
+        "security"
+      ],
+      "excerpt": "In this paper, we define software development pipeline code attacks; outline a threat model; and analyze several high-profile attacks.",
+      "announcement": "cross",
+      "first_seen": "2026-12-18T02:23:24.619Z"
+    },
+    {
+      "source": "arxiv",
+      "title": "Delegation Is the Attack Surface: Indirect Prompt Injection as Forgery in Coding Agents",
+      "url": "https://arxiv.org/abs/2612.26127",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.CR cs.CL",
+      "channel": "papers",
+      "date": "2026-12-17",
+      "date_kind": "announced",
+      "kind": "preprint",
+      "tags": [
+        "security"
+      ],
+      "excerpt": "Indirect prompt injection is usually studied as a wording problem: find text that makes an agent obey.",
+      "announcement": "new",
+      "first_seen": "2026-12-18T02:23:24.619Z"
+    },
+    {
+      "source": "arxiv",
+      "title": "Detecting Formation-Preserving GNSS Spoofing of UAV Swarms through Transmitter Parallax",
+      "url": "https://arxiv.org/abs/2611.26023",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.CR eess.SP",
+      "channel": "papers",
+      "date": "2026-12-17",
+      "date_kind": "announced",
+      "kind": "preprint",
+      "tags": [
+        "security"
+      ],
+      "excerpt": "Cooperative defenses for swarms of unmanned aerial vehicles (UAVs) can detect Global Navigation Satellite System (GNSS) spoofing by comparing the drones' reported positions with their…",
+      "announcement": "replace",
+      "first_seen": "2026-12-18T02:23:24.619Z"
+    },
+    {
+      "source": "arxiv",
+      "title": "Do Bitcoin Holders Move Quantum-Exposed Coins? Evidence from Key-Level Exposure and Flows, 2009-2026",
+      "url": "https://arxiv.org/abs/2612.26891",
+      "published_at": "2026-12-17T05:00:00.000Z",
       "category": "cs.CR",
       "channel": "papers",
-      "date": "2026-12-16",
+      "date": "2026-12-17",
+      "date_kind": "announced",
+      "kind": "preprint",
+      "tags": [
+        "security"
+      ],
+      "excerpt": "A large quantum computer could derive a Bitcoin private key from its public key, and coins whose key is already on the ledger would be…",
+      "announcement": "new",
+      "first_seen": "2026-12-18T02:23:24.619Z"
+    },
+    {
+      "source": "arxiv",
+      "title": "EnchTable: Unified Safety Alignment Transfer in Fine-tuned Large Language Models",
+      "url": "https://arxiv.org/abs/2511.09880",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.CL cs.CR",
+      "channel": "papers",
+      "date": "2026-12-17",
+      "date_kind": "announced",
+      "kind": "preprint",
+      "tags": [
+        "security",
+        "safety"
+      ],
+      "excerpt": "Many machine learning models are fine-tuned from large language models (LLMs) to achieve high performance in specialized domains like code generation, biomedical analysis, and mathematical…",
+      "announcement": "replace-cross",
+      "first_seen": "2026-12-18T02:23:24.619Z"
+    },
+    {
+      "source": "arxiv",
+      "title": "Exposing the Illusion of Fairness: Auditing Vulnerabilities to Distributional Manipulation Attacks",
+      "url": "https://arxiv.org/abs/2507.20708",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.LG math.OC stat.AP",
+      "channel": "papers",
+      "date": "2026-12-17",
+      "date_kind": "announced",
+      "kind": "preprint",
+      "tags": [
+        "security"
+      ],
+      "excerpt": "The rapid deployment of AI systems in high-stakes domains, including those classified as high-risk under the The EU AI Act (Regulation (EU) 2024/1689), has intensified…",
+      "announcement": "replace",
+      "first_seen": "2026-12-18T02:23:24.619Z"
+    },
+    {
+      "source": "arxiv",
+      "title": "Factor Reuse Leaks: Recovering TEE-Shielded Models from Obfuscated Weights",
+      "url": "https://arxiv.org/abs/2612.26319",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.CR cs.LG",
+      "channel": "papers",
+      "date": "2026-12-17",
+      "date_kind": "announced",
+      "kind": "preprint",
+      "tags": [
+        "security"
+      ],
+      "excerpt": "TEE-shielded LLM partition (TSLP) aims to keep fine-tuned weights private on a user's device.",
+      "announcement": "new",
+      "first_seen": "2026-12-18T02:23:24.619Z"
+    },
+    {
+      "source": "arxiv",
+      "title": "Follow My Eyes: Backdoor Attacks on Goal-Directed Scanpath Prediction",
+      "url": "https://arxiv.org/abs/2604.08766",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.CR",
+      "channel": "papers",
+      "date": "2026-12-17",
+      "date_kind": "announced",
+      "kind": "preprint",
+      "tags": [
+        "security"
+      ],
+      "excerpt": "Scanpath prediction models forecast the sequence of fixations a person makes while searching a scene, and gaze-driven applications use their predictions to anticipate where users…",
+      "announcement": "replace",
+      "first_seen": "2026-12-18T02:23:24.619Z"
+    },
+    {
+      "source": "arxiv",
+      "title": "Formally Verifying Signal's Security at the Machine-Code Level",
+      "url": "https://arxiv.org/abs/2612.26424",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.AI cs.SE",
+      "channel": "papers",
+      "date": "2026-12-17",
+      "date_kind": "announced",
+      "kind": "preprint",
+      "tags": [
+        "security"
+      ],
+      "excerpt": "Formal verification is an approach to software correctness in which one mathematically proves that a program satisfies a logical specification.",
+      "announcement": "new",
+      "first_seen": "2026-12-18T02:23:24.619Z"
+    },
+    {
+      "source": "arxiv",
+      "title": "General Linear-Layer Algorithms for Privacy-Preserving Transformer Inference",
+      "url": "https://arxiv.org/abs/2606.25349",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.CR",
+      "channel": "papers",
+      "date": "2026-12-17",
+      "date_kind": "announced",
+      "kind": "preprint",
+      "tags": [
+        "security"
+      ],
+      "excerpt": "Two-party privacy-preserving Transformer inference mainly relies on either non-interactive computation over fully homomorphic encryption (FHE) or a hybrid of FHE and secure multi-party computation (MPC).",
+      "announcement": "replace",
+      "first_seen": "2026-12-18T02:23:24.619Z"
+    },
+    {
+      "source": "arxiv",
+      "title": "Hopper++: LLM-driven Hybrid Library Fuzzing",
+      "url": "https://arxiv.org/abs/2612.26650",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.CR",
+      "channel": "papers",
+      "date": "2026-12-17",
+      "date_kind": "announced",
+      "kind": "preprint",
+      "tags": [
+        "security"
+      ],
+      "excerpt": "Library fuzzing requires exploring API call sequences and argument values that jointly determine which library behaviors a test can reach.",
+      "announcement": "new",
+      "first_seen": "2026-12-18T02:23:24.619Z"
+    },
+    {
+      "source": "arxiv",
+      "title": "HPPK KEM and the Lattice Reconstitution Attack",
+      "url": "https://arxiv.org/abs/2612.25659",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.CR math.NT",
+      "channel": "papers",
+      "date": "2026-12-17",
+      "date_kind": "announced",
+      "kind": "preprint",
+      "tags": [
+        "security"
+      ],
+      "excerpt": "The HPPK KEM is a cryptographic primitive intended for the post-quantum era, with benchmarked parameter sets appearing to satisfy common NIST security requirements.",
+      "announcement": "new",
+      "first_seen": "2026-12-18T02:23:24.619Z"
+    },
+    {
+      "source": "arxiv",
+      "title": "HSFL: Efficient and Privacy-Preserving Offloading for Split and Federated Learning in IoT Services",
+      "url": "https://arxiv.org/abs/2612.26761",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.LG",
+      "channel": "papers",
+      "date": "2026-12-17",
+      "date_kind": "announced",
+      "kind": "preprint",
+      "tags": [
+        "security"
+      ],
+      "excerpt": "Distributed machine learning methods like Federated Learning (FL) and Split Learning (SL) meet the growing demands of processing large-scale datasets under privacy restrictions.",
+      "announcement": "new",
+      "first_seen": "2026-12-18T02:23:24.619Z"
+    },
+    {
+      "source": "arxiv",
+      "title": "Indirect Prompt Injection in LLM-Assisted Digital Forensics: A Taxonomy of Anti-Forensic Evidence Manipulation",
+      "url": "https://arxiv.org/abs/2610.29747",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.CR",
+      "channel": "papers",
+      "date": "2026-12-17",
+      "date_kind": "announced",
+      "kind": "preprint",
+      "tags": [
+        "security"
+      ],
+      "excerpt": "The use of Large Language Models (LLMs) as examination assistants and autonomous agents in digital forensics presents a particular challenge in preventing indirect prompt injection.",
+      "announcement": "replace",
+      "first_seen": "2026-12-18T02:23:24.619Z"
+    },
+    {
+      "source": "arxiv",
+      "title": "INSURE: Inference-Time Defense Framework for Securing Agents against Hijacking",
+      "url": "https://arxiv.org/abs/2602.20708",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.AI cs.CR",
+      "channel": "papers",
+      "date": "2026-12-17",
+      "date_kind": "announced",
+      "kind": "preprint",
+      "tags": [
+        "security"
+      ],
+      "excerpt": "Agents are increasingly susceptible to hijack attacks, where malicious instructions embedded in cross-modal inputs (e.g., adversarial images or retrieved web content) are used to deceive…",
+      "announcement": "replace",
+      "first_seen": "2026-12-18T02:23:24.619Z"
+    },
+    {
+      "source": "arxiv",
+      "title": "Inverse Grounding Under Attack: The Recurrent State of VLMs as a Security Surface",
+      "url": "https://arxiv.org/abs/2612.25271",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.CR cs.CV cs.LG",
+      "channel": "papers",
+      "date": "2026-12-17",
+      "date_kind": "announced",
+      "kind": "preprint",
+      "tags": [
+        "security"
+      ],
+      "excerpt": "A vision-language model reading a document is routinely handed a localisation hint - a bounding box from an OCR or layout model upstream, or from…",
+      "announcement": "new",
+      "first_seen": "2026-12-18T02:23:24.619Z"
+    },
+    {
+      "source": "arxiv",
+      "title": "Leakage Containment by Typing",
+      "url": "https://arxiv.org/abs/2612.26404",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.CR",
+      "channel": "papers",
+      "date": "2026-12-17",
+      "date_kind": "announced",
+      "kind": "preprint",
+      "tags": [
+        "security"
+      ],
+      "excerpt": "Microarchitectural leakage analyses are typically developed channel by channel: each new attack motivates a new operational semantics and a new type discipline.",
+      "announcement": "new",
+      "first_seen": "2026-12-18T02:23:24.619Z"
+    },
+    {
+      "source": "arxiv",
+      "title": "LeakChain: Detecting Sensitive Data Leakage Across Distributed Serverless Applications",
+      "url": "https://arxiv.org/abs/2612.26063",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.CR",
+      "channel": "papers",
+      "date": "2026-12-17",
+      "date_kind": "announced",
+      "kind": "preprint",
+      "tags": [
+        "security"
+      ],
+      "excerpt": "Serverless applications routinely handle sensitive data such as API keys, access tokens, and database credentials, which flow across functions via queues, storage buckets, databases, and…",
+      "announcement": "new",
+      "first_seen": "2026-12-18T02:23:24.619Z"
+    },
+    {
+      "source": "arxiv",
+      "title": "Legate: Trust-Boundary Conformance Testing for AI-Integrated Software",
+      "url": "https://arxiv.org/abs/2612.25269",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.SE cs.CR",
+      "channel": "papers",
+      "date": "2026-12-17",
+      "date_kind": "announced",
+      "kind": "preprint",
+      "tags": [
+        "security"
+      ],
+      "excerpt": "AI is being integrated into high-stakes, citizen-facing software faster than it can be assured, and the governments regulating it write policy they can neither implement…",
+      "announcement": "cross",
+      "first_seen": "2026-12-18T02:23:24.619Z"
+    },
+    {
+      "source": "arxiv",
+      "title": "Linking IoT Malware Binaries to Their Network Traffic: Leak-Free Contrastive Embeddings for Attribution and Robust Detection",
+      "url": "https://arxiv.org/abs/2612.25906",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.CR",
+      "channel": "papers",
+      "date": "2026-12-17",
       "date_kind": "announced",
       "kind": "preprint",
       "tags": [
         "security",
         "evaluation"
       ],
-      "excerpt": "Security analysts increasingly receive SHAP or LIME explanations next to each intrusion alert, yet whether those explanations can be trusted is rarely checked.",
+      "excerpt": "An IoT malware sample has two views: the executable binary and the network traffic that it makes when it runs.",
       "announcement": "new",
-      "first_seen": "2026-12-16T10:12:24.732Z"
+      "first_seen": "2026-12-18T02:23:24.619Z"
     },
     {
       "source": "arxiv",
-      "title": "Introducing Feedback Delays to Non-Delayed Adversarial MDPs: Optimal $\\sqrt S$ and $\\sqrt K$ Dependencies in Tabular and Linear AMDPs",
-      "url": "https://arxiv.org/abs/2611.17214",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.LG cs.AI stat.ML",
+      "title": "LockStep: Detecting Low-Rate Backdoor Poisoning in Code Models from Training Dynamics",
+      "url": "https://arxiv.org/abs/2612.25530",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.CR cs.SE",
       "channel": "papers",
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "date_kind": "announced",
       "kind": "preprint",
       "tags": [
         "security"
       ],
-      "excerpt": "We study regret minimization in episodic Adversarial Markov Decision Processes (AMDPs) with unknown transitions and bandit feedback.",
+      "excerpt": "Recent evidence suggests that backdoors can be implanted with surprisingly few poisoned samples.",
+      "announcement": "new",
+      "first_seen": "2026-12-18T02:23:24.619Z"
+    },
+    {
+      "source": "arxiv",
+      "title": "Long-Horizon Security, Short-Horizon Benchmarks: A Critical Review of AI Agent Guardrail Evaluation",
+      "url": "https://arxiv.org/abs/2612.26529",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.AI",
+      "channel": "papers",
+      "date": "2026-12-17",
+      "date_kind": "announced",
+      "kind": "preprint",
+      "tags": [
+        "security",
+        "evaluation"
+      ],
+      "excerpt": "Well over a hundred benchmarks now claim to evaluate safety, security, or guardrails for AI agents, yet system rankings across them show essentially no agreement…",
+      "announcement": "new",
+      "first_seen": "2026-12-18T02:23:24.619Z"
+    },
+    {
+      "source": "arxiv",
+      "title": "Lost in Traversals: Uncontrolled Resource Consumption in the Wild",
+      "url": "https://arxiv.org/abs/2612.25497",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.CR",
+      "channel": "papers",
+      "date": "2026-12-17",
+      "date_kind": "announced",
+      "kind": "preprint",
+      "tags": [
+        "security"
+      ],
+      "excerpt": "Small structured inputs can exhaust the resources of the applications that load them.",
+      "announcement": "new",
+      "first_seen": "2026-12-18T02:23:24.619Z"
+    },
+    {
+      "source": "arxiv",
+      "title": "Malicious Thoughts: Compiling Malware into Language Models without Training",
+      "url": "https://arxiv.org/abs/2612.26854",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.CR cs.CL cs.LG",
+      "channel": "papers",
+      "date": "2026-12-17",
+      "date_kind": "announced",
+      "kind": "preprint",
+      "tags": [
+        "security"
+      ],
+      "excerpt": "Public model hubs such as Hugging Face are a common source of open-weight checkpoints, both from the original developers and from third parties offering fine-tuned…",
+      "announcement": "new",
+      "first_seen": "2026-12-18T02:23:24.619Z"
+    },
+    {
+      "source": "arxiv",
+      "title": "Measuring LLM Agent Defenses by Layer: Layer-Resolved Measurement and Envelope-LLM-Agent Tri-Layer Framework",
+      "url": "https://arxiv.org/abs/2611.23844",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.CR",
+      "channel": "papers",
+      "date": "2026-12-17",
+      "date_kind": "announced",
+      "kind": "preprint",
+      "tags": [
+        "security"
+      ],
+      "excerpt": "Agent capabilities grow as context components are introduced, including agent-to-agent protocols such as A2A/ACP, MCP tools and skills, persistent memory, and external data sources.",
       "announcement": "replace",
-      "first_seen": "2026-12-16T10:12:24.732Z"
+      "first_seen": "2026-12-18T02:23:24.619Z"
     },
     {
       "source": "arxiv",
-      "title": "Jailbreak Vaccine: A Semantically Preserving Internal Defense Against Harmful Content Generated by Diffusion Models",
-      "url": "https://arxiv.org/abs/2612.24374",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.CV cs.CR",
+      "title": "Memory Safety Isn't All You Need: Code Reuse Attacks in Memory-Safe Languages",
+      "url": "https://arxiv.org/abs/2611.18910",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.CR",
       "channel": "papers",
-      "date": "2026-12-16",
+      "date": "2026-12-17",
+      "date_kind": "announced",
+      "kind": "preprint",
+      "tags": [
+        "security",
+        "safety"
+      ],
+      "excerpt": "Memory safety rules out classical code reuse attacks that rely on arbitrary memory corruption, but does not eliminate code reuse altogether.",
+      "announcement": "replace",
+      "first_seen": "2026-12-18T02:23:24.619Z"
+    },
+    {
+      "source": "arxiv",
+      "title": "Model-Dependent Input Perturbation for Softmax Regression: Per-Query Differential Privacy and Random In-Context Learning",
+      "url": "https://arxiv.org/abs/2612.05277",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.AI",
+      "channel": "papers",
+      "date": "2026-12-17",
       "date_kind": "announced",
       "kind": "preprint",
       "tags": [
         "security"
       ],
-      "excerpt": "In recent years, advances in diffusion-based generative models have introduced significant content safety risks.",
+      "excerpt": "Model-as-a-service inference is commonly applied in the field of Large Language Models (LLMs), requiring users to send input to a potentially untrusted service provider, which…",
+      "announcement": "replace",
+      "first_seen": "2026-12-18T02:23:24.619Z"
+    },
+    {
+      "source": "arxiv",
+      "title": "Multi-AP Cooperative Distance Bounding in Cell-Free Massive MIMO Networks",
+      "url": "https://arxiv.org/abs/2612.25185",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.NI cs.CR cs.IT math.IT",
+      "channel": "papers",
+      "date": "2026-12-17",
+      "date_kind": "announced",
+      "kind": "preprint",
+      "tags": [
+        "security"
+      ],
+      "excerpt": "Distance bounding (DB) protocols enable a verifier to establish a provable upper bound on its physical distance to a prover by measuring the round-trip time…",
       "announcement": "cross",
-      "first_seen": "2026-12-16T10:12:24.732Z"
-    },
-    {
-      "source": "arxiv",
-      "title": "KoALA: Certified Detection of Adaptive Adversarial Inputs via KL-L0 Label Agreement",
-      "url": "https://arxiv.org/abs/2510.12752",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.LG",
-      "channel": "papers",
-      "date": "2026-12-16",
-      "date_kind": "announced",
-      "kind": "preprint",
-      "tags": [
-        "security"
-      ],
-      "excerpt": "Deep neural networks are highly susceptible to adaptive adversarial attacks, which pose significant risks to security- and safety-critical applications.",
-      "announcement": "replace",
-      "first_seen": "2026-12-16T10:12:24.732Z"
-    },
-    {
-      "source": "arxiv",
-      "title": "Multi-Agent Zero Trust Framework for Cyber Attacks Detection and Mitigation",
-      "url": "https://arxiv.org/abs/2612.25038",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.CR cs.AI cs.LG cs.MA cs.NI",
-      "channel": "papers",
-      "date": "2026-12-16",
-      "date_kind": "announced",
-      "kind": "preprint",
-      "tags": [
-        "security"
-      ],
-      "excerpt": "Zero Trust Architecture (ZTA) requires continuous verification of users, devices, and active sessions to enforce least-privilege access.",
-      "announcement": "new",
-      "first_seen": "2026-12-16T10:12:24.732Z"
+      "first_seen": "2026-12-18T02:23:24.619Z"
     },
     {
       "source": "arxiv",
       "title": "Multimodal Authority Routing for Inference-Time Jailbreak Defense",
       "url": "https://arxiv.org/abs/2612.23209",
-      "published_at": "2026-12-16T05:00:00.000Z",
+      "published_at": "2026-12-17T05:00:00.000Z",
       "category": "cs.CR cs.AI cs.CV",
       "channel": "papers",
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "date_kind": "announced",
       "kind": "preprint",
       "tags": [
         "security"
       ],
       "excerpt": "Content Warning: this paper discusses multimodal jailbreak attacks and reports safety evaluation metrics.",
-      "announcement": "new",
-      "first_seen": "2026-12-16T10:12:24.732Z"
-    },
-    {
-      "source": "arxiv",
-      "title": "Not Done Yet: Preserving Resource Obligations for Opaque Agent Tools",
-      "url": "https://arxiv.org/abs/2612.23645",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.CR cs.AI",
-      "channel": "papers",
-      "date": "2026-12-16",
-      "date_kind": "announced",
-      "kind": "preprint",
-      "tags": [
-        "security"
-      ],
-      "excerpt": "Agents increasingly delegate work to external software.",
-      "announcement": "new",
-      "first_seen": "2026-12-16T10:12:24.732Z"
-    },
-    {
-      "source": "arxiv",
-      "title": "Not to Break, but to Attest: Adversarial-style Probes for Privacy-Preserving LLM Verification",
-      "url": "https://arxiv.org/abs/2608.27954",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.CR cs.AI cs.LG",
-      "channel": "papers",
-      "date": "2026-12-16",
-      "date_kind": "announced",
-      "kind": "preprint",
-      "tags": [
-        "security"
-      ],
-      "excerpt": "Post-deployment changes to large language models (LLMs) can alter their behavior while leaving their responses to routine queries largely unchanged.",
       "announcement": "replace",
       "first_seen": "2026-12-16T10:12:24.732Z"
     },
     {
       "source": "arxiv",
-      "title": "NS-SES: Query-Anchored Sparse Evidence Selection with Null-Sink Anti-Contamination for Multi-Turn Jailbreak Guardrails",
-      "url": "https://arxiv.org/abs/2612.23802",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.CR",
+      "title": "Need for Coherent Access in Constructing Quantum Cryptography",
+      "url": "https://arxiv.org/abs/2609.40301",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "quant-ph cs.CR",
       "channel": "papers",
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "date_kind": "announced",
       "kind": "preprint",
       "tags": [
         "security"
       ],
-      "excerpt": "Multi-turn jailbreak attacks threaten deployed large language models by concealing malicious intent across seemingly benign conversational turns, enabling locally innocuous prompts to elicit harmful outputs.",
-      "announcement": "new",
-      "first_seen": "2026-12-16T10:12:24.732Z"
-    },
-    {
-      "source": "arxiv",
-      "title": "PairLens: Uncloaking the Secret Representation Space of Linearly Obfuscated LLMs",
-      "url": "https://arxiv.org/abs/2612.24450",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.CR cs.DC",
-      "channel": "papers",
-      "date": "2026-12-16",
-      "date_kind": "announced",
-      "kind": "preprint",
-      "tags": [
-        "security"
-      ],
-      "excerpt": "Outsourced LLM inference meets the computational demands of modern models but raises critical privacy concerns, as exposed hidden states can be inverted to reconstruct prompts…",
-      "announcement": "new",
-      "first_seen": "2026-12-16T10:12:24.732Z"
-    },
-    {
-      "source": "arxiv",
-      "title": "PegasusAI Studio: Legible Cyberinfrastructure for AI-Assisted Scientific Workflows",
-      "url": "https://arxiv.org/abs/2611.13309",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.DC cs.AI cs.SE",
-      "channel": "papers",
-      "date": "2026-12-16",
-      "date_kind": "announced",
-      "kind": "preprint",
-      "tags": [
-        "security"
-      ],
-      "excerpt": "AI coding agents can now construct scientific workflows, but operating them on shared cyberinfrastructure (CI) raises problems that code generation does not solve.",
+      "excerpt": "We construct quantum oracles relative to which quantum-secure one-way functions (OWFs) exist but pseudorandom states (PRSs) with superlogarithmic output length do not.",
       "announcement": "replace-cross",
-      "first_seen": "2026-12-16T10:12:24.732Z"
+      "first_seen": "2026-12-18T02:23:24.619Z"
     },
     {
       "source": "arxiv",
-      "title": "Playing the Long Game: Adversarial Self-Play for Multi-Turn Safety",
-      "url": "https://arxiv.org/abs/2612.23707",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.LG",
+      "title": "O-MoE: Oblivious Mixture-of-Experts in Confidential LLM Inference",
+      "url": "https://arxiv.org/abs/2612.25731",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.CR",
       "channel": "papers",
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "date_kind": "announced",
       "kind": "preprint",
       "tags": [
-        "security",
-        "safety"
+        "security"
       ],
-      "excerpt": "Language models may refuse a harmful request when asked outright, but will often respond when an adversary decomposes the goal across multiple turns and adapts…",
+      "excerpt": "Mixture-of-Experts (MoE) LLMs activate only a few experts for each token, so offloading the massive expert weights to CPU DRAM has become a standard practice.",
       "announcement": "new",
-      "first_seen": "2026-12-16T10:12:24.732Z"
+      "first_seen": "2026-12-18T02:23:24.619Z"
     },
     {
       "source": "arxiv",
-      "title": "PreGuard: Pre-LLM Guardrails for Implicit Malicious Detection",
-      "url": "https://arxiv.org/abs/2612.23078",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.CR cs.AI",
+      "title": "Orchestrated Chaos: Transforming Stochastic Race Conditions into Deterministic Exploits",
+      "url": "https://arxiv.org/abs/2612.14634",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.CR",
       "channel": "papers",
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "date_kind": "announced",
       "kind": "preprint",
       "tags": [
         "security"
       ],
-      "excerpt": "Large Language Models (LLMs) have demonstrated remarkable capabilities, yet are vulnerable to generating harmful content, particularly when exposed to implicit malicious prompts that leverage seemingly…",
-      "announcement": "new",
-      "first_seen": "2026-12-16T10:12:24.732Z"
-    },
-    {
-      "source": "arxiv",
-      "title": "Preserving batch authorization under recipient aggregation",
-      "url": "https://arxiv.org/abs/2612.23000",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.DC cs.CR",
-      "channel": "papers",
-      "date": "2026-12-16",
-      "date_kind": "announced",
-      "kind": "preprint",
-      "tags": [
-        "security"
-      ],
-      "excerpt": "Batching amortizes approval costs, but repeated recipients still induce redundant address transmission and balance updates.",
-      "announcement": "cross",
-      "first_seen": "2026-12-16T10:12:24.732Z"
-    },
-    {
-      "source": "arxiv",
-      "title": "Pretraining Data Can Be Poisoned through Computational Propaganda",
-      "url": "https://arxiv.org/abs/2607.15267",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.AI cs.CL",
-      "channel": "papers",
-      "date": "2026-12-16",
-      "date_kind": "announced",
-      "kind": "preprint",
-      "tags": [
-        "security"
-      ],
-      "excerpt": "We demonstrate the feasibility of poisoning attacks on the massive and heterogeneous open web via the existing infrastructure of webpages.",
+      "excerpt": "Race conditions are traditionally viewed as unreliable, stochastic vulnerabilities limited by network jitter and protocol state.",
       "announcement": "replace",
-      "first_seen": "2026-12-16T10:12:24.732Z"
+      "first_seen": "2026-12-18T02:23:24.619Z"
     },
     {
       "source": "arxiv",
-      "title": "PrivGate: On-Device Disclosure Control against Cumulative Privacy Leakage in LLM Conversations",
-      "url": "https://arxiv.org/abs/2612.23838",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.CR",
-      "channel": "papers",
-      "date": "2026-12-16",
-      "date_kind": "announced",
-      "kind": "preprint",
-      "tags": [
-        "security"
-      ],
-      "excerpt": "LLM-based conversational agents are increasingly used for diverse tasks via cloud-hosted services, exposing users to privacy risks when sensitive contextual information is disclosed.",
-      "announcement": "new",
-      "first_seen": "2026-12-16T10:12:24.732Z"
-    },
-    {
-      "source": "arxiv",
-      "title": "Public warnings elicit little precaution against Bitcoin's quantum vulnerability",
-      "url": "https://arxiv.org/abs/2612.23015",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "q-fin.GN cs.CR",
-      "channel": "papers",
-      "date": "2026-12-16",
-      "date_kind": "announced",
-      "kind": "preprint",
-      "tags": [
-        "security"
-      ],
-      "excerpt": "Many major risks require large numbers of individuals to act on their own before disaster strikes, yet whether warnings lead to action is hard to…",
-      "announcement": "cross",
-      "first_seen": "2026-12-16T10:12:24.732Z"
-    },
-    {
-      "source": "arxiv",
-      "title": "Randomness as a Learnable Input in Generative Models: Evidence from Diffusion",
-      "url": "https://arxiv.org/abs/2608.02575",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.LG stat.ML",
-      "channel": "papers",
-      "date": "2026-12-16",
-      "date_kind": "announced",
-      "kind": "preprint",
-      "tags": [
-        "security"
-      ],
-      "excerpt": "Stochastic learning theory treats randomness as idealized IID noise, yet truly IID randomness does not exist in standard digital computation.",
-      "announcement": "replace",
-      "first_seen": "2026-12-16T10:12:24.732Z"
-    },
-    {
-      "source": "arxiv",
-      "title": "Rethinking Capture for Security-Oriented Provenance",
-      "url": "https://arxiv.org/abs/2612.23988",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.CR",
-      "channel": "papers",
-      "date": "2026-12-16",
-      "date_kind": "announced",
-      "kind": "preprint",
-      "tags": [
-        "security"
-      ],
-      "excerpt": "Provenance supports security monitoring and forensics by capturing causal relationships between system objects and representing them as provenance graphs.",
-      "announcement": "new",
-      "first_seen": "2026-12-16T10:12:24.732Z"
-    },
-    {
-      "source": "arxiv",
-      "title": "Revisiting Optimal Selfish Mining: Revenue Bounds and Optimal Stationary Policies",
-      "url": "https://arxiv.org/abs/2612.24760",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.CR cs.GT",
-      "channel": "papers",
-      "date": "2026-12-16",
-      "date_kind": "announced",
-      "kind": "preprint",
-      "tags": [
-        "security"
-      ],
-      "excerpt": "Selfish mining showed that Bitcoin's proof-of-work protocol is not incentive-compatible.",
-      "announcement": "new",
-      "first_seen": "2026-12-16T10:12:24.732Z"
-    },
-    {
-      "source": "arxiv",
-      "title": "SAS: Swift and Secure First-Order Masked Dot Product for Deep Neural Networks",
-      "url": "https://arxiv.org/abs/2612.24133",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.CR",
-      "channel": "papers",
-      "date": "2026-12-16",
-      "date_kind": "announced",
-      "kind": "preprint",
-      "tags": [
-        "security"
-      ],
-      "excerpt": "Recent work has studied the application of masking, a formally proven countermeasure, to protect deep neural networks (DNNs) from side-channel weight extraction.",
-      "announcement": "new",
-      "first_seen": "2026-12-16T10:12:24.732Z"
-    },
-    {
-      "source": "arxiv",
-      "title": "Scalable Runtime Safety Enforcement for Tool-Using LLM Agents via Learned Safety Games",
-      "url": "https://arxiv.org/abs/2612.23339",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.CR cs.AI cs.LG cs.SE",
-      "channel": "papers",
-      "date": "2026-12-16",
-      "date_kind": "announced",
-      "kind": "preprint",
-      "tags": [
-        "security",
-        "safety"
-      ],
-      "excerpt": "Tool-using large language model (LLM) agents increasingly operate as stateful software systems, making safe execution of external actions a key reliability concern.",
-      "announcement": "new",
-      "first_seen": "2026-12-16T10:12:24.732Z"
-    },
-    {
-      "source": "arxiv",
-      "title": "SCoRe: Defending LLM Pre-Training Against Data Poisoning With Source-Conditioned Recovery",
-      "url": "https://arxiv.org/abs/2612.23293",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.LG cs.CR",
-      "channel": "papers",
-      "date": "2026-12-16",
-      "date_kind": "announced",
-      "kind": "preprint",
-      "tags": [
-        "security"
-      ],
-      "excerpt": "LLMs are pre-trained on third-party data collected from sources that are difficult and costly to filter.",
-      "announcement": "new",
-      "first_seen": "2026-12-16T10:12:24.732Z"
-    },
-    {
-      "source": "arxiv",
-      "title": "Securing Autonomous Vehicle Systems via Twin-Aware Federated Reinforcement Learning",
-      "url": "https://arxiv.org/abs/2607.08137",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.CR cs.DC cs.LG cs.NI",
-      "channel": "papers",
-      "date": "2026-12-16",
-      "date_kind": "announced",
-      "kind": "preprint",
-      "tags": [
-        "security"
-      ],
-      "excerpt": "Federated reinforcement learning (FRL) is crucial for enabling collaborative learning across multiple agents without sharing raw data, thereby enhancing privacy and scalability in the decision-making…",
-      "announcement": "replace",
-      "first_seen": "2026-12-16T10:12:24.732Z"
-    },
-    {
-      "source": "arxiv",
-      "title": "Securing Private 5G: Subscriber-Attributed Threat Detection and Response in Public Network Integrated Non-Public Networks",
-      "url": "https://arxiv.org/abs/2612.24592",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.CR",
-      "channel": "papers",
-      "date": "2026-12-16",
-      "date_kind": "announced",
-      "kind": "preprint",
-      "tags": [
-        "security"
-      ],
-      "excerpt": "Security in private 5G networks is a challenge, as enterprises may lack the tools that public network operators use to monitor and respond to attacks.",
-      "announcement": "new",
-      "first_seen": "2026-12-16T10:12:24.732Z"
-    },
-    {
-      "source": "arxiv",
-      "title": "Sensitivity Is Not a Topic: A Topic-Decorrelated Arabic-English Benchmark for Prompt Data-Leakage Guardrails and the Shortcut It Still Contains",
-      "url": "https://arxiv.org/abs/2612.23242",
-      "published_at": "2026-12-16T05:00:00.000Z",
+      "title": "PathMark: Structured Encoding and Two-Stage List Decoding for Multi-Bit LLM Watermarking",
+      "url": "https://arxiv.org/abs/2612.27116",
+      "published_at": "2026-12-17T05:00:00.000Z",
       "category": "cs.CR cs.CL",
       "channel": "papers",
-      "date": "2026-12-16",
+      "date": "2026-12-17",
+      "date_kind": "announced",
+      "kind": "preprint",
+      "tags": [
+        "security"
+      ],
+      "excerpt": "Multi-bit watermarking enables source tracing of large language model (LLM) outputs.",
+      "announcement": "new",
+      "first_seen": "2026-12-18T02:23:24.619Z"
+    },
+    {
+      "source": "arxiv",
+      "title": "Pre-Q-Day Watch: A Daily Web Tracker for the Post-Quantum Transition After Early AI-Driven Cryptographic Warnings",
+      "url": "https://arxiv.org/abs/2612.25886",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.CR",
+      "channel": "papers",
+      "date": "2026-12-17",
+      "date_kind": "announced",
+      "kind": "preprint",
+      "tags": [
+        "security"
+      ],
+      "excerpt": "Websites protect their visitors with two uses of classical public-key cryptography (e.g., RSA or discrete-logarithm-based schemes).",
+      "announcement": "new",
+      "first_seen": "2026-12-18T02:23:24.619Z"
+    },
+    {
+      "source": "arxiv",
+      "title": "Privacy risks and glycaemic fidelity of synthetic continuous glucose monitoring data",
+      "url": "https://arxiv.org/abs/2612.25773",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "q-bio.QM cs.LG",
+      "channel": "papers",
+      "date": "2026-12-17",
+      "date_kind": "announced",
+      "kind": "preprint",
+      "tags": [
+        "security",
+        "safety"
+      ],
+      "excerpt": "Publicly available continuous glucose monitoring (CGM) data can support diabetes research, but even synthetic records may reveal information about the patients used to generate them.",
+      "announcement": "cross",
+      "first_seen": "2026-12-18T02:23:24.619Z"
+    },
+    {
+      "source": "arxiv",
+      "title": "Private-RAG: Answering Multiple Queries with LLMs while Keeping Your Data Differentially Private",
+      "url": "https://arxiv.org/abs/2511.07637",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.LG cs.AI cs.CR",
+      "channel": "papers",
+      "date": "2026-12-17",
+      "date_kind": "announced",
+      "kind": "preprint",
+      "tags": [
+        "security"
+      ],
+      "excerpt": "Retrieval-augmented generation (RAG) enhances large language models (LLMs) by retrieving documents from an external corpus at inference time.",
+      "announcement": "replace",
+      "first_seen": "2026-12-18T02:23:24.619Z"
+    },
+    {
+      "source": "arxiv",
+      "title": "Proof-Carrying Claims: Claim-Level Verification for LLM Data Statements",
+      "url": "https://arxiv.org/abs/2612.18116",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.CL cs.AI cs.CR cs.CY cs.DB",
+      "channel": "papers",
+      "date": "2026-12-17",
+      "date_kind": "announced",
+      "kind": "preprint",
+      "tags": [
+        "security"
+      ],
+      "excerpt": "When a language model answers a question from official statistics, a wrong figure in the answer can mislead its reader.",
+      "announcement": "replace-cross",
+      "first_seen": "2026-12-18T02:23:24.619Z"
+    },
+    {
+      "source": "arxiv",
+      "title": "Quantum Position-Verification in the Plane",
+      "url": "https://arxiv.org/abs/2612.25565",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "quant-ph cs.CR",
+      "channel": "papers",
+      "date": "2026-12-17",
+      "date_kind": "announced",
+      "kind": "preprint",
+      "tags": [
+        "security"
+      ],
+      "excerpt": "Most positive results on position-based quantum cryptography (which require some restriction on the adversaries) are rigorously proven only in the 1-dimensional setting.",
+      "announcement": "cross",
+      "first_seen": "2026-12-18T02:23:24.619Z"
+    },
+    {
+      "source": "arxiv",
+      "title": "Quantum-Assisted Session Authentication in Quantum-Augmented Networks",
+      "url": "https://arxiv.org/abs/2612.25737",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "quant-ph cs.CR",
+      "channel": "papers",
+      "date": "2026-12-17",
+      "date_kind": "announced",
+      "kind": "preprint",
+      "tags": [
+        "security"
+      ],
+      "excerpt": "Quantum communication protocols are commonly studied for key distribution, secure direct communication, quantum signatures, and identity authentication.",
+      "announcement": "cross",
+      "first_seen": "2026-12-18T02:23:24.619Z"
+    },
+    {
+      "source": "arxiv",
+      "title": "Resource Accounting for AI Verification: A Model of Memory and Link Exhaustion",
+      "url": "https://arxiv.org/abs/2612.25954",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.CR cs.CY cs.DC",
+      "channel": "papers",
+      "date": "2026-12-17",
+      "date_kind": "announced",
+      "kind": "preprint",
+      "tags": [
+        "security"
+      ],
+      "excerpt": "One approach to verifying how AI compute is used is compute accounting: evidence that a datacenter's accelerators (e.g., GPUs) do only what their operator declares.",
+      "announcement": "new",
+      "first_seen": "2026-12-18T02:23:24.619Z"
+    },
+    {
+      "source": "arxiv",
+      "title": "Rethinking $\\mathsf{r}\\text{-}\\mathsf{PKP}$: a New Formulation for the Relaxed Permuted Kernel Problem",
+      "url": "https://arxiv.org/abs/2612.26769",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.CR",
+      "channel": "papers",
+      "date": "2026-12-17",
+      "date_kind": "announced",
+      "kind": "preprint",
+      "tags": [
+        "security"
+      ],
+      "excerpt": "The Permuted Kernel Problem (PKP) asks, on input three matrices $\\boldsymbol{H}, \\boldsymbol{X}, \\boldsymbol{Y}$, to find a permutation matrix $\\boldsymbol{P}$ such that $\\boldsymbol{H} \\boldsymbol{P} \\boldsymbol{X} =…",
+      "announcement": "new",
+      "first_seen": "2026-12-18T02:23:24.619Z"
+    },
+    {
+      "source": "arxiv",
+      "title": "Reward is All You Need for Adversarial Evaluation and Hardening of Agentic AI Systems",
+      "url": "https://arxiv.org/abs/2612.26283",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.AI cs.CR cs.LG",
+      "channel": "papers",
+      "date": "2026-12-17",
       "date_kind": "announced",
       "kind": "preprint",
       "tags": [
         "security",
         "evaluation"
       ],
-      "excerpt": "Employees paste operational text into cloud language models, and the sensitivity of such text is a level assigned by the policy of the organization, not…",
+      "excerpt": "The security of agentic AI systems is inseparable from our ability to discover their vulnerabilities.",
       "announcement": "new",
-      "first_seen": "2026-12-16T10:12:24.732Z"
+      "first_seen": "2026-12-18T02:23:24.619Z"
     },
     {
       "source": "arxiv",
-      "title": "ShadowNet: Streaming Differentially Private Temporal Network Generation",
-      "url": "https://arxiv.org/abs/2612.24356",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.CR cs.SI",
+      "title": "Safe Calls, Broken Contracts: Detecting Unsound Encapsulation of Unsafe Calls in Rust Libraries",
+      "url": "https://arxiv.org/abs/2612.19207",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.CR cs.SE",
       "channel": "papers",
-      "date": "2026-12-16",
-      "date_kind": "announced",
-      "kind": "preprint",
-      "tags": [
-        "security"
-      ],
-      "excerpt": "Temporal interaction networks in domains like online communication and financial transactions often arrive as unbounded streams of time-stamped events.",
-      "announcement": "new",
-      "first_seen": "2026-12-16T10:12:24.732Z"
-    },
-    {
-      "source": "arxiv",
-      "title": "Simple Training Data Modifications improve AI Backdoor Persistence",
-      "url": "https://arxiv.org/abs/2612.07614",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.AI cs.CR",
-      "channel": "papers",
-      "date": "2026-12-16",
-      "date_kind": "announced",
-      "kind": "preprint",
-      "tags": [
-        "security"
-      ],
-      "excerpt": "AI backdoors could soon pose a significant threat to national security.",
-      "announcement": "replace",
-      "first_seen": "2026-12-16T10:12:24.732Z"
-    },
-    {
-      "source": "arxiv",
-      "title": "SJMalloc: the security-conscious, fast, thread-safe and memory-efficient heap allocator",
-      "url": "https://arxiv.org/abs/2410.17928",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.OS cs.CR",
-      "channel": "papers",
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "date_kind": "announced",
       "kind": "preprint",
       "tags": [
         "security",
         "safety"
       ],
-      "excerpt": "Heap-based exploits that leverage memory management errors continue to pose a significant threat to application security.",
-      "announcement": "replace-cross",
-      "first_seen": "2026-12-16T10:12:24.732Z"
+      "excerpt": "Rust developers routinely use library crates to build applications, whose memory safety thus depends on how those crates implement their safe APIs.",
+      "announcement": "replace",
+      "first_seen": "2026-12-18T02:23:24.619Z"
     },
     {
       "source": "arxiv",
-      "title": "SL5 Standard for AI Security",
-      "url": "https://arxiv.org/abs/2605.08449",
-      "published_at": "2026-12-16T05:00:00.000Z",
+      "title": "SafeServe: Securing LLM Agents via Introspective Serving",
+      "url": "https://arxiv.org/abs/2612.25579",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.CR cs.DC cs.LG",
+      "channel": "papers",
+      "date": "2026-12-17",
+      "date_kind": "announced",
+      "kind": "preprint",
+      "tags": [
+        "security",
+        "safety"
+      ],
+      "excerpt": "LLM agents execute privileged actions over untrusted external inputs, where text-only guardrails struggle to stop attacks such as indirect prompt injection reliably and efficiently.",
+      "announcement": "new",
+      "first_seen": "2026-12-18T02:23:24.619Z"
+    },
+    {
+      "source": "arxiv",
+      "title": "SCAMBRIDGE: Bridging Language Models and Humans in Scam Detection through Psychological Techniques",
+      "url": "https://arxiv.org/abs/2612.26774",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.CR cs.CL cs.HC",
+      "channel": "papers",
+      "date": "2026-12-17",
+      "date_kind": "announced",
+      "kind": "preprint",
+      "tags": [
+        "security"
+      ],
+      "excerpt": "Seventy-three percent of U.S.",
+      "announcement": "new",
+      "first_seen": "2026-12-18T02:23:24.619Z"
+    },
+    {
+      "source": "arxiv",
+      "title": "Self-Supervised Open-Set Network Intrusion Detection with Hybrid Masked Spatio-Temporal Transformers",
+      "url": "https://arxiv.org/abs/2612.25874",
+      "published_at": "2026-12-17T05:00:00.000Z",
       "category": "cs.CR",
       "channel": "papers",
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "date_kind": "announced",
       "kind": "preprint",
       "tags": [
         "security"
       ],
-      "excerpt": "Security Level 5 (SL5) is a security posture for AI systems that could plausibly thwart top-priority operations by the world's most cyber-capable institutions: those with…",
-      "announcement": "replace",
-      "first_seen": "2026-12-16T10:12:24.732Z"
+      "excerpt": "This paper proposes HM-STT, a hybrid masked spatio-temporal transformer for flow-based intrusion detection using self-supervised learning.",
+      "announcement": "new",
+      "first_seen": "2026-12-18T02:23:24.619Z"
     },
     {
       "source": "arxiv",
-      "title": "SpillScan: Black-Box Detection and Functional Reconstruction of Natural-Language Backdoor Triggers in LLMs",
-      "url": "https://arxiv.org/abs/2612.23082",
-      "published_at": "2026-12-16T05:00:00.000Z",
+      "title": "Sensitive Data Retrieval and Transfer in Agents: The Role of Additional Tool Parameters",
+      "url": "https://arxiv.org/abs/2612.25781",
+      "published_at": "2026-12-17T05:00:00.000Z",
       "category": "cs.CR cs.AI",
       "channel": "papers",
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "date_kind": "announced",
       "kind": "preprint",
       "tags": [
         "security"
       ],
-      "excerpt": "Large language models (LLMs) are vulnerable to backdoor attacks that associate hidden triggers with attacker-specified behavior.",
+      "excerpt": "Large Language Model (LLM) agents invoke external tools to complete user tasks, and each tool's input schema defines the parameters and constraints needed for a…",
       "announcement": "new",
-      "first_seen": "2026-12-16T10:12:24.732Z"
+      "first_seen": "2026-12-18T02:23:24.619Z"
     },
     {
       "source": "arxiv",
-      "title": "SPOT: Feature Presence Guided Gradient Inversion Attacks on Healthcare Data",
-      "url": "https://arxiv.org/abs/2612.16802",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.LG cs.CR",
+      "title": "SoK: A Claim-Level Evidence Map of LLM-Assisted Vulnerability Discovery and Its Transfer Limits",
+      "url": "https://arxiv.org/abs/2612.26154",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.CR cs.SE",
       "channel": "papers",
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "date_kind": "announced",
       "kind": "preprint",
       "tags": [
         "security"
       ],
-      "excerpt": "Gradient inversion attacks (GIAs) pose a serious privacy threat to federated learning (FL), as they enable an adversary to reconstruct private training data from shared…",
+      "excerpt": "Which reported results on LLM-assisted vulnerability discovery establish the effect of a component?",
+      "announcement": "new",
+      "first_seen": "2026-12-18T02:23:24.619Z"
+    },
+    {
+      "source": "arxiv",
+      "title": "SoK: Failure Modes in Common Criteria Product Evaluation - A Taxonomy and Design-for-Evaluability Guidance",
+      "url": "https://arxiv.org/abs/2610.10644",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.CR cs.SE",
+      "channel": "papers",
+      "date": "2026-12-17",
+      "date_kind": "announced",
+      "kind": "preprint",
+      "tags": [
+        "security",
+        "evaluation"
+      ],
+      "excerpt": "The Common Criteria (CC; ISO/IEC 15408) is the principal international framework for evaluating the security of IT products, and its certificates gate procurement across government,…",
       "announcement": "replace",
-      "first_seen": "2026-12-16T10:12:24.732Z"
+      "first_seen": "2026-12-18T02:23:24.619Z"
     },
     {
       "source": "arxiv",
       "title": "SRGuard: Step-by-Step Reasoning Guard Against Indirect Prompt Injection in LLM Agents",
       "url": "https://arxiv.org/abs/2612.12436",
-      "published_at": "2026-12-16T05:00:00.000Z",
+      "published_at": "2026-12-17T05:00:00.000Z",
       "category": "cs.CR cs.AI cs.CL cs.LG",
       "channel": "papers",
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "date_kind": "announced",
       "kind": "preprint",
       "tags": [
@@ -2341,97 +2410,134 @@
     },
     {
       "source": "arxiv",
-      "title": "Targeted Test Generation for Uncovering Cell-Embedded Hardware Trojans",
-      "url": "https://arxiv.org/abs/2612.23340",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.CR",
+      "title": "Superposition and Adversarial Robustness Under Controlled Scale",
+      "url": "https://arxiv.org/abs/2612.00222",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.LG cs.AI",
       "channel": "papers",
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "date_kind": "announced",
       "kind": "preprint",
       "tags": [
-        "security"
+        "security",
+        "evaluation"
       ],
-      "excerpt": "Hardware Trojans (HTs) pose a significant threat to the security and trustworthiness of integrated circuits.",
-      "announcement": "new",
-      "first_seen": "2026-12-16T10:12:24.732Z"
+      "excerpt": "Two published measures disagree on how adversarial training affects superposition, one finding that it falls and the other that it rises; each is used to…",
+      "announcement": "replace",
+      "first_seen": "2026-12-18T02:23:24.619Z"
     },
     {
       "source": "arxiv",
-      "title": "The Deepfake Hydra: An empirical audit of open-weights deepfake models post-takedown",
-      "url": "https://arxiv.org/abs/2612.23104",
-      "published_at": "2026-12-16T05:00:00.000Z",
+      "title": "Tcell: Mitigating Harmful Fine-tuning for Large Language Models via Gradient Alignment",
+      "url": "https://arxiv.org/abs/2612.25747",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.CR cs.LG",
+      "channel": "papers",
+      "date": "2026-12-17",
+      "date_kind": "announced",
+      "kind": "preprint",
+      "tags": [
+        "security",
+        "safety"
+      ],
+      "excerpt": "Harmful fine-tuning attack becomes a concerning safety risk for mainstream fine-tuning-as-a-service providers, as attackers can submit harmful data to the API to compromise the safety…",
+      "announcement": "new",
+      "first_seen": "2026-12-18T02:23:24.619Z"
+    },
+    {
+      "source": "arxiv",
+      "title": "The Name Is Not the Tool: Measuring Stale Authority in the Model Context Protocol",
+      "url": "https://arxiv.org/abs/2612.25397",
+      "published_at": "2026-12-17T05:00:00.000Z",
       "category": "cs.CR cs.AI",
       "channel": "papers",
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "date_kind": "announced",
       "kind": "preprint",
       "tags": [
         "security"
       ],
-      "excerpt": "In May 2025 tens of thousands of downloadable model weights designed to generate images of specific identifiable people, mostly women, were removed by the Civitai…",
+      "excerpt": "Agents call tools through the Model Context Protocol, and many hosts remember a user's approval under the tool's name.",
       "announcement": "new",
-      "first_seen": "2026-12-16T10:12:24.732Z"
+      "first_seen": "2026-12-18T02:23:24.619Z"
     },
     {
       "source": "arxiv",
-      "title": "Tight Convergence Rates for Online Distributed Linear Estimation with Adversarial Measurements",
-      "url": "https://arxiv.org/abs/2604.06282",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "stat.ML cs.LG",
+      "title": "The pretraining domain outweighs the training objective in setting the privacy-utility trade-off of differentially private medical image analysis",
+      "url": "https://arxiv.org/abs/2601.19618",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.CV cs.AI cs.LG",
       "channel": "papers",
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "date_kind": "announced",
       "kind": "preprint",
       "tags": [
         "security"
       ],
-      "excerpt": "We study mean estimation of a random vector $X$ in a distributed parameter-server-worker setup.",
+      "excerpt": "Differential privacy limits how much each training image can influence a medical imaging model but lowers its diagnostic accuracy.",
       "announcement": "replace-cross",
-      "first_seen": "2026-12-16T10:12:24.732Z"
+      "first_seen": "2026-12-18T02:23:24.619Z"
     },
     {
       "source": "arxiv",
-      "title": "Understanding External Input Surfaces in Agentic Systems: A Taint-Guided Study of OpenClaw",
-      "url": "https://arxiv.org/abs/2612.23098",
-      "published_at": "2026-12-16T05:00:00.000Z",
+      "title": "The Synchronic Web: Version 2",
+      "url": "https://arxiv.org/abs/2612.27152",
+      "published_at": "2026-12-17T05:00:00.000Z",
       "category": "cs.CR",
       "channel": "papers",
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "date_kind": "announced",
       "kind": "preprint",
       "tags": [
         "security"
       ],
-      "excerpt": "Agentic systems are reshaping human-computer interaction by allowing users to specify goals in natural language while the system plans and acts across tools, applications, and…",
+      "excerpt": "Networked information is easy to publish and difficult to keep intelligible over time.",
       "announcement": "new",
-      "first_seen": "2026-12-16T10:12:24.732Z"
+      "first_seen": "2026-12-18T02:23:24.619Z"
     },
     {
       "source": "arxiv",
-      "title": "Understanding LLM Failures in Cyberbullying Detection and Participant-Role Classification",
-      "url": "https://arxiv.org/abs/2612.23378",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.AI",
+      "title": "Triptych: Benchmarking LLM Agents on RTL Bugs with Linked Root Causes, Assertions, and Stimuli",
+      "url": "https://arxiv.org/abs/2612.26821",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.AR cs.CR cs.SE",
       "channel": "papers",
-      "date": "2026-12-16",
+      "date": "2026-12-17",
+      "date_kind": "announced",
+      "kind": "preprint",
+      "tags": [
+        "security",
+        "evaluation"
+      ],
+      "excerpt": "Deploying LLM agents for RTL debugging and verification requires diagnosing which reasoning steps succeed and which fail.",
+      "announcement": "cross",
+      "first_seen": "2026-12-18T02:23:24.619Z"
+    },
+    {
+      "source": "arxiv",
+      "title": "Turning a disability into an advantage: Zero-effort glycemic authentication for individuals with diabetes",
+      "url": "https://arxiv.org/abs/2612.25819",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.CR",
+      "channel": "papers",
+      "date": "2026-12-17",
       "date_kind": "announced",
       "kind": "preprint",
       "tags": [
         "security"
       ],
-      "excerpt": "Reliable cyberbullying analysis requires not only detecting harmful interactions but also identifying each participant's role.",
+      "excerpt": "Most research in computer security for people with disabilities focuses on accessibility, making sure that they have the same access to computer systems as people…",
       "announcement": "new",
-      "first_seen": "2026-12-16T10:12:24.732Z"
+      "first_seen": "2026-12-18T02:23:24.619Z"
     },
     {
       "source": "arxiv",
       "title": "VeilFL: Two-Stage Accountability for Anonymous Federated Learning",
       "url": "https://arxiv.org/abs/2611.01082",
-      "published_at": "2026-12-16T05:00:00.000Z",
+      "published_at": "2026-12-17T05:00:00.000Z",
       "category": "cs.CR cs.LG",
       "channel": "papers",
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "date_kind": "announced",
       "kind": "preprint",
       "tags": [
@@ -2443,194 +2549,124 @@
     },
     {
       "source": "arxiv",
-      "title": "Vetting What AI Coding Agents Install: Threats, Requirements and a Reference Implementation",
-      "url": "https://arxiv.org/abs/2612.23238",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.CR",
+      "title": "Vertex Participation Privacy: Edge-Decoupled Node Protection",
+      "url": "https://arxiv.org/abs/2612.12964",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.CR cs.DB",
       "channel": "papers",
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "date_kind": "announced",
       "kind": "preprint",
       "tags": [
         "security"
       ],
-      "excerpt": "AI coding agents install packages on their own.",
-      "announcement": "new",
-      "first_seen": "2026-12-16T10:12:24.732Z"
-    },
-    {
-      "source": "arxiv",
-      "title": "VulDelta: Difference-Centric Pairwise Vulnerability Detection via Joint Role Attribution",
-      "url": "https://arxiv.org/abs/2612.23102",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.CR cs.SE",
-      "channel": "papers",
-      "date": "2026-12-16",
-      "date_kind": "announced",
-      "kind": "preprint",
-      "tags": [
-        "security"
-      ],
-      "excerpt": "Paired vulnerability detection asks which of two highly similar code snippets is vulnerable andwhich ispatched.Existing detectors fail for three reasons:independent scoring causes label collapse on…",
-      "announcement": "new",
-      "first_seen": "2026-12-16T10:12:24.732Z"
-    },
-    {
-      "source": "arxiv",
-      "title": "VulRef: Historical Fixes as References Help LLMs Tell Vulnerable Code from Its Patch",
-      "url": "https://arxiv.org/abs/2612.23103",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.CR cs.SE",
-      "channel": "papers",
-      "date": "2026-12-16",
-      "date_kind": "announced",
-      "kind": "preprint",
-      "tags": [
-        "security"
-      ],
-      "excerpt": "Large language models (LLMs)often fail to dis-tinguish vulnerable functions from their patched versions.",
-      "announcement": "new",
-      "first_seen": "2026-12-16T10:12:24.732Z"
-    },
-    {
-      "source": "arxiv",
-      "title": "When Benign Is Unverified: Label-Signal Mismatch and Abstention-First Triage in Graph-Based Memory Forensics",
-      "url": "https://arxiv.org/abs/2611.01225",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.CR cs.OS",
-      "channel": "papers",
-      "date": "2026-12-16",
-      "date_kind": "announced",
-      "kind": "preprint",
-      "tags": [
-        "security"
-      ],
-      "excerpt": "The evaluation of learned memory-forensic triage depends on the reliability of provenance-assigned labels, particularly when benign snapshots lack documented independent verification.",
+      "excerpt": "Graph-structured data provide a powerful representation of entities and their relationships, but collecting, analysing, and releasing them raises significant privacy concerns.",
       "announcement": "replace",
-      "first_seen": "2026-12-16T10:12:24.732Z"
+      "first_seen": "2026-12-18T02:23:24.619Z"
+    },
+    {
+      "source": "arxiv",
+      "title": "When Adversarial Evidence Is Partially Removed: Robust Targeted Transfer Attacks Under Visual Token Compression",
+      "url": "https://arxiv.org/abs/2612.26129",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.CV cs.AI",
+      "channel": "papers",
+      "date": "2026-12-17",
+      "date_kind": "announced",
+      "kind": "preprint",
+      "tags": [
+        "security",
+        "evaluation"
+      ],
+      "excerpt": "Visual-token compression improves the efficiency of large vision-language models (LVLMs), but also changes which adversarial evidence reaches the language model.",
+      "announcement": "cross",
+      "first_seen": "2026-12-18T02:23:24.619Z"
     },
     {
       "source": "arxiv",
       "title": "When Code Crosses Borders: A Security-Centric Study of LLM-based Code Translation",
       "url": "https://arxiv.org/abs/2509.06504",
-      "published_at": "2026-12-16T05:00:00.000Z",
+      "published_at": "2026-12-17T05:00:00.000Z",
       "category": "cs.CR",
       "channel": "papers",
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "date_kind": "announced",
       "kind": "preprint",
       "tags": [
         "security"
       ],
-      "excerpt": "Code translation is crucial for cross-language codebase migration, and large language models (LLMs) have emerged as a promising technique to automate this process.",
+      "excerpt": "Code translation is crucial for cross-language code-base migration, and large language models (LLMs) have emerged as a promising technique to automate this process.",
       "announcement": "replace",
-      "first_seen": "2026-12-16T10:12:24.732Z"
+      "first_seen": "2026-12-16T10:12:24.732Z",
+      "updated_at": "2026-12-18T02:23:24.619Z"
     },
     {
       "source": "arxiv",
-      "title": "When Evaluators of AI Agents Disagree: An Empirical Study of Native Scoring, LLM Judges, and Commit-Boundary Checks on tau2-bench",
-      "url": "https://arxiv.org/abs/2611.14581",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.SE cs.AI cs.CR",
-      "channel": "papers",
-      "date": "2026-12-16",
-      "date_kind": "announced",
-      "kind": "preprint",
-      "tags": [
-        "security",
-        "evaluation"
-      ],
-      "excerpt": "Agentic workflows, in which a large language model (LLM) calls tools to read and write data, are evaluated in two ways.",
-      "announcement": "replace-cross",
-      "first_seen": "2026-12-16T10:12:24.732Z"
-    },
-    {
-      "source": "arxiv",
-      "title": "When the Agent's Model Is the Attacker: Prompt-Injection Defenses as Control Protocols",
-      "url": "https://arxiv.org/abs/2612.23265",
-      "published_at": "2026-12-16T05:00:00.000Z",
+      "title": "When Encryption Falls: Information-Theoretic Containment of Self-Replicating AI",
+      "url": "https://arxiv.org/abs/2612.27093",
+      "published_at": "2026-12-17T05:00:00.000Z",
       "category": "cs.CR cs.AI",
       "channel": "papers",
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "date_kind": "announced",
       "kind": "preprint",
       "tags": [
         "security"
       ],
-      "excerpt": "Architectural defenses such as CaMeL, Progent, ROPE and FORGE stop prompt injection by constraining where tool-call arguments come from or which calls may run.",
+      "excerpt": "Every descendant of self-replicating artificial intelligence can inherit a successful method of defeating a defense.",
       "announcement": "new",
-      "first_seen": "2026-12-16T10:12:24.732Z"
+      "first_seen": "2026-12-18T02:23:24.619Z"
     },
     {
       "source": "arxiv",
-      "title": "When the Peg Breaks: Measuring and Containing Stablecoin Depeg Contagion in DeFi Systems",
-      "url": "https://arxiv.org/abs/2611.41377",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.CR q-fin.RM",
+      "title": "When Replay Misranks Vulnerability Patching Rules: A Game-Theoretic Analysis of Attacker Response",
+      "url": "https://arxiv.org/abs/2508.00478",
+      "published_at": "2026-12-17T05:00:00.000Z",
+      "category": "cs.CR cs.AI",
       "channel": "papers",
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "date_kind": "announced",
       "kind": "preprint",
       "tags": [
         "security"
       ],
-      "excerpt": "Stablecoins and pegged tokens are deeply embedded across composable DeFi as AMM liquidity, lending collateral funded by curated vaults and allocators, and reserves for other…",
+      "excerpt": "Fixed-response replay scores vulnerability patching rules against exploitation recorded under the status quo, holding attacker behavior fixed.",
       "announcement": "replace",
-      "first_seen": "2026-12-16T10:12:24.732Z"
+      "first_seen": "2026-12-18T02:23:24.619Z"
     },
     {
       "source": "arxiv",
-      "title": "Why Formal Monitors Fail: Attack Distribution Entropy as a Coverage Bound for LTL-Based LLM Agent Safety",
-      "url": "https://arxiv.org/abs/2608.01388",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.CR cs.AI cs.LG",
-      "channel": "papers",
-      "date": "2026-12-16",
-      "date_kind": "announced",
-      "kind": "preprint",
-      "tags": [
-        "security",
-        "safety"
-      ],
-      "excerpt": "Runtime safety monitors based on Linear Temporal Logic (LTL) and finite automata (FSA) are increasingly deployed to intercept unsafe tool-call sequences in LLM agents.",
-      "announcement": "replace",
-      "first_seen": "2026-12-16T10:12:24.732Z"
-    },
-    {
-      "source": "arxiv",
-      "title": "Would It Say That About Any System? Swap Tests Expose Generic Credit in LLM Threat-Model Evaluation",
-      "url": "https://arxiv.org/abs/2612.23106",
-      "published_at": "2026-12-16T05:00:00.000Z",
-      "category": "cs.CR cs.LG",
-      "channel": "papers",
-      "date": "2026-12-16",
-      "date_kind": "announced",
-      "kind": "preprint",
-      "tags": [
-        "security",
-        "evaluation"
-      ],
-      "excerpt": "LLM threat-modelling tools are usually scored by coverage: the fraction of an expert's threat list that the model reproduces, as decided by an LLM judge.",
-      "announcement": "new",
-      "first_seen": "2026-12-16T10:12:24.732Z"
-    },
-    {
-      "source": "arxiv",
-      "title": "ZK-HMC: Certifying Sequential Circuit Safety in Zero Knowledge",
-      "url": "https://arxiv.org/abs/2612.24596",
-      "published_at": "2026-12-16T05:00:00.000Z",
+      "title": "Who Holds the Guardrails? Measuring Safety-Control Provenance in Publicly Exposed Generative AI",
+      "url": "https://arxiv.org/abs/2612.25447",
+      "published_at": "2026-12-17T05:00:00.000Z",
       "category": "cs.CR",
       "channel": "papers",
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "date_kind": "announced",
       "kind": "preprint",
       "tags": [
         "security",
         "safety"
       ],
-      "excerpt": "Sequential model checking provides unbounded safety guarantees for stateful hardware, yet existing privacy-preserving hardware verification frameworks do not support such guarantees for gate-level design.",
+      "excerpt": "Most child-safety evaluations focus on provider-managed AI services.",
       "announcement": "new",
-      "first_seen": "2026-12-16T10:12:24.732Z"
+      "first_seen": "2026-12-18T02:23:24.619Z"
+    },
+    {
+      "source": "openai",
+      "title": "PerfectTed is making AI everyone’s advantage",
+      "url": "https://openai.com/business/customer-stories/perfectted",
+      "published_at": "2026-12-17T00:00:00.000Z",
+      "category": "",
+      "channel": "news",
+      "date": "2026-12-17",
+      "date_kind": "published",
+      "kind": "official",
+      "tags": [
+        "research"
+      ],
+      "excerpt": "Discover how PerfectTed uses ChatGPT, Codex and the OpenAI API to unlock creativity, automate workflows and empower its team to scale a global matcha brand.",
+      "first_seen": "2026-12-18T02:23:24.619Z"
     },
     {
       "source": "openai",
@@ -3560,39 +3596,6 @@
       ],
       "excerpt": "Watch a walkthrough of onboarding to Daybreak Blue, with a closer look at the setup experience and how to get started.",
       "first_seen": "2026-11-20T03:59:51.821Z"
-    },
-    {
-      "source": "openai",
-      "title": "See PR scans in action",
-      "url": "https://openai.com/business/learn/pr-scans-demo",
-      "published_at": "2026-11-19T00:00:00.000Z",
-      "category": "Demos",
-      "channel": "news",
-      "date": "2026-11-19",
-      "date_kind": "published",
-      "kind": "official",
-      "tags": [
-        "research"
-      ],
-      "excerpt": "Watch a walkthrough of PR scans and see how the presenter reviews scan results in a pull request workflow.",
-      "first_seen": "2026-11-20T03:59:51.821Z"
-    },
-    {
-      "source": "openai",
-      "title": "The silent consensus",
-      "url": "https://openai.com/index/the-silent-consensus",
-      "published_at": "2026-11-18T10:00:00.000Z",
-      "category": "Intelligence Age",
-      "channel": "news",
-      "date": "2026-11-18",
-      "date_kind": "published",
-      "kind": "official",
-      "tags": [
-        "research"
-      ],
-      "excerpt": "Dean Ball, Head of Strategic Futures at OpenAI, examines how more capable AI could reshape society and how people can retain control of their institutions.",
-      "first_seen": "2026-11-19T04:13:35.985Z",
-      "updated_at": "2026-12-12T12:19:58.336Z"
     },
     {
       "source": "anthropic",
