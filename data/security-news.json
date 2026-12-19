@@ -1,6 +1,6 @@
 {
   "automation_enabled": true,
-  "attempted_at": "2026-12-18T02:25:04.471Z",
+  "attempted_at": "2026-12-19T02:15:53.004Z",
   "sources": [
     {
       "id": "boannews",
@@ -13,8 +13,8 @@
         "www.boannews.com",
         "boannews.com"
       ],
-      "attempted_at": "2026-12-18T02:25:04.471Z",
-      "last_success": "2026-12-18T02:25:04.471Z",
+      "attempted_at": "2026-12-19T02:15:53.004Z",
+      "last_success": "2026-12-19T02:15:53.004Z",
       "status": "ok",
       "count": 150
     },
@@ -29,8 +29,8 @@
         "www.dailysecu.com",
         "dailysecu.com"
       ],
-      "attempted_at": "2026-12-18T02:25:04.471Z",
-      "last_success": "2026-12-18T02:25:04.471Z",
+      "attempted_at": "2026-12-19T02:15:53.004Z",
+      "last_success": "2026-12-19T02:15:53.004Z",
       "status": "ok",
       "count": 150
     },
@@ -44,8 +44,8 @@
       "hosts": [
         "thehackernews.com"
       ],
-      "attempted_at": "2026-12-18T02:25:04.471Z",
-      "last_success": "2026-12-18T02:25:04.471Z",
+      "attempted_at": "2026-12-19T02:15:53.004Z",
+      "last_success": "2026-12-19T02:15:53.004Z",
       "status": "ok",
       "count": 150
     },
@@ -60,13 +60,572 @@
         "www.cisa.gov",
         "cisa.gov"
       ],
-      "attempted_at": "2026-12-18T02:25:04.471Z",
-      "last_success": "2026-12-18T02:25:04.471Z",
+      "attempted_at": "2026-12-19T02:15:53.004Z",
+      "last_success": "2026-12-19T02:15:53.004Z",
       "status": "ok",
       "count": 150
     }
   ],
   "items": [
+    {
+      "source": "dailysecu",
+      "region": "kr",
+      "lang": "ko",
+      "title": "저축은행중앙회 광고심의시스템 해킹…회원사 임직원 개인정보 유출",
+      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210356",
+      "published_at": "2026-12-18T18:17:52.000Z",
+      "date": "2026-12-18",
+      "tags": [
+        "incident"
+      ],
+      "excerpt": "저축은행중앙회의 광고심의시스템이 해킹 공격을 받아 회원사인 저축은행 임직원들의 개인정보가 유출됐다.저축은행중앙회는 지난 11월 28일 광고심의시스템에서 발생한 침해사고와 관련해 12월 18일 회원사에 개인정보 유출 사실을 통지했다.외부 공격자는…",
+      "first_seen": "2026-12-19T02:15:53.004Z"
+    },
+    {
+      "source": "thehackernews",
+      "region": "global",
+      "lang": "en",
+      "title": "New Rust-Based SUOMIRAT Backdoor With Worming Capabilities Deployed via ClickFix Attacks",
+      "url": "https://thehackernews.com/2026/12/new-rust-based-suomirat-backdoor-with.html",
+      "published_at": "2026-12-18T17:45:31.000Z",
+      "date": "2026-12-18",
+      "tags": [
+        "incident"
+      ],
+      "excerpt": "ClickFix social engineering lures served on compromised WordPress sites and delivered via the KongTuke traffic distribution system (TDS) are being used to deploy a new…",
+      "first_seen": "2026-12-19T02:15:53.004Z"
+    },
+    {
+      "source": "thehackernews",
+      "region": "global",
+      "lang": "en",
+      "title": "Hackers Exploit Eight Mitel MiCollab and MiVoice Flaws, Including Critical RCE Bugs",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html",
+      "published_at": "2026-12-18T17:44:35.000Z",
+      "date": "2026-12-18",
+      "tags": [
+        "vulnerability"
+      ],
+      "excerpt": "Mitel on Thursday confirmed that threat actors are exploiting eight vulnerabilities in MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI), days after it released…",
+      "first_seen": "2026-12-19T02:15:53.004Z"
+    },
+    {
+      "source": "boannews",
+      "region": "kr",
+      "lang": "ko",
+      "title": "동성제약, 개인정보 유출... 랜섬웨어 감염 조사하다 8개월 전 유출도 확인",
+      "url": "https://www.boannews.com/news/articleView.html?idxno=148110",
+      "published_at": "2026-12-18T15:46:13.000Z",
+      "date": "2026-12-18",
+      "tags": [
+        "incident",
+        "malware"
+      ],
+      "excerpt": "동성제약에서 고객 개인정보가 유출됐다.",
+      "first_seen": "2026-12-19T02:15:53.004Z"
+    },
+    {
+      "source": "dailysecu",
+      "region": "kr",
+      "lang": "ko",
+      "title": "경희대 포털·인포21 개인정보 유출…주민등록번호·외국인등록번호도 유출 항목에",
+      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210355",
+      "published_at": "2026-12-18T12:15:37.000Z",
+      "date": "2026-12-18",
+      "tags": [
+        "incident"
+      ],
+      "excerpt": "경희대학교 포털과 인포21 시스템에 외부인이 비정상적으로 접근해 대학 구성원의 개인정보가 유출됐다.",
+      "first_seen": "2026-12-19T02:15:53.004Z"
+    },
+    {
+      "source": "thehackernews",
+      "region": "global",
+      "lang": "en",
+      "title": "Critical LiteLLM Proxy Flaws Enable Admin Takeover and AI Provider API Key Theft",
+      "url": "https://thehackernews.com/2026/12/critical-litellm-proxy-flaws-enable.html",
+      "published_at": "2026-12-18T12:02:23.000Z",
+      "date": "2026-12-18",
+      "tags": [
+        "vulnerability",
+        "policy"
+      ],
+      "excerpt": "Flaws in the LiteLLM proxy could let a caller with any valid key take full administrative control of the gateway and read the secrets it…",
+      "first_seen": "2026-12-19T02:15:53.004Z"
+    },
+    {
+      "source": "cisa",
+      "region": "global",
+      "lang": "en",
+      "title": "CISA Adds 10 Known Exploited Vulnerabilities to Catalog",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/18/cisa-adds-10-known-exploited-vulnerabilities-catalog",
+      "published_at": "2026-12-18T12:00:00.000Z",
+      "date": "2026-12-18",
+      "tags": [
+        "incident",
+        "vulnerability"
+      ],
+      "excerpt": "CISA has added 10 new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation.",
+      "first_seen": "2026-12-19T02:15:53.004Z"
+    },
+    {
+      "source": "thehackernews",
+      "region": "global",
+      "lang": "en",
+      "title": "Apache Traffic Server Patches 39 Vulnerabilities, Including Two CVSS 3.1 Flaws Scoring 10.0",
+      "url": "https://thehackernews.com/2026/12/apache-traffic-server-patches-39.html",
+      "published_at": "2026-12-18T11:13:35.000Z",
+      "date": "2026-12-18",
+      "tags": [
+        "vulnerability"
+      ],
+      "excerpt": "The Apache Software Foundation has fixed 39 security flaws in Apache Traffic Server, an open-source caching proxy that sits in front of websites and content…",
+      "first_seen": "2026-12-19T02:15:53.004Z"
+    },
+    {
+      "source": "thehackernews",
+      "region": "global",
+      "lang": "en",
+      "title": "CISA Flags 21 Flaws Under Active Attack, Including PingAM, Barracuda ESG, and Drupal",
+      "url": "https://thehackernews.com/2026/12/cisa-flags-21-flaws-under-active-attack.html",
+      "published_at": "2026-12-18T08:56:08.000Z",
+      "date": "2026-12-18",
+      "tags": [
+        "vulnerability"
+      ],
+      "excerpt": "The U.S.",
+      "first_seen": "2026-12-19T02:15:53.004Z"
+    },
+    {
+      "source": "boannews",
+      "region": "kr",
+      "lang": "ko",
+      "title": "이노뎁, 공공 AI 영상관제 사업 확대 및 주주환원 추진",
+      "url": "https://www.boannews.com/news/articleView.html?idxno=148108",
+      "published_at": "2026-12-18T08:20:50.000Z",
+      "date": "2026-12-18",
+      "tags": [
+        "policy"
+      ],
+      "excerpt": "AI 영상관제 플랫폼 전문기업 이노뎁(대표 이성진)이 공공 AI 사업 성과와 수익성 개선을 기반으로 2027년 사업 확대와 주주환원을 병행한다.이노뎁은 18일 임시주주총회를 열고 자본준비금 200억원을 감액해 이익잉여금으로…",
+      "first_seen": "2026-12-19T02:15:53.004Z"
+    },
+    {
+      "source": "boannews",
+      "region": "kr",
+      "lang": "ko",
+      "title": "[배종찬의 보안 빅데이터] 협력사 해킹되면 줄줄이 무너지는 ‘연결 함정’",
+      "url": "https://www.boannews.com/news/articleView.html?idxno=148106",
+      "published_at": "2026-12-18T08:20:00.000Z",
+      "date": "2026-12-18",
+      "tags": [
+        "incident"
+      ],
+      "excerpt": "산업계가 전례 없는 사이버 공격의 소용돌이에 휘말렸다.",
+      "first_seen": "2026-12-19T02:15:53.004Z"
+    },
+    {
+      "source": "dailysecu",
+      "region": "kr",
+      "lang": "ko",
+      "title": "자이닉스 콘텐츠관리시스템 해킹…장로회신학대학교 개인정보 유출 피해",
+      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210354",
+      "published_at": "2026-12-18T08:15:33.000Z",
+      "date": "2026-12-18",
+      "tags": [
+        "incident",
+        "vulnerability"
+      ],
+      "excerpt": "교육 솔루션 공급업체 자이닉스(Xinics)의 콘텐츠관리시스템(CMS)이 해킹 공격을 받아 장로회신학대학교 이용자들의 개인정보가 유출됐다.장로회신학대학교는 지난 16일 e강의실 콘텐츠관리시스템 개인정보 유출 관련 공지를 통해 사고 사실을 공개했다.외부 공격자는…",
+      "first_seen": "2026-12-19T02:15:53.004Z"
+    },
+    {
+      "source": "boannews",
+      "region": "kr",
+      "lang": "ko",
+      "title": "부킹닷컴, 이용자 신분증 정보 노출 가능성 통지",
+      "url": "https://www.boannews.com/news/articleView.html?idxno=148083",
+      "published_at": "2026-12-18T08:05:00.000Z",
+      "date": "2026-12-18",
+      "tags": [
+        "incident"
+      ],
+      "excerpt": "숙박 예약 서비스 부킹닷컴이 신원 확인을 맡긴 외부 업체에서 보안 침해가 일어나 이용자의 신분증 정보가 노출됐을 수 있다고 알렸다.",
+      "first_seen": "2026-12-19T02:15:53.004Z"
+    },
+    {
+      "source": "boannews",
+      "region": "kr",
+      "lang": "ko",
+      "title": "KISA, 의료·모빌리티 등 산업 현장에 공급망 보안 모델 구축 지원",
+      "url": "https://www.boannews.com/news/articleView.html?idxno=148107",
+      "published_at": "2026-12-18T07:32:34.000Z",
+      "date": "2026-12-18",
+      "tags": [
+        "policy"
+      ],
+      "excerpt": "한국인터넷진흥원(KISA)이 의료, 모빌리티, 방산 등 산업 현장에서 요구되는 공급망 보안 관리 체계 구축을 지원했다.",
+      "first_seen": "2026-12-19T02:15:53.004Z"
+    },
+    {
+      "source": "dailysecu",
+      "region": "kr",
+      "lang": "ko",
+      "title": "[단독] 랜섬웨어 조직 킬린, 국내 코스닥 상장사 반도체 장비기업 해킹 주장…진위 파악 필요",
+      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210353",
+      "published_at": "2026-12-18T07:14:38.000Z",
+      "date": "2026-12-18",
+      "tags": [
+        "incident",
+        "malware"
+      ],
+      "excerpt": "랜섬웨어 공격 조직 킬린(Qilin)이 국내 반도체 장비 전문기업을 해킹했다고 주장하며 다크웹 피해 기업 명단에 올린 것으로 파악됐다.",
+      "first_seen": "2026-12-19T02:15:53.004Z"
+    },
+    {
+      "source": "boannews",
+      "region": "kr",
+      "lang": "ko",
+      "title": "[단독] 포스코이앤씨 개인정보 유출... ‘더샵’ 홈페이지 접속 불가",
+      "url": "https://www.boannews.com/news/articleView.html?idxno=148090",
+      "published_at": "2026-12-18T06:25:00.000Z",
+      "date": "2026-12-18",
+      "tags": [
+        "incident",
+        "policy"
+      ],
+      "excerpt": "포스코이앤씨의 대표 아파트 브랜드 ‘더샵’(THE SHARP)에서 개인정보 유출 사고가 발생했다.",
+      "first_seen": "2026-12-19T02:15:53.004Z"
+    },
+    {
+      "source": "dailysecu",
+      "region": "kr",
+      "lang": "ko",
+      "title": "학원 관리 플랫폼 ‘에듀클릭’, 개인정보 유출 사고 여파로 홈페이지 축소 운영",
+      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210352",
+      "published_at": "2026-12-18T06:00:57.000Z",
+      "date": "2026-12-18",
+      "tags": [
+        "incident"
+      ],
+      "excerpt": "학원 학생관리 및 운영관리 솔루션 ‘에듀클릭(EduClick)’이 개인정보 유출 사고에 따른 전체 시스템 점검을 위해 공식 홈페이지를 축소 운영하고 있다.데일리시큐가 18일 에듀클릭 공식 홈페이지를 확인한 결과,…",
+      "first_seen": "2026-12-19T02:15:53.004Z"
+    },
+    {
+      "source": "thehackernews",
+      "region": "global",
+      "lang": "en",
+      "title": "Hackers Exploit Two More Acronis Backup Flaws in cPanel Privilege Escalation Attacks",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-two-more-acronis-backup.html",
+      "published_at": "2026-12-18T06:00:54.000Z",
+      "date": "2026-12-18",
+      "tags": [
+        "vulnerability"
+      ],
+      "excerpt": "Attackers have used two more flaws in the Acronis Backup plugin for cPanel & WHM in \"limited, targeted attacks,\" Acronis, the backup and data protection…",
+      "first_seen": "2026-12-19T02:15:53.004Z"
+    },
+    {
+      "source": "boannews",
+      "region": "kr",
+      "lang": "ko",
+      "title": "골프존클라우드 개인정보 유출 의심... 서버 노린 해킹 공격",
+      "url": "https://www.boannews.com/news/articleView.html?idxno=148102",
+      "published_at": "2026-12-18T05:59:18.000Z",
+      "date": "2026-12-18",
+      "tags": [
+        "incident",
+        "vulnerability",
+        "policy"
+      ],
+      "excerpt": "골프존클라우드 서버를 겨냥한 해킹 공격으로 개인정보가 유출됐을 가능성이 제기됐다.골프존클라우드는 15일 공지사항을 통해 “지난 3일 당사 서버에 외부로부터 비정상적인 접근이 있었고, 일부 고객 개인정보가 유출됐을 가능성이…",
+      "first_seen": "2026-12-19T02:15:53.004Z"
+    },
+    {
+      "source": "boannews",
+      "region": "kr",
+      "lang": "ko",
+      "title": "이지서티-고려대, 개인정보 보호·활용 석·박사 양성 MOU",
+      "url": "https://www.boannews.com/news/articleView.html?idxno=148103",
+      "published_at": "2026-12-18T05:55:32.000Z",
+      "date": "2026-12-18",
+      "tags": [
+        "policy"
+      ],
+      "excerpt": "개인정보보호 전문기업 이지서티(대표 김동례)와 고려대학교가 AI 시대 개인정보 보호와 활용 전문 인력 양성에 협력한다.이지서티는 고려대 정보보호대학원(원장 정익래)과 ‘개인정보 보호·활용 석·박사 전문인력 양성’을 위한 업무협약(MOU)을 체결했다고…",
+      "first_seen": "2026-12-19T02:15:53.004Z"
+    },
+    {
+      "source": "boannews",
+      "region": "kr",
+      "lang": "ko",
+      "title": "티머니모빌리티 PG 서비스 개인정보 유출... 암호화된 데이터",
+      "url": "https://www.boannews.com/news/articleView.html?idxno=148101",
+      "published_at": "2026-12-18T05:55:00.000Z",
+      "date": "2026-12-18",
+      "tags": [
+        "incident"
+      ],
+      "excerpt": "티머니모빌리티의 전자지급결제대행(PG) 결제서비스에서 해킹으로 인한 고객 결제내역 등 개인정보가 유출됐다.티머니모빌리티는 17일 공지사항을 통해 “PG결제서비스를 이용하는 일부 고객의 개인정보가 유출됐다”고 밝혔다.유출 규모는 중복되는 항목을 제거한 기준…",
+      "first_seen": "2026-12-19T02:15:53.004Z"
+    },
+    {
+      "source": "dailysecu",
+      "region": "kr",
+      "lang": "ko",
+      "title": "행사장비 렌탈 플랫폼 ‘한칸’ 해킹…고객정보·입점업체 정산계좌까지 유출",
+      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210351",
+      "published_at": "2026-12-18T05:54:59.000Z",
+      "date": "2026-12-18",
+      "tags": [
+        "incident"
+      ],
+      "excerpt": "행사·전시 장비 렌탈 플랫폼 ‘한칸’이 외부 해킹 공격을 받아 회원과 주문 고객, 입점업체의 개인정보 및 금융정보가 유출된 것으로 확인됐다.",
+      "first_seen": "2026-12-19T02:15:53.004Z"
+    },
+    {
+      "source": "dailysecu",
+      "region": "kr",
+      "lang": "ko",
+      "title": "골프존카운티·골프존클라우드 잇따라 해킹…고객 연락처·라운드 일정·동반자 정보 유출 우려",
+      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210350",
+      "published_at": "2026-12-18T05:43:51.000Z",
+      "date": "2026-12-18",
+      "tags": [
+        "incident"
+      ],
+      "excerpt": "골프존그룹 계열사인 골프존카운티와 골프존클라우드에서 잇따라 해킹 사고가 발생해 고객 개인정보가 유출됐을 가능성이 확인됐다.",
+      "first_seen": "2026-12-19T02:15:53.004Z"
+    },
+    {
+      "source": "thehackernews",
+      "region": "global",
+      "lang": "en",
+      "title": "Critical ServiceNow AI Platform Bug Exploited in Attacks Allows Unauthenticated Code Execution",
+      "url": "https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html",
+      "published_at": "2026-12-18T05:21:43.000Z",
+      "date": "2026-12-18",
+      "tags": [
+        "vulnerability"
+      ],
+      "excerpt": "ServiceNow has shipped updates to fix three security flaws in the ServiceNow AI Platform, including one critical-rated flaw that could allow arbitrary code execution on…",
+      "first_seen": "2026-12-19T02:15:53.004Z"
+    },
+    {
+      "source": "thehackernews",
+      "region": "global",
+      "lang": "en",
+      "title": "SonicWall Warns of Suspected Exploitation Attempts Targeting Critical SMA 1000 Vulnerability",
+      "url": "https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html",
+      "published_at": "2026-12-18T05:21:26.000Z",
+      "date": "2026-12-18",
+      "tags": [
+        "vulnerability"
+      ],
+      "excerpt": "SonicWall has released security fixes to address a critical vulnerability impacting SMA 1000 Series appliances that's believed to have witnessed exploitation attempts in the wild.",
+      "first_seen": "2026-12-19T02:15:53.004Z"
+    },
+    {
+      "source": "thehackernews",
+      "region": "global",
+      "lang": "en",
+      "title": "Critical VMware Flaws Could Enable VM Escape and Arbitrary Code Execution on Hosts",
+      "url": "https://thehackernews.com/2026/12/four-critical-vmware-flaws-could-enable.html",
+      "published_at": "2026-12-18T05:18:19.000Z",
+      "date": "2026-12-18",
+      "tags": [
+        "vulnerability"
+      ],
+      "excerpt": "Broadcom on Thursday released updates to address 13 security vulnerabilities impacting VMware ESX, vCenter, Workstation, Fusion, and Remote Console, including three critical-severity issues that could…",
+      "first_seen": "2026-12-19T02:15:53.004Z"
+    },
+    {
+      "source": "dailysecu",
+      "region": "kr",
+      "lang": "ko",
+      "title": "상상인플러스저축은행 해킹 피해 확대…고객 통장 비밀번호까지 유출",
+      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210349",
+      "published_at": "2026-12-18T05:13:55.000Z",
+      "date": "2026-12-18",
+      "tags": [
+        "incident"
+      ],
+      "excerpt": "상상인플러스저축은행이 지난 11월 발생한 해킹 사고와 관련해 고객의 통장 비밀번호까지 유출된 사실을 추가로 파악한 것으로 알려졌다.",
+      "first_seen": "2026-12-19T02:15:53.004Z"
+    },
+    {
+      "source": "boannews",
+      "region": "kr",
+      "lang": "ko",
+      "title": "[2026 모바일 보안 솔루션 리포트] 업무도 인증도 스마트폰으로, “보안 투자는 왜 망설이나?”",
+      "url": "https://www.boannews.com/news/articleView.html?idxno=148081",
+      "published_at": "2026-12-18T05:02:36.000Z",
+      "date": "2026-12-18",
+      "tags": [
+        "incident",
+        "malware",
+        "policy"
+      ],
+      "excerpt": "스마트폰 하나로 은행 업무를 보고 본인을 인증하며 회사 메일과 결재까지 처리한다.",
+      "first_seen": "2026-12-19T02:15:53.004Z"
+    },
+    {
+      "source": "boannews",
+      "region": "kr",
+      "lang": "ko",
+      "title": "예방 차원에서 전산 시스템 일부 중단... 미국 국무부, 보안 사고 가능성 조사",
+      "url": "https://www.boannews.com/news/articleView.html?idxno=148078",
+      "published_at": "2026-12-18T05:00:00.000Z",
+      "date": "2026-12-18",
+      "tags": [
+        "incident"
+      ],
+      "excerpt": "미국 국무부가 보안 사고 가능성을 조사하면서 일부 전산 시스템을 임시로 중단했다.",
+      "first_seen": "2026-12-19T02:15:53.004Z"
+    },
+    {
+      "source": "boannews",
+      "region": "kr",
+      "lang": "ko",
+      "title": "방어 AI 통제 ‘MINT’ 구현… ‘AGI’ 팀, 정책 공모전 대상",
+      "url": "https://www.boannews.com/news/articleView.html?idxno=148097",
+      "published_at": "2026-12-18T04:05:00.000Z",
+      "date": "2026-12-18",
+      "tags": [
+        "incident",
+        "policy"
+      ],
+      "excerpt": "금융권 망분리 규제가 완화되며 ‘AI 공격을 AI로 막는’ 방어 체계 전환이 본격화됐다.",
+      "first_seen": "2026-12-19T02:15:53.004Z"
+    },
+    {
+      "source": "dailysecu",
+      "region": "kr",
+      "lang": "ko",
+      "title": "KISIA, 일본·유럽 정보보호 규제 대응 실무 세미나 개최",
+      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210343",
+      "published_at": "2026-12-18T03:56:55.000Z",
+      "date": "2026-12-18",
+      "tags": [
+        "policy"
+      ],
+      "excerpt": "한국정보보호산업협회(KISIA, 회장 김진수)가 과학기술정보통신부 지원으로 지난 15일 '2026년 정보보호 기업 일본·유럽 해외진출 전략 세미나'를 열었다.",
+      "first_seen": "2026-12-19T02:15:53.004Z"
+    },
+    {
+      "source": "boannews",
+      "region": "kr",
+      "lang": "ko",
+      "title": "[단독] 상상인플러스저축은행, 고객 개인신용정보 유출... 통장 비밀번호까지 털렸다",
+      "url": "https://www.boannews.com/news/articleView.html?idxno=148100",
+      "published_at": "2026-12-18T03:45:34.000Z",
+      "date": "2026-12-18",
+      "tags": [
+        "incident"
+      ],
+      "excerpt": "상상인플러스저축은행에서 고객의 개인신용정보가 외부로 유출되는 사고가 발생했다.",
+      "first_seen": "2026-12-19T02:15:53.004Z"
+    },
+    {
+      "source": "boannews",
+      "region": "kr",
+      "lang": "ko",
+      "title": "KISIA, 보안 기업 해외 규제 대응 소통... 전략 세미나 개최",
+      "url": "https://www.boannews.com/news/articleView.html?idxno=148096",
+      "published_at": "2026-12-18T03:37:15.000Z",
+      "date": "2026-12-18",
+      "tags": [
+        "policy"
+      ],
+      "excerpt": "한국정보보호산업협회(KISIA, 회장 김진수)가 국내 정보보호 기업들의 해외 인증 및 규제 대응의 어려움을 해결하기 위한 소통에 나섰다.KISIA는 과학기술정보통신부의 지원으로 15일 국내 정보보호 기업의 해외시장 진출을 활성화하기…",
+      "first_seen": "2026-12-19T02:15:53.004Z"
+    },
+    {
+      "source": "boannews",
+      "region": "kr",
+      "lang": "ko",
+      "title": "“내부 직원이 권한 넘어 개인정보 열람”... 국립항공박물관 개인정보 유출",
+      "url": "https://www.boannews.com/news/articleView.html?idxno=148098",
+      "published_at": "2026-12-18T03:35:00.000Z",
+      "date": "2026-12-18",
+      "tags": [
+        "incident"
+      ],
+      "excerpt": "국립항공박물관의 개인정보 처리 과정에서 임직원의 개인정보가 업무상 열람 권한이 없는 내부 직원에게 열람된 사실이 확인됐다.",
+      "first_seen": "2026-12-19T02:15:53.004Z"
+    },
+    {
+      "source": "boannews",
+      "region": "kr",
+      "lang": "ko",
+      "title": "지자체 CCTV 원본 영상, 가명처리 없이 AI 학습 활용 실증특례 확대",
+      "url": "https://www.boannews.com/news/articleView.html?idxno=148091",
+      "published_at": "2026-12-18T03:00:00.000Z",
+      "date": "2026-12-18",
+      "tags": [
+        "policy"
+      ],
+      "excerpt": "영상보안 기업이 지방자치단체의 CCTV 원본 영상을 정보주체의 동의나 가명처리 없이 AI 학습에 활용할 수 있는 실증사업이 확대된다.",
+      "first_seen": "2026-12-19T02:15:53.004Z"
+    },
+    {
+      "source": "dailysecu",
+      "region": "kr",
+      "lang": "ko",
+      "title": "정부, AI 해킹 확산에 범정부 사이버보안 종합대책 발표…해커 무력화·처벌 강화·상시 능동 방어 추진",
+      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210342",
+      "published_at": "2026-12-18T02:56:45.000Z",
+      "date": "2026-12-18",
+      "tags": [
+        "incident",
+        "policy"
+      ],
+      "excerpt": "인공지능을 활용한 사이버 공격이 급속히 확산되고 산업 전반에서 해킹과 개인정보 유출 사고가 잇따르자 정부가 국가 사이버보안 및 개인정보보호 체계의 전면적인 개편에 나섰다.",
+      "first_seen": "2026-12-19T02:15:53.004Z"
+    },
+    {
+      "source": "dailysecu",
+      "region": "kr",
+      "lang": "ko",
+      "title": "북한 해커, 올해 80억 달러 규모 디지털자산 탈취…역대 최대",
+      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210341",
+      "published_at": "2026-12-18T02:45:48.000Z",
+      "date": "2026-12-18",
+      "tags": [
+        "incident"
+      ],
+      "excerpt": "북한 연계 해커들이 2026년 41건의 해킹을 통해 약 80억 달러 규모의 디지털자산을 탈취한 것으로 추정됐다.",
+      "first_seen": "2026-12-19T02:15:53.004Z"
+    },
+    {
+      "source": "dailysecu",
+      "region": "kr",
+      "lang": "ko",
+      "title": "플레인비트, KISA 사이버보안전문단 4년 연속 우수 연구 선정…올해 최우수·우수 동시 수상",
+      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210340",
+      "published_at": "2026-12-18T02:34:53.000Z",
+      "date": "2026-12-18",
+      "tags": [
+        "incident",
+        "malware"
+      ],
+      "excerpt": "디지털 포렌식 및 침해사고 대응 전문기업 플레인비트(대표 김진국)가 한국인터넷진흥원(KISA) 사이버보안전문단에서 4년 연속 우수 연구 성과를 인정받았다.",
+      "first_seen": "2026-12-19T02:15:53.004Z"
+    },
+    {
+      "source": "boannews",
+      "region": "kr",
+      "lang": "ko",
+      "title": "[이슈칼럼] AI 시대, 선제적 예방과 회복력 중심의 디지털 보호체계로 전환할 때",
+      "url": "https://www.boannews.com/news/articleView.html?idxno=148094",
+      "published_at": "2026-12-18T02:32:56.000Z",
+      "date": "2026-12-18",
+      "tags": [
+        "policy"
+      ],
+      "excerpt": "인공지능(AI)의 발전과 디지털 전환은 우리 사회에 새로운 성장의 기회를 제공하는 동시에 사이버 위협의 양상을 근본적으로 변화시키고 있다.이러한 상황에서 정부가 선제적 예방관리, 신속한 사고 대응, 피해…",
+      "first_seen": "2026-12-19T02:15:53.004Z"
+    },
     {
       "source": "dailysecu",
       "region": "kr",
@@ -4945,63 +5504,6 @@
       "first_seen": "2026-12-10T11:18:29.790Z"
     },
     {
-      "source": "dailysecu",
-      "region": "kr",
-      "lang": "ko",
-      "title": "2027년 보안 위협 대응 열쇠 ‘허가된 권한’ 통제...AI 에이전트 노린 공격 증가할 것",
-      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210133",
-      "published_at": "2026-12-10T03:56:50.000Z",
-      "date": "2026-12-10",
-      "tags": [
-        "incident"
-      ],
-      "excerpt": "포티넷(CEO 켄 지)이 ‘2027 사이버보안 전망 보고서’를 내놓고, 내년 핵심 보안 과제로 ‘허가된 권한’ 통제를 제시했다.",
-      "first_seen": "2026-12-10T11:18:29.790Z"
-    },
-    {
-      "source": "dailysecu",
-      "region": "kr",
-      "lang": "ko",
-      "title": "파이오링크, 네트워크 기반 제로트러스트 스위치 ‘티프론트 ZT’ 신제품(NEP) 지정",
-      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210132",
-      "published_at": "2026-12-10T03:48:09.000Z",
-      "date": "2026-12-10",
-      "tags": [
-        "incident"
-      ],
-      "excerpt": "파이오링크(대표 조영철)의 네트워크 기반 마이크로 세그멘테이션 솔루션 ‘티프론트 ZT(TiFRONT ZT)’가 산업통상부 국가기술표준원으로부터 신제품(NEP) 지정을 받았다.최근 탈취된 인증정보를 이용해 내부 업무시스템과 중요 자산에 접근하는 침해 사고가…",
-      "first_seen": "2026-12-10T11:18:29.790Z"
-    },
-    {
-      "source": "dailysecu",
-      "region": "kr",
-      "lang": "ko",
-      "title": "오에스비씨(OSBC), 실행 중인 서버 취약점 골라내는 ‘클래리티 RX’ 국내 출시",
-      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210131",
-      "published_at": "2026-12-10T03:30:29.000Z",
-      "date": "2026-12-10",
-      "tags": [
-        "vulnerability"
-      ],
-      "excerpt": "오에스비씨(OSBC, 대표 김택완)가 바이너리 기반 소프트웨어 구성분석(SCA) 솔루션 ‘인사이너리 클래리티’의 신규 모듈 ‘클래리티 RX’를 국내에 출시했다.최근 PHP 런타임의 PHP2Shell(CVE-2026-109618, CVE-2026-109619), Node.js 내장 압축 해제 기능의…",
-      "first_seen": "2026-12-10T11:18:29.790Z"
-    },
-    {
-      "source": "dailysecu",
-      "region": "kr",
-      "lang": "ko",
-      "title": "시큐리온, 정보보호산업 발전 유공 과기정통부 장관 표창 수상",
-      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210129",
-      "published_at": "2026-12-10T02:19:30.000Z",
-      "date": "2026-12-10",
-      "tags": [
-        "malware",
-        "phishing"
-      ],
-      "excerpt": "AI 기반 사이버보안 기업 시큐리온(대표 고봉수, 유동훈)이 9일 열린 ‘2026 정보보호산업인의 밤’ 기념식에서 정보보호산업 발전 유공 과학기술정보통신부 장관 표창을 받았다.시큐리온은 AI 기반 악성 앱 탐지·분석…",
-      "first_seen": "2026-12-10T11:18:29.790Z"
-    },
-    {
       "source": "boannews",
       "region": "kr",
       "lang": "ko",
@@ -5013,21 +5515,6 @@
         "malware"
       ],
       "excerpt": "영국 정부가 9일(현지시각) ‘국가 사이버 행동계획’을 내다.",
-      "first_seen": "2026-12-10T11:18:29.790Z"
-    },
-    {
-      "source": "dailysecu",
-      "region": "kr",
-      "lang": "ko",
-      "title": "NHN페이코 570만 명 개인정보 유출 사건…손해배상 공동소송 진행",
-      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210128",
-      "published_at": "2026-12-10T01:55:05.000Z",
-      "date": "2026-12-10",
-      "tags": [
-        "incident",
-        "malware"
-      ],
-      "excerpt": "간편결제 서비스 페이코(PAYCO)의 대규모 개인정보 유출 사고가 민사 손해배상 소송으로 번질 전망이다.",
       "first_seen": "2026-12-10T11:18:29.790Z"
     },
     {
@@ -5045,21 +5532,6 @@
       "first_seen": "2026-12-10T11:18:29.790Z"
     },
     {
-      "source": "dailysecu",
-      "region": "kr",
-      "lang": "ko",
-      "title": "아이스크림미디어 해킹으로 개인정보 45만 건 유출…과징금 17억 2,200만 원",
-      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210127",
-      "published_at": "2026-12-10T01:30:41.000Z",
-      "date": "2026-12-10",
-      "tags": [
-        "incident",
-        "policy"
-      ],
-      "excerpt": "초등학교 교사들이 이용하는 교육 플랫폼 아이스크림미디어가 해킹으로 약 45만 건의 개인정보를 유출해 17억 원대 과징금 처분을 받았다.",
-      "first_seen": "2026-12-10T11:18:29.790Z"
-    },
-    {
       "source": "boannews",
       "region": "kr",
       "lang": "ko",
@@ -5071,94 +5543,6 @@
         "phishing"
       ],
       "excerpt": "95조9000억원 규모 국내 불법 도박 시장 중 70% 이상이 온라인에 몰려 있다.",
-      "first_seen": "2026-12-10T11:18:29.790Z"
-    },
-    {
-      "source": "dailysecu",
-      "region": "kr",
-      "lang": "ko",
-      "title": "점포라인 랜섬웨어 공격 추정, 회원·공인중개사 개인정보 유출 가능성",
-      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210126",
-      "published_at": "2026-12-10T01:08:18.000Z",
-      "date": "2026-12-10",
-      "tags": [
-        "incident",
-        "malware"
-      ],
-      "excerpt": "상가·점포 매매 및 창업정보 플랫폼 점포라인이 외부 해킹 공격을 받아 데이터베이스가 암호화되는 피해를 입었다.",
-      "first_seen": "2026-12-10T11:18:29.790Z"
-    },
-    {
-      "source": "dailysecu",
-      "region": "kr",
-      "lang": "ko",
-      "title": "지니언스, AI 해킹 위협 확산 속 EDR 공공 조달 시장 1위…점유율 49.6%",
-      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210125",
-      "published_at": "2026-12-09T22:53:03.000Z",
-      "date": "2026-12-09",
-      "tags": [
-        "incident"
-      ],
-      "excerpt": "지니언스(대표 이동범)가 올해 3분기 누적 기준 엔드포인트 탐지·대응(EDR) 공공 조달 시장에서 49.6%의 점유율을 기록하며 1위를 유지했다고 밝혔다.EDR 개발사 지니언스는 2019년부터 2025년까지 7년 연속 공공 조달…",
-      "first_seen": "2026-12-10T11:18:29.790Z"
-    },
-    {
-      "source": "dailysecu",
-      "region": "kr",
-      "lang": "ko",
-      "title": "[단독] 서울시 통합건강증진사업지원단 해킹, 탈퇴 회원 포함 2,832명 개인정보 유출",
-      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210124",
-      "published_at": "2026-12-09T22:15:33.000Z",
-      "date": "2026-12-09",
-      "tags": [
-        "incident",
-        "policy"
-      ],
-      "excerpt": "서울시 통합건강증진사업지원단 홈페이지가 두 차례 해킹 공격을 받아 탈퇴 회원을 포함한 전체 회원 2,832명의 개인정보가 유출됐다.",
-      "first_seen": "2026-12-10T11:18:29.790Z"
-    },
-    {
-      "source": "dailysecu",
-      "region": "kr",
-      "lang": "ko",
-      "title": "SAP 기업 핵심 업무시스템서 보안 취약점 7건…ERP 운영기업 긴급 점검",
-      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210123",
-      "published_at": "2026-12-09T16:51:41.000Z",
-      "date": "2026-12-09",
-      "tags": [
-        "vulnerability"
-      ],
-      "excerpt": "글로벌 기업용 소프트웨어 SAP의 주요 제품에서 권한 검증 누락과 메모리 손상, 정보 노출 등 보안 취약점이 발견됐다.",
-      "first_seen": "2026-12-10T11:18:29.790Z"
-    },
-    {
-      "source": "dailysecu",
-      "region": "kr",
-      "lang": "ko",
-      "title": "원격접속 솔루션 팀뷰어, 위험도 10점 만점 해킹 취약점 발견…긴급 패치 필요",
-      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210122",
-      "published_at": "2026-12-09T16:46:54.000Z",
-      "date": "2026-12-09",
-      "tags": [
-        "incident",
-        "vulnerability"
-      ],
-      "excerpt": "기업의 원격 유지보수와 시스템 관리에 널리 사용되는 팀뷰어(TeamViewer)에서 취약점 위험도 평가체계(CVSS) 최고 점수인 10.0점의 치명적인 보안 취약점이 발견됐다.한국인터넷진흥원(KISA)은 9일 팀뷰어 제품에서 발생하는 원격 코드 실행…",
-      "first_seen": "2026-12-10T11:18:29.790Z"
-    },
-    {
-      "source": "dailysecu",
-      "region": "kr",
-      "lang": "ko",
-      "title": "인증 없이 웹서버 해킹 가능한 MS 닷넷 취약점…위험도 9.8",
-      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210121",
-      "published_at": "2026-12-09T16:40:09.000Z",
-      "date": "2026-12-09",
-      "tags": [
-        "incident",
-        "vulnerability"
-      ],
-      "excerpt": "마이크로소프트 닷넷 프레임워크(.NET Framework)에서 공격자가 별도의 인증 절차 없이 원격으로 코드를 실행할 수 있는 치명적인 보안 취약점이 발견됐다.한국인터넷진흥원(KISA)은 9일 해당 취약점에 대한 보안 업데이트 권고문을…",
       "first_seen": "2026-12-10T11:18:29.790Z"
     },
     {
@@ -6119,108 +6503,6 @@
       "first_seen": "2026-12-08T08:15:37.044Z"
     },
     {
-      "source": "boannews",
-      "region": "kr",
-      "lang": "ko",
-      "title": "한국산업은행, 퇴직연금·뱅킹 해킹 확인... 고객 정보 13종 유출",
-      "url": "https://www.boannews.com/news/articleView.html?idxno=147818",
-      "published_at": "2026-12-07T05:06:02.000Z",
-      "date": "2026-12-07",
-      "tags": [
-        "incident"
-      ],
-      "excerpt": "한국산업은행의 퇴직연금·뱅킹 사이트가 해킹돼 고객의 주민등록번호와 계좌번호 등 핵심 개인신용정보 13개 항목이 유출됐다.",
-      "first_seen": "2026-12-08T08:15:37.044Z"
-    },
-    {
-      "source": "boannews",
-      "region": "kr",
-      "lang": "ko",
-      "title": "LG CNS, VDI 환경 해킹 정황... 어떤 업무에 VDI 썼는지 관건",
-      "url": "https://www.boannews.com/news/articleView.html?idxno=147815",
-      "published_at": "2026-12-07T04:38:40.000Z",
-      "date": "2026-12-07",
-      "tags": [
-        "incident"
-      ],
-      "excerpt": "LG CNS가 제공하는 가상 데스크톱 인프라(VDI)에 침해 의심 정황이 포착됐다.",
-      "first_seen": "2026-12-08T08:15:37.044Z"
-    },
-    {
-      "source": "boannews",
-      "region": "kr",
-      "lang": "ko",
-      "title": "설정 오류 엮어 순식간에 관리자 권한... FBI, AI 자동화 해킹 경보",
-      "url": "https://www.boannews.com/news/articleView.html?idxno=147805",
-      "published_at": "2026-12-07T03:57:15.000Z",
-      "date": "2026-12-07",
-      "tags": [
-        "incident"
-      ],
-      "excerpt": "미국 연방수사국(FBI)이 AI로 해킹 과정을 자동화한 공격을 경고하는 공익 경보(PSA)를 5일(현지시각) 냈다.",
-      "first_seen": "2026-12-08T08:15:37.044Z"
-    },
-    {
-      "source": "boannews",
-      "region": "kr",
-      "lang": "ko",
-      "title": "LG엔솔, 해킹으로 전 생산 라인 ‘중지’... “개인정보 유출 가능성은 낮아”",
-      "url": "https://www.boannews.com/news/articleView.html?idxno=147814",
-      "published_at": "2026-12-07T02:42:05.000Z",
-      "date": "2026-12-07",
-      "tags": [
-        "incident",
-        "malware"
-      ],
-      "excerpt": "LG에너지솔루션이 해킹 공격으로 인해 국내외 모든 생산 시설의 가동을 일시 중단했다.",
-      "first_seen": "2026-12-08T08:15:37.044Z"
-    },
-    {
-      "source": "boannews",
-      "region": "kr",
-      "lang": "ko",
-      "title": "NHN두레이 이어 NHN클라우드 해킹... 엔비디아 GPU 드라이버 취약점 때문",
-      "url": "https://www.boannews.com/news/articleView.html?idxno=147808",
-      "published_at": "2026-12-07T02:01:35.000Z",
-      "date": "2026-12-07",
-      "tags": [
-        "incident",
-        "vulnerability",
-        "malware"
-      ],
-      "excerpt": "NHN두레이에 이어 NHN클라우드에서 해킹에 따른 침해 사고가 발생했다.",
-      "first_seen": "2026-12-07T04:18:02.767Z"
-    },
-    {
-      "source": "boannews",
-      "region": "kr",
-      "lang": "ko",
-      "title": "공소청 복지망 침해로 1만3927명 정보 유출... 검사 사칭 피싱 주의",
-      "url": "https://www.boannews.com/news/articleView.html?idxno=147803",
-      "published_at": "2026-12-06T11:10:00.000Z",
-      "date": "2026-12-06",
-      "tags": [
-        "incident",
-        "phishing"
-      ],
-      "excerpt": "공소청 직원용 외부 복지 사이트에서 비정상 접근이 발생해 전·현직 직원 1만3927명의 개인정보가 빠져나갔다.",
-      "first_seen": "2026-12-07T04:18:02.767Z"
-    },
-    {
-      "source": "boannews",
-      "region": "kr",
-      "lang": "ko",
-      "title": "KISA, 내년 지역 중소기업 대상 ‘국산 AI-SECaaS’ 본격 보급",
-      "url": "https://www.boannews.com/news/articleView.html?idxno=147800",
-      "published_at": "2026-12-06T05:43:26.000Z",
-      "date": "2026-12-06",
-      "tags": [
-        "incident"
-      ],
-      "excerpt": "한국인터넷진흥원(KISA)이 인력과 예산이 부족한 지역 중소기업을 대상으로 내년부터 ‘국산 AI 보안서비스’(AI-SECaaS)를 본격 보급한다.",
-      "first_seen": "2026-12-07T04:18:02.767Z"
-    },
-    {
       "source": "thehackernews",
       "region": "global",
       "lang": "en",
@@ -6292,64 +6574,6 @@
       "first_seen": "2026-12-06T03:58:53.205Z"
     },
     {
-      "source": "boannews",
-      "region": "kr",
-      "lang": "ko",
-      "title": "[단독] 국내 언론사 4곳 악성 스크립트 감염... iOS 18 구버전 노렸다",
-      "url": "https://www.boannews.com/news/articleView.html?idxno=147798",
-      "published_at": "2026-12-05T04:12:45.000Z",
-      "date": "2026-12-05",
-      "tags": [
-        "incident",
-        "malware"
-      ],
-      "excerpt": "국내 언론사 4곳의 웹사이트 자바스크립트(JS) 파일이 연쇄 변조돼 아이폰 이용자를 겨냥한 악성코드 유포 통로로 악용된 정황이 포착됐다.",
-      "first_seen": "2026-12-06T03:58:53.205Z"
-    },
-    {
-      "source": "boannews",
-      "region": "kr",
-      "lang": "ko",
-      "title": "“프롬프트로 뚫리는 시대, 보안 시스템 새로 짜야”… ‘AI 보안 주권’ 해법 모색",
-      "url": "https://www.boannews.com/news/articleView.html?idxno=147795",
-      "published_at": "2026-12-05T02:50:41.000Z",
-      "date": "2026-12-05",
-      "tags": [
-        "incident",
-        "policy"
-      ],
-      "excerpt": "AI 해킹이 일상화하면서 기존 보안 체계와 법제도를 전면 재설계해야 한다는 현장 목소리가 쏟아졌다.",
-      "first_seen": "2026-12-05T04:24:52.722Z"
-    },
-    {
-      "source": "boannews",
-      "region": "kr",
-      "lang": "ko",
-      "title": "대한민국항공보안협회, 박재완 회장 연임... 전문 플랫폼 도약 선언",
-      "url": "https://www.boannews.com/news/articleView.html?idxno=147796",
-      "published_at": "2026-12-05T02:42:23.000Z",
-      "date": "2026-12-05",
-      "tags": [
-        "policy"
-      ],
-      "excerpt": "대한민국항공보안협회가 4일 정기총회에서 박재완 현 회장을 제7대 회장으로 선출했다.대한민국항공보안협회는 이날 경기도 김포시 효원문화연수원에서 2026년도 정기총회를 열어 제7대 임원진을 구성하고 2027년도 사업계획과 예산을 확정했다.",
-      "first_seen": "2026-12-05T04:24:52.722Z"
-    },
-    {
-      "source": "boannews",
-      "region": "kr",
-      "lang": "ko",
-      "title": "명지대·경기남부경찰청, 방산기술보호 역량 강화 업무협약",
-      "url": "https://www.boannews.com/news/articleView.html?idxno=147797",
-      "published_at": "2026-12-05T02:35:16.000Z",
-      "date": "2026-12-05",
-      "tags": [
-        "policy"
-      ],
-      "excerpt": "명지대가 경기남부경찰청과 방산기술보호 역량 강화를 위한 업무협약(MOU)을 4일 체결했다.명지대학교와 경기남부경찰청 안보수사과는 이날 협약식에서 4대 협력 과제를 확정했다.",
-      "first_seen": "2026-12-05T04:24:52.722Z"
-    },
-    {
       "source": "thehackernews",
       "region": "global",
       "lang": "en",
@@ -6391,92 +6615,6 @@
       ],
       "excerpt": "On October 8, 2026, the developer behind ARTEX pulled the project from GitHub and said it would go closed source.",
       "first_seen": "2026-12-05T04:24:52.722Z"
-    },
-    {
-      "source": "boannews",
-      "region": "kr",
-      "lang": "ko",
-      "title": "손기욱 한국사이버안보학회장 “AIDC 보안, ‘회복력 내재화’가 핵심”",
-      "url": "https://www.boannews.com/news/articleView.html?idxno=147794",
-      "published_at": "2026-12-04T09:35:08.000Z",
-      "date": "2026-12-04",
-      "tags": [
-        "incident"
-      ],
-      "excerpt": "“GPU 하나당 한 시간에 3달러 비용으로 운영하는1024개 GPU 규모 클러스터가 마비되면 하루당 7만3000달러의 손실이 발생합니다.",
-      "first_seen": "2026-12-04T11:33:27.420Z"
-    },
-    {
-      "source": "boannews",
-      "region": "kr",
-      "lang": "ko",
-      "title": "[더존비즈온 사태] 12월4일 현황... 새빛회계법인 개인정보 3건 유출 확인",
-      "url": "https://www.boannews.com/news/articleView.html?idxno=147792",
-      "published_at": "2026-12-04T08:35:00.000Z",
-      "date": "2026-12-04",
-      "tags": [
-        "incident"
-      ],
-      "excerpt": "더존비즈온 침해사고로 개인정보 유출 가능성이 아닌 실제 개인정보 3건이 유출됐다.새빛회계법인은 3일 공지사항을 통해 더존비즈온의 ERP 서비스를 이용해 수행하던 수탁 업무 과정에서 위탁 고객사 임직원의 개인정보가…",
-      "first_seen": "2026-12-04T11:33:27.420Z"
-    },
-    {
-      "source": "boannews",
-      "region": "kr",
-      "lang": "ko",
-      "title": "“뚫어라 한마디에 17분” 양봉열 대표, AI 자율 방어·앱 로그 확보 주문",
-      "url": "https://www.boannews.com/news/articleView.html?idxno=147791",
-      "published_at": "2026-12-04T08:33:29.000Z",
-      "date": "2026-12-04",
-      "tags": [
-        "incident",
-        "policy"
-      ],
-      "excerpt": "양봉열 로그프레소 대표가 수천 원대 비용으로 17분 만에 서버를 장악하는 인공지능(AI) 자율 해킹 실태를 공개하며, 에이전틱 보안관제(SOC)와 애플리케이션 로그 수집 체계 구축을 주문했다.",
-      "first_seen": "2026-12-04T11:33:27.420Z"
-    },
-    {
-      "source": "boannews",
-      "region": "kr",
-      "lang": "ko",
-      "title": "내년 정보보호 공시 의무 대상 4.2배 확대... 기업 담당자가 알아야 할 것은?",
-      "url": "https://www.boannews.com/news/articleView.html?idxno=147788",
-      "published_at": "2026-12-04T08:20:00.000Z",
-      "date": "2026-12-04",
-      "tags": [
-        "incident",
-        "policy"
-      ],
-      "excerpt": "내년 1월 1일부터 정보보호 공시 의무 대상이 전체 상장사로 확대되는 가운데 정부가 관련 설명회를 처음으로 개최했다.",
-      "first_seen": "2026-12-04T11:33:27.420Z"
-    },
-    {
-      "source": "boannews",
-      "region": "kr",
-      "lang": "ko",
-      "title": "AI스페라, SBOM 한계 극복 AI 취약점 대응 제시",
-      "url": "https://www.boannews.com/news/articleView.html?idxno=147790",
-      "published_at": "2026-12-04T08:00:38.000Z",
-      "date": "2026-12-04",
-      "tags": [
-        "vulnerability"
-      ],
-      "excerpt": "사이버 위협 인텔리전스 전문기업 AI스페라(대표 강병탁)가 AI와 위협 인텔리전스를 결합한 ‘크리미널 IP SBOM’(Criminal IP SBOM)의 개발 방향을 공유했다고 4일 밝혔다.강병탁 대표는 3일 한국사이버안보학회가 KT 광화문빌딩에서…",
-      "first_seen": "2026-12-04T11:33:27.420Z"
-    },
-    {
-      "source": "boannews",
-      "region": "kr",
-      "lang": "ko",
-      "title": "중견·대규모 기업 랜섬웨어 몸값 요구 200만달러로 '껑충'... 복구 비용도 2배",
-      "url": "https://www.boannews.com/news/articleView.html?idxno=147777",
-      "published_at": "2026-12-04T08:00:00.000Z",
-      "date": "2026-12-04",
-      "tags": [
-        "malware"
-      ],
-      "excerpt": "직원 1001~5000명 규모 기업이 랜섬웨어 공격을 받았을 때 요구받는 몸값이 2배 가까이 뛰었다.",
-      "first_seen": "2026-12-04T11:33:27.420Z"
     },
     {
       "source": "thehackernews",
@@ -7534,77 +7672,6 @@
       "first_seen": "2026-11-24T06:58:09.264Z"
     },
     {
-      "source": "thehackernews",
-      "region": "global",
-      "lang": "en",
-      "title": "Webworm Suspected of Modifying SoftEther VPN to Evade Detection and Hide Remote Access",
-      "url": "https://thehackernews.com/2026/11/webworm-suspected-of-modifying.html",
-      "published_at": "2026-11-23T17:45:15.000Z",
-      "date": "2026-11-23",
-      "tags": [
-        "incident"
-      ],
-      "excerpt": "The China-aligned threat actor known as Webworm is suspected to be using a custom version of the open-source SoftEther VPN Bridge tool in an attempt…",
-      "first_seen": "2026-11-24T06:58:09.264Z"
-    },
-    {
-      "source": "thehackernews",
-      "region": "global",
-      "lang": "en",
-      "title": "⚡ Weekly Recap: VMware 0-Day, Java4Shell, NGINX2Root, Ruby2Shell, and a Whole Lot of Shell Trouble",
-      "url": "https://thehackernews.com/2026/11/weekly-recap-vmware-0-day-java4shell.html",
-      "published_at": "2026-11-23T15:10:48.000Z",
-      "date": "2026-11-23",
-      "tags": [
-        "incident"
-      ],
-      "excerpt": "A stolen key.",
-      "first_seen": "2026-11-24T06:58:09.264Z"
-    },
-    {
-      "source": "thehackernews",
-      "region": "global",
-      "lang": "en",
-      "title": "Critical binary-parser Flaw Enables JavaScript Injection via Malicious Parser Definitions",
-      "url": "https://thehackernews.com/2026/11/critical-binary-parser-flaw-enables.html",
-      "published_at": "2026-11-23T13:22:20.000Z",
-      "date": "2026-11-23",
-      "tags": [
-        "vulnerability"
-      ],
-      "excerpt": "A critical security flaw has been disclosed in the popular binary-parser library that could allow an attacker who controls parser definitions to execute arbitrary code.",
-      "first_seen": "2026-11-24T06:58:09.264Z"
-    },
-    {
-      "source": "thehackernews",
-      "region": "global",
-      "lang": "en",
-      "title": "Hackers Exploit Critical ScreenConnect Flaw to Hijack MSP Technician PCs Without Warning",
-      "url": "https://thehackernews.com/2026/11/hackers-exploit-critical-screenconnect.html",
-      "published_at": "2026-11-23T12:41:04.000Z",
-      "date": "2026-11-23",
-      "tags": [
-        "vulnerability"
-      ],
-      "excerpt": "Threat actors are exploiting a now-patched security flaw in ConnectWise ScreenConnect to target managed service provider (MSP) servers.",
-      "first_seen": "2026-11-24T06:58:09.264Z"
-    },
-    {
-      "source": "thehackernews",
-      "region": "global",
-      "lang": "en",
-      "title": "N-able Discloses Critical Mail Assure Vulnerability Found During Breach Investigation",
-      "url": "https://thehackernews.com/2026/11/n-able-discloses-critical-mail-assure.html",
-      "published_at": "2026-11-23T12:28:09.000Z",
-      "date": "2026-11-23",
-      "tags": [
-        "incident",
-        "vulnerability"
-      ],
-      "excerpt": "N-able yesterday disclosed a critical flaw it found while investigating the breach of its Mail Assure and SpamExperts Hosted Cloud, an email filtering service it…",
-      "first_seen": "2026-11-24T06:58:09.264Z"
-    },
-    {
       "source": "cisa",
       "region": "global",
       "lang": "en",
@@ -7618,64 +7685,6 @@
       ],
       "excerpt": "CISA has added two new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation.",
       "first_seen": "2026-11-24T06:58:09.264Z"
-    },
-    {
-      "source": "thehackernews",
-      "region": "global",
-      "lang": "en",
-      "title": "Hackers Exploit Critical ASP.NET Anti-CSRF Library Flaw Allowing Unauthenticated RCE",
-      "url": "https://thehackernews.com/2026/11/hackers-exploit-critical-aspnet-anti.html",
-      "published_at": "2026-11-23T09:11:56.000Z",
-      "date": "2026-11-23",
-      "tags": [
-        "vulnerability"
-      ],
-      "excerpt": "Cybersecurity researchers have urged users to discontinue using a legacy ASP.NET anti-CSRF library named Idunno.AntiCsrf (\"Idunno.AntiCsrf.dll\") following the discovery of a critical vulnerability that has…",
-      "first_seen": "2026-11-24T06:58:09.264Z"
-    },
-    {
-      "source": "thehackernews",
-      "region": "global",
-      "lang": "en",
-      "title": "Hackers Exploited GL.iNet Cloud Flaw to Install Malware on Routers and KVM Devices",
-      "url": "https://thehackernews.com/2026/11/hackers-exploited-glinet-cloud-flaw-to.html",
-      "published_at": "2026-11-23T09:04:08.000Z",
-      "date": "2026-11-23",
-      "tags": [
-        "vulnerability",
-        "malware"
-      ],
-      "excerpt": "Hackers exploited a vulnerability in GL.iNet's GoodCloud remote management service to install malware on some customer routers and KVM devices, the maker of travel routers…",
-      "first_seen": "2026-11-24T06:58:09.264Z"
-    },
-    {
-      "source": "thehackernews",
-      "region": "global",
-      "lang": "en",
-      "title": "AI-Assisted Cyber Attacks Trigger Unauthorized Payments at Indian Banks and Fintech Firms",
-      "url": "https://thehackernews.com/2026/11/ai-assisted-cyberattacks-trigger.html",
-      "published_at": "2026-11-23T08:24:15.000Z",
-      "date": "2026-11-23",
-      "tags": [
-        "incident",
-        "policy"
-      ],
-      "excerpt": "The Indian Computer Emergency Response Team (CERT-In) has warned that threat actors are carrying out artificial intelligence (AI)-assisted cyber attacks targeting information and communication technology…",
-      "first_seen": "2026-11-24T06:58:09.264Z"
-    },
-    {
-      "source": "thehackernews",
-      "region": "global",
-      "lang": "en",
-      "title": "Researchers Demonstrate Ghostscript Sandbox-Escape RCE via Crafted File Uploads in Popular Apps",
-      "url": "https://thehackernews.com/2026/11/researchers-demonstrate-ghostscript.html",
-      "published_at": "2026-11-22T05:03:41.000Z",
-      "date": "2026-11-22",
-      "tags": [
-        "vulnerability"
-      ],
-      "excerpt": "A now-patched flaw in Ghostscript allows a crafted file to escape the program's security sandbox and run commands on the server that processes it.",
-      "first_seen": "2026-11-23T03:44:17.891Z"
     },
     {
       "source": "cisa",
@@ -8906,23 +8915,6 @@
         "policy"
       ],
       "excerpt": "View CSAF Summary Successful exploitation of these vulnerabilities could crash the device being accessed; an out-of-bounds write condition may allow remote code execution.",
-      "first_seen": "2026-09-10T13:47:17.151Z"
-    },
-    {
-      "source": "cisa",
-      "region": "global",
-      "lang": "en",
-      "title": "Rockwell Automation Logix Platform",
-      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-244-03",
-      "published_at": "2026-09-01T12:00:00.000Z",
-      "date": "2026-09-01",
-      "tags": [
-        "incident",
-        "vulnerability",
-        "phishing",
-        "policy"
-      ],
-      "excerpt": "View CSAF Summary The following versions of Rockwell Automation Logix Platform are affected: ControlLogix 5580 <=V33, V34.011-V34.014, V35.011-V35.013, V36.011-V36.012 (CVE-2026-9637, CVE-2026-9637, CVE-2026-9637, CVE-2026-9637) CompactLogix 5380…",
       "first_seen": "2026-09-10T13:47:17.151Z"
     }
   ]

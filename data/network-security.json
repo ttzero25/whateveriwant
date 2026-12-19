@@ -1,6 +1,6 @@
 {
   "automation_enabled": true,
-  "attempted_at": "2026-12-18T02:24:18.714Z",
+  "attempted_at": "2026-12-19T02:15:48.725Z",
   "sources": [
     {
       "id": "netsec",
@@ -11,14 +11,14 @@
         "TLS·DNS·BGP·DDoS 등 네트워크 보안 프리프린트",
         "Preprints on TLS, DNS, BGP, DDoS and network security"
       ],
-      "attempted_at": "2026-12-18T02:24:18.714Z",
-      "last_success": "2026-12-18T02:24:18.714Z",
+      "attempted_at": "2026-12-19T02:15:48.725Z",
+      "last_success": "2026-12-19T02:15:48.725Z",
       "status": "ok",
       "endpoints": [
         {
           "url": "https://export.arxiv.org/api/query?search_query=%28all%3A%22network+security%22+OR+all%3A%22DNS+security%22+OR+all%3ABGP+OR+all%3ADDoS+OR+all%3A%22traffic+analysis%22+OR+all%3A%22intrusion+detection%22+OR+all%3Afirewall+OR+all%3A%22TLS+protocol%22%29+AND+%28all%3Asecurity+OR+all%3Aattack+OR+all%3Aadversarial+OR+all%3Aintrusion+OR+all%3Aspoofing+OR+all%3Avulnerability+OR+all%3Aprivacy%29&start=0&max_results=60&sortBy=submittedDate&sortOrder=descending",
           "status": "ok",
-          "last_success": "2026-12-18T02:24:18.714Z"
+          "last_success": "2026-12-19T02:15:48.725Z"
         }
       ],
       "count": 60
@@ -32,20 +32,36 @@
         "무선·셀룰러·프로토콜·익명 통신 프리프린트",
         "Preprints on wireless, cellular, protocol and anonymity security"
       ],
-      "attempted_at": "2026-12-18T02:24:18.714Z",
-      "last_success": "2026-12-18T02:24:18.714Z",
+      "attempted_at": "2026-12-19T02:15:48.725Z",
+      "last_success": "2026-12-19T02:15:48.725Z",
       "status": "ok",
       "endpoints": [
         {
           "url": "https://export.arxiv.org/api/query?search_query=%28all%3A%225G%22+OR+all%3ALTE+OR+all%3A%22Wi-Fi%22+OR+all%3ABluetooth+OR+all%3A%22wireless+security%22+OR+all%3AQUIC+OR+all%3A%22routing+security%22+OR+all%3ATor+OR+all%3Aanonymity%29+AND+%28all%3Asecurity+OR+all%3Aattack+OR+all%3Aadversarial+OR+all%3Aintrusion+OR+all%3Aspoofing+OR+all%3Avulnerability+OR+all%3Aprivacy%29&start=0&max_results=60&sortBy=submittedDate&sortOrder=descending",
           "status": "ok",
-          "last_success": "2026-12-18T02:24:18.714Z"
+          "last_success": "2026-12-19T02:15:48.725Z"
         }
       ],
       "count": 60
     }
   ],
   "items": [
+    {
+      "source": "wireless",
+      "title": "Paired int8 Secure Aggregation for Blockchain-Auditable BLE Federated Learning",
+      "url": "https://arxiv.org/abs/2612.28331v1",
+      "date": "2026-12-17",
+      "published_at": "2026-12-17T10:17:57.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "protocol",
+        "wireless"
+      ],
+      "excerpt": "Combining update confidentiality with public-ledger provenance in TinyML federated learning (FL) over Bluetooth Low Energy (BLE) sensors creates tight memory, bandwidth, and protocol trade-offs.",
+      "first_seen": "2026-12-19T02:15:48.725Z"
+    },
     {
       "source": "netsec",
       "title": "A Network Calculus Framework for Worst-Case Adversarial Defense Guarantees in Lightweight Network Intrusion Detection Systems",
@@ -567,6 +583,22 @@
       ],
       "excerpt": "The increasing adoption of IEC 61850-based digital substations has improved interoperability, automation, and operational efficiency in modern power systems.",
       "first_seen": "2026-12-09T07:42:30.298Z"
+    },
+    {
+      "source": "netsec",
+      "title": "Toward Realistic Cybersecurity Evaluation in IEC 61850 Digital Substations: A Benchmark Dataset",
+      "url": "https://arxiv.org/abs/2612.12073v2",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T20:55:17.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "protocol",
+        "defense"
+      ],
+      "excerpt": "The increasing adoption of IEC 61850-based digital substations has improved interoperability, automation, and operational efficiency in modern power systems.",
+      "first_seen": "2026-12-19T02:15:48.725Z"
     },
     {
       "source": "netsec",
@@ -1777,21 +1809,6 @@
       "first_seen": "2026-11-18T04:25:51.358Z"
     },
     {
-      "source": "netsec",
-      "title": "PQC Migration: End-to-End Performance Profiling of Post Quantum Cryptographic Algorithms in mTLS",
-      "url": "https://arxiv.org/abs/2611.21206v1",
-      "date": "2026-11-16",
-      "published_at": "2026-11-16T14:59:28.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "protocol"
-      ],
-      "excerpt": "Emerging quantum computers threaten to break the classical key exchange algorithms.",
-      "first_seen": "2026-11-18T04:25:51.358Z"
-    },
-    {
       "source": "wireless",
       "title": "The Cybersecurity Dataset Observatory: Which Data for AI in Cybersecurity?",
       "url": "https://arxiv.org/abs/2611.20812v1",
@@ -1883,22 +1900,6 @@
       ],
       "excerpt": "Multi-agent systems provide a convenient framework for the massive deployment of agents based on Large Language Models (LLMs).",
       "first_seen": "2026-11-12T03:49:43.997Z"
-    },
-    {
-      "source": "wireless",
-      "title": "When Handshakes Go Dark: An Adaptive Semantic-Sequential Fusion Framework for Encrypted Traffic Classification",
-      "url": "https://arxiv.org/abs/2611.12442v1",
-      "date": "2026-11-09",
-      "published_at": "2026-11-09T14:01:59.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "protocol",
-        "traffic"
-      ],
-      "excerpt": "Encrypted traffic classification is essential for network security monitoring and traffic management.",
-      "first_seen": "2026-11-11T02:50:03.617Z"
     }
   ]
 }
