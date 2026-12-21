@@ -13,12 +13,16 @@ try{
  for(const c of data.conferences){
   await page.locator('#feed-source').selectOption(c.id);
   assert.equal(await page.locator('.research-item').count(),c.items.length);
-  assert.equal(await page.locator('.research-item .research-tldr').count(),c.items.length);
+  assert.equal(await page.locator('.research-item .research-tldr').count(),c.items.filter(item=>item.tldr.ko||item.tldr.en).length);
   assert.deepEqual(await page.locator('.research-item h3 a').evaluateAll(as=>as.map(a=>a.textContent.replace(/ ↗$/,''))),[...c.items].sort((a,b)=>a.title.localeCompare(b.title,'en')).map(i=>i.title));
  }
- await page.locator('#feed-reset').click();await page.locator('#feed-search').fill('우르두어');assert.ok(await page.locator('.research-item').count()>0);
+ await page.locator('[data-preset=featured]').click();await page.locator('#feed-search').fill('잔차');
+ assert.match(await page.locator('.research-item h3').first().innerText(),/Residual/);
  await page.locator('[data-language=en]').click();await page.waitForSelector('.research-item');
  assert.match(await page.locator('.research-item .research-tldr').first().innerText(),/Original excerpt/);
+ await page.locator('[data-preset=featured]').click();
+ assert.match(await page.locator('.research-item .research-tldr').first().innerText(),/AI summary/);
+ await page.locator('#feed-reset').click();
  await page.locator('#feed-source').selectOption('icml');assert.equal(await page.locator('.research-item .summary-unavailable').count(),0);
  await page.locator('[data-language=ko]').click();await page.waitForSelector('.research-item');
  await page.screenshot({path:'.preview/research-summaries-desktop.png',fullPage:true});
@@ -27,5 +31,5 @@ try{
  await page.screenshot({path:'.preview/research-summaries-mobile.png',fullPage:true});
  await page.goto(base);await page.waitForSelector('.update-card');assert.equal(await page.locator('.update-card .research-tldr').count(),3);
  assert.deepEqual(errors,[]);
- console.log('PASS: five conferences, 40 paper summaries, expansion, Korean summary search, original English, missing-abstract labels, home TL;DRs and dark/mobile.');
+ console.log('PASS: five conferences, Korean summary search, English excerpts and summaries, home TL;DRs and dark/mobile.');
 }finally{await browser.close();}

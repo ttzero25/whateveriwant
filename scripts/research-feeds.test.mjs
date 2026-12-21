@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {parseFeed,classify,safeURL} from './research-feeds.mjs';
+import {parseFeed,classify,safeURL,selectArxivPapers} from './research-feeds.mjs';
+import {aiPaperTags} from '../web/ai-topics.js';
 test('official URLs only; external scripts cannot become navigation targets',()=>{
  assert.equal(safeURL('javascript:alert(1)','openai'),null);
  assert.equal(safeURL('https://openai.com.attacker.invalid/story','openai'),null);
@@ -29,6 +30,18 @@ test('Anthropic parser uses dated publication rows and rejects broken layouts',(
 test('classifies topic candidates without inventing incident status',()=>{
  assert.deepEqual(classify('A prompt injection defense benchmark'),['security','evaluation']);
  assert.deepEqual(classify('A new optimization method'),[]);
+});
+test('arXiv topics retain non-LLM work, recognize overlapping fields and distinguish NLP from LLMs',()=>{
+ assert.deepEqual(aiPaperTags('Word segmentation','cs.CL'),['nlp']);
+ assert.deepEqual(aiPaperTags('Image classification','cs.CV cs.LG'),['vision','ml']);
+ assert.deepEqual(aiPaperTags('Policy training','cs.RO','We apply reinforcement learning.'),['robotics','rl']);
+ const xml='<rss><channel><item><title>Text evaluation</title><link>https://arxiv.org/abs/2609.00001</link><category>cs.CL</category><pubDate>Wed, 09 Sep 2026 00:00:00 GMT</pubDate><description>We evaluate large language models.</description></item></channel></rss>';
+ const [paper]=parseFeed('arxiv',xml);
+ assert.ok(['evaluation','llm','nlp'].every(tag=>paper.tags.includes(tag)));
+});
+test('arXiv selection caps categories independently and keeps cross-cutting LLM and RL papers once',()=>{
+ const items=[['cs.LG','New model'],['cs.LG','LLMs'],['cs.LG','RLHF'],['cs.LG','Other'],['cs.SD','Speech'],['cs.CV','Vision'],['cs.CR','Security']].map(([category,title],index)=>({category,title,published_at:`2026-09-0${9-index}`,tags:['research'],url:`https://arxiv.org/abs/${index}`}));
+ assert.deepEqual(selectArxivPapers(items.reverse(),1).map(item=>item.title),['New model','LLMs','RLHF','Speech','Vision','Security']);
 });
 
 test('Anthropic news cards can separate the headline and date across links',()=>{

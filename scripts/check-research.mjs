@@ -14,6 +14,16 @@ try{
  assert.equal(await page.locator('#conference-watch').count(),0);
  assert.equal(await page.locator('.research-source-latest li').count(),9);
  assert.equal((await page.locator('.research-link').innerText()).replace(/\s+/g,' '),'◉ AI Research Watch');
+ await page.locator('[data-preset=featured]').click();
+ assert.equal(await page.locator('#feed-kind').inputValue(),'featured');
+ assert.equal(await page.locator('.paper-concept').count(),16);
+ await page.locator('[data-preset=llm]').click();
+ assert.equal(await page.locator('#feed-topic').inputValue(),'llm');
+ assert.equal(await page.locator('#feed-kind').inputValue(),'papers');
+ assert.ok(await page.locator('.research-item').count()>0);
+ await page.locator('[data-preset=papers]').click();
+ assert.equal(await page.locator('#feed-topic').inputValue(),'all');
+ await page.locator('#feed-reset').click();
 
  for(const source of ['openai','anthropic','arxiv']){
   await page.locator('#feed-source').selectOption(source);
@@ -39,8 +49,8 @@ try{
  await page.goto(base+'#/os/virtual-memory');await page.waitForSelector('.article');
  assert.equal(await page.locator('.research-link.active').count(),0);
  assert.deepEqual(errors,[]);
- const failure=await browser.newPage();await failure.route('**/research.json',route=>route.abort());
+ const failure=await browser.newPage();await failure.route('**/research.json*',route=>route.abort());
  await failure.goto(base+'#/research');await failure.waitForSelector('#research-retry');
- await failure.unroute('**/research.json');await failure.locator('#research-retry').click();await failure.waitForSelector('.research-item');
+ await failure.unroute('**/research.json*');await failure.locator('#research-retry').click();await failure.waitForSelector('.research-item');
  console.log('PASS: sources, topics, periods, search, English, dark/mobile, quick-links removal, article navigation and load failure recovery.');
 }finally{await browser.close();}

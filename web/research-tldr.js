@@ -1,7 +1,7 @@
 const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function renderTLDR(item,lang){
  const ko=lang!=='en',s=item.tldr||{},text=ko?s.ko:s.en;
- const label=ko?(s.basis==='title'?'제목 기반':'AI 요약'):'Original excerpt';
+ const label=ko?(s.basis==='title'?'제목 기반':'AI 요약'):s.basis==='summary'?'AI summary':'Original excerpt';
  if(text)return `<p class="research-tldr" lang="${ko?'ko':'en'}"><span class="tldr-label">TL;DR <small>· ${label}</small></span>${escape(text)}</p>`;
  if(ko&&s.en)return `<p class="research-tldr" lang="en"><span class="tldr-label" lang="ko">TL;DR <small>· 한국어 요약 준비 중 · 원문 발췌</small></span>${escape(s.en)}</p>`;
  return `<p class="research-tldr summary-unavailable"><span class="tldr-label">TL;DR</span>${ko?'공식 목록에 초록이 없어 내용 요약을 준비 중입니다.':'No abstract is provided in the official listing; a source excerpt is not available.'}</p>`;

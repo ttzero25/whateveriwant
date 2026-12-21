@@ -23,6 +23,7 @@ npm run preview
 - `web/`: 화면과 스타일
 - `sources/`: 참고 출처
 - `data/research.json`: OpenAI · Anthropic · arXiv 소식과 짧은 원문 발췌
+- `data/ai-papers.json`: 갱신 후에도 유지할 대표 AI·LLM 논문, arXiv 최초 제출일, 한영 요약, 관련 개념
 - `data/conferences.json`: IEEE S&P · USENIX Security · ACM CCS · NDSS · ICML 논문
 - `data/research-summaries.json`: 출처를 확인해 작성한 한국어 TL;DR
 - `npm run update:research`: 동향 수동 갱신 후 다시 빌드
@@ -66,4 +67,17 @@ ROS Watch의 **보안 학회 아카이브**는 IEEE S&P, USENIX Security, ACM CC
 - `node scripts/update-security-news.mjs`: 수동 수집. 일일 `update:research` 작업에 포함됩니다.
 - `node --test scripts/security-news-feeds.test.mjs`, 미리보기 후 `node scripts/check-security-news.mjs`: 날짜·링크·필터와 배너/메뉴 동작 검증
 
-AI Research Watch도 ROS Watch와 같은 통합 카드 목록을 사용합니다. OpenAI·Anthropic·arXiv 동향과 현재 선별한 2026 학회 논문을 출처·학회/연도/주제/유형으로 함께 검색합니다. 날짜가 없는 학회 논문은 해당 연도의 날짜 있는 동향 다음에 학회·제목순으로 표시합니다.
+## AI·LLM 논문
+
+`#/research` 상단의 **논문 전체**는 기관 동향을 제외합니다. **대표 논문**에서 기초 논문의 한영 요약과 관련 개념을 보거나, **LLM 논문**으로 좁힌 뒤 출처·연도·주제·유형을 조합할 수 있습니다. 학회 논문은 개별 게시일을 추정하지 않고 학회 연도로 정렬합니다.
+
+- arXiv의 `cs.AI`, `cs.LG`, `cs.CL`, `cs.CV`, `cs.RO`, `cs.SD`, `cs.CR`을 함께 구독합니다. 공고일이 최신인 순서로 첫 번째 해당 분야별 60편, LLM·강화학습 각 60편을 선별해 중복을 제거합니다. 여러 분야에 걸친 논문은 여러 주제로 검색할 수 있으며, 분류 코드와 키워드 기반이므로 전체 목록은 아닙니다.
+- 매일 기존 워크플로에서 갱신합니다. 수동으로 arXiv만 갱신하려면 `node scripts/update-research.mjs --arxiv` 후 `npm run build`를 실행합니다. 대표 논문은 빌드 때 합치며 동일한 arXiv URL을 두 번 표시하지 않습니다.
+
+## 북마크 유지와 복원
+
+AI·ROS·네트워크 Watch의 ☆를 누르면 제목, 원문 링크, 날짜, 주제와 제공된 요약을 브라우저에 저장합니다. `#/bookmarks`는 최신 피드에서 빠진 글도 저장한 내용으로 표시합니다. **백업 다운로드**로 JSON을 보관하고 **백업 불러오기**로 기존 목록에 중복 없이 합칠 수 있습니다. 서버나 다른 브라우저로 자동 동기화하지 않습니다.
+
+예전 ID만 남아 있으면 북마크 페이지에서 현재 피드와 2026-12-21까지 Git에 저장된 공개 수집 이력을 차례로 대조합니다. 전체 이력을 포함한 빌드가 필요하며, 과거 색인(`bookmark-history.json`)은 필요한 경우에만 내려받습니다. 일치하지 않는 항목도 원문 주소 또는 ID로 남겨 둡니다. 사이트 데이터를 지워 ID까지 사라진 경우에는 백업이 필요합니다.
+
+미리보기 후 `node scripts/check-research.mjs`, `node scripts/check-research-summaries.mjs`, `node scripts/check-bookmarks.mjs`로 확인할 수 있습니다.

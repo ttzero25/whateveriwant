@@ -35,6 +35,13 @@ const expected=['openai','anthropic','arxiv'];
 assert.deepEqual(data.sources.map(s=>s.id),expected);
 assert.equal(data.conferences.length,5);
 assert.ok(data.items.length,'No saved news to publish');
+const keyPapers=data.items.filter(item=>item.featured);
+assert.ok(keyPapers.some(item=>item.tags.includes('llm'))&&keyPapers.some(item=>!item.tags.includes('llm')));
+assert.equal(new Set(data.items.map(item=>item.url)).size,data.items.length);
+for(const paper of keyPapers){
+ assert.ok(paper.url.startsWith('https://arxiv.org/abs/')&&paper.kind==='preprint');
+ assert.ok(paper.tldr.ko&&paper.tldr.en&&paper.concept?.slug);
+}
 for(const item of [...data.items,...robotics.items,...robotics.archive.items,...data.conferences.flatMap(c=>c.items)]){
  assert.ok(item.title&&item.url,'Publication metadata missing');
  assert.equal(new URL(item.url).protocol,'https:');

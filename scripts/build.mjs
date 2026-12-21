@@ -1,4 +1,5 @@
 import {attachSummaries} from './research-summaries.mjs';
+import {bookmarkHistory} from './bookmark-history.mjs';
 import fs from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import path from 'node:path';
@@ -23,7 +24,7 @@ try{
 }catch{/* not a git checkout: every doc uses today */}
 const docDate=(topic,slug)=>gitDates.get(`content/${topic}/${slug}.md`)||today;
 // Version the complete module graph together so cached modules cannot mix deployments.
-const webFiles=['index.html','style.css','app.js','diagrams.js','theme.js','research.js','robotics.js','network-security.js','robotics-archive.js','bookmarks.js','daily-updates.js','security-news.js','home-updates.js','research-tldr.js'];
+const webFiles=['index.html','style.css','app.js','diagrams.js','theme.js','research.js','robotics.js','network-security.js','robotics-archive.js','ai-topics.js','bookmark-store.js','bookmarks.js','daily-updates.js','security-news.js','home-updates.js','research-tldr.js'];
 const webContents=new Map(await Promise.all(webFiles.map(async file=>[file,await fs.readFile(path.join(root,'web',file),'utf8')])));
 const revision=createHash('sha256').update([...webContents.values()].join('\0')).digest('hex').slice(0,12);
 const assetNames=new Map(webFiles.filter(file=>file!=='index.html').map(file=>[file,file.replace(/(\.[^.]+)$/,`.${revision}$1`)]));
@@ -122,7 +123,22 @@ console.log(`Built ${docs.length} documents across ${new Set(docs.map(d=>d.topic
 
 const research=JSON.parse(await fs.readFile(path.join(root,'data/research.json'),'utf8'));
 research.conferences=JSON.parse(await fs.readFile(path.join(root,'data/conferences.json'),'utf8'));
-await fs.writeFile(path.join(output,'research.json'),JSON.stringify(await attachSummaries(research)));
+await attachSummaries(research);
+const featured=JSON.parse(await fs.readFile(path.join(root,'data/ai-papers.json'),'utf8'));
+for(const paper of featured){
+ const url=`https://arxiv.org/abs/${paper.arxiv}`;
+ const doc=docs.find(entry=>entry.topic==='ai'&&entry.slug===paper.concept);
+ if(!doc)throw Error(`Unknown paper concept: ${paper.concept}`);
+ const existing=research.items.find(item=>item.url===url);
+ if(existing?.featured)throw Error(`Duplicate featured paper: ${url}`);
+ const item=existing||{source:'arxiv',channel:'papers',kind:'preprint',title:paper.title,url,date:paper.date,date_kind:'submitted'};
+ item.featured=true;
+ item.tags=[...new Set([...paper.tags,...(item.tags||[])])];
+ item.concept={slug:doc.slug,ko:doc.title,en:doc.en.title};
+ item.tldr={ko:paper.ko,en:paper.en,basis:'summary'};
+ if(!existing)research.items.push(item);
+}
+await fs.writeFile(path.join(output,'research.json'),JSON.stringify(research));
 
 const robotics=JSON.parse(await fs.readFile(path.join(root,'data/robotics-security.json'),'utf8'));
 robotics.archive=JSON.parse(await fs.readFile(path.join(root,'data/robotics-conferences.json'),'utf8'));
@@ -138,7 +154,10 @@ await fs.writeFile(path.join(output,'network-security.json'),JSON.stringify(awai
 // served a stale cached copy after a deploy — the section shows up but its new docs don't.
 // Append each data file's content hash as a ?v= query to its fetch() in the emitted scripts,
 // so any data change busts the browser cache while unchanged data still caches.
-const dataFiles=['documents.json','research.json','robotics-security.json','network-security.json','security-news.json'];
+let history={};
+try{history=bookmarkHistory(root);}catch(error){console.warn('Bookmark history unavailable:',error.message);}
+await fs.writeFile(path.join(output,'bookmark-history.json'),JSON.stringify(history));
+const dataFiles=['documents.json','research.json','robotics-security.json','network-security.json','security-news.json','bookmark-history.json'];
 const dataRev=new Map();
 for(const file of dataFiles){
  try{dataRev.set(file,createHash('sha256').update(await fs.readFile(path.join(output,file))).digest('hex').slice(0,12));}catch{/* not emitted */}

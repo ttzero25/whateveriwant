@@ -7,10 +7,12 @@ import * as roboticsFeeds from './robotics-feeds.mjs';
 import * as networkFeeds from './network-feeds.mjs';
 const robotics=process.argv.includes('--robotics'),network=process.argv.includes('--network');
 const {sources,parseFeed}=network?networkFeeds:robotics?roboticsFeeds:aiFeeds;
+const arxivOnly=!network&&!robotics&&process.argv.includes('--arxiv');
 const filename=new URL(network?'../data/network-security.json':robotics?'../data/robotics-security.json':'../data/research.json',import.meta.url);
 let old={items:[],sources:[]};
 try{old=JSON.parse(await fs.readFile(filename,'utf8'));}catch(error){if(error.code!=='ENOENT')throw error;}
 const attempted_at=new Date().toISOString(),results=await Promise.allSettled(sources.map(async source=>{
+ if(arxivOnly&&source.id!=='arxiv')return null;
  const urls=source.urls||[source.url];
  const previous=old.sources.find(s=>s.id===source.id);
  const responses=await Promise.allSettled(urls.map(async url=>{
@@ -25,6 +27,10 @@ const items=[],statuses=[];
 for(const [i,result] of results.entries()){
  const source=sources[i],previous=old.sources.find(s=>s.id===source.id);
  const retained=old.items.filter(item=>item.source===source.id);
+ if(arxivOnly&&source.id!=='arxiv'){
+  if(!previous)throw Error('Run a full collection before refreshing arXiv alone');
+  items.push(...retained);statuses.push(previous);continue;
+ }
  const fresh=result.status==='fulfilled'?result.value.items:[];
  const needs=[];
  for(const item of fresh){
@@ -43,8 +49,9 @@ for(const [i,result] of results.entries()){
  const merged=[...new Map([...retained,...fresh].map(item=>[item.url,item])).values()];
  // Retain previous announcements across daily RSS rollovers and outages.
  merged.sort((a,b)=>(b.published_at||b.date).localeCompare(a.published_at||a.date)||Number(b.tags.includes('security'))-Number(a.tags.includes('security'))||a.title.localeCompare(b.title));
- items.push(...merged.slice(0,source.id==='arxiv'?150:60));
- statuses.push({...source,attempted_at,last_success:result.status==='fulfilled'?attempted_at:previous?.last_success||null,status:result.status==='fulfilled'?(result.value.partial?'partial':'ok'):'error',endpoints:result.status==='fulfilled'?result.value.endpoints:previous?.endpoints||[],count:Math.min(merged.length,source.id==='arxiv'?150:60)});
+ const saved=source.id==='arxiv'?(fresh.length?aiFeeds.selectArxivPapers(merged):retained):merged.slice(0,60);
+ items.push(...saved);
+ statuses.push({...source,attempted_at,last_success:result.status==='fulfilled'?attempted_at:previous?.last_success||null,status:result.status==='fulfilled'?(result.value.partial?'partial':'ok'):'error',endpoints:result.status==='fulfilled'?result.value.endpoints:previous?.endpoints||[],count:saved.length});
  console.log(source.id,result.status==='fulfilled'?`${fresh.length} entries fetched`:`failed; retained ${retained.length} entries`);
  if(result.status==='rejected')console.error(result.reason.message);
 }

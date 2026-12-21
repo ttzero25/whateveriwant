@@ -54,4 +54,4 @@ async function renderResearch(main,lang){
 
 return {loadResearch,renderResearch};
 }
-export const {loadResearch,renderResearch}=createResearchWatch({setupFeed:setupAIResearchFeed,feedId:'ai-feed'});
+export const {loadResearch,renderResearch}=createResearchWatch({setupFeed:setupAIResearchFeed,feedId:'ai-feed',description:['머신러닝·비전·로보틱스부터 LLM까지, 분야별 최신 논문과 핵심 개념을 함께 읽어보세요.','Explore recent papers and foundational ideas in machine learning, vision, robotics, LLMs and more.']});

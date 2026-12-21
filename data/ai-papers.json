@@ -1,0 +1,98 @@
+[
+  {
+    "arxiv": "1412.6980", "date": "2014-12-22", "concept": "training",
+    "title": "Adam: A Method for Stochastic Optimization", "tags": ["ml"],
+    "ko": "Adam은 기울기와 기울기 제곱의 이동평균을 이용해 매개변수마다 학습률을 조절한다. 학습 초기에 평균이 0에 치우치는 문제도 보정한다.",
+    "en": "Adam adapts each parameter’s step size using bias-corrected moving averages of gradients and squared gradients."
+  },
+  {
+    "arxiv": "1512.03385", "date": "2015-12-10", "concept": "training-stability",
+    "title": "Deep Residual Learning for Image Recognition", "tags": ["vision", "ml"],
+    "ko": "ResNet은 층을 통과한 결과에 입력을 다시 더한다. 각 블록이 입력과 원하는 출력의 차이인 잔차를 학습하도록 해 깊은 신경망의 최적화를 쉽게 만든다.",
+    "en": "ResNet adds the input back to a block’s output so that the block learns a residual, making deeper networks easier to optimize."
+  },
+  {
+    "arxiv": "1609.02907", "date": "2016-09-09", "concept": "graph-neural-networks",
+    "title": "Semi-Supervised Classification with Graph Convolutional Networks", "tags": ["ml"],
+    "ko": "GCN은 그래프에서 이웃 노드의 특징과 연결 구조를 함께 이용한다. 일부 노드에만 정답이 있을 때 나머지 노드의 범주를 예측하는 방법을 보여준다.",
+    "en": "A graph convolutional network combines neighboring features with graph structure to classify nodes when only some labels are known."
+  },
+  {
+    "arxiv": "1706.03762", "date": "2017-06-12", "concept": "transformer",
+    "title": "Attention Is All You Need", "tags": ["nlp", "ml"],
+    "ko": "Transformer는 순환층 없이 어텐션으로 토큰 사이의 관계를 계산한다. 번역 실험을 통해 문장을 순서대로 처리하지 않고도 문맥을 학습할 수 있음을 보였다.",
+    "en": "The Transformer replaces recurrent layers with attention, enabling parallel sequence training while learning contextual relationships between tokens."
+  },
+  {
+    "arxiv": "1707.06347", "date": "2017-07-20", "concept": "reinforcement-learning",
+    "title": "Proximal Policy Optimization Algorithms", "tags": ["rl", "ml"],
+    "ko": "PPO는 환경에서 모은 경험으로 정책을 여러 번 학습한다. 대표적인 클리핑 방식은 행동 확률을 한꺼번에 크게 바꿔 얻는 이득을 제한한다.",
+    "en": "PPO reuses sampled experience for multiple policy updates. Its clipped objective limits the incentive to make large changes in action probabilities."
+  },
+  {
+    "arxiv": "1810.04805", "date": "2018-10-11", "concept": "tokens-and-embeddings",
+    "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding", "tags": ["nlp", "ml"],
+    "ko": "BERT는 가려진 단어의 왼쪽과 오른쪽 문맥을 모두 이용해 언어 표현을 학습한다. 같은 사전학습 모델을 질의응답이나 문장 관계 판별에 맞게 미세조정할 수 있다.",
+    "en": "BERT learns representations from both sides of a masked token, then adapts the same encoder to tasks such as question answering."
+  },
+  {
+    "arxiv": "2005.11401", "date": "2020-05-22", "concept": "rag",
+    "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks", "tags": ["nlp", "llm", "generative"],
+    "ko": "RAG는 질문과 관련된 문서를 검색한 뒤 그 내용을 참고해 답을 생성한다. 답 전체에 같은 문서를 쓰는 방식과 토큰마다 다른 문서를 참고하는 방식을 비교했다.",
+    "en": "RAG combines document retrieval with generation and compares using the same evidence throughout an answer with varying evidence per token."
+  },
+  {
+    "arxiv": "2005.14165", "date": "2020-05-28", "concept": "llm-inference",
+    "title": "Language Models are Few-Shot Learners", "tags": ["llm", "nlp", "evaluation"],
+    "ko": "GPT-3에 지시문과 몇 가지 예시를 입력하고 가중치를 바꾸지 않은 채 여러 과제를 풀게 했다. 모델 크기와 예시 수에 따라 성능이 어떻게 달라지는지 비교한다.",
+    "en": "GPT-3 tackles tasks using instructions and examples in the prompt, without gradient updates. The study compares performance across model sizes and example counts."
+  },
+  {
+    "arxiv": "2006.11239", "date": "2020-06-19", "concept": "generative-models",
+    "title": "Denoising Diffusion Probabilistic Models", "tags": ["generative", "vision", "ml"],
+    "ko": "DDPM은 이미지에 조금씩 더한 잡음을 예측하도록 신경망을 훈련한다. 생성할 때는 무작위 잡음에서 출발해 여러 단계에 걸쳐 이미지를 복원한다.",
+    "en": "DDPM learns to predict noise added to images at different stages. Running the denoising process from random noise generates new images."
+  },
+  {
+    "arxiv": "2010.11929", "date": "2020-10-22", "concept": "transformer",
+    "title": "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale", "tags": ["vision", "ml"],
+    "ko": "Vision Transformer(ViT)는 이미지를 작은 패치로 나눠 단어처럼 처리한다. 대규모 사전학습 뒤 여러 이미지 분류 과제로 전이해 합성곱 신경망과 비교했다.",
+    "en": "Vision Transformer (ViT) treats image patches as tokens and tests how large-scale pretraining transfers to image classification benchmarks."
+  },
+  {
+    "arxiv": "2103.00020", "date": "2021-02-26", "concept": "multimodal-models",
+    "title": "Learning Transferable Visual Models From Natural Language Supervision", "tags": ["multimodal", "vision", "nlp"],
+    "ko": "CLIP은 이미지와 그에 맞는 문장을 짝짓는 방식으로 학습한다. 새 분류 과제에서는 각 범주를 문장으로 설명하고 이미지와 가장 잘 맞는 설명을 고른다.",
+    "en": "CLIP learns to match images and captions. Text descriptions of new classes then enable image classification without task-specific training."
+  },
+  {
+    "arxiv": "2106.09685", "date": "2021-06-17", "concept": "fine-tuning",
+    "title": "LoRA: Low-Rank Adaptation of Large Language Models", "tags": ["llm", "nlp", "ml"],
+    "ko": "LoRA는 사전학습 가중치를 고정하고, 가중치의 변화량을 두 개의 작은 행렬로 표현해 학습한다. 전체 모델을 미세조정할 때보다 학습할 매개변수가 줄어든다.",
+    "en": "LoRA freezes pretrained weights and learns their updates as products of smaller matrices, reducing the number of trainable parameters."
+  },
+  {
+    "arxiv": "2203.02155", "date": "2022-03-04", "concept": "llm-training-lifecycle",
+    "title": "Training language models to follow instructions with human feedback", "tags": ["llm", "nlp", "rl", "safety"],
+    "ko": "InstructGPT는 사람이 작성한 시범 답변으로 먼저 학습한 뒤, 여러 답변에 대한 선호 순위를 바탕으로 보상 모델을 학습하고 강화학습(RLHF)으로 지시 이행을 개선했다.",
+    "en": "InstructGPT learns from human demonstrations and then uses reinforcement learning with a reward model trained on human rankings of responses."
+  },
+  {
+    "arxiv": "2212.04356", "date": "2022-12-06", "concept": "multimodal-models",
+    "title": "Robust Speech Recognition via Large-Scale Weak Supervision", "tags": ["audio", "nlp", "multimodal"],
+    "ko": "Whisper는 여러 언어의 음성과 전사문을 대규모로 학습했다. 평가 데이터에 따로 미세조정하지 않고도 다양한 환경에서 음성을 얼마나 잘 받아쓰는지 검증했다.",
+    "en": "Whisper trains on multilingual audio and transcripts and tests speech recognition across datasets without fine-tuning on each benchmark."
+  },
+  {
+    "arxiv": "2303.04137", "date": "2023-03-07", "concept": "generative-models",
+    "title": "Diffusion Policy: Visuomotor Policy Learning via Action Diffusion", "tags": ["robotics", "vision", "generative"],
+    "ko": "Diffusion Policy는 카메라로 관찰한 장면을 조건으로 잡음을 제거하며 로봇의 연속 동작을 생성한다. 같은 상황에서 여러 움직임이 가능한 조작 과제에 적용했다.",
+    "en": "Diffusion Policy generates robot action sequences by denoising with visual observations, accommodating several valid ways to perform a manipulation task."
+  },
+  {
+    "arxiv": "2501.12948", "date": "2025-01-22", "concept": "reinforcement-learning",
+    "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning", "tags": ["llm", "rl", "nlp"],
+    "ko": "DeepSeek-R1-Zero는 사전학습 모델에 바로 강화학습을 적용해 추론 능력의 변화를 살폈다. R1은 읽기 어려운 출력 등을 개선하기 위해 초기 예시 학습과 여러 단계의 훈련을 결합했다.",
+    "en": "R1-Zero explores reinforcement learning directly after pretraining. DeepSeek-R1 adds initial examples and multiple training stages to improve reasoning and readability."
+  }
+]

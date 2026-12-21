@@ -5,7 +5,7 @@ import {renderNetwork} from './network-security.js';
 import {renderHomeUpdates} from './home-updates.js';
 import {renderResearch} from './research.js';
 import {renderBookmarks} from './bookmarks.js';
-import {loadBookmarks} from './robotics-archive.js';
+import {bookmarkKey,loadBookmarks} from './bookmark-store.js';
 import {diagram} from './diagrams.js';
 const main=document.querySelector('#main'),sidebar=document.querySelector('#sidebar'),menu=document.querySelector('#menu-toggle');
 const E=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -65,6 +65,11 @@ function localizeShell(){
  document.querySelectorAll('[data-language]').forEach(button=>{const active=button.dataset.language===lang;button.setAttribute('aria-pressed',String(active));button.classList.toggle('active',active);});
 }
 window.updateBookmarkCount=()=>{const el=document.querySelector('.bookmarks-link .nav-count');if(el)el.textContent=loadBookmarks().size||'';};
+window.addEventListener('storage',event=>{
+ if(event.key!==bookmarkKey&&event.key!==null)return;
+ window.updateBookmarkCount();
+ if(location.hash==='#/bookmarks')renderBookmarks(main,lang);
+});
 document.querySelectorAll('[data-language]').forEach(button=>button.addEventListener('click',()=>{if(!documents.length)return;lang=button.dataset.language;try{localStorage.setItem('whateveriwant-language',lang);}catch{}route();}));
 function card(original){const doc=view(original);return `<a class="doc-card" href="${docURL(doc)}"><div class="doc-top"><span class="doc-icon">▧</span> ${doc.topic!=='ai'?topicName(doc.topic):doc.track==='ai'?'Artificial Intelligence':trackName(doc.track)} <span class="level">${level(doc.level)}</span></div><h3>${E(doc.title)}</h3><p>${E(doc.summary)}</p><div class="doc-meta"><span>${lang==='en'?(original.en.type==='korean'?'Korean article':original.en.type==='excerpt'?'Original source excerpt':original.en.type==='navigation'?'Site guide':'Google · original excerpt'):`${doc.minutes}분 읽기 · ${doc.date.replaceAll('-','. ')}`}</span><span>${doc.slug==='index'?t('학습 가이드','Guide'):doc.slug==='glossary'?t('용어집','Glossary'):'TL;DR ↗'}</span></div></a>`;}
 function showResults(){const grid=document.querySelector('#documents');if(!grid)return;const term=query.toLocaleLowerCase().trim();const home=!activeTopic();const results=document.querySelector('#home-search-results');if(results)results.hidden=!term;if(home&&!term){grid.innerHTML='';return;}const matches=documents.filter(doc=>(!activeTopic()||doc.topic===activeTopic())&&(currentTrack()==='ai'||doc.track===currentTrack())&&(filter==='전체'||doc.level===filter)&&(!term||[doc.source,doc.title,doc.en.source,doc.en.title].join(' ').toLocaleLowerCase().includes(term)));grid.innerHTML=matches.length?matches.map(card).join(''):`<div class="empty">${t('검색 결과가 없어요. 다른 용어나 필터로 찾아보세요.','No results. Try another term or filter.')}</div>`;document.querySelector('#result-count').textContent=t(`${matches.length}개의 문서`,`${matches.length} documents`);document.querySelectorAll('[data-filter]').forEach(button=>{const active=button.dataset.filter===filter;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));});}
