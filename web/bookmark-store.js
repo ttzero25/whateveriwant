@@ -63,3 +63,32 @@ export function mergeBookmarks(records,legacyOnly=false){
  if(changed)writeBookmarks(bookmarks);
  return changed;
 }
+
+export async function syncBookmarkFile(handle){
+ const original=await (await handle.getFile()).text();
+ const remote=parseBookmarks(original);
+ if(!remote.size)throw Error('Select a nonempty bookmark backup');
+ const incoming=[...remote.values()];
+ const local=readBookmarks();
+ let exported=0;
+ for(const [id,entry] of local){
+  const current=remote.get(id);
+  if(!current||(!current.title&&entry.title)){
+   remote.set(id,entry);
+   exported++;
+  }
+ }
+ if(exported){
+  const writer=await handle.createWritable({mode:'exclusive'});
+  try{
+   await writer.write(serializeBookmarks(remote));
+   if(await (await handle.getFile()).text()!==original)throw Error('Backup changed during sync');
+   await writer.close();
+  }catch(error){
+   await writer.abort().catch(()=>{});
+   throw error;
+  }
+ }
+ const imported=mergeBookmarks(incoming);
+ return {imported,exported};
+}

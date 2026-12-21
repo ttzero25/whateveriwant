@@ -4,6 +4,7 @@ import {chromium} from 'playwright';
 
 const docs=JSON.parse(await fs.readFile('dist/documents.json','utf8'));
 const added=JSON.parse(await fs.readFile('content/expansion.json','utf8'));
+const guides=JSON.parse(await fs.readFile('content/en/guides.json','utf8'));
 assert.ok(added.length>=67);  // floor tripwire; check-content.mjs verifies the real invariants
 const routes=new Map(docs.map(d=>[`#/${d.topic}/${d.slug}`,d]));
 assert.equal(routes.size,docs.length);
@@ -15,12 +16,14 @@ for(const doc of docs){
 for(const item of added){
   const doc=routes.get(`#/${item.topic}/${item.slug}`);
   assert.ok(doc);
-  assert.equal(doc.en.type,'korean');
-  assert.deepEqual(doc.headings,doc.en.headings);
+  const guide=guides[`${item.topic}/${item.slug}`];
+  assert.equal(doc.en.type,guide?'guide':'korean');
+  if(guide)assert.equal(doc.en.source,guide.join('\n'));
+  else assert.deepEqual(doc.headings,doc.en.headings);
   assert.ok(doc.headings.length>=3);
   assert.ok(doc.html.includes('https://'));
-  const guide=routes.get(`#/${item.topic}/index`);
-  assert.ok(guide.html.includes(`#/${item.topic}/${item.slug}`));
+  const index=routes.get(`#/${item.topic}/index`);
+  assert.ok(index.html.includes(`#/${item.topic}/${item.slug}`));
 }
 // Check the worked examples independently of the presentation.
 assert.equal((8+10)/2,9);
@@ -37,7 +40,7 @@ try{
   const errors=[];
   page.on('pageerror',e=>errors.push(e.message));
   await page.goto(base);
-  await page.waitForSelector('.doc-card');
+  await page.waitForSelector('#search');
   for(const viewport of [{width:1440,height:1000},{width:390,height:844}]){
     await page.setViewportSize(viewport);
     for(const language of ['ko','en']){
@@ -46,10 +49,11 @@ try{
         const route=`#/${item.topic}/${item.slug}`,doc=routes.get(route);
         await page.goto(base+route);
         await page.waitForFunction(title=>document.querySelector('h1')?.textContent===title,language==='ko'?doc.title:doc.en.title);
-        assert.equal(await page.locator('.article').getAttribute('lang'),'ko');
-        assert.equal(await page.locator('.toc [data-section]').count(),doc.headings.length);
-        assert.ok((await page.locator('.source-link').getAttribute('href')).endsWith(`/content/${item.topic}/${item.slug}.md`));
-        if(language==='en')assert.match(await page.locator('.source-notice').innerText(),/currently available in Korean/);
+        const guide=language==='en'&&doc.en.type==='guide';
+        assert.equal(await page.locator('.article').getAttribute('lang'),guide?'en':'ko');
+        assert.equal(await page.locator('.toc [data-section]').count(),(guide?doc.en:doc).headings.length);
+        assert.ok((await page.locator('.source-link').getAttribute('href')).endsWith(guide?'/content/en/guides.json':`/content/${item.topic}/${item.slug}.md`));
+        if(language==='en')assert.match(await page.locator('.source-notice').innerText(),guide?/English study guide/:/currently available in Korean/);
         assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),route);
       }
     }
@@ -63,5 +67,5 @@ try{
   await page.waitForSelector('.article');
   await page.screenshot({path:'.preview/expanded-case.png',fullPage:true});
   assert.deepEqual(errors,[]);
-  console.log('PASS: 20 expanded concepts, all article links, guide coverage, worked examples, Korean fallback, source links, TOCs and desktop/mobile layouts.');
+  console.log(`PASS: ${added.length} expanded concepts, all article links, English guides, worked examples, Korean fallback, source links, TOCs and desktop/mobile layouts.`);
 }finally{await browser.close();}

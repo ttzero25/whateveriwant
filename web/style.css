@@ -125,6 +125,29 @@
 .bookmark-tools .chip,.archive-filters .chip{border:1px solid var(--line);background:var(--white);color:var(--ink);min-height:40px;padding:8px 14px;font-size:12px}
 .bookmark-tools .chip:hover,.archive-filters .chip:hover,.archive-filters .chip.active{border-color:var(--accent);color:var(--accent);background:var(--green-bg)}
 .bookmark-tools .chip:disabled{opacity:.55;cursor:default}
+#bookmark-recommendations{margin-top:24px;padding:20px 22px 22px;border-radius:var(--radius-panel);background:var(--green-bg)}
+.recommendation-header{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.recommendation-header h2{margin:0;font-size:17px;letter-spacing:-.4px}
+.recommendation-header h2 span{color:var(--accent);margin-right:4px}
+#bookmark-recommendations .chip{background:var(--white);color:var(--accent);min-height:38px;font-size:12px;padding:6px 12px}
+#bookmark-recommendations .chip:hover{border-color:var(--accent)}
+#next-papers span{font-size:16px;vertical-align:middle;margin-left:3px}
+#recommendation-info{font-size:12px;line-height:1.65;margin:6px 0 0;color:var(--accent);word-break:keep-all}
+#discover-papers:not([hidden]){display:inline-block;margin-top:12px;color:var(--accent);font-size:13px;font-weight:600}
+#retry-papers{margin-top:12px}
+#recommended-papers:not(:empty){margin-top:16px;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:12px}
+.suggested-paper{background:var(--white);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;overflow-wrap:anywhere;box-shadow:var(--surface-shadow)}
+.suggested-paper .research-item-meta{position:relative;min-height:28px;padding-right:32px;gap:6px;color:var(--accent)}
+.suggested-paper .bookmark-toggle{position:absolute;right:-9px;top:-7px;width:42px;height:42px;font-size:21px;color:var(--accent)}
+.suggested-paper h3{font-size:14px;line-height:1.55;margin:6px 0 14px;font-weight:600}
+.suggested-paper a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.suggested-paper p{font-size:11px;margin:auto 0 0;line-height:1.6;color:var(--accent)}
+@media(max-width:1000px){
+ #bookmark-recommendations{padding:16px}
+ #recommended-papers:not(:empty){gap:8px}
+ .suggested-paper{padding:9px 14px 12px}
+ .suggested-paper h3{margin:2px 0 7px}
+}
 .research-item .research-item-meta{position:relative;padding-right:36px;min-height:26px}
 .research-item .bookmark-toggle{position:absolute;top:-7px;right:-7px;min-width:40px;min-height:40px;font-size:20px}
 @media(min-width:320px) and (max-width:600px){#ai-feed .research-controls .archive-filters{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#ai-feed .archive-filters select{min-height:40px;text-overflow:ellipsis}}
@@ -167,6 +190,10 @@
 
 /* Brief source summaries share the same rhythm in cards and article lists. */
 .research-tldr{margin:10px 0 14px;color:var(--muted);font-size:12px;line-height:1.85;overflow-wrap:anywhere}
+.chip.translate{display:block;margin-top:8px;font-size:12px;padding:5px 11px}
+.translation-status:not(:empty){display:block;margin-top:6px;font-size:inherit;overflow-wrap:anywhere}
+.bookmark-file-sync{margin:12px 0;color:var(--muted);font-size:13px}
+.bookmark-file-sync summary{cursor:pointer;color:var(--accent)}
 .tldr-label{display:block;margin-bottom:4px;color:var(--ink);font-size:10px;font-weight:700;letter-spacing:.04em}
 .tldr-label small{font-weight:400;letter-spacing:0;color:var(--muted)}
 .research-source-latest .research-tldr{font-size:11px;margin:7px 0 10px;line-height:1.8}

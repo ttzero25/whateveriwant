@@ -1,6 +1,6 @@
 {
   "automation_enabled": true,
-  "attempted_at": "2026-12-21T02:11:46.427Z",
+  "attempted_at": "2026-12-21T07:56:59.847Z",
   "sources": [
     {
       "id": "netsec",
@@ -11,14 +11,14 @@
         "TLS·DNS·BGP·DDoS 등 네트워크 보안 프리프린트",
         "Preprints on TLS, DNS, BGP, DDoS and network security"
       ],
-      "attempted_at": "2026-12-21T02:11:46.427Z",
-      "last_success": "2026-12-20T01:57:42.591Z",
-      "status": "error",
+      "attempted_at": "2026-12-21T07:56:59.847Z",
+      "last_success": "2026-12-21T07:56:59.847Z",
+      "status": "ok",
       "endpoints": [
         {
           "url": "https://export.arxiv.org/api/query?search_query=%28all%3A%22network+security%22+OR+all%3A%22DNS+security%22+OR+all%3ABGP+OR+all%3ADDoS+OR+all%3A%22traffic+analysis%22+OR+all%3A%22intrusion+detection%22+OR+all%3Afirewall+OR+all%3A%22TLS+protocol%22%29+AND+%28all%3Asecurity+OR+all%3Aattack+OR+all%3Aadversarial+OR+all%3Aintrusion+OR+all%3Aspoofing+OR+all%3Avulnerability+OR+all%3Aprivacy%29&start=0&max_results=60&sortBy=submittedDate&sortOrder=descending",
           "status": "ok",
-          "last_success": "2026-12-20T01:57:42.591Z"
+          "last_success": "2026-12-21T07:56:59.847Z"
         }
       ],
       "count": 60
@@ -32,20 +32,51 @@
         "무선·셀룰러·프로토콜·익명 통신 프리프린트",
         "Preprints on wireless, cellular, protocol and anonymity security"
       ],
-      "attempted_at": "2026-12-21T02:11:46.427Z",
-      "last_success": "2026-12-20T01:57:42.591Z",
-      "status": "error",
+      "attempted_at": "2026-12-21T07:56:59.847Z",
+      "last_success": "2026-12-21T07:56:59.847Z",
+      "status": "ok",
       "endpoints": [
         {
           "url": "https://export.arxiv.org/api/query?search_query=%28all%3A%225G%22+OR+all%3ALTE+OR+all%3A%22Wi-Fi%22+OR+all%3ABluetooth+OR+all%3A%22wireless+security%22+OR+all%3AQUIC+OR+all%3A%22routing+security%22+OR+all%3ATor+OR+all%3Aanonymity%29+AND+%28all%3Asecurity+OR+all%3Aattack+OR+all%3Aadversarial+OR+all%3Aintrusion+OR+all%3Aspoofing+OR+all%3Avulnerability+OR+all%3Aprivacy%29&start=0&max_results=60&sortBy=submittedDate&sortOrder=descending",
           "status": "ok",
-          "last_success": "2026-12-20T01:57:42.591Z"
+          "last_success": "2026-12-21T07:56:59.847Z"
         }
       ],
       "count": 60
     }
   ],
   "items": [
+    {
+      "source": "netsec",
+      "title": "Coverage Illusion: Measuring Android TLS Instrumentation Gaps",
+      "url": "https://arxiv.org/abs/2612.31216v1",
+      "date": "2026-12-18",
+      "published_at": "2026-12-18T17:44:24.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "protocol",
+        "traffic"
+      ],
+      "excerpt": "TLS encryption provides much-needed privacy and security for Internet traffic.",
+      "first_seen": "2026-12-21T07:56:59.847Z"
+    },
+    {
+      "source": "netsec",
+      "title": "EAGLE: Scalable Privacy-Preserving Graph-based Anomaly Detection with Practical Cross-silo Partitioning",
+      "url": "https://arxiv.org/abs/2612.30363v1",
+      "date": "2026-12-18",
+      "published_at": "2026-12-18T09:19:09.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "defense"
+      ],
+      "excerpt": "Graph-based anomaly detection (GAD) is critical for high-stake applications like financial fraud detection and network intrusion detection.",
+      "first_seen": "2026-12-21T07:56:59.847Z"
+    },
     {
       "source": "wireless",
       "title": "Paired int8 Secure Aggregation for Blockchain-Auditable BLE Federated Learning",
@@ -61,6 +92,21 @@
       ],
       "excerpt": "Combining update confidentiality with public-ledger provenance in TinyML federated learning (FL) over Bluetooth Low Energy (BLE) sensors creates tight memory, bandwidth, and protocol trade-offs.",
       "first_seen": "2026-12-19T02:15:48.725Z"
+    },
+    {
+      "source": "netsec",
+      "title": "Bounding the Illusion: A Formal and Empirical Account of Precision Inflation, Reproducibility, and Robustness in Provenance-Based Intrusion Detection",
+      "url": "https://arxiv.org/abs/2612.29907v1",
+      "date": "2026-12-16",
+      "published_at": "2026-12-16T10:40:11.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "defense"
+      ],
+      "excerpt": "Provenance-based intrusion detection systems often report precision above 0.90 on DARPA benchmarks.",
+      "first_seen": "2026-12-21T07:56:59.847Z"
     },
     {
       "source": "netsec",
@@ -1732,21 +1778,6 @@
       "first_seen": "2026-11-18T04:25:51.358Z"
     },
     {
-      "source": "netsec",
-      "title": "Hierarchical Personalized Federated Learning for Fine-Grained Intrusion Detection: A Multi-Class Analysis in Heterogeneous Attack Environments",
-      "url": "https://arxiv.org/abs/2611.21970v1",
-      "date": "2026-11-16",
-      "published_at": "2026-11-16T22:55:29.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "defense"
-      ],
-      "excerpt": "Intrusion Detection Systems (IDS) play a vital role in protecting modern network infrastructures.",
-      "first_seen": "2026-11-18T04:25:51.358Z"
-    },
-    {
       "source": "wireless",
       "title": "V2V Communications Using Blockchain-Enabled 6G Technology and Federated Learning",
       "url": "https://arxiv.org/abs/2611.21932v1",
@@ -1763,21 +1794,6 @@
       "first_seen": "2026-11-18T04:25:51.358Z"
     },
     {
-      "source": "netsec",
-      "title": "TRACE: Topological Representations for Anomaly detection through Contrastive Embeddings",
-      "url": "https://arxiv.org/abs/2611.21548v1",
-      "date": "2026-11-16",
-      "published_at": "2026-11-16T18:31:11.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "defense"
-      ],
-      "excerpt": "Intrusion detectors must recognize evolving malicious behavior even when confirmed attack labels are scarce or incomplete.",
-      "first_seen": "2026-11-18T04:25:51.358Z"
-    },
-    {
       "source": "wireless",
       "title": "Post-Quantum Migration of Wi-Fi Key Establishment: A Hybrid ML-KEM Design for OWE and FILS, Validated on OWE with hostapd",
       "url": "https://arxiv.org/abs/2611.21528v1",
@@ -1791,21 +1807,6 @@
         "wireless"
       ],
       "excerpt": "The key agreements that protect a Wi-Fi connection rely on Diffie-Hellman, which a sufficiently capable quantum computer would break; an adversary can therefore record an…",
-      "first_seen": "2026-11-18T04:25:51.358Z"
-    },
-    {
-      "source": "netsec",
-      "title": "Network Intrusion Detection Adaptability under Spurious Labels: A Noise-Aware Few-Shot Class-Incremental Learning Framework",
-      "url": "https://arxiv.org/abs/2611.21473v1",
-      "date": "2026-11-16",
-      "published_at": "2026-11-16T17:49:45.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "defense"
-      ],
-      "excerpt": "Network Intrusion Detection Systems (NIDSs) must incrementally adapt to emerging attacks, even when only a limited amount of labeled network traffic is available.",
       "first_seen": "2026-11-18T04:25:51.358Z"
     },
     {

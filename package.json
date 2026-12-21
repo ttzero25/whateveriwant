@@ -4,7 +4,9 @@
   "description": "Security · CS · OS · AI · AI for Security를 연결하는 개인 지식백과.",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "verify": "node scripts/build.mjs && node scripts/check-content.mjs && node --test scripts/examples.test.mjs",
+    "verify": "node scripts/build.mjs && node scripts/check-content.mjs && node scripts/check-research-data.mjs && node --test scripts/*.test.mjs",
+    "draft:summaries": "node scripts/draft-summaries.mjs",
+    "check:browser": "node scripts/check-browser.mjs",
     "preview": "python3 -m http.server 4173 --bind 127.0.0.1 --directory dist",
     "import:english": "node scripts/import-english.mjs",
     "update:research": "node scripts/update-research.mjs && node scripts/update-conferences.mjs && node scripts/update-research.mjs --robotics && node scripts/update-robotics-conferences.mjs && node scripts/update-research.mjs --network && node scripts/update-network-conferences.mjs && node scripts/update-security-news.mjs"

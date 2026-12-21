@@ -2,19 +2,30 @@ import {renderTLDR} from './research-tldr.js';
 import {loadResearch} from './research.js';
 const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rules=[
- [/prompt injection|jailbreak|adversarial/i,['ai-for-security/securing-ai-systems','security/principles']],
+ [/prompt injection|jailbreak/i,['security-for-ai/securing-ai-systems','security-for-ai/llm-prompt-injection']],
+ [/privacy|membership inference|unlearning|leak/i,['security-for-ai/data-privacy-ml','security/data-privacy']],
+ [/adversarial|poisoning|backdoor/i,['security-for-ai/adversarial-ml','security-for-ai/securing-ai-systems']],
  [/phishing|spam/i,['ai-for-security/phishing-classification','ai-for-security/detection-evaluation']],
  [/hate speech|cross.script/i,['ai-for-security/security-data','ai-for-security/detection-evaluation']],
- [/code|coding|\bides?\b|next edit|software|vulnerabilit/i,['security/secure-development','security/software-supply-chain']],
- [/agent|tool.use/i,['ai/llm-evaluation-tools','ai-for-security/llm-security-operations']],
- [/privacy|membership|unlearning|leak/i,['ai-for-security/security-data','security/cryptography']],
- [/benchmark|evaluat|detect|measur/i,['ai-for-security/detection-evaluation','ai/evaluation']],
- [/align|safety|harm/i,['ai-for-security/securing-ai-systems','ai/evaluation']],
- [/retrieval|\brag\b/i,['ai/rag','ai-for-security/llm-security-operations']]
+ [/\bcode\b|\bcoding\b|\bides?\b|next edit|software|vulnerabilit/i,['security/secure-development','security/software-supply-chain']],
+ [/retrieval|\brag\b/i,['ai/rag','ai/context-retrieval']],
+ [/agent|tool.use/i,['ai/ai-agents','ai/llm-evaluation-tools']],
+ [/align|safety|harm/i,['security-for-ai/securing-ai-systems','ai/evaluation']],
+ [/quantization|pruning|distillation|compression|kv cache/i,['ai/model-efficiency','ai/llm-inference']],
+ [/graph neural|\bgnn\b/i,['ai/graph-neural-networks','algorithms/graphs-search']],
+ [/benchmark|evaluat|measur/i,['ai/evaluation']]
 ];
+const topicLinks={
+ security:['security-for-ai/securing-ai-systems','security/principles'],safety:['security-for-ai/securing-ai-systems','ai/evaluation'],
+ rl:['ai/reinforcement-learning','ai/training'],generative:['ai/generative-models','ai/autoencoders'],
+ multimodal:['ai/multimodal-models','ai/transformer'],vision:['ai/cnn','ai/multimodal-models'],
+ audio:['ai/multimodal-models','ai/rnn'],robotics:['ai/reinforcement-learning','ai/ai-agents'],
+ llm:['ai/transformer','ai/llm-inference'],nlp:['ai/tokens-and-embeddings','ai/transformer'],
+ evaluation:['ai/evaluation','ai/data-and-generalization'],ml:['ai/training','ai/neural-networks']
+};
 export function relatedConcepts(item,documents){
- const defaults=item.tags.includes('security')?['ai-for-security/securing-ai-systems','security/principles']:item.tags.includes('evaluation')?['ai/evaluation','ai-for-security/detection-evaluation']:item.tags.includes('safety')?['ai-for-security/securing-ai-systems','ai/evaluation']:['ai/fundamentals','ai/model-selection-features'];
- const keys=[...(rules.find(([pattern])=>pattern.test(item.title))?.[1]||[]),...defaults];
+ const defaults=Object.entries(topicLinks).filter(([tag])=>item.tags.includes(tag)).flatMap(([,links])=>links);
+ const keys=[...(item.concept?['ai/'+item.concept.slug]:[]),...(rules.find(([pattern])=>pattern.test(item.title))?.[1]||[]),...defaults,'ai/fundamentals','ai/model-selection-features'];
  return [...new Set(keys)].map(key=>documents.find(d=>`${d.topic}/${d.slug}`===key)).filter(Boolean).slice(0,2);
 }
 export async function renderHomeUpdates(container,lang,documents){

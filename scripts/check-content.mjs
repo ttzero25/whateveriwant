@@ -14,6 +14,7 @@ const aiCatalog = await read('content/catalog.json');
 const csCatalog = await read('content/cs/catalog.json');
 const osCatalog = await read('content/os/catalog.json');
 const expansion = await read('content/expansion.json');
+const guides = await read('content/en/guides.json');
 
 const errors = [];
 const fail = (m) => errors.push(m);
@@ -44,11 +45,13 @@ for (const [topic, n] of Object.entries(expected))
 for (const item of expansion) {
   const doc = routes.get(`#/${item.topic}/${item.slug}`);
   if (!doc) { fail(`Expansion doc missing: ${item.topic}/${item.slug}`); continue; }
-  if (doc.en?.type !== 'korean') fail(`${item.slug}: en.type should be korean`);
+  const guide = guides[`${item.topic}/${item.slug}`];
+  if (doc.en?.type !== (guide ? 'guide' : 'korean')) fail(`${item.slug}: unexpected English mode`);
+  if (guide && (doc.en.headings.length !== 3 || doc.en.summary !== guide[0] || !doc.en.html.includes('https://') || /[가-힣]/.test(doc.en.source))) fail(`${item.slug}: invalid English guide`);
   if ((doc.headings?.length || 0) < 3) fail(`${item.slug}: needs >=3 sections`);
   if (!doc.html.includes('https://')) fail(`${item.slug}: no external reference link`);
-  const guide = routes.get(`#/${item.topic}/index`);
-  if (!guide?.html.includes(`#/${item.topic}/${item.slug}`)) fail(`${item.slug}: not linked from ${item.topic}/index`);
+  const index = routes.get(`#/${item.topic}/index`);
+  if (!index?.html.includes(`#/${item.topic}/${item.slug}`)) fail(`${item.slug}: not linked from ${item.topic}/index`);
 }
 
 if (errors.length) {

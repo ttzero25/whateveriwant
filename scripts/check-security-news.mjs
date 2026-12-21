@@ -19,8 +19,8 @@ try{
  await page.locator('#theme-toggle').click();for(const width of [390,320]){await page.setViewportSize({width,height:844});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));}
  await page.screenshot({path:'.preview/security-news-mobile.png'});
  await page.goto(base);await page.waitForSelector('.security-news-preview');await page.locator('#menu-toggle').click();await page.locator('.security-news-link').click();await page.waitForSelector('.security-news-item');
- const failure=await browser.newPage();await failure.route('**/security-news.json',r=>r.abort());await failure.goto(base);await failure.waitForSelector('[data-security-banner-retry]');
- await failure.unroute('**/security-news.json');await failure.locator('[data-security-banner-retry]').click();await failure.waitForSelector('.security-news-preview');
- const failedPage=await browser.newPage();await failedPage.route('**/security-news.json',r=>r.abort());await failedPage.goto(base+'#/security-news');await failedPage.waitForSelector('#news-retry');await failedPage.unroute('**/security-news.json');await failedPage.locator('#news-retry').click();await failedPage.waitForSelector('.security-news-item');
+ const failure=await browser.newPage();await failure.route('**/security-news.json*',r=>r.abort());await failure.goto(base);await failure.waitForSelector('[data-security-banner-retry]');
+ await failure.unroute('**/security-news.json*');await failure.locator('[data-security-banner-retry]').click();await failure.waitForSelector('.security-news-preview');
+ const failedPage=await browser.newPage();await failedPage.route('**/security-news.json*',r=>r.abort());await failedPage.goto(base+'#/security-news');await failedPage.waitForSelector('#news-retry');await failedPage.unroute('**/security-news.json*');await failedPage.locator('#news-retry').click();await failedPage.waitForSelector('.security-news-item');
  assert.deepEqual(errors,[]);console.log('PASS: home banner, sidebar placement, domestic/international sources, filters, pagination, languages, mobile, route and retries');
 }finally{await browser.close();}

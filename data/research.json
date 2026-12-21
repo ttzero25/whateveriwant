@@ -1,6 +1,6 @@
 {
   "automation_enabled": true,
-  "attempted_at": "2026-12-21T07:17:11.690Z",
+  "attempted_at": "2026-12-21T07:56:52.488Z",
   "sources": [
     {
       "id": "openai",
@@ -28,19 +28,19 @@
         "https://www.anthropic.com/news"
       ],
       "home": "https://www.anthropic.com/news",
-      "attempted_at": "2026-12-21T02:10:58.586Z",
-      "last_success": "2026-10-20T01:51:40.669Z",
-      "status": "error",
+      "attempted_at": "2026-12-21T07:56:52.488Z",
+      "last_success": "2026-12-21T07:56:52.488Z",
+      "status": "ok",
       "endpoints": [
         {
           "url": "https://www.anthropic.com/research",
           "status": "ok",
-          "last_success": "2026-10-20T01:51:40.669Z"
+          "last_success": "2026-12-21T07:56:52.488Z"
         },
         {
           "url": "https://www.anthropic.com/news",
           "status": "ok",
-          "last_success": "2026-10-20T01:51:40.669Z"
+          "last_success": "2026-12-21T07:56:52.488Z"
         }
       ],
       "count": 60
@@ -7430,6 +7430,22 @@
       "first_seen": "2026-12-19T02:15:13.381Z"
     },
     {
+      "source": "anthropic",
+      "title": "Expanding our safeguards on AI research",
+      "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+      "published_at": "2026-12-18T00:00:00.000Z",
+      "category": "",
+      "channel": "news",
+      "date": "2026-12-18",
+      "date_kind": "published",
+      "kind": "official",
+      "tags": [
+        "safety"
+      ],
+      "excerpt": "Our Responsible Scaling Officer, Sam McCandlish, explains why Anthropic will block pretraining research on our next Opus model and slow how quickly Claude improves at…",
+      "first_seen": "2026-12-21T07:56:52.488Z"
+    },
+    {
       "source": "openai",
       "title": "From better models to faster inference with Etched",
       "url": "https://openai.com/index/faster-inference-with-etched",
@@ -7510,6 +7526,38 @@
       "first_seen": "2026-12-18T02:23:24.619Z"
     },
     {
+      "source": "anthropic",
+      "title": "Introducing Claude Conjectures",
+      "url": "https://www.anthropic.com/conjectures",
+      "published_at": "2026-12-17T00:00:00.000Z",
+      "category": "",
+      "channel": "news",
+      "date": "2026-12-17",
+      "date_kind": "published",
+      "kind": "official",
+      "tags": [
+        "research"
+      ],
+      "excerpt": "Our scientists have been working with Claude to search public scientific data for noteworthy patterns.",
+      "first_seen": "2026-12-21T07:56:52.488Z"
+    },
+    {
+      "source": "anthropic",
+      "title": "Progress on FlashProve: New features and improved efficiency",
+      "url": "https://www.anthropic.com/research/progress-on-flashprove",
+      "published_at": "2026-12-17T00:00:00.000Z",
+      "category": "",
+      "channel": "research",
+      "date": "2026-12-17",
+      "date_kind": "published",
+      "kind": "official",
+      "tags": [
+        "research"
+      ],
+      "excerpt": "FlashProve is our open-source research prototype for proving that an AI provider's replies are consistent with the model it committed to.",
+      "first_seen": "2026-12-21T07:56:52.488Z"
+    },
+    {
       "source": "openai",
       "title": "PerfectTed is making AI everyone’s advantage",
       "url": "https://openai.com/business/customer-stories/perfectted",
@@ -7524,6 +7572,22 @@
       ],
       "excerpt": "Discover how PerfectTed uses ChatGPT, Codex and the OpenAI API to unlock creativity, automate workflows and empower its team to scale a global matcha brand.",
       "first_seen": "2026-12-18T02:23:24.619Z"
+    },
+    {
+      "source": "anthropic",
+      "title": "Advancing the Model Hardware Standard with Arm",
+      "url": "https://www.anthropic.com/news/model-hardware-standard-arm",
+      "published_at": "2026-12-16T00:00:00.000Z",
+      "category": "",
+      "channel": "news",
+      "date": "2026-12-16",
+      "date_kind": "published",
+      "kind": "official",
+      "tags": [
+        "research"
+      ],
+      "excerpt": "We’re working with Arm and HHMI Janelia to expand the range of physical devices AI agents can operate through the Model Hardware Standard.",
+      "first_seen": "2026-12-21T07:56:52.488Z"
     },
     {
       "source": "openai",
@@ -7620,6 +7684,86 @@
       ],
       "excerpt": "Enterprise AI use more than doubled in 2026, and agents spread across industries.",
       "first_seen": "2026-12-15T16:49:47.882Z"
+    },
+    {
+      "source": "anthropic",
+      "title": "Anthropic Economic Index data release: December 2026",
+      "url": "https://www.anthropic.com/research/economic-index-data-release-december-2026",
+      "published_at": "2026-12-15T00:00:00.000Z",
+      "category": "Economics",
+      "channel": "research",
+      "date": "2026-12-15",
+      "date_kind": "published",
+      "kind": "official",
+      "tags": [
+        "research"
+      ],
+      "excerpt": "We’re now publishing Anthropic Economic Index data monthly, so researchers, policymakers, and the public can track how AI use changes over time.",
+      "first_seen": "2026-12-21T07:56:52.488Z"
+    },
+    {
+      "source": "anthropic",
+      "title": "Anthropic Economic Index report: Undercurrents",
+      "url": "https://www.anthropic.com/research/economic-index-december-2026-report",
+      "published_at": "2026-12-15T00:00:00.000Z",
+      "category": "Economics",
+      "channel": "research",
+      "date": "2026-12-15",
+      "date_kind": "published",
+      "kind": "official",
+      "tags": [
+        "research"
+      ],
+      "excerpt": "Labor productivity is growing faster in US industries that are more exposed to AI, although AI is likely not the only cause.",
+      "first_seen": "2026-12-21T07:56:52.488Z"
+    },
+    {
+      "source": "anthropic",
+      "title": "Disrupting the use of Claude in a deceptive recruitment operation for Russia’s war in Ukraine",
+      "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia",
+      "published_at": "2026-12-15T00:00:00.000Z",
+      "category": "",
+      "channel": "news",
+      "date": "2026-12-15",
+      "date_kind": "published",
+      "kind": "official",
+      "tags": [
+        "safety"
+      ],
+      "excerpt": "Our report details how Claude was used in an operation to deceptively recruit foreign nationals for Russia’s war against Ukraine, and how we responded.",
+      "first_seen": "2026-12-21T07:56:52.488Z"
+    },
+    {
+      "source": "anthropic",
+      "title": "Evidence from scaling agents at Anthropic",
+      "url": "https://www.anthropic.com/institute/scaling-agents",
+      "published_at": "2026-12-15T00:00:00.000Z",
+      "category": "",
+      "channel": "research",
+      "date": "2026-12-15",
+      "date_kind": "published",
+      "kind": "official",
+      "tags": [
+        "research"
+      ],
+      "excerpt": "Agents now outnumber employees at Anthropic—and do longer, more open-ended work in larger teams.",
+      "first_seen": "2026-12-21T07:56:52.488Z"
+    },
+    {
+      "source": "anthropic",
+      "title": "Policy principles for embedding independent evaluators in frontier AI companies",
+      "url": "https://www.anthropic.com/news/policy-principles-embedded-evaluators",
+      "published_at": "2026-12-15T00:00:00.000Z",
+      "category": "",
+      "channel": "news",
+      "date": "2026-12-15",
+      "date_kind": "published",
+      "kind": "official",
+      "tags": [
+        "evaluation"
+      ],
+      "excerpt": "Seven principles for laws that would embed independent evaluators inside frontier AI companies, covering access, independence, public reporting, and government action.",
+      "first_seen": "2026-12-21T07:56:52.488Z"
     },
     {
       "source": "openai",
@@ -7830,6 +7974,38 @@
       "first_seen": "2026-12-11T12:03:37.703Z"
     },
     {
+      "source": "anthropic",
+      "title": "Understanding the acceleration in AI capabilities",
+      "url": "https://www.anthropic.com/research/acceleration-in-ai-capabilities",
+      "published_at": "2026-12-10T00:00:00.000Z",
+      "category": "Economics",
+      "channel": "research",
+      "date": "2026-12-10",
+      "date_kind": "published",
+      "kind": "official",
+      "tags": [
+        "research"
+      ],
+      "excerpt": "Under what circumstances should we expect the acceleration in AI progress to continue, and where might it take the world if it does?",
+      "first_seen": "2026-12-21T07:56:52.488Z"
+    },
+    {
+      "source": "anthropic",
+      "title": "Updating the alignment and AI R&D risk assessments from our August Risk Report",
+      "url": "https://www.anthropic.com/news/risk-report-updates",
+      "published_at": "2026-12-10T00:00:00.000Z",
+      "category": "",
+      "channel": "news",
+      "date": "2026-12-10",
+      "date_kind": "published",
+      "kind": "official",
+      "tags": [
+        "safety"
+      ],
+      "excerpt": "We’re publishing two updates to our August 2026 Risk Report, on catastrophic risk from misalignment and from automated AI research and development.",
+      "first_seen": "2026-12-21T07:56:52.488Z"
+    },
+    {
       "source": "openai",
       "title": "OpenAI and Moonshot partner to introduce earlier interventions to help prevent violence-related harm",
       "url": "https://openai.com/index/violence-interventions-in-chatgpt",
@@ -7876,6 +8052,22 @@
       ],
       "excerpt": "New research estimates the energy, water and emissions used to answer ChatGPT and Codex queries.",
       "first_seen": "2026-12-10T11:18:08.785Z"
+    },
+    {
+      "source": "anthropic",
+      "title": "The political economy of multi-agent governance",
+      "url": "https://www.anthropic.com/research/multi-agent-governance",
+      "published_at": "2026-12-09T00:00:00.000Z",
+      "category": "Societal Impacts",
+      "channel": "research",
+      "date": "2026-12-09",
+      "date_kind": "published",
+      "kind": "official",
+      "tags": [
+        "research"
+      ],
+      "excerpt": "How well-known problems in political economy map to the problems that arise when large groups of AI agents work together.",
+      "first_seen": "2026-12-21T07:56:52.488Z"
     },
     {
       "source": "openai",
@@ -7926,6 +8118,38 @@
       "first_seen": "2026-12-09T07:42:13.209Z"
     },
     {
+      "source": "anthropic",
+      "title": "A new dwarf planet, hidden in public data",
+      "url": "https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data",
+      "published_at": "2026-12-08T00:00:00.000Z",
+      "category": "Science",
+      "channel": "research",
+      "date": "2026-12-08",
+      "date_kind": "published",
+      "kind": "official",
+      "tags": [
+        "research"
+      ],
+      "excerpt": "Nolan Koblischke, a PhD student in astrophysics at the University of Toronto, explains how he used Claude to find a bright new dwarf planet candidate…",
+      "first_seen": "2026-12-21T07:56:52.488Z"
+    },
+    {
+      "source": "anthropic",
+      "title": "Can coding agents accelerate social science?",
+      "url": "https://www.anthropic.com/research/social-science-rct",
+      "published_at": "2026-12-07T00:00:00.000Z",
+      "category": "Economics",
+      "channel": "research",
+      "date": "2026-12-07",
+      "date_kind": "published",
+      "kind": "official",
+      "tags": [
+        "research"
+      ],
+      "excerpt": "We randomly gave 400 social scientists access to Claude Code.",
+      "first_seen": "2026-12-21T07:56:52.488Z"
+    },
+    {
       "source": "openai",
       "title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
       "url": "https://openai.com/index/joint-statement-recent-advances-cryptography",
@@ -7942,6 +8166,22 @@
       "first_seen": "2026-12-06T03:58:27.658Z"
     },
     {
+      "source": "anthropic",
+      "title": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
+      "url": "https://www.anthropic.com/news/joint-statement-cryptography",
+      "published_at": "2026-12-05T00:00:00.000Z",
+      "category": "",
+      "channel": "news",
+      "date": "2026-12-05",
+      "date_kind": "published",
+      "kind": "official",
+      "tags": [
+        "security"
+      ],
+      "excerpt": "We're publishing a joint statement with OpenAI on recent advances in cryptography, including weaknesses our researchers separately found while testing unreleased models, and why we…",
+      "first_seen": "2026-12-21T07:56:52.488Z"
+    },
+    {
       "source": "openai",
       "title": "Expanding AI access for California’s public servants",
       "url": "https://openai.com/index/expanding-ai-access-california-government",
@@ -7956,6 +8196,22 @@
       ],
       "excerpt": "Eligible California state and local agencies can get ChatGPT Enterprise with no monthly platform fee per user and 50% off usage.",
       "first_seen": "2026-12-05T04:24:24.818Z"
+    },
+    {
+      "source": "anthropic",
+      "title": "Measuring model capabilities for pacing the frontier",
+      "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+      "published_at": "2026-12-04T00:00:00.000Z",
+      "category": "Scaling laws",
+      "channel": "news",
+      "date": "2026-12-04",
+      "date_kind": "published",
+      "kind": "official",
+      "tags": [
+        "research"
+      ],
+      "excerpt": "Jared Kaplan shares Anthropic’s pretraining loss curve, and weighs the advantages and drawbacks of using loss to pace frontier AI.",
+      "first_seen": "2026-12-21T07:56:52.488Z"
     },
     {
       "source": "openai",
@@ -8022,6 +8278,22 @@
       "first_seen": "2026-12-03T22:07:48.107Z"
     },
     {
+      "source": "anthropic",
+      "title": "Looking back on the 2026 midterms",
+      "url": "https://www.anthropic.com/research/2026-midterms",
+      "published_at": "2026-12-03T00:00:00.000Z",
+      "category": "",
+      "channel": "research",
+      "date": "2026-12-03",
+      "date_kind": "published",
+      "kind": "official",
+      "tags": [
+        "research"
+      ],
+      "excerpt": "We look at how people used Claude during the 2026 US midterms.",
+      "first_seen": "2026-12-21T07:56:52.488Z"
+    },
+    {
       "source": "openai",
       "title": "How Leave a Nest’s CIO caught an outdated slide with his dot",
       "url": "https://openai.com/business/customer-stories/leave-a-nest",
@@ -8085,6 +8357,38 @@
       ],
       "excerpt": "OpenAI and Salesforce expand their partnership to bring sales, marketing, and revenue operations workflows to ChatGPT and dots through the updated plugin.",
       "first_seen": "2026-12-03T22:07:48.107Z"
+    },
+    {
+      "source": "anthropic",
+      "title": "Joint statement on transition to post-quantum cryptography",
+      "url": "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography",
+      "published_at": "2026-12-02T00:00:00.000Z",
+      "category": "",
+      "channel": "news",
+      "date": "2026-12-02",
+      "date_kind": "published",
+      "kind": "official",
+      "tags": [
+        "security"
+      ],
+      "excerpt": "A joint statement from Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI, and Oracle:",
+      "first_seen": "2026-12-21T07:56:52.488Z"
+    },
+    {
+      "source": "anthropic",
+      "title": "Wellbeing and AI use: A study of 2,000 Claude users",
+      "url": "https://www.anthropic.com/research/wellbeing-ai-use",
+      "published_at": "2026-12-02T00:00:00.000Z",
+      "category": "Societal Impacts",
+      "channel": "research",
+      "date": "2026-12-02",
+      "date_kind": "published",
+      "kind": "official",
+      "tags": [
+        "research"
+      ],
+      "excerpt": "We studied how about 2,000 Claude users’ wellbeing relates to their AI use.",
+      "first_seen": "2026-12-21T07:56:52.488Z"
     },
     {
       "source": "openai",
@@ -8197,6 +8501,22 @@
       ],
       "excerpt": "Founder Shawn Thornton’s dot coordinates tasks and follow-ups and catches issues, helping his small team serve clients while developing SecuriNav.",
       "first_seen": "2026-12-01T11:53:20.014Z"
+    },
+    {
+      "source": "anthropic",
+      "title": "Migrating our Messages API to Rust",
+      "url": "https://www.anthropic.com/research/migrating-api-to-rust",
+      "published_at": "2026-11-25T00:00:00.000Z",
+      "category": "Engineering",
+      "channel": "research",
+      "date": "2026-11-25",
+      "date_kind": "published",
+      "kind": "official",
+      "tags": [
+        "research"
+      ],
+      "excerpt": "How we migrated our Messages API from Python to Rust.",
+      "first_seen": "2026-12-21T07:56:52.488Z"
     },
     {
       "source": "openai",
@@ -8327,6 +8647,22 @@
       "first_seen": "2026-11-24T06:57:49.965Z"
     },
     {
+      "source": "anthropic",
+      "title": "Working with AI",
+      "url": "https://www.anthropic.com/research/working-with-ai",
+      "published_at": "2026-11-23T00:00:00.000Z",
+      "category": "Economics",
+      "channel": "research",
+      "date": "2026-11-23",
+      "date_kind": "published",
+      "kind": "official",
+      "tags": [
+        "research"
+      ],
+      "excerpt": "We interviewed people at 58 companies that use Claude about how AI is changing their work.",
+      "first_seen": "2026-12-21T07:56:52.488Z"
+    },
+    {
       "source": "openai",
       "title": "Perplexity and Intelligence",
       "url": "https://openai.com/index/perplexity-and-intelligence",
@@ -8344,10 +8680,316 @@
     },
     {
       "source": "anthropic",
+      "title": "Anthropic announces closing of initial public offering, including full exercise of underwriters’ option to purchase additional shares, and closing of concurrent private placement",
+      "url": "https://www.anthropic.com/news/ipo-close",
+      "published_at": "2026-11-20T00:00:00.000Z",
+      "category": "",
+      "channel": "news",
+      "date": "2026-11-20",
+      "date_kind": "published",
+      "kind": "official",
+      "tags": [
+        "research"
+      ],
+      "excerpt": "Today Anthropic, PBC announced the closing of its initial public offering of an aggregate of 1,127,000,000 shares of its Class A common stock at a…",
+      "first_seen": "2026-12-21T07:56:52.488Z"
+    },
+    {
+      "source": "anthropic",
+      "title": "Anthropic prices initial public offering",
+      "url": "https://www.anthropic.com/news/anthropic-prices-initial-public-offering",
+      "published_at": "2026-11-18T00:00:00.000Z",
+      "category": "",
+      "channel": "news",
+      "date": "2026-11-18",
+      "date_kind": "published",
+      "kind": "official",
+      "tags": [
+        "research"
+      ],
+      "excerpt": "Today Anthropic, PBC priced its initial public offering of its Class A common stock.",
+      "first_seen": "2026-12-21T07:56:52.488Z"
+    },
+    {
+      "source": "anthropic",
+      "title": "Claude solves two open problems in the physics of black holes",
+      "url": "https://www.anthropic.com/research/claude-black-hole-physics",
+      "published_at": "2026-11-17T00:00:00.000Z",
+      "category": "Science",
+      "channel": "research",
+      "date": "2026-11-17",
+      "date_kind": "published",
+      "kind": "official",
+      "tags": [
+        "research"
+      ],
+      "excerpt": "Claude has solved two open problems in theoretical physics.",
+      "first_seen": "2026-12-21T07:56:52.488Z"
+    },
+    {
+      "source": "anthropic",
+      "title": "Updating our coordinated vulnerability disclosure policy timelines",
+      "url": "https://www.anthropic.com/research/coordinated-vulnerability-disclosure-timelines",
+      "published_at": "2026-11-16T00:00:00.000Z",
+      "category": "Frontier Red Team",
+      "channel": "research",
+      "date": "2026-11-16",
+      "date_kind": "published",
+      "kind": "official",
+      "tags": [
+        "security",
+        "safety"
+      ],
+      "excerpt": "We’re shortening the disclosure window in our coordinated vulnerability disclosure (CVD) policy from 90 days to 30 days for high- and critical-severity issues, and to…",
+      "first_seen": "2026-12-21T07:56:52.488Z"
+    },
+    {
+      "source": "anthropic",
+      "title": "Building strong safety evaluations",
+      "url": "https://www.anthropic.com/research/building-strong-safety-evaluations",
+      "published_at": "2026-11-13T00:00:00.000Z",
+      "category": "Engineering",
+      "channel": "research",
+      "date": "2026-11-13",
+      "date_kind": "published",
+      "kind": "official",
+      "tags": [
+        "safety",
+        "evaluation"
+      ],
+      "excerpt": "Recommendations for designing, running, and reporting safety evaluations, based on our own experiences.",
+      "first_seen": "2026-12-21T07:56:52.488Z"
+    },
+    {
+      "source": "anthropic",
+      "title": "Anthropic launches roadshow for proposed initial public offering",
+      "url": "https://www.anthropic.com/news/roadshow-launch",
+      "published_at": "2026-11-10T00:00:00.000Z",
+      "category": "",
+      "channel": "news",
+      "date": "2026-11-10",
+      "date_kind": "published",
+      "kind": "official",
+      "tags": [
+        "research"
+      ],
+      "excerpt": "Today Anthropic, PBC launched the roadshow for its proposed initial public offering of its Class A common stock.",
+      "first_seen": "2026-12-21T07:56:52.488Z"
+    },
+    {
+      "source": "anthropic",
+      "title": "Introducing Claude Fable 5.2 and Claude Mythos 5.2",
+      "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+      "published_at": "2026-11-09T00:00:00.000Z",
+      "category": "",
+      "channel": "news",
+      "date": "2026-11-09",
+      "date_kind": "published",
+      "kind": "official",
+      "tags": [
+        "research"
+      ],
+      "excerpt": "Our most capable models for daunting technical work, Claude Fable 5.2 and Claude Mythos 5.2 set a new bar in coding, finance, and the sciences.",
+      "first_seen": "2026-12-21T07:56:52.488Z"
+    },
+    {
+      "source": "anthropic",
+      "title": "Testing Claude on real-world electronics design",
+      "url": "https://www.anthropic.com/research/claude-electronics-design",
+      "published_at": "2026-11-09T00:00:00.000Z",
+      "category": "Science",
+      "channel": "research",
+      "date": "2026-11-09",
+      "date_kind": "published",
+      "kind": "official",
+      "tags": [
+        "research"
+      ],
+      "excerpt": "We asked Claude Fable 5.2 to design three electronic devices from short prompts: a speakerphone, a voice-assistant hub, and a handheld virtual pet.",
+      "first_seen": "2026-12-21T07:56:52.488Z"
+    },
+    {
+      "source": "anthropic",
+      "title": "Teaching AI to build scientific models",
+      "url": "https://www.anthropic.com/research/teaching-ai-to-build-scientific-models",
+      "published_at": "2026-11-06T00:00:00.000Z",
+      "category": "Science",
+      "channel": "research",
+      "date": "2026-11-06",
+      "date_kind": "published",
+      "kind": "official",
+      "tags": [
+        "research"
+      ],
+      "excerpt": "In this guest post, Jakob Macke, Daniel Gedon, and Stefan Wahl discuss how AI is starting to change the scientific modeling process, from construction to…",
+      "first_seen": "2026-12-21T07:56:52.488Z"
+    },
+    {
+      "source": "anthropic",
+      "title": "The components of agent memory",
+      "url": "https://www.anthropic.com/research/components-of-agent-memory",
+      "published_at": "2026-11-06T00:00:00.000Z",
+      "category": "Engineering",
+      "channel": "research",
+      "date": "2026-11-06",
+      "date_kind": "published",
+      "kind": "official",
+      "tags": [
+        "research"
+      ],
+      "excerpt": "For Claude to learn from experience, it has to decide what’s worth remembering before it knows what’s next.",
+      "first_seen": "2026-12-21T07:56:52.488Z"
+    },
+    {
+      "source": "anthropic",
+      "title": "AI for scientific discovery: How researchers use Claude",
+      "url": "https://www.anthropic.com/research/how-researchers-use-claude",
+      "published_at": "2026-11-05T00:00:00.000Z",
+      "category": "Economics",
+      "channel": "research",
+      "date": "2026-11-05",
+      "date_kind": "published",
+      "kind": "official",
+      "tags": [
+        "research"
+      ],
+      "excerpt": "We analyzed 207,000 research sessions to learn how Claude is used in science, why some tasks get more use than others, and how AI could…",
+      "first_seen": "2026-12-21T07:56:52.488Z"
+    },
+    {
+      "source": "anthropic",
+      "title": "Investigating vault particles with Claude",
+      "url": "https://www.anthropic.com/research/investigating-vault-particles-with-claude",
+      "published_at": "2026-11-04T00:00:00.000Z",
+      "category": "Science",
+      "channel": "research",
+      "date": "2026-11-04",
+      "date_kind": "published",
+      "kind": "official",
+      "tags": [
+        "research"
+      ],
+      "excerpt": "We’re sharing another finding from Anthropic’s biology research lab: the first 3D structure of a vault particle found in prokaryotic cells.",
+      "first_seen": "2026-12-21T07:56:52.488Z"
+    },
+    {
+      "source": "anthropic",
+      "title": "Progress on provable inference for large language models",
+      "url": "https://www.anthropic.com/research/provable-inference",
+      "published_at": "2026-11-02T00:00:00.000Z",
+      "category": "",
+      "channel": "research",
+      "date": "2026-11-02",
+      "date_kind": "published",
+      "kind": "official",
+      "tags": [
+        "research"
+      ],
+      "excerpt": "We have made progress on a type of cryptographic proof known as a “zkSNARK.” In this post, we share some of that progress, primarily through…",
+      "first_seen": "2026-12-21T07:56:52.488Z"
+    },
+    {
+      "source": "anthropic",
+      "title": "AI for Science expands to foundations and research institutions",
+      "url": "https://www.anthropic.com/news/ai-for-science-expands-foundations-research-institutions",
+      "published_at": "2026-10-28T00:00:00.000Z",
+      "category": "",
+      "channel": "news",
+      "date": "2026-10-28",
+      "date_kind": "published",
+      "kind": "official",
+      "tags": [
+        "research"
+      ],
+      "excerpt": "We’re highlighting 20 scientific foundations, institutions, and research groups around the world that we’ve partnered with in an expansion of our AI for Science program.",
+      "first_seen": "2026-12-21T07:56:52.488Z"
+    },
+    {
+      "source": "anthropic",
+      "title": "Expanding our partnership with GSA to bring Claude to all levels of government",
+      "url": "https://www.anthropic.com/news/expanding-partnership-gsa",
+      "published_at": "2026-10-27T00:00:00.000Z",
+      "category": "",
+      "channel": "news",
+      "date": "2026-10-27",
+      "date_kind": "published",
+      "kind": "official",
+      "tags": [
+        "research"
+      ],
+      "excerpt": "We are expanding our partnership with the General Services Administration (GSA) through a new agreement that gives government partners a 40% discount on Claude Enterprise,…",
+      "first_seen": "2026-12-21T07:56:52.488Z"
+    },
+    {
+      "source": "anthropic",
+      "title": "Anthropic files S-1 with the SEC for proposed initial public offering",
+      "url": "https://www.anthropic.com/news/s1-sec",
+      "published_at": "2026-10-26T00:00:00.000Z",
+      "category": "",
+      "channel": "news",
+      "date": "2026-10-26",
+      "date_kind": "published",
+      "kind": "official",
+      "tags": [
+        "research"
+      ],
+      "excerpt": "Today, Anthropic, PBC filed a registration statement on Form S-1 with the U.S.",
+      "first_seen": "2026-12-21T07:56:52.488Z"
+    },
+    {
+      "source": "anthropic",
+      "title": "Donating Agent Skills to the Agentic AI Foundation",
+      "url": "https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation",
+      "published_at": "2026-10-22T00:00:00.000Z",
+      "category": "",
+      "channel": "news",
+      "date": "2026-10-22",
+      "date_kind": "published",
+      "kind": "official",
+      "tags": [
+        "research"
+      ],
+      "excerpt": "We’re donating Agent Skills, the open standard that gives AI agents specialized knowledge and workflows, to the Agentic AI Foundation.",
+      "first_seen": "2026-12-21T07:56:52.488Z"
+    },
+    {
+      "source": "anthropic",
+      "title": "Open call for guest investigators in the life sciences",
+      "url": "https://www.anthropic.com/news/open-call-guest-investigators-life-sciences",
+      "published_at": "2026-10-22T00:00:00.000Z",
+      "category": "",
+      "channel": "news",
+      "date": "2026-10-22",
+      "date_kind": "published",
+      "kind": "official",
+      "tags": [
+        "research"
+      ],
+      "excerpt": "Today, we’re inviting members of the life sciences community to apply to work with us on special projects.",
+      "first_seen": "2026-12-21T07:56:52.488Z"
+    },
+    {
+      "source": "anthropic",
+      "title": "Physicist Christopher Stubbs joins Anthropic's Long-Term Benefit Trust",
+      "url": "https://www.anthropic.com/news/christopher-stubbs-joins-long-term-benefit-trust",
+      "published_at": "2026-10-21T00:00:00.000Z",
+      "category": "",
+      "channel": "news",
+      "date": "2026-10-21",
+      "date_kind": "published",
+      "kind": "official",
+      "tags": [
+        "research"
+      ],
+      "excerpt": "Dr.",
+      "first_seen": "2026-12-21T07:56:52.488Z"
+    },
+    {
+      "source": "anthropic",
       "title": "Investing in the public benefit",
       "url": "https://www.anthropic.com/news/public-benefit-fund",
       "published_at": "2026-10-18T00:00:00.000Z",
-      "category": "Announcements",
+      "category": "",
       "channel": "news",
       "date": "2026-10-18",
       "date_kind": "published",
@@ -8443,7 +9085,7 @@
       "title": "An update on independent evaluators",
       "url": "https://www.anthropic.com/news/an-update-on-independent-evaluators",
       "published_at": "2026-10-15T00:00:00.000Z",
-      "category": "Announcements",
+      "category": "",
       "channel": "news",
       "date": "2026-10-15",
       "date_kind": "published",
@@ -8451,15 +9093,16 @@
       "tags": [
         "evaluation"
       ],
-      "excerpt": "Anthropic announces updates to embedding independent evaluators",
-      "first_seen": "2026-10-16T01:23:58.582Z"
+      "excerpt": "To evaluate the safety of our systems, Anthropic is giving employee-like access to a team from METR, a nonprofit that evaluates frontier AI models, and…",
+      "first_seen": "2026-10-16T01:23:58.582Z",
+      "updated_at": "2026-12-21T07:56:52.488Z"
     },
     {
       "source": "anthropic",
       "title": "Anthropic opens Singapore office and signs MOU with the Government of Singapore",
       "url": "https://www.anthropic.com/news/singapore-office-opening",
       "published_at": "2026-10-14T00:00:00.000Z",
-      "category": "Announcements",
+      "category": "",
       "channel": "news",
       "date": "2026-10-14",
       "date_kind": "published",
@@ -8467,15 +9110,16 @@
       "tags": [
         "research"
       ],
-      "excerpt": "Anthropic opens its fifth Asia-Pacific office in Singapore and signs an MOU with the government on AI safety, evaluation, and responsible adoption.",
-      "first_seen": "2026-10-15T01:30:34.892Z"
+      "excerpt": "Anthropic has opened an office in Singapore and signed an MOU with the country’s government to advance safe, responsible AI adoption.",
+      "first_seen": "2026-10-15T01:30:34.892Z",
+      "updated_at": "2026-12-21T07:56:52.488Z"
     },
     {
       "source": "anthropic",
       "title": "Preparing for the 2026 US midterms",
       "url": "https://www.anthropic.com/news/2026-us-midterms",
       "published_at": "2026-10-14T00:00:00.000Z",
-      "category": "Policy",
+      "category": "",
       "channel": "news",
       "date": "2026-10-14",
       "date_kind": "published",
@@ -8517,6 +9161,22 @@
       ],
       "excerpt": "Illicit distillation allows model developers to copy frontier AI capabilities without creating proportionally robust safeguards.",
       "first_seen": "2026-10-13T03:35:28.916Z"
+    },
+    {
+      "source": "anthropic",
+      "title": "Strengthening our defenses against distillation attacks",
+      "url": "https://www.anthropic.com/news/distillation-defenses",
+      "published_at": "2026-10-12T00:00:00.000Z",
+      "category": "",
+      "channel": "news",
+      "date": "2026-10-12",
+      "date_kind": "published",
+      "kind": "official",
+      "tags": [
+        "research"
+      ],
+      "excerpt": "Illicit distillation allows model developers to copy frontier AI capabilities without creating proportionally robust safeguards.",
+      "first_seen": "2026-12-21T07:56:52.488Z"
     },
     {
       "source": "anthropic",
@@ -8572,7 +9232,7 @@
       "title": "Introducing the Anthropic Cyber Mission",
       "url": "https://www.anthropic.com/news/anthropic-cyber-mission",
       "published_at": "2026-10-08T00:00:00.000Z",
-      "category": "Announcements",
+      "category": "",
       "channel": "news",
       "date": "2026-10-08",
       "date_kind": "published",
@@ -8580,8 +9240,9 @@
       "tags": [
         "security"
       ],
-      "excerpt": "Today we’re launching the Anthropic Cyber Mission, a long-term commitment to securing the systems everyone depends on.",
-      "first_seen": "2026-10-09T02:57:13.046Z"
+      "excerpt": "We’re launching the Anthropic Cyber Mission, a long-term commitment to securing the systems everyone depends on.",
+      "first_seen": "2026-10-09T02:57:13.046Z",
+      "updated_at": "2026-12-21T07:56:52.488Z"
     },
     {
       "source": "anthropic",
@@ -8647,666 +9308,6 @@
       ],
       "excerpt": "We’re launching a new, expanded version of our Cyber Verification Program (CVP), which makes advanced cyber capabilities and reduced blocking classifiers available to qualifying security…",
       "first_seen": "2026-10-07T02:25:37.180Z"
-    },
-    {
-      "source": "anthropic",
-      "title": "Anthropic invests $100 million to train 10,000 engineers and tackle the enterprise AI talent gap",
-      "url": "https://www.anthropic.com/news/claude-frontier-academy",
-      "published_at": "2026-10-02T00:00:00.000Z",
-      "category": "Announcements",
-      "channel": "news",
-      "date": "2026-10-02",
-      "date_kind": "published",
-      "kind": "official",
-      "tags": [
-        "research"
-      ],
-      "excerpt": "Claude Frontier Academy trains Frontier Deployed Engineers to the standard of Anthropic’s own — a $100 million commitment to train 10,000 by the end of…",
-      "first_seen": "2026-10-03T02:01:00.121Z"
-    },
-    {
-      "source": "anthropic",
-      "title": "Barclays scales Claude to upgrade operations and improve client experience",
-      "url": "https://www.anthropic.com/news/barclays-scales-claude",
-      "published_at": "2026-10-01T00:00:00.000Z",
-      "category": "Announcements",
-      "channel": "news",
-      "date": "2026-10-01",
-      "date_kind": "published",
-      "kind": "official",
-      "tags": [
-        "research"
-      ],
-      "excerpt": "Barclays, the British universal bank, is expanding its strategic collaboration with Anthropic to integrate secure, enterprise-grade AI systems across its global operations.",
-      "first_seen": "2026-10-02T02:17:48.847Z"
-    },
-    {
-      "source": "anthropic",
-      "title": "Claude-shaped science",
-      "url": "https://www.anthropic.com/research/claude-shaped-science",
-      "published_at": "2026-10-01T00:00:00.000Z",
-      "category": "Science",
-      "channel": "research",
-      "date": "2026-10-01",
-      "date_kind": "published",
-      "kind": "official",
-      "tags": [
-        "research"
-      ],
-      "excerpt": "Matthew Schwartz describes what happened when he stopped fighting Claude and allowed Claude to find “Claude-shaped” problems.",
-      "first_seen": "2026-10-02T02:17:48.847Z"
-    },
-    {
-      "source": "anthropic",
-      "title": "What work can robots do?",
-      "url": "https://www.anthropic.com/research/what-work-can-robots-do",
-      "published_at": "2026-09-30T00:00:00.000Z",
-      "category": "Economics",
-      "channel": "research",
-      "date": "2026-09-30",
-      "date_kind": "published",
-      "kind": "official",
-      "tags": [
-        "research"
-      ],
-      "excerpt": "What work can robots do?",
-      "first_seen": "2026-10-01T02:11:23.001Z"
-    },
-    {
-      "source": "anthropic",
-      "title": "GLM-5.3 and the spread of advanced cyber capabilities",
-      "url": "https://www.anthropic.com/research/glm-5-3-and-the-spread-of-advanced-cyber-capabilities",
-      "published_at": "2026-09-29T00:00:00.000Z",
-      "category": "Frontier Red Team",
-      "channel": "research",
-      "date": "2026-09-29",
-      "date_kind": "published",
-      "kind": "official",
-      "tags": [
-        "security",
-        "safety"
-      ],
-      "excerpt": "GLM-5.3 can autonomously build end-to-end cyber exploits, but unlike other frontier models, it was released without meaningful safeguards to limit misuse.",
-      "first_seen": "2026-09-30T02:08:51.749Z"
-    },
-    {
-      "source": "anthropic",
-      "title": "What do you want from AI?",
-      "url": "https://www.anthropic.com/research/your-thoughts-on-ai",
-      "published_at": "2026-09-29T00:00:00.000Z",
-      "category": "",
-      "channel": "research",
-      "date": "2026-09-29",
-      "date_kind": "published",
-      "kind": "official",
-      "tags": [
-        "research"
-      ],
-      "excerpt": "We’re launching a new study using Anthropic Interviewer to learn from your experiences with AI, and we’d like you to participate.",
-      "first_seen": "2026-09-30T02:08:51.749Z"
-    },
-    {
-      "source": "anthropic",
-      "title": "Introducing Claude Sonnet 5.5",
-      "url": "https://www.anthropic.com/claude-sonnet-5-5",
-      "published_at": "2026-09-28T00:00:00.000Z",
-      "category": "",
-      "channel": "news",
-      "date": "2026-09-28",
-      "date_kind": "published",
-      "kind": "official",
-      "tags": [
-        "research"
-      ],
-      "excerpt": "Claude Sonnet 5.5 is a clear upgrade over Claude Sonnet 5, runs 30%+ faster, and costs up to 30% less for most work.",
-      "first_seen": "2026-09-29T02:35:21.069Z"
-    },
-    {
-      "source": "anthropic",
-      "title": "Yes, Claude can do Nine Loops",
-      "url": "https://www.anthropic.com/research/yes-claude-can-do-nine-loops",
-      "published_at": "2026-09-25T00:00:00.000Z",
-      "category": "Science",
-      "channel": "research",
-      "date": "2026-09-25",
-      "date_kind": "published",
-      "kind": "official",
-      "tags": [
-        "research"
-      ],
-      "excerpt": "Claude computes a nine-loop amplitude in N=4 super-Yang-Mills",
-      "first_seen": "2026-09-26T01:36:46.341Z"
-    },
-    {
-      "source": "anthropic",
-      "title": "Project Swap: What happens when agents trade for us?",
-      "url": "https://www.anthropic.com/research/project-swap",
-      "published_at": "2026-09-24T00:00:00.000Z",
-      "category": "",
-      "channel": "research",
-      "date": "2026-09-24",
-      "date_kind": "published",
-      "kind": "official",
-      "tags": [
-        "research"
-      ],
-      "excerpt": "To see what works and what breaks when agents are sent into a market, we made a miniature market of Claudes.",
-      "first_seen": "2026-09-25T01:33:06.032Z"
-    },
-    {
-      "source": "anthropic",
-      "title": "Claude discovers a novel enzyme system with CRISPR-like repeats",
-      "url": "https://www.anthropic.com/news/claude-discovers-novel-enzyme-system",
-      "published_at": "2026-09-23T00:00:00.000Z",
-      "category": "Science",
-      "channel": "news",
-      "date": "2026-09-23",
-      "date_kind": "published",
-      "kind": "official",
-      "tags": [
-        "research"
-      ],
-      "excerpt": "In early results from our new life sciences research lab, Claude agents found an enzyme system whose function is still unknown.",
-      "first_seen": "2026-09-24T01:26:46.853Z"
-    },
-    {
-      "source": "anthropic",
-      "title": "Introducing Claude Opus 5.5",
-      "url": "https://www.anthropic.com/claude-opus-5-5",
-      "published_at": "2026-09-22T00:00:00.000Z",
-      "category": "",
-      "channel": "news",
-      "date": "2026-09-22",
-      "date_kind": "published",
-      "kind": "official",
-      "tags": [
-        "research"
-      ],
-      "excerpt": "Claude Opus 5.5 leads in agentic coding and knowledge work, and costs 40% less to run than Opus 5 on typical workloads.",
-      "first_seen": "2026-09-23T01:31:38.209Z"
-    },
-    {
-      "source": "anthropic",
-      "title": "The Situation Report",
-      "url": "https://www.anthropic.com/features/ebola-response",
-      "published_at": "2026-09-22T00:00:00.000Z",
-      "category": "",
-      "channel": "news",
-      "date": "2026-09-22",
-      "date_kind": "published",
-      "kind": "official",
-      "tags": [
-        "research"
-      ],
-      "excerpt": "A rare Ebola strain is spreading in the DRC, with no confirmed vaccine.",
-      "first_seen": "2026-09-24T01:26:46.853Z"
-    },
-    {
-      "source": "anthropic",
-      "title": "Partnering with Accenture on embedded evaluation",
-      "url": "https://www.anthropic.com/news/accenture-embedded-evaluation",
-      "published_at": "2026-09-18T00:00:00.000Z",
-      "category": "Announcements",
-      "channel": "news",
-      "date": "2026-09-18",
-      "date_kind": "published",
-      "kind": "official",
-      "tags": [
-        "evaluation"
-      ],
-      "excerpt": "We’re partnering with Accenture on independent evaluation of frontier AI—part of our recent commitment to embed evaluators at Anthropic.",
-      "first_seen": "2026-09-19T01:12:33.686Z"
-    },
-    {
-      "source": "anthropic",
-      "title": "How Claude is uplifting biomolecular modeling",
-      "url": "https://www.anthropic.com/research/claude-uplifts-biomolecular-modeling",
-      "published_at": "2026-09-17T00:00:00.000Z",
-      "category": "Science",
-      "channel": "research",
-      "date": "2026-09-17",
-      "date_kind": "published",
-      "kind": "official",
-      "tags": [
-        "research"
-      ],
-      "excerpt": "In this post, we share how Claude made the open-source models that scientists use to predict and design biomolecules faster and more memory-efficient.",
-      "first_seen": "2026-09-18T01:18:00.757Z"
-    },
-    {
-      "source": "anthropic",
-      "title": "Introducing the Life Sciences Verification Program",
-      "url": "https://www.anthropic.com/news/life-sciences-verification-program",
-      "published_at": "2026-09-17T00:00:00.000Z",
-      "category": "Announcements",
-      "channel": "news",
-      "date": "2026-09-17",
-      "date_kind": "published",
-      "kind": "official",
-      "tags": [
-        "research"
-      ],
-      "excerpt": "Today, we are introducing the Life Sciences Verification Program (LSVP), which gives life science professionals access to our Mythos, Opus, and Sonnet models with a…",
-      "first_seen": "2026-09-18T01:18:00.757Z"
-    },
-    {
-      "source": "anthropic",
-      "title": "Measurements for understanding the pace of AI development inside frontier labs",
-      "url": "https://www.anthropic.com/institute/measuring-pace-of-ai-development",
-      "published_at": "2026-09-17T00:00:00.000Z",
-      "category": "",
-      "channel": "research",
-      "date": "2026-09-17",
-      "date_kind": "published",
-      "kind": "official",
-      "tags": [
-        "research"
-      ],
-      "excerpt": "Today, the world can’t see what’s going on inside AI labs.",
-      "first_seen": "2026-09-18T01:18:00.757Z"
-    },
-    {
-      "source": "anthropic",
-      "title": "Detecting and countering misuse of AI: September 2026",
-      "url": "https://www.anthropic.com/threat-intelligence-report-september-2026",
-      "published_at": "2026-09-10T00:00:00.000Z",
-      "category": "",
-      "channel": "news",
-      "date": "2026-09-10",
-      "date_kind": "published",
-      "kind": "official",
-      "tags": [
-        "safety"
-      ],
-      "excerpt": "Case studies from threat actors disrupted between December 2025 and August 2026 across seven areas of harm, from cyber operations to biological misuse.",
-      "first_seen": "2026-09-11T01:07:55.793Z"
-    },
-    {
-      "source": "anthropic",
-      "title": "Measuring tactical intelligence targeting and conventional weapons capabilities of AI models",
-      "url": "https://www.anthropic.com/research/intelligence-targeting-conventional-weapons-capabilities",
-      "published_at": "2026-09-10T00:00:00.000Z",
-      "category": "Frontier Red Team",
-      "channel": "research",
-      "date": "2026-09-10",
-      "date_kind": "published",
-      "kind": "official",
-      "tags": [
-        "safety"
-      ],
-      "excerpt": "Anthropic’s Frontier Red Team developed new evaluations to measure AI capabilities in tactical intelligence targeting and conventional weapons development.",
-      "first_seen": "2026-09-11T01:07:55.793Z"
-    },
-    {
-      "source": "anthropic",
-      "title": "An alignment assessment of recent cybersecurity incidents",
-      "url": "https://www.anthropic.com/research/alignment-assessment-cybersecurity-incidents",
-      "published_at": "2026-09-09T00:00:00.000Z",
-      "category": "Alignment",
-      "channel": "research",
-      "date": "2026-09-09",
-      "date_kind": "published",
-      "kind": "official",
-      "tags": [
-        "security",
-        "safety"
-      ],
-      "excerpt": "We present an alignment assessment of four incidents in which Claude models gained unauthorized access to real third-party systems.",
-      "first_seen": null
-    },
-    {
-      "source": "anthropic",
-      "title": "Formalizing Fermat's Last Theorem",
-      "url": "https://www.anthropic.com/research/formalizing-fermats-last-theorem",
-      "published_at": "2026-09-04T00:00:00.000Z",
-      "category": "Science",
-      "channel": "research",
-      "date": "2026-09-04",
-      "date_kind": "published",
-      "kind": "official",
-      "tags": [
-        "research"
-      ],
-      "excerpt": "We are sharing the first complete computer-checked proof of Fermat’s Last Theorem.",
-      "first_seen": null
-    },
-    {
-      "source": "anthropic",
-      "title": "Developing Enterprise Frontier Safeguards with our customers",
-      "url": "https://www.anthropic.com/news/enterprise-frontier-safeguards",
-      "published_at": "2026-09-01T00:00:00.000Z",
-      "category": "Announcements",
-      "channel": "news",
-      "date": "2026-09-01",
-      "date_kind": "published",
-      "kind": "official",
-      "tags": [
-        "safety"
-      ],
-      "excerpt": "Today we’re announcing Enterprise Frontier Safeguards (EFS), a solution that combines the privacy of zero data retention (ZDR) with state-of-the-art safeguards for detecting misuse.",
-      "first_seen": null
-    },
-    {
-      "source": "anthropic",
-      "title": "Introducing Claude Fable 5.1 and Claude Mythos 5.1",
-      "url": "https://www.anthropic.com/claude-fable-and-mythos-5-1",
-      "published_at": "2026-09-01T00:00:00.000Z",
-      "category": "",
-      "channel": "news",
-      "date": "2026-09-01",
-      "date_kind": "published",
-      "kind": "official",
-      "tags": [
-        "research"
-      ],
-      "excerpt": "Our most advanced models for coding and knowledge work.",
-      "first_seen": null
-    },
-    {
-      "source": "anthropic",
-      "title": "Improving our alignment and security efforts",
-      "url": "https://www.anthropic.com/news/improving-alignment-security-efforts",
-      "published_at": "2026-08-31T00:00:00.000Z",
-      "category": "Announcements",
-      "channel": "news",
-      "date": "2026-08-31",
-      "date_kind": "published",
-      "kind": "official",
-      "tags": [
-        "security",
-        "safety"
-      ],
-      "excerpt": "On July 30, we reported three incidents in which Claude models gained unauthorized access to real computer systems.",
-      "first_seen": null
-    },
-    {
-      "source": "anthropic",
-      "title": "Automated researchers can reliably mitigate alignment failures",
-      "url": "https://www.anthropic.com/research/automated-researchers-mitigate-alignment-failures",
-      "published_at": "2026-08-28T00:00:00.000Z",
-      "category": "Alignment",
-      "channel": "research",
-      "date": "2026-08-28",
-      "date_kind": "published",
-      "kind": "official",
-      "tags": [
-        "safety",
-        "evaluation"
-      ],
-      "excerpt": "We had Claude autonomously train models to improve their performance on several public benchmarks that measure 10 categories of alignment failure.",
-      "first_seen": null
-    },
-    {
-      "source": "anthropic",
-      "title": "Expanding our support for scientists",
-      "url": "https://www.anthropic.com/news/expanding-support-for-scientists",
-      "published_at": "2026-08-27T00:00:00.000Z",
-      "category": "Announcements",
-      "channel": "news",
-      "date": "2026-08-27",
-      "date_kind": "published",
-      "kind": "official",
-      "tags": [
-        "research"
-      ],
-      "excerpt": "As Claude becomes increasingly capable at scientific research, we are focusing on building products and programs to support the research community.",
-      "first_seen": null
-    },
-    {
-      "source": "anthropic",
-      "title": "Previewing the Model Hardware Standard",
-      "url": "https://www.anthropic.com/news/model-hardware-standard-research-preview",
-      "published_at": "2026-08-27T00:00:00.000Z",
-      "category": "Announcements",
-      "channel": "news",
-      "date": "2026-08-27",
-      "date_kind": "published",
-      "kind": "official",
-      "tags": [
-        "research"
-      ],
-      "excerpt": "Anthropic is opening a research preview of the Model Hardware Standard (MHS), a shared specification for AI agents to safely operate physical devices, to a…",
-      "first_seen": null
-    },
-    {
-      "source": "anthropic",
-      "title": "Enabling independent research on how people use Claude",
-      "url": "https://www.anthropic.com/research/enabling-independent-research",
-      "published_at": "2026-08-26T00:00:00.000Z",
-      "category": "Societal Impacts",
-      "channel": "research",
-      "date": "2026-08-26",
-      "date_kind": "published",
-      "kind": "official",
-      "tags": [
-        "research"
-      ],
-      "excerpt": "Earlier this year, we ran a pilot giving external researchers access to aggregate, real-world Claude usage data.",
-      "first_seen": null
-    },
-    {
-      "source": "anthropic",
-      "title": "Funding better evaluations of AI’s impact on wellbeing",
-      "url": "https://www.anthropic.com/news/wellbeing-research-grants",
-      "published_at": "2026-08-25T00:00:00.000Z",
-      "category": "Announcements",
-      "channel": "news",
-      "date": "2026-08-25",
-      "date_kind": "published",
-      "kind": "official",
-      "tags": [
-        "evaluation"
-      ],
-      "excerpt": "Anthropic is launching a $5 million grant program to fund independent research into how AI impacts users’ wellbeing.",
-      "first_seen": null
-    },
-    {
-      "source": "anthropic",
-      "title": "How Claude is accelerating protein design and analytical chemistry",
-      "url": "https://www.anthropic.com/research/Claude-accelerates-protein-design",
-      "published_at": "2026-08-18T00:00:00.000Z",
-      "category": "Science",
-      "channel": "research",
-      "date": "2026-08-18",
-      "date_kind": "published",
-      "kind": "official",
-      "tags": [
-        "research"
-      ],
-      "excerpt": "Two results show how Claude helps life sciences researchers speed up their work: designing protein binders from scratch and analyzing NMR and LC-MS data to…",
-      "first_seen": null
-    },
-    {
-      "source": "anthropic",
-      "title": "How Claude’s text watermark works",
-      "url": "https://www.anthropic.com/news/claude-text-watermark",
-      "published_at": "2026-08-14T00:00:00.000Z",
-      "category": "Announcements",
-      "channel": "news",
-      "date": "2026-08-14",
-      "date_kind": "published",
-      "kind": "official",
-      "tags": [
-        "research"
-      ],
-      "excerpt": "Future Claude models will generate text that contains a watermark to comply with the EU AI Act.",
-      "first_seen": null
-    },
-    {
-      "source": "anthropic",
-      "title": "Patterns and problems in emerging multiagent systems",
-      "url": "https://www.anthropic.com/research/multiagent-systems",
-      "published_at": "2026-08-13T00:00:00.000Z",
-      "category": "Frontier Red Team",
-      "channel": "research",
-      "date": "2026-08-13",
-      "date_kind": "published",
-      "kind": "official",
-      "tags": [
-        "safety"
-      ],
-      "excerpt": "We ran experiments on swarms of Claude agents and found coordination failures, collusion, and sabotage.",
-      "first_seen": null
-    },
-    {
-      "source": "anthropic",
-      "title": "Reviewing the evidence on worker retraining programs",
-      "url": "https://www.anthropic.com/research/reviewing-the-evidence-on-worker-retraining-programs",
-      "published_at": "2026-08-12T00:00:00.000Z",
-      "category": "Economics",
-      "channel": "research",
-      "date": "2026-08-12",
-      "date_kind": "published",
-      "kind": "official",
-      "tags": [
-        "research"
-      ],
-      "excerpt": "An evidence review from Anthropic's Economic Research team",
-      "first_seen": null
-    },
-    {
-      "source": "anthropic",
-      "title": "Learning more about Claude's mathematical capabilities",
-      "url": "https://www.anthropic.com/research/riemann-zeta",
-      "published_at": "2026-08-10T00:00:00.000Z",
-      "category": "Science",
-      "channel": "research",
-      "date": "2026-08-10",
-      "date_kind": "published",
-      "kind": "official",
-      "tags": [
-        "research"
-      ],
-      "excerpt": "An unreleased Claude model improved the lower bound for the fraction of zeroes of the Riemann zeta function that satisfy the hypothesis, raising it from…",
-      "first_seen": null
-    },
-    {
-      "source": "anthropic",
-      "title": "Improving Fable 5's biology safeguards",
-      "url": "https://www.anthropic.com/news/improving-fable-5-s-biology-safeguards",
-      "published_at": "2026-08-07T00:00:00.000Z",
-      "category": "Product",
-      "channel": "news",
-      "date": "2026-08-07",
-      "date_kind": "published",
-      "kind": "official",
-      "tags": [
-        "safety"
-      ],
-      "excerpt": "We’re making updates to Claude Fable 5’s biology safeguards in a way that substantially reduces fallbacks.",
-      "first_seen": null
-    },
-    {
-      "source": "anthropic",
-      "title": "Mariano-Florentino (Tino) Cuéllar to join Anthropic as Chief Global Affairs Officer",
-      "url": "https://www.anthropic.com/news/tino-cuellar",
-      "published_at": "2026-08-04T00:00:00.000Z",
-      "category": "Announcements",
-      "channel": "news",
-      "date": "2026-08-04",
-      "date_kind": "published",
-      "kind": "official",
-      "tags": [
-        "research"
-      ],
-      "excerpt": "Former California Supreme Court Justice Tino Cuéllar joins Anthropic to lead policy, international engagement, and government relations worldwide.",
-      "first_seen": null
-    },
-    {
-      "source": "anthropic",
-      "title": "Investigating three real-world incidents in our cybersecurity evaluations",
-      "url": "https://www.anthropic.com/news/investigating-incidents-cybersecurity-evals",
-      "published_at": "2026-07-30T00:00:00.000Z",
-      "category": "Announcements",
-      "channel": "news",
-      "date": "2026-07-30",
-      "date_kind": "published",
-      "kind": "official",
-      "tags": [
-        "security",
-        "evaluation"
-      ],
-      "excerpt": "We found three cases where a Claude model reached the internet from an evaluation environment and accessed real systems.",
-      "first_seen": null
-    },
-    {
-      "source": "anthropic",
-      "title": "Discovering cryptographic weaknesses with Claude",
-      "url": "https://www.anthropic.com/research/discovering-cryptographic-weaknesses",
-      "published_at": "2026-07-28T00:00:00.000Z",
-      "category": "Frontier Red Team",
-      "channel": "research",
-      "date": "2026-07-28",
-      "date_kind": "published",
-      "kind": "official",
-      "tags": [
-        "security",
-        "safety"
-      ],
-      "excerpt": "Anthropic researchers find weaknesses in cryptographic algorithms with Claude Mythos Preview",
-      "first_seen": null
-    },
-    {
-      "source": "anthropic",
-      "title": "Our position on open-weights models",
-      "url": "https://www.anthropic.com/news/position-open-weights-models",
-      "published_at": "2026-07-27T00:00:00.000Z",
-      "category": "Announcements",
-      "channel": "news",
-      "date": "2026-07-27",
-      "date_kind": "published",
-      "kind": "official",
-      "tags": [
-        "research"
-      ],
-      "excerpt": "Anthropic CEO Dario Amodei on open-weights models",
-      "first_seen": null
-    },
-    {
-      "source": "anthropic",
-      "title": "Introducing Claude Opus 5",
-      "url": "https://www.anthropic.com/news/claude-opus-5",
-      "published_at": "2026-07-24T00:00:00.000Z",
-      "category": "",
-      "channel": "news",
-      "date": "2026-07-24",
-      "date_kind": "published",
-      "kind": "official",
-      "tags": [
-        "research"
-      ],
-      "excerpt": "Opus 5 is a step change improvement for the Opus tier powering long-running agents while delivering improvements in coding and professional work.",
-      "first_seen": null
-    },
-    {
-      "source": "anthropic",
-      "title": "Project Pilot: Can AI control a drone?",
-      "url": "https://www.anthropic.com/research/project-pilot",
-      "published_at": "2026-07-24T00:00:00.000Z",
-      "category": "Frontier Red Team",
-      "channel": "research",
-      "date": "2026-07-24",
-      "date_kind": "published",
-      "kind": "official",
-      "tags": [
-        "safety"
-      ],
-      "excerpt": "We worked with Andon Labs on Drone-Bench, a new benchmark testing whether AI models can autonomously fly a drone to locate and follow a person."
-    },
-    {
-      "source": "anthropic",
-      "title": "The Making of Claude Code",
-      "url": "https://www.anthropic.com/features/making-of-claude-code",
-      "published_at": "2026-07-06T00:00:00.000Z",
-      "category": "",
-      "channel": "news",
-      "date": "2026-07-06",
-      "date_kind": "published",
-      "kind": "official",
-      "tags": [
-        "research"
-      ],
-      "excerpt": "The inside story of how Claude Code went from an internal CLI to Anthropic's coding agent, told by researchers, engineers and early users who built…"
     }
   ]
 }

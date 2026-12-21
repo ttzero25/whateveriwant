@@ -30,6 +30,41 @@ try{
  for(const width of [390,320]){await page.setViewportSize({width,height:844});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));}
  await page.screenshot({path:'.preview/research-summaries-mobile.png',fullPage:true});
  await page.goto(base);await page.waitForSelector('.update-card');assert.equal(await page.locator('.update-card .research-tldr').count(),3);
+ const translation=await browser.newPage({viewport:{width:320,height:844}});
+ translation.on('pageerror',error=>errors.push(error.message));
+ translation.setDefaultTimeout(7000);
+ await translation.addInitScript(()=>{
+  Object.defineProperty(window,'Translator',{value:{async create({targetLanguage}){
+   return {async translate(){
+    if(window.failTranslation)throw Error('unavailable');
+    return targetLanguage==='ko'?'발췌 번역 예시 <img>':'Translated sentence';
+   }};
+  }}});
+ });
+ const example={...data.items[0],tldr:{ko:'',en:'A sample excerpt.',basis:'description'}};
+ await translation.route('**/research.json*',route=>route.fulfill({json:{...data,items:[example]}}));
+ await translation.goto(base+'#/research');
+ const excerpt=translation.locator('.research-item .research-tldr:has(.original-excerpt)').first();
+ const original=await excerpt.locator('.original-excerpt').innerText();
+ await excerpt.locator('.translate').click();
+ await excerpt.locator('.translation-status').filter({hasText:'자동 번역 · 발췌 번역 예시 <img>'}).waitFor();
+ assert.equal(await excerpt.locator('img').count(),0);
+ assert.equal(await excerpt.locator('.original-excerpt').innerText(),original);
+ await translation.goto(base+'#/network/can-bus');await translation.waitForSelector('.article');
+ await translation.locator('[data-language=en]').click();
+ const article=translation.locator('.article'),korean=await article.innerHTML();
+ const addresses=await article.locator('a').evaluateAll(links=>links.map(link=>link.href));
+ await translation.evaluate(()=>{window.failTranslation=true;});
+ await translation.locator('.source-notice .translate').click();
+ await translation.getByText(/Translation unavailable/).waitFor();
+ assert.equal(await article.innerHTML(),korean);
+ await translation.evaluate(()=>{window.failTranslation=false;});
+ await translation.locator('.source-notice .translate').click();
+ await translation.getByText(/Machine translation/).waitFor();
+ assert.equal(await article.getAttribute('lang'),'en');
+ assert.deepEqual(await article.locator('a').evaluateAll(links=>links.map(link=>link.href)),addresses);
+ assert.equal(await translation.locator('.toc [data-section]').first().textContent(),await article.locator('h2').first().textContent());
+ assert.ok(await translation.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  assert.deepEqual(errors,[]);
  console.log('PASS: five conferences, Korean summary search, English excerpts and summaries, home TL;DRs and dark/mobile.');
 }finally{await browser.close();}

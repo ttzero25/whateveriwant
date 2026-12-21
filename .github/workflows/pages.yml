@@ -29,8 +29,16 @@ jobs:
       - name: Refresh official sources
         if: github.event_name != 'push'
         run: npm run update:research
-      - name: Validate source parsers and worked examples
-        run: node --test scripts/research-feeds.test.mjs scripts/conference-feeds.test.mjs scripts/robotics-feeds.test.mjs scripts/robotics-conferences.test.mjs scripts/network-conferences.test.mjs scripts/daily-updates.test.mjs scripts/examples.test.mjs scripts/unified-robotics.test.mjs scripts/security-news-feeds.test.mjs
+      - name: Build and validate before saving the snapshot
+        run: npm run verify
+      - name: Check browser interactions on code changes
+        if: github.event_name == 'push'
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory dist > "$RUNNER_TEMP/preview.log" 2>&1 &
+          preview_pid=$!
+          trap 'kill "$preview_pid"' EXIT
+          curl --fail --retry 5 --retry-connrefused -sS http://127.0.0.1:4173/ -o /dev/null
+          npm run check:browser
       - name: Commit research snapshot
         if: github.event_name != 'push'
         run: |
@@ -42,11 +50,6 @@ jobs:
             git pull --rebase origin main
             git push origin HEAD:main
           fi
-      - run: npm run build
-      - name: Validate content integrity
-        run: node scripts/check-content.mjs
-      - name: Validate deployable research data
-        run: node scripts/check-research-data.mjs
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist

@@ -7,7 +7,12 @@ const docs=JSON.parse(await fs.readFile('dist/documents.json'));
 const data=JSON.parse(await fs.readFile('dist/research.json'));
 assert.equal(relatedConcepts({title:'Security Pitfalls of Next Edit Suggestions in AI-Integrated IDEs',tags:['security']},docs)[0].slug,'secure-development');
 assert.equal(relatedConcepts({title:'Agent prompt injection',tags:['security']},docs)[0].slug,'securing-ai-systems');
-for(const item of data.items)assert.equal(relatedConcepts(item,docs).length,2);
+assert.deepEqual(relatedConcepts({title:'New model',tags:['ml','vision']},docs).map(doc=>doc.slug),['cnn','multimodal-models']);
+for(const item of data.items){
+ const linked=relatedConcepts(item,docs);
+ assert.equal(new Set(linked).size,2);
+ if(item.featured)assert.equal(linked[0].slug,item.concept.slug);
+}
 const browser=await chromium.launch({channel:'chrome',headless:true});
 try{
  const page=await browser.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
@@ -41,18 +46,18 @@ try{
  assert.deepEqual(errors,[]);
  // Exercise empty, failed and delayed data independently of the live feed.
  const empty=await browser.newPage();
- await empty.route('**/research.json',r=>r.fulfill({json:{...data,items:[]}}));
+ await empty.route('**/research.json*',r=>r.fulfill({json:{...data,items:[]}}));
  await empty.goto(base);await empty.waitForSelector('.updates-empty');
  const failure=await browser.newPage();
- await failure.route('**/research.json',r=>r.abort());
+ await failure.route('**/research.json*',r=>r.abort());
  await failure.goto(base);await failure.waitForSelector('[data-updates-retry]');
- await failure.unroute('**/research.json');await failure.locator('[data-updates-retry]').click();await failure.waitForSelector('.update-card');
+ await failure.unroute('**/research.json*');await failure.locator('[data-updates-retry]').click();await failure.waitForSelector('.update-card');
  const slow=await browser.newPage();let release;
  const gate=new Promise(resolve=>{release=resolve;});
- await slow.route('**/research.json',async r=>{await gate;await r.fulfill({json:data});});
+ await slow.route('**/research.json*',async r=>{await gate;await r.fulfill({json:data});});
  await slow.goto(base);await slow.waitForSelector('#home-updates');
  await slow.evaluate(()=>location.hash='#/network/can-bus');await slow.waitForSelector('.article');
- release();await slow.waitForResponse('**/research.json');
+ release();await slow.waitForResponse('**/research.json*');
  assert.equal(await slow.locator('#home-updates').count(),0);
  assert.equal(await slow.locator('.article').count(),1);
  console.log('PASS: home banner, related concepts, search, category navigation, languages, mobile, empty/error/retry and stale navigation responses.');

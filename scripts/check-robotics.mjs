@@ -31,8 +31,8 @@ try{
  await page.goto(base+'#/research');await page.waitForSelector('.research-item');
  assert.match(await page.locator('h1').innerText(),/^AI Research/);
  assert.equal(await page.locator('#feed-topic').inputValue(),'all');
- const failure=await browser.newPage();await failure.route('**/robotics-security.json',r=>r.abort());
+ const failure=await browser.newPage();await failure.route('**/robotics-security.json*',r=>r.abort());
  await failure.goto(base+'#/robotics-security');await failure.waitForSelector('#research-retry');
- await failure.unroute('**/robotics-security.json');await failure.locator('#research-retry').click();await failure.waitForSelector('.research-item');
+ await failure.unroute('**/robotics-security.json*');await failure.locator('#research-retry').click();await failure.waitForSelector('.research-item');
  assert.deepEqual(errors,[]);console.log('PASS: robotics navigation, independent filters, search, bilingual display, mobile layout and retry');
 }finally{await browser.close();}

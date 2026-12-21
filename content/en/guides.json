@@ -1,0 +1,167 @@
+{
+  "ai/probability-statistics": [
+    "A conditional probability describes outcomes within a specified group. The choice of group changes the denominator.",
+    "Of 100 messages, 10 are spam. A filter flags 8 spam messages and 2 legitimate ones. Among flagged messages the spam rate is 8 out of 10; among all messages it is 10 out of 100.",
+    "If the filter flags four more legitimate messages, precision falls to 8 out of 14. Recall stays at 8 out of 10 because the filter found no additional spam."
+  ],
+  "ai/model-selection-features": [
+    "Compare models on examples that resemble future requests. Only use features available when a prediction is made.",
+    "To predict delivery delays at checkout, train on past orders and validate on a later month. The actual dispatch time is useful in hindsight but unavailable at checkout.",
+    "Fit the scaler and choose features inside each training fold. Otherwise the validation examples influence the model before you score it."
+  ],
+  "ai/ensembles": [
+    "An ensemble combines several predictions. It benefits most when the component models make different mistakes.",
+    "Three equally weighted regressors predict 8, 10 and 12 minutes. Their average is 10 minutes. Adding another copy of the first regressor moves the average toward 8 without adding evidence.",
+    "Compare the ensemble with its strongest member on the same held-out data. Include the cost of running every component."
+  ],
+  "ai/dimensionality-reduction": [
+    "Dimensionality reduction represents many input features with fewer coordinates. Principal component analysis chooses directions of high variance.",
+    "Height in centimeters and height in inches vary together. One coordinate can represent both; an unrelated feature such as age may require another direction.",
+    "High variance need not predict the target. Evaluate the compressed representation on the downstream task, not just by how much variance it retains."
+  ],
+  "ai/backpropagation": [
+    "Backpropagation applies the chain rule from the loss back to each parameter. The optimizer then uses those gradients to update the parameters.",
+    "Let the prediction be 2w and the loss be (2w − 6)². At w = 1 the loss is 16 and its derivative is −16. A gradient step of size 0.1 moves w to 2.6.",
+    "The new prediction is 5.2 and the loss is 0.64. Reversing the sign of the step would move the prediction farther away."
+  ],
+  "ai/training-stability": [
+    "Initialization, normalization and residual paths influence how activations and gradients travel through a deep network.",
+    "In a residual block the output is x + F(x). If the branch initially produces a small correction, the input can still pass through almost unchanged.",
+    "Track gradient norms by layer. If the first layers receive almost no gradient, inspect scaling and residual paths before adding more layers."
+  ],
+  "ai/llm-training-lifecycle": [
+    "Pretraining learns broad language patterns. Supervised fine-tuning teaches by example, while preference training uses comparisons between responses.",
+    "A support model first learns from text, then from example customer questions paired with answers. Reviewers can rank two plausible answers by accuracy and usefulness.",
+    "Measure factual accuracy separately from style. A model can learn to sound helpful without giving more accurate answers."
+  ],
+  "ai/context-retrieval": [
+    "A context window holds what the model can use in one request. Retrieval selects relevant pieces from a much larger collection.",
+    "Split a handbook at section boundaries, retrieve twenty passages for a question and rerank them. Send the three best matches with their section names to the model.",
+    "Check whether the answer appears in the retrieved passages. If it does not, better generation instructions alone cannot restore the missing evidence."
+  ],
+  "ai/llm-evaluation-tools": [
+    "A tool-using model must choose the right operation, supply valid arguments and achieve the intended result.",
+    "For a calendar assistant, a valid date string is only one test. Verify that the meeting lands in the requested time zone, with the right attendees and no duplicate invitation.",
+    "Score the resulting calendar state, not just the assistant’s claim. Enforce permissions in the application independently of the model."
+  ],
+  "ai/reinforcement-learning": [
+    "A policy selects actions from observations. Reinforcement learning adjusts the policy to improve the expected sum of future rewards.",
+    "An agent can collect 2 points now or 5 points one step later. With a discount factor of 0.9, the delayed reward is worth 4.5 points now.",
+    "With a discount factor of 0.2 the same delayed reward is worth only 1 point. A different time preference can reverse the best choice."
+  ],
+  "ai/generative-models": [
+    "Generative models learn to produce new samples. A GAN trains a generator against a discriminator, while diffusion models learn to reverse a noise process.",
+    "For handwritten digits, a diffusion model can train on images with different noise levels. Generation starts with noise and repeatedly refines it into an image.",
+    "Inspect both quality and diversity. A generator that repeats one convincing digit does not represent the full range of handwriting."
+  ],
+  "ai/graph-neural-networks": [
+    "A graph neural network updates each node using information from its neighbors. Edges determine which nodes can exchange information.",
+    "In a citation graph, one layer can combine a paper’s own features with those of its direct neighbors. A second layer can bring in information from two edges away.",
+    "More layers can make different nodes look alike. Compare representations and validation accuracy as the neighborhood grows."
+  ],
+  "ai/support-vector-machines": [
+    "A support vector machine seeks a boundary with a wide margin between classes. The training points that constrain this boundary are support vectors.",
+    "If two groups of points are separable by many lines, compare the distances from each line to the nearest points on both sides. A wider minimum distance gives more margin.",
+    "Rescaling a feature changes distances. Fit scaling on the training data and tune the penalty for margin violations on validation data."
+  ],
+  "ai/autoencoders": [
+    "An autoencoder maps an input to a representation and reconstructs the input from it. A bottleneck or another constraint encourages useful structure.",
+    "A denoising autoencoder receives a corrupted image and learns to reproduce the clean one. A direct copy of the input would reproduce the noise too.",
+    "If you plan to use the learned representation for classification, test it on that task. Low reconstruction error alone is not enough."
+  ],
+  "ai/multimodal-models": [
+    "Multimodal models connect signals such as images, text and audio. Some learn a shared space for comparing inputs; others combine the signals to generate an answer.",
+    "For image search, encode a caption and many pictures, then rank pictures by similarity to the caption. Paired training examples teach the encoders what should match.",
+    "Try captions with one changed detail, such as red versus blue. This reveals whether the model uses that detail or merely recognizes the object."
+  ],
+  "ai/recommender-systems": [
+    "A recommender first gathers plausible candidates and then ranks them for a particular reader. Content-based ranking can work without histories from other users.",
+    "If a reader saves several papers about speech recognition, shared topics and distinctive title terms can surface more audio research. Exclude papers the reader already saved.",
+    "Check whether the first page repeats one narrow topic. Diversity can help a reader discover related work instead of seeing near-duplicates."
+  ],
+  "ai/model-efficiency": [
+    "Quantization uses fewer bits per value, pruning removes selected components and distillation trains a smaller model to imitate a larger one.",
+    "A billion weights at 16 bits take about two billion bytes. At 8 bits the raw weights need half as much storage, before scales and runtime buffers.",
+    "Measure latency, peak memory and answer quality on the target device. Smaller weights alone do not guarantee faster execution."
+  ],
+  "ai/ai-agents": [
+    "An agent alternates between choosing an action, observing its result and deciding what to do next. The application defines which tools are available and when to stop.",
+    "A reading assistant searches a catalog, inspects matching titles and requests more metadata only for promising candidates. It stops when it has enough evidence or reaches its search budget.",
+    "Test a search that returns no results. A useful agent reports the gap rather than repeating the same call or inventing a citation."
+  ],
+  "cs/discrete-mathematics": [
+    "An invariant is a statement that remains true as a system changes. Prove it at the start and show that every allowed step preserves it.",
+    "A queue starts empty. If every successful enqueue adds one item and every successful dequeue removes one, its length equals successful additions minus successful removals.",
+    "An unsuccessful dequeue does not remove anything. Counting attempts instead of successful operations breaks the proposed invariant."
+  ],
+  "cs/language-execution": [
+    "A compiler translates a program into another representation. An interpreter executes instructions. A single runtime can do both.",
+    "A runtime may compile a source file into bytecode, interpret that bytecode and later generate native code for frequently executed sections.",
+    "Distinguish startup cost from steady-state speed. A short script and a long-running service can favor different execution strategies."
+  ],
+  "cs/distributed-systems": [
+    "In a distributed system, one component can fail while others continue working. A timeout does not tell a client whether the server completed a request.",
+    "A server saves an order, but the reply is lost. A retry with the same request identifier lets the server recognize the order and return the existing result.",
+    "Test what happens if the server stops between saving the order and saving the identifier. The two records must stay consistent."
+  ],
+  "cs/automata-regex": [
+    "A finite automaton recognizes a pattern by updating its state as each symbol arrives. Acceptance depends on the final state after the complete input.",
+    "To recognize strings ending in 01, track whether the current suffix is empty, 0 or 01. The string 001 ends in the accepting state, while 010 does not.",
+    "Trace an extra 0 after the accepting state. The new suffix is 0, so a later 1 can complete another match."
+  ],
+  "cs/cache-memory-hierarchy": [
+    "Caches keep recently accessed memory near the processor. Temporal locality reuses values; spatial locality uses neighboring addresses.",
+    "For a large row-major matrix, traversing one row at a time visits adjacent elements. Walking down columns can jump across many cache lines between accesses.",
+    "Time both orders on the same data. Equal counts of arithmetic operations do not imply equal amounts of memory traffic."
+  ],
+  "cs/floating-point": [
+    "Floating-point formats represent a limited set of values. Operations may round the exact result to a nearby representable number.",
+    "In common binary floating-point arithmetic, adding 0.1 and 0.2 can yield a value slightly larger than 0.3. Neither input has an exact finite binary representation.",
+    "Use tolerances suited to the measurement scale. For quantities counted in whole cents, integer arithmetic may express the intended rules more clearly."
+  ],
+  "cs/software-design": [
+    "A useful interface separates what a caller needs from how an implementation provides it. This limits the number of places that must change together.",
+    "A reading list can ask a storage interface to save and load entries. A browser store and a test double can satisfy the same contract without changing the list view.",
+    "Define how failures and missing entries differ. An interface that returns an empty list for both can hide a storage failure."
+  ],
+  "cs/type-systems": [
+    "A type system describes which values and operations fit together. Some checks run before execution, while others require runtime information.",
+    "An optional user name may be a string or absent. A presence check narrows the possibilities before the program calls a string method.",
+    "A declared type does not validate incoming JSON by itself. Check outside data at the boundary before treating it as a trusted value."
+  ],
+  "cs/computability-complexity": [
+    "Computability asks whether an algorithm can always give the right answer and halt. Complexity asks how the resources used by an algorithm grow with the input.",
+    "Checking a proposed timetable for room conflicts is different from finding a timetable that satisfies every constraint. A proposed solution can be easier to check than to discover.",
+    "For a decision problem, distinguish a procedure that verifies a supplied certificate from one that decides the answer without a certificate."
+  ],
+  "os/signals": [
+    "A signal notifies a process about an event. A signal handler can interrupt ordinary work, so it must avoid operations that are unsafe during an interruption.",
+    "A service receives SIGTERM while processing a request. A minimal handler sets a flag; the main loop sees it, finishes pending work and closes resources.",
+    "Do not rely on a handler to clean up after SIGKILL. The process cannot catch it, so recovery must also account for abrupt termination."
+  ],
+  "os/containers-namespaces": [
+    "Linux namespaces isolate what processes can see. Control groups account for and limit resources such as memory and CPU time.",
+    "Two containers can each have a process numbered 1 in separate PID namespaces. A memory limit applied to one control group constrains the processes assigned to it.",
+    "A separate process list does not impose a memory budget. Check the namespace and the resource controller separately."
+  ],
+  "os/memory-allocation": [
+    "A heap allocator manages blocks of memory for a program. Free space can be split across many small regions that cannot satisfy one large request.",
+    "Suppose two free blocks of 4 KiB are separated by a live object. The allocator has 8 KiB free in total but cannot use those blocks alone for one contiguous 6 KiB object.",
+    "Freeing the intervening object may let the allocator merge adjacent blocks. Releasing memory to the allocator does not necessarily return it to the operating system immediately."
+  ],
+  "os/realtime-scheduling": [
+    "A real-time task must deliver its result by a deadline. Worst-case response time matters even when the average response is fast.",
+    "A sensor task runs every 10 ms and needs 2 ms of CPU time per run. Its utilization is 20 percent, but a long wait for a shared resource can still make it late.",
+    "Include blocking, preemption and scheduling overhead in the timing analysis. Average CPU utilization alone does not establish a deadline guarantee."
+  ],
+  "os/boot-process": [
+    "Booting transfers control from firmware to a loader, then to the kernel and finally to the first user-space process. The precise stages depend on the platform.",
+    "A Linux system may load a kernel and an initial RAM filesystem. Early user space prepares storage, mounts the real root filesystem and starts the main service manager.",
+    "If the kernel has already logged a failure to mount the root filesystem, the machine has progressed beyond firmware initialization. Investigate storage and early startup configuration."
+  ],
+  "os/device-drivers": [
+    "A device driver translates operating system requests into device-specific operations. A loadable module is one way to package kernel code, including many drivers.",
+    "A program reads a file. If data is not cached, the storage driver can queue a request and later report completion when the device signals that the data is ready.",
+    "A driver can also be built into the kernel. Its absence from the list of loaded modules does not prove the device has no driver."
+  ]
+}

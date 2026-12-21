@@ -23,18 +23,6 @@ try{
  }
 }catch{/* not a git checkout: every doc uses today */}
 const docDate=(topic,slug)=>gitDates.get(`content/${topic}/${slug}.md`)||today;
-// Version the complete module graph together so cached modules cannot mix deployments.
-const webFiles=['index.html','style.css','app.js','diagrams.js','theme.js','research.js','robotics.js','network-security.js','robotics-archive.js','ai-topics.js','bookmark-store.js','bookmarks.js','daily-updates.js','security-news.js','home-updates.js','research-tldr.js'];
-const webContents=new Map(await Promise.all(webFiles.map(async file=>[file,await fs.readFile(path.join(root,'web',file),'utf8')])));
-const revision=createHash('sha256').update([...webContents.values()].join('\0')).digest('hex').slice(0,12);
-const assetNames=new Map(webFiles.filter(file=>file!=='index.html').map(file=>[file,file.replace(/(\.[^.]+)$/,`.${revision}$1`)]));
-for(const [file,original] of webContents){
- let content=original;
- for(const [name,versioned] of assetNames){
-  for(const quote of ["'",'"'])content=content.replaceAll(quote+'./'+name+quote,quote+'./'+versioned+quote);
- }
- await fs.writeFile(path.join(output,assetNames.get(file)||file),content);
-}
 
 await fs.mkdir(path.join(output,'assets'),{recursive:true});
 await fs.cp(path.join(root,'node_modules/katex/dist'),path.join(output,'assets/katex'),{recursive:true});
@@ -109,6 +97,16 @@ for(const {topic,entries} of collections){
  }
 }
 for(const topic of ['cs','os'])docs.push(...await buildExcerpts({root,md,finalize,escape,topic,docDate}));
+const guides=JSON.parse(await fs.readFile(path.join(root,'content/en/guides.json'),'utf8'));
+for(const [route,sections] of Object.entries(guides)){
+ const doc=docs.find(entry=>`${entry.topic}/${entry.slug}`===route);
+ if(doc?.en.type!=='korean'||sections.length!==3||!sections.every(text=>typeof text==='string'&&text.trim()))throw Error(`Invalid English guide: ${route}`);
+ const reference=doc.html.match(/href="(https:\/\/[^"\s]+)"/)?.[1];
+ if(!reference)throw Error(`Missing guide reference: ${route}`);
+ const [summary,example,check]=sections.map(escape);
+ const html=`<blockquote><p><strong>TL;DR</strong></p><p>${summary}</p></blockquote><h2>Worked example</h2><p>${example}</p><h2>Check your understanding</h2><p>${check}</p><h2>Further reading</h2><p><a href="${reference}" target="_blank" rel="noopener noreferrer">Reference from the Korean article ↗</a></p>`;
+ doc.en={title:doc.en.title,summary:sections[0],...finalize(html),source:sections.join('\n'),type:'guide',date:gitDates.get('content/en/guides.json')||today};
+}
 // Fail the build (and therefore the deploy) on any dead internal link or duplicate route,
 // so a mistyped relative link can never ship. This is the deploy gate the QA scripts are not.
 const routes=new Set(docs.map(d=>`#/${d.topic}/${d.slug}`));
@@ -157,21 +155,22 @@ await fs.writeFile(path.join(output,'network-security.json'),JSON.stringify(awai
 let history={};
 try{history=bookmarkHistory(root);}catch(error){console.warn('Bookmark history unavailable:',error.message);}
 await fs.writeFile(path.join(output,'bookmark-history.json'),JSON.stringify(history));
+await fs.copyFile(path.join(root,'data/security-news.json'),path.join(output,'security-news.json'));
 const dataFiles=['documents.json','research.json','robotics-security.json','network-security.json','security-news.json','bookmark-history.json'];
 const dataRev=new Map();
 for(const file of dataFiles){
- try{dataRev.set(file,createHash('sha256').update(await fs.readFile(path.join(output,file))).digest('hex').slice(0,12));}catch{/* not emitted */}
+ const hash=createHash('sha256').update(await fs.readFile(path.join(output,file))).digest('hex').slice(0,12);
+ dataRev.set(file,`${file}?v=${hash}`);
 }
-for(const emitted of [...assetNames.values(),'index.html']){
- const p=path.join(output,emitted);
- let src;try{src=await fs.readFile(p,'utf8');}catch{continue;}
- let changed=false;
- for(const [file,rev] of dataRev)for(const quote of ["'",'"']){
-  const from=quote+'./'+file+quote,to=quote+'./'+file+'?v='+rev+quote;
-  if(src.includes(from)){src=src.replaceAll(from,to);changed=true;}
+const webFiles=['index.html','style.css','app.js','diagrams.js','theme.js','research.js','robotics.js','network-security.js','robotics-archive.js','ai-topics.js','bookmark-store.js','bookmarks.js','paper-recommendations.js','daily-updates.js','security-news.js','home-updates.js','research-tldr.js','translation.js'];
+const webContents=new Map(await Promise.all(webFiles.map(async file=>[file,await fs.readFile(path.join(root,'web',file),'utf8')])));
+const revision=createHash('sha256').update([...webContents.values(),...dataRev.values()].join('\0')).digest('hex').slice(0,12);
+const assetNames=new Map(webFiles.filter(file=>file!=='index.html').map(file=>[file,file.replace(/(\.[^.]+)$/,`.${revision}$1`)]));
+for(const [file,original] of webContents){
+ let content=original;
+ for(const [name,versioned] of [...assetNames,...dataRev]){
+  for(const quote of ["'",'"'])content=content.replaceAll(quote+'./'+name+quote,quote+'./'+versioned+quote);
  }
- if(changed)await fs.writeFile(p,src);
+ await fs.writeFile(path.join(output,assetNames.get(file)||file),content);
 }
 console.log(`Cache-busted ${dataRev.size} data files.`);
-
-await fs.copyFile(path.join(root,'data/security-news.json'),path.join(output,'security-news.json'));

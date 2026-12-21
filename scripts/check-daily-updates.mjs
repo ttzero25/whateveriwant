@@ -19,8 +19,8 @@ try{
  await page.locator('#theme-toggle').click();for(const width of [390,320]){await page.setViewportSize({width,height:844});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));}
  await page.screenshot({path:'.preview/home-today-mobile.png'});
  await page.locator('[data-daily-group=robotics] .daily-all').click();await page.waitForSelector('.research-item');
- const partial=await browser.newPage();await partial.route('**/robotics-security.json',r=>r.abort());await partial.goto(base);await partial.waitForSelector('[data-daily-retry]');assert.equal(await partial.locator('.daily-group').count(),3);
- await partial.unroute('**/robotics-security.json');await partial.locator('[data-daily-retry]').click();await partial.waitForSelector('[data-daily-retry]',{state:'detached'});
- const empty=await browser.newPage();await empty.route('**/research.json',r=>r.fulfill({json:{...ai,items:[]}}));await empty.route('**/robotics-security.json',r=>r.fulfill({json:{...ros,items:[],archive:{...ros.archive,items:[]}}}));await empty.goto(base);await empty.waitForSelector('.daily-empty');assert.equal(await empty.locator('.daily-empty').count(),3);
+ const partial=await browser.newPage();await partial.route('**/robotics-security.json*',r=>r.abort());await partial.goto(base);await partial.waitForSelector('[data-daily-retry]');assert.equal(await partial.locator('.daily-group').count(),3);
+ await partial.unroute('**/robotics-security.json*');await partial.locator('[data-daily-retry]').click();await partial.waitForSelector('[data-daily-retry]',{state:'detached'});
+ const empty=await browser.newPage();await empty.route('**/research.json*',r=>r.fulfill({json:{...ai,items:[]}}));await empty.route('**/robotics-security.json*',r=>r.fulfill({json:{...ros,items:[],archive:{...ros.archive,items:[]}}}));await empty.goto(base);await empty.waitForSelector('.daily-empty');assert.equal(await empty.locator('.daily-empty').count(),3);
  assert.deepEqual(errors,[]);console.log('PASS: today counts, categories, more, language, responsive layout, navigation, partial failure/retry and empty state');
 }finally{await browser.close();}

@@ -9,7 +9,7 @@ let loadedAt=0;
 let request,source='all',topic='all',days='30',query='';
 function loadResearch(){
  if(Date.now()-loadedAt>300000){request=null;loadedAt=Date.now();}
- request??=fetch(config.file||'./research.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Load failed');return r.json();}).catch(e=>{request=null;throw e;});
+ request??=fetch(config.file||'./research.json',{cache:'no-cache',signal:AbortSignal.timeout(10000)}).then(r=>{if(!r.ok)throw Error('Load failed');return r.json();}).catch(e=>{request=null;throw e;});
  return request;
 }
 async function renderResearch(main,lang){

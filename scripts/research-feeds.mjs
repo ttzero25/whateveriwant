@@ -40,10 +40,18 @@ export function parseFeed(source,text,feedURL=sources.find(s=>s.id===source).url
   items.push({source,title:clean(title),url:link,published_at:new Date(time).toISOString(),category:clean(categories),channel:source==='arxiv'?'papers':source==='anthropic'?(feedURL.includes('/news')?'news':'research'):(/research/i.test(categories)?'research':'news'),date:new Date(time).toISOString().slice(0,10),date_kind:source==='arxiv'?'announced':'published',kind:source==='arxiv'?'preprint':'official',tags:tags.length?tags:['research'],excerpt:excerpt(hint)});
  }
  if(source==='anthropic'){
-  $('a').has('time').each((_,a)=>{
-   const el=$(a),date=el.find('time').first();
-   const title=el.find('[class*="__title"]').first().text()||el.find('h2,h3,h4').first().text()||$('a').filter((_,other)=>$(other).attr('href')===el.attr('href')).find('h2,h3,h4').first().text();
-   add(title,el.attr('href'),date.attr('datetime')||date.text(),el.find('[class*="__subject"]').text());
+  $('time').each((_,element)=>{
+   const date=$(element),anchor=date.closest('a[href]');
+   const card=anchor.length?anchor:date.parents('article,li,div').filter((_,parent)=>{
+    const row=$(parent);
+    return row.find('time').length===1&&row.find('h2,h3,h4').length===1;
+   }).first();
+   const heading=card.find('h2,h3,h4').first();
+   const link=anchor.attr('href')||heading.closest('a[href]').attr('href')||heading.find('a[href]').attr('href');
+   if(!link)return;
+   const title=card.find('[class*="__title"]').first().text()||heading.text()||$('a').filter((_,other)=>$(other).attr('href')===link).find('h2,h3,h4').first().text();
+   const description=card.find('p').not('header p').first().text();
+   add(clean(title),link,date.attr('datetime')||date.text(),card.find('[class*="__subject"],header p').first().text(),description);
   });
   if(!items.length)throw Error('No dated research publications found');
  }else{

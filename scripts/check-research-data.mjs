@@ -1,5 +1,6 @@
 import fs from 'node:fs/promises';
 import assert from 'node:assert/strict';
+import {aiPapers} from './research-summaries.mjs';
 const data=JSON.parse(await fs.readFile(new URL('../dist/research.json',import.meta.url),'utf8'));
 const robotics=JSON.parse(await fs.readFile(new URL('../dist/robotics-security.json',import.meta.url),'utf8'));
 assert.deepEqual(robotics.sources.map(s=>s.id),['ros','robotics','autonomy']);
@@ -50,15 +51,18 @@ for(const item of [...data.items,...robotics.items,...robotics.archive.items,...
  assert.ok(!item.tldr.en||item.tldr.en.split(/\s+/).length<=25,'Excerpt too long');
  assert.equal(item.description,undefined,'Full source body must not be published');
 }
-const failed=[...data.sources,...robotics.sources,...data.conferences].filter(s=>s.status!=='ok');
+const securityNews=JSON.parse(await fs.readFile(new URL('../dist/security-news.json',import.meta.url),'utf8'));
+const entries=[...data.sources,...robotics.sources,...network.sources,...data.conferences,...robotics.archive.sources,...network.archive.sources,...securityNews.sources];
+const failed=entries.filter(source=>source.status!=='ok');
+const papers=aiPapers(data),translated=papers.filter(paper=>paper.tldr.ko);
+const coverage=`Korean summaries: ${translated.length}/${papers.length} AI papers (${translated.filter(paper=>paper.tldr.basis==='title').length} based on titles).`;
+console.log(coverage);
 for(const s of failed)console.warn(`Source needs attention: ${s.id} (${s.status}); saved data retained.`);
 if(process.env.GITHUB_STEP_SUMMARY){
- const entries=[...data.sources,...robotics.sources,...data.conferences];
- await fs.appendFile(process.env.GITHUB_STEP_SUMMARY,`## Research collection\n\n${data.items.length} news/preprints, ${data.conferences.flatMap(c=>c.items).length} conference papers.\n\n| Source | Status | Last success |\n|---|---|---|\n`+entries.map(s=>`| ${s.name} | ${s.status} | ${s.last_success||'Never'} |`).join('\n')+'\n\nNew Korean summaries require separate authoring; original excerpts are collected automatically.\n');
+ await fs.appendFile(process.env.GITHUB_STEP_SUMMARY,`## Research collection\n\n${coverage}\n\n| Source | Status | Last success |\n|---|---|---|\n`+entries.map(source=>`| ${source.name}${source.year?' '+source.year:''} | ${source.status} | ${source.last_success||'Never'} |`).join('\n')+'\n');
 }
 console.log('PASS: deployable research data and source statuses');
 
-const securityNews=JSON.parse(await fs.readFile(new URL('../dist/security-news.json',import.meta.url),'utf8'));
 assert.equal(securityNews.sources.length,4);
 assert.ok(securityNews.items.some(i=>i.region==='kr')&&securityNews.items.some(i=>i.region==='global'));
 for(const item of securityNews.items){

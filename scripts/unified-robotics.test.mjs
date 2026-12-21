@@ -2,6 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {unifiedItems,filterUnified} from '../web/robotics-archive.js';
 import {parseBookmarks,serializeBookmarks,snapshot} from '../web/bookmark-store.js';
+import {recommendPapers} from '../web/paper-recommendations.js';
 const data={items:[{title:'ROS update',url:'https://arxiv.org/abs/1',source:'robotics',date:'2026-09-01',tags:['ros']},{title:'ROS update',url:'https://arxiv.org/abs/1',source:'autonomy',date:'2026-09-01',tags:['ros']},{title:'Old update',url:'https://arxiv.org/abs/2',source:'robotics',date:'2025-12-31',tags:['security']}],archive:{items:[{id:'a',title:'ROS paper',url:'https://example.org/list',venue:'ndss',year:2026,tags:['ros']},{id:'b',title:'Physical AI paper',url:'https://example.org/list',venue:'ndss',year:2026,tags:['physical']} ]}};
 test('one chronology deduplicates shared preprints without losing source filters or distinct conference papers',()=>{
  const items=unifiedItems(data);assert.equal(items.length,4);assert.deepEqual(items.map(i=>i.year),[2026,2026,2026,2025]);
@@ -29,6 +30,34 @@ test('bookmark backups preserve snapshots and unresolved legacy IDs, and reject 
  assert.throws(()=>parseBookmarks(serializeBookmarks([{...saved,url:'javascript:alert(1)'}])));
  assert.throws(()=>parseBookmarks(serializeBookmarks([{...saved,date:{}}])));
  assert.throws(()=>parseBookmarks('{"version":3,"entries":[]}'));
+});
+
+test('recommendations use topics and title words from saved snapshots, not just the latest feed',()=>{
+ const saved=[{entry_id:'conference:expired',title:'Visual navigation with cameras',tags:['vision']}];
+ const candidates=unifiedItems({items:[
+  {title:'Scene segmentation',tags:['vision'],source:'arxiv',kind:'preprint',url:'https://arxiv.org/abs/2601.00001',date:'2026-01-10'},
+  {title:'Indoor navigation',tags:['vision'],source:'arxiv',kind:'preprint',url:'https://arxiv.org/abs/2601.00002',date:'2026-01-01'},
+  {title:'Navigation update',tags:['vision'],source:'lab',kind:'official',url:'https://example.org/update',date:'2026-02-01'},
+  {title:'Speech recognition',tags:['audio'],source:'arxiv',kind:'preprint',url:'https://arxiv.org/abs/2601.00003',date:'2026-01-11'}
+ ]});
+ assert.deepEqual(recommendPapers([],candidates),[]);
+ assert.deepEqual(recommendPapers([{entry_id:'conference:missing'}],candidates),[]);
+ const results=recommendPapers(saved,candidates);
+ assert.deepEqual(results.map(match=>match.paper.title),['Indoor navigation','Scene segmentation']);
+ assert.deepEqual(results[0].reasons.map(match=>match.tag||match.word),['vision','navigation']);
+ assert.equal(recommendPapers([{...saved[0],tags:[]}],candidates)[0].paper.title,'Indoor navigation');
+ assert.deepEqual(recommendPapers([candidates[0]],[]),[]);
+});
+
+test('recommendations exclude saved versions and duplicate titles but allow different papers on one conference page',()=>{
+ const saved=[{entry_id:'news:https://arxiv.org/abs/2601.00001v1',title:'Earlier version',tags:['security']}];
+ const papers=filterUnified(unifiedItems(data),{kind:'conference'});
+ const revised={...papers[0],entry_id:'news:https://arxiv.org/abs/2601.00001',url:'https://arxiv.org/abs/2601.00001',title:'Revised version',entry_kind:'news',kind:'preprint'};
+ const original=papers.find(paper=>paper.entry_id==='conference:a');
+ const duplicate={...original,entry_id:'conference:c',title:'  ROS   PAPER '};
+ const matches=recommendPapers(saved,[...papers,...papers,revised,duplicate]);
+ assert.deepEqual(matches.map(match=>match.paper.entry_id),['conference:a','conference:b']);
+ assert.deepEqual(recommendPapers([...saved,original],[...papers,duplicate]).map(match=>match.paper.entry_id),['conference:b']);
 });
 
 test('AI conference collections share the unified list without classifying every ML paper as security',()=>{

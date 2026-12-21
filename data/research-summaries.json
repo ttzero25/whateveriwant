@@ -1,4 +1,550 @@
 {
+  "https://arxiv.org/abs/2612.31278": {
+    "title": "A Black-box Test for Assessing Concept Learning in LLMs",
+    "ko": "LLM의 내부를 들여다보지 않고 응답만으로 개념 학습 여부를 판별하는 검사를 제안한다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "https://arxiv.org/abs/2612.31029": {
+    "title": "A Competitive Mean Absolute Error Does Not Demonstrate Localization: Control Protocol and Benchmarks for Sensor-Agnostic Underwater Acoustic Localization With Prior-Data Fitted Networks",
+    "ko": "수중 음향 위치 추정에서 평균 절대 오차만으로 위치 파악 능력을 판단할 수 있는지 대조 실험과 벤치마크로 살핀다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "https://arxiv.org/abs/2612.30787": {
+    "title": "A GTFS Ontology: Dual-Profiled OWL 2 DL and OWL 2 RL Representations of the General Transit Feed Specification",
+    "ko": "대중교통 운행 정보 표준인 GTFS를 두 가지 OWL 표현 방식으로 모델링한다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "https://arxiv.org/abs/2612.30526": {
+    "title": "A Laboratory Model for Studying a Simplified Transformer II",
+    "ko": "구조를 단순화한 트랜스포머의 동작을 실험실에서 연구하기 위한 모형을 다룬다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "https://arxiv.org/abs/2612.30835": {
+    "title": "A mazing swarm transports a payload to target using embodied and decentralized interactions",
+    "ko": "중앙 지휘 없이 서로 상호작용하는 군집이 미로에서 물체를 목표 지점으로 옮기는 과정을 연구한다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "https://arxiv.org/abs/2612.31324": {
+    "title": "A Multi-Compartment Pickup and Delivery Problem: Parallel and Reinforcement Learning-Guided ALNS Approach",
+    "ko": "적재 공간이 구분된 차량의 수거·배송 경로를 병렬 탐색과 강화학습으로 최적화하는 방법을 다룬다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "https://arxiv.org/abs/2612.31026": {
+    "title": "A Neuron Is Not a Feature, and a Feature Has No Edge: Building Elements in One Block of FLUX.2",
+    "ko": "FLUX.2의 한 블록을 분석해 뉴런과 학습된 특징을 일대일로 볼 수 있는지 살펴본다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "https://arxiv.org/abs/2612.31123": {
+    "title": "A scalable architecture for learning economic world models",
+    "ko": "경제 현상의 변화를 표현하는 월드 모델을 대규모로 학습하기 위한 구조를 제안한다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "https://arxiv.org/abs/2612.30763": {
+    "title": "A Single Label is All You Need: Density-based Label Propagation on Vision Transformer Embeddings",
+    "ko": "비전 트랜스포머가 만든 임베딩의 밀도를 이용해 하나의 라벨을 다른 이미지로 전파한다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "https://arxiv.org/abs/2612.30046": {
+    "title": "A Steel Torrent in the Renaissance: Learning Empire Development in Balanced Civilization VI",
+    "ko": "균형을 맞춘 문명 VI 환경에서 제국의 발전 전략을 학습하는 문제를 다룬다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "https://arxiv.org/abs/2612.30741": {
+    "title": "A Tiny Head Is All You Need: Quality Estimation Head for Frozen LLMs",
+    "ko": "LLM의 가중치를 고정한 채 작은 출력 모듈을 붙여 품질을 추정한다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "https://arxiv.org/abs/2612.31126": {
+    "title": "A VLM and SAM 3 Pipeline for the VistaQA Zero-Shot Grounding Challenge",
+    "ko": "비전 언어 모델과 SAM 3를 결합해 별도 학습 없이 질문이 가리키는 이미지 영역을 찾는다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "https://arxiv.org/abs/2612.30827": {
+    "title": "A Wrong Turn in Addition: Generation, Routing, and Correction of Arithmetic Errors in LLMs",
+    "ko": "LLM이 덧셈을 틀리는 과정과 그 오류가 전파되고 수정되는 경로를 분석한다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "https://arxiv.org/abs/2612.30074": {
+    "title": "ACRL: Structured Multi-Context Reinforcement Learning for Complex Coverage Path Planning",
+    "ko": "여러 상황의 정보를 구조화해 복잡한 영역을 빠짐없이 이동하는 경로를 강화학습으로 계획한다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "https://arxiv.org/abs/2612.30580": {
+    "title": "ACTS: Controlling Evidence Acquisition Before Writing Questions for Search Agents",
+    "ko": "검색 에이전트용 질문을 만들기 전에 어떤 근거를 수집할지 제어하는 방법을 제안한다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "https://arxiv.org/abs/2612.30655": {
+    "title": "AeroDive: Skydive as a Zero-Shot Pilot for Aerial Vision-Language Navigation",
+    "ko": "항공 영상과 언어 지시를 함께 활용하는 탐색 문제에 추가 학습 없이 조종 모델을 적용한다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "https://arxiv.org/abs/2612.31168": {
+    "title": "AI Negotiators on eBay: Market Data versus General Intelligence",
+    "ko": "이베이에서 협상하는 AI의 성과에 시장 데이터와 일반 추론 능력이 각각 어떤 영향을 미치는지 비교한다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "https://arxiv.org/abs/2612.30293": {
+    "title": "AICC Bench: Do Full-Duplex Assistants Search When Needed and Deliver Correct Answers in Time?",
+    "ko": "동시에 듣고 말하는 음성 비서가 필요한 순간에 검색하고 제때 정확하게 답하는지 평가한다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "https://arxiv.org/abs/2612.30927": {
+    "title": "AION: Agentic Intent-Driven Orchestration for AI-Native 6G",
+    "ko": "AI를 중심으로 설계한 6G 환경에서 사용 의도에 따라 에이전트가 자원을 조율하는 방식을 제안한다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "https://arxiv.org/abs/2612.30774": {
+    "title": "AnnotateLLM: A Web Application Tool for LLM-based Text Annotation",
+    "ko": "LLM을 활용해 텍스트에 라벨을 붙이는 웹 도구 AnnotateLLM을 소개한다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "https://arxiv.org/abs/2612.29987": {
+    "title": "ARDrive: Adaptive Retrieval-Augmented Generation for Autonomous Driving",
+    "ko": "자율주행 상황에 따라 검색한 정보를 달리 활용하는 검색 증강 생성 방식을 다룬다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "https://arxiv.org/abs/2612.30585": {
+    "title": "ASPECT: Agent-Specific Parameter-Efficient Core Tuning for Multi-Agent LLM Workflows",
+    "ko": "여러 LLM 에이전트가 협업할 때 각자의 역할에 필요한 일부 매개변수만 조정하는 방법을 제안한다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "https://arxiv.org/abs/2612.30173": {
+    "title": "AstraBrain-Agent: Real-Time Agentic Robotics for Concurrent Human Interaction and Standing Roles",
+    "ko": "로봇이 맡은 임무를 계속 수행하면서 사람과 실시간으로 상호작용하는 구조를 제안한다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "https://arxiv.org/abs/2612.31345": {
+    "title": "AuroRUA: Training VLMs into Open-Source Robot-Use Agents with Reflective Fine-Tuning",
+    "ko": "비전 언어 모델이 자신의 동작을 돌아보며 로봇을 조작하도록 미세 조정하는 방법을 다룬다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "https://arxiv.org/abs/2612.30986": {
+    "title": "Automatic Transliteration of Aljamiado (Spanish Ajami) Historical Documents",
+    "ko": "아랍 문자로 스페인어를 기록한 역사 문서의 표기를 자동 변환하는 문제를 다룬다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "https://arxiv.org/abs/2612.30515": {
+    "title": "Averaging Principles for Central Flows at the Edge of Stability",
+    "ko": "학습이 안정과 불안정의 경계에 있을 때 중심 흐름에 적용되는 평균화 원리를 연구한다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "https://arxiv.org/abs/2610.19080": {
+    "title": "Backpropagating Verifier Rewards Through Continuous Flow Language Models",
+    "ko": "검증기가 부여한 보상을 연속 흐름 언어 모델을 통해 역전파하는 학습 방법을 다룬다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "https://arxiv.org/abs/2612.30710": {
+    "title": "Baton: Cross-Model Cache Reuse for Hybrid Language Models",
+    "ko": "서로 다른 하이브리드 언어 모델끼리 연산 캐시를 재사용하는 방법을 제안한다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "https://arxiv.org/abs/2612.30736": {
+    "title": "Bayesian Inference for Block-Regularized Cross-Validation: Model Evaluation and Selection in Text Learning",
+    "ko": "텍스트 학습에서 모델을 평가하고 선택하기 위해 블록 정규화 교차 검증에 베이즈 추론을 적용한다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "https://arxiv.org/abs/2612.30753": {
+    "title": "Benchmarking and Developing Optimized Agentic AI Workflows for Enterprise Customer Service in Dual-Control Environments",
+    "ko": "고객과 상담 에이전트가 모두 작업에 관여하는 환경에서 고객 지원 절차를 비교하고 최적화한다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "https://arxiv.org/abs/2612.31283": {
+    "title": "Bernstein Shape Maps for Smooth Soft-Robot Planning with Continuous Clearance Bounds",
+    "ko": "부드럽게 변형되는 로봇의 경로를 계획할 때 장애물과의 간격을 연속적으로 제한하는 방법을 제안한다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "https://arxiv.org/abs/2612.30455": {
+    "title": "Beyond Codebook Uniformity: Triplet-Level Metrics and Triplet-Driven Semantic IDs for Generative Retrieval",
+    "ko": "생성형 검색에서 세 항목 사이의 관계를 기준으로 의미 식별자를 만들고 평가하는 방식을 연구한다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "https://arxiv.org/abs/2612.30418": {
+    "title": "Beyond Physical Feasibility: Choquet-Calibrated Behavioral Admissibility for Constrained Diffusion Planning",
+    "ko": "물리적으로 가능한 경로 중 행동 제약까지 만족하는 경로를 확산 모델로 계획하는 방법을 다룬다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "https://arxiv.org/abs/2612.30069": {
+    "title": "Beyond Physical Harm: Towards a Conceptual Framework for Holistic Safety for Robots in Dementia Care",
+    "ko": "치매 돌봄 로봇의 안전을 물리적 상해 이외의 측면까지 포함해 평가하는 개념 틀을 제안한다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "https://arxiv.org/abs/2612.30995": {
+    "title": "Beyond Weight Reconstruction: Layer-Wise Compression Sensitivity in Large Language Models",
+    "ko": "LLM을 압축할 때 단순한 가중치 복원 오차 외에 각 층이 압축에 얼마나 민감한지 분석한다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "https://arxiv.org/abs/2612.30747": {
+    "title": "BiasBreakers@CC-MMD 2026: Token-Level Graph Reasoning for Single-Culture Misogynous Meme Detection",
+    "ko": "밈에 포함된 여성 혐오 표현을 탐지하기 위해 토큰 간 관계를 그래프로 추론한다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "https://arxiv.org/abs/2612.30423": {
+    "title": "Branch where it Matters: Adaptive Beam Search for Efficient Agentic Search",
+    "ko": "에이전트가 모든 단계에서 같은 수의 후보를 유지하는 대신 필요한 지점에서 탐색 경로를 늘리는 방법을 제시한다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "https://arxiv.org/abs/2610.17306": {
+    "title": "Calibrating LLM Explanations to Human Decisions with Reinforcement Learning",
+    "ko": "LLM이 생성하는 설명을 사람의 의사 결정에 맞추기 위해 강화학습을 적용한다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "https://arxiv.org/abs/2612.30659": {
+    "title": "Can Action-Free Vision Mislead World-Action Models?",
+    "ko": "행동 정보 없이 관찰한 영상이 환경과 행동을 함께 예측하는 모델을 잘못된 방향으로 이끌 수 있는지 묻는다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "https://arxiv.org/abs/2612.30902": {
+    "title": "Can large language models assess how well behaviour change techniques are delivered? Proof-of-concept study of exercise coaching transcripts",
+    "ko": "운동 코칭 대화를 바탕으로 행동 변화 기법의 전달 수준을 LLM이 평가할 수 있는지 살핀다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "https://arxiv.org/abs/2612.31309": {
+    "title": "Can Misalignment Spiral out of Control in AI Agent Teams?",
+    "ko": "여러 AI 에이전트가 협업할 때 목표와 어긋난 행동이 서로를 통해 커질 수 있는지 분석한다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "https://arxiv.org/abs/2612.30189": {
+    "title": "CareDrive-V2: Single-Trajectory Refinement Across Driving Planners",
+    "ko": "자율주행 경로 계획기가 만든 하나의 주행 궤적을 여러 계획기에 공통으로 적용할 수 있는 방식으로 다듬는다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "https://arxiv.org/abs/2612.31361": {
+    "title": "CaRP: Confidence and Reliability in Parsing",
+    "ko": "구문 분석 결과에 부여한 신뢰도와 실제 분석의 신뢰성을 다룬다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "https://arxiv.org/abs/2612.30511": {
+    "title": "Causal Intervention Matters: The Pursuit of Invariant Cues in Single-Domain Generalized Deep Metric Learning",
+    "ko": "단일 도메인에서 학습한 거리 척도가 다른 환경에서도 유효하도록 인과적 개입으로 불변 단서를 찾는다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "https://arxiv.org/abs/2612.31014": {
+    "title": "Challenging the Limits of Reliable CNN Classification for a Hidden Long-Range Order",
+    "ko": "숨겨진 장거리 질서가 있는 데이터를 합성곱 신경망이 얼마나 안정적으로 분류할 수 있는지 살펴본다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "https://arxiv.org/abs/2612.30271": {
+    "title": "CHARM: Benchmarking Capability-to-Harm Generalization in Generalist Robot Policies",
+    "ko": "범용 로봇 정책에서 한 작업의 수행 능력이 다른 상황의 위해 가능성으로 이어지는지 평가한다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "https://arxiv.org/abs/2612.31135": {
+    "title": "CLASP: Elastic Shape Clustering of Closed Curves",
+    "ko": "닫힌 곡선의 모양을 늘이거나 변형하는 성질을 반영해 비슷한 곡선끼리 묶는다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "https://arxiv.org/abs/2612.30461": {
+    "title": "CNS-Adapter: Exploring Cross-View Normal Support in Industrial Anomaly Detection",
+    "ko": "산업 영상의 이상 탐지에 다른 시점에서 관찰한 정상 사례를 활용하는 방법을 연구한다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "https://arxiv.org/abs/2612.30258": {
+    "title": "Code as Policies via Geometry-Conditioned Branching and Evolution",
+    "ko": "기하학적 조건에 따라 동작을 분기하고 개선하는 코드를 에이전트의 행동 정책으로 활용한다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "https://arxiv.org/abs/2612.30374": {
+    "title": "COGENT: Co-Evolving a Privileged Information Generator with Student Feedback for On-Policy Self-Distillation",
+    "ko": "모델이 자신의 출력을 다시 학습할 때 학생 모델의 피드백에 맞춰 추가 정보 생성기도 함께 개선한다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "https://arxiv.org/abs/2612.30715": {
+    "title": "Community Alignment for AI Community Note Writing",
+    "ko": "AI가 작성하는 커뮤니티 노트에 해당 공동체의 판단 기준을 반영하는 문제를 다룬다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "https://arxiv.org/abs/2612.30959": {
+    "title": "Conformal Preference Weighting for Label-Noise-Robust Direct Preference Optimization",
+    "ko": "선호 라벨에 오류가 섞여 있어도 직접 선호 최적화가 안정적으로 작동하도록 선호 쌍의 가중치를 조정한다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "https://arxiv.org/abs/2612.29779": {
+    "title": "Conscious Frontier Analysis Model: Learning-Based Path Planning for PointGoal Navigation",
+    "ko": "지정된 지점까지 이동하기 위해 탐색 영역의 경계를 고려하는 학습 기반 경로 계획 모델을 제안한다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "https://arxiv.org/abs/2612.31204": {
+    "title": "Contact Compensates for Occlusion: Adapting Pose Trackers with Contacts",
+    "ko": "물체가 일부 가려질 때 접촉 정보를 이용해 자세 추적기를 보정하는 방법을 다룬다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "https://arxiv.org/abs/2612.30587": {
+    "title": "Context or Mini-Labels? The Utility and Limits of Unlabeled Text in LLM Classification",
+    "ko": "LLM의 분류 작업에 라벨 없는 텍스트가 어떤 정보를 제공하고 어디에서 한계를 보이는지 살핀다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "https://arxiv.org/abs/2612.30570": {
+    "title": "Contextual Credit Diffusion for LLM Post-training",
+    "ko": "LLM 사후 학습에서 문맥에 따라 학습 기여도를 분배하는 방식을 제안한다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "https://arxiv.org/abs/2612.30544": {
+    "title": "Continual Learning via Activation Modulation",
+    "ko": "새로운 작업을 순차적으로 배우는 신경망에서 활성화 값을 조절하는 연속 학습 방법을 다룬다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "https://arxiv.org/abs/2612.30551": {
+    "title": "Controllable Synthetic Data for Data-Efficient Object Detection",
+    "ko": "생성 조건을 조정할 수 있는 합성 데이터를 활용해 적은 데이터로 객체 탐지 모델을 학습한다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "https://arxiv.org/abs/2612.30147": {
+    "title": "Credit-Guided Scaffolding for Reinforcement Learning of LLM Reasoning",
+    "ko": "LLM의 추론을 강화학습으로 훈련할 때 각 단계의 기여도에 따라 보조 단서를 제공한다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "https://arxiv.org/abs/2612.30435": {
+    "title": "Cross Encoders for Natural Logic: Data and Models",
+    "ko": "자연 논리 추론에 문장 쌍을 함께 인코딩하는 모델을 적용하고 관련 데이터를 소개한다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "https://arxiv.org/abs/2612.30283": {
+    "title": "CrossMemVLA: Anchor-Event Memory Coupling for Vision-Language-Action Models",
+    "ko": "비전·언어·행동 모델의 기억에서 기준점과 사건 정보를 연결하는 방식을 제안한다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "https://arxiv.org/abs/2612.30400": {
+    "title": "CueMem: Discovering Shared Visual Cues in Large Image Collections",
+    "ko": "대규모 이미지 모음에서 여러 사진이 공유하는 시각적 단서를 발견하는 방법을 연구한다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "https://arxiv.org/abs/2612.31127": {
+    "title": "CulturalSynth: Bridging the WEIRD Gap for More Equitable Cross-Cultural Opinion Predictions",
+    "ko": "문화권에 따른 의견 예측의 불균형을 줄이기 위해 합성 데이터를 활용하는 방법을 다룬다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "https://arxiv.org/abs/2612.30171": {
+    "title": "D2AVN: Efficient Direction-Decoupled Audio-Visual Navigation in Multi-Source and Reverberant Soundscapes",
+    "ko": "여러 소리와 잔향이 섞인 환경에서 음원 방향을 분리해 시청각 탐색에 활용한다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "https://arxiv.org/abs/2612.30244": {
+    "title": "DAMG: Difficulty-Aware Model Growth for Efficient Large Language Model Pre-Training",
+    "ko": "LLM 사전 학습 과정에서 학습 난이도에 맞춰 모델 크기를 키우는 방법을 제안한다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "https://arxiv.org/abs/2612.30164": {
+    "title": "DARL: Efficient Document-to-Markup Generation via Look-Ahead Diffusion Trajectory Sampling",
+    "ko": "확산 과정의 이후 경로를 미리 살피는 샘플링으로 문서를 마크업 형식으로 변환한다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "https://arxiv.org/abs/2612.31063": {
+    "title": "DARTCache: Dual-Stage Temporal Reuse Planning for Efficient Inversion-Based Editing",
+    "ko": "역변환 기반 편집에서 시간에 따라 재사용할 계산을 두 단계로 계획한다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "https://arxiv.org/abs/2612.31265": {
+    "title": "Decentralized Agent Swarms: How Do Agents Communicate and Coordinate?",
+    "ko": "중앙 관리자가 없는 에이전트 집단에서 정보가 오가고 행동이 조율되는 방식을 연구한다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "https://arxiv.org/abs/2612.30583": {
+    "title": "DeeperSWE: Same Repository, Deeper Tasks for Coding Agents",
+    "ko": "같은 코드 저장소에서 더 깊이 있는 과제를 구성해 코딩 에이전트를 평가한다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "https://arxiv.org/abs/2612.30125": {
+    "title": "Delegated-Authority Underuse in Large Language Models",
+    "ko": "LLM이 위임받은 권한을 충분히 활용하지 않는 현상을 살펴본다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "https://arxiv.org/abs/2612.29747": {
+    "title": "Delta Steering: Can RLVR Math Reasoning Transfer Across Models?",
+    "ko": "검증 가능한 보상으로 학습한 수학 추론 능력을 다른 모델로 옮길 수 있는지 평가한다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "https://arxiv.org/abs/2612.31363": {
+    "title": "Delta3R: Delta Memory for Streaming 3D Reconstruction",
+    "ko": "연속적으로 들어오는 영상에서 변화량을 기억해 3차원 구조를 복원하는 방법을 제안한다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "https://arxiv.org/abs/2612.30417": {
+    "title": "DiffAR: Intra-Block Autoregressive Decoding for Efficient Diffusion Language Models",
+    "ko": "확산 언어 모델의 한 블록 안에서 토큰을 순차적으로 생성해 디코딩 효율을 높이는 방법을 연구한다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "https://arxiv.org/abs/2610.12572": {
+    "title": "DiffusionART: Efficient, Stable and Scalable Reinforcement of Diffusion Models",
+    "ko": "확산 모델에 강화학습을 적용할 때 계산 효율과 학습 안정성, 확장성을 함께 고려한다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "https://arxiv.org/abs/2612.29789": {
+    "title": "DiPA-WM: Diffusion Policy Adaptation with Continual World Modeling",
+    "ko": "환경의 변화를 계속 학습하는 월드 모델을 사용해 확산 기반 행동 정책을 새 상황에 맞춘다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "https://arxiv.org/abs/2612.30683": {
+    "title": "Do World-Action Models Need Dense World Context? Progressive Sparse Forcing for Action DiTs",
+    "ko": "행동을 예측하는 모델이 주변 환경 정보를 얼마나 자세히 관찰해야 하는지 연구한다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "https://arxiv.org/abs/2612.30866": {
+    "title": "Drifting and Merging: The Dynamics of LLM Degeneration",
+    "ko": "LLM의 출력 품질이 저하되는 과정에서 나타나는 변화와 수렴 양상을 분석한다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "https://arxiv.org/abs/2612.30797": {
+    "title": "DUAL-AudioBench: Closed-Loop Evaluation of Belief-State Synchronization in Audio-Conditioned Voice Agents",
+    "ko": "음성 에이전트가 대화 상대와 상황에 대한 인식을 맞춰 가는 과정을 상호작용 속에서 평가한다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "https://arxiv.org/abs/2612.30398": {
+    "title": "Dynamic Adverse Weather Video Restoration with Event-Based Disturbance-Aware Mask",
+    "ko": "날씨에 따라 달라지는 영상 손상 영역을 이벤트 정보로 찾아 복원하는 방식을 다룬다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "https://arxiv.org/abs/2612.31170": {
+    "title": "Easy Scaling with Batched Transformers",
+    "ko": "여러 입력을 묶어 처리하는 트랜스포머의 규모를 확장하는 방법을 제안한다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "https://arxiv.org/abs/2603.23667": {
+    "title": "Echoes: A semantically-aligned music deepfake detection dataset",
+    "ko": "음악 딥페이크 탐지를 위해 의미적 대응 관계를 맞춘 데이터셋 Echoes를 소개한다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "https://arxiv.org/abs/2612.30841": {
+    "title": "EmbedKV: Scalable KV Cache Compression via Embedded Transform Coding",
+    "ko": "임베디드 변환 부호화로 언어 모델의 키·값 캐시를 압축하는 방법을 제안한다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "https://arxiv.org/abs/2612.30935": {
+    "title": "EMDiT: A Multimodal Diffusion Transformer for Unified EEG Decoding",
+    "ko": "여러 종류의 정보를 결합하는 확산 트랜스포머로 뇌파 신호를 해석한다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "https://arxiv.org/abs/2611.13614": {
+    "title": "Emilia2: A Large-Scale Dataset for Controllable Long-Form Speech Generation",
+    "ko": "긴 음성을 생성할 때 발화 특성을 조절할 수 있도록 만든 대규모 데이터셋을 소개한다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "https://arxiv.org/abs/2612.30218": {
+    "title": "Etak: General Embodied Navigation with Evolving Associative Memory and Agentic Harness",
+    "ko": "환경을 탐색하며 연상 기억을 갱신하는 범용 이동 에이전트 구조를 제안한다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "https://arxiv.org/abs/2612.30536": {
+    "title": "Evaluating Cultural Knowledge and Reasoning in LLMs Through Persian Allusions",
+    "ko": "페르시아어의 문화적 암시를 이용해 LLM의 문화 지식과 추론 능력을 함께 평가한다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "acm-ccs:2026:9b589a53fd423e4f": {
+    "title": "(A)iSpy: Parasitic Trojans for Machine Learning Infrastructure",
+    "ko": "머신러닝 인프라에 기생하는 트로이 목마가 일으키는 보안 위험을 살핀다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "acm-ccs:2026:f60733013285fe76": {
+    "title": "A Large-scale Measurement of In-Page Prompt Injections Against LLM Web Agents",
+    "ko": "LLM 웹 에이전트를 겨냥한 페이지 내 프롬프트 주입 현상을 대규모로 측정한다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "acm-ccs:2026:db4061276829a866": {
+    "title": "Adaptive Diffusion Freezing: Privacy-preserving Diffusion Models Against Membership Inference Attacks",
+    "ko": "확산 모델의 일부를 선택적으로 고정해 학습 데이터의 포함 여부가 노출되는 위험을 줄이는 방식을 연구한다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "acm-ccs:2026:0620e8c03ccd4374": {
+    "title": "Azkaban: A Zero-Knowledge Abstract Analysis for Neural Networks",
+    "ko": "신경망의 추상 분석에 영지식 기법을 적용하는 Azkaban을 소개한다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
+  "acm-ccs:2026:943117cbd983e55f": {
+    "title": "Beyond One-Size-Fits-All: Neural Networks for Differentially Private Tabular Data Synthesis",
+    "ko": "차등 개인정보 보호를 적용해 표 형식의 합성 데이터를 만들 때 신경망을 활용하는 방법을 다룬다.",
+    "basis": "title",
+    "checked_on": "2026-12-21"
+  },
   "https://arxiv.org/abs/2608.24191": {
     "title": "'Ghaib in Translation' aka Unseen Harm: Measuring Cross-Script Safety Inconsistency with 'Missed-in-Urdu' Scores in LLM Hate Speech Detection",
     "ko": "우르두어와 영어 번역문에서 LLM의 혐오 표현 판정이 달라지는 현상을 측정해, 언어·문자 체계별 안전성 평가의 공백을 살핀다.",

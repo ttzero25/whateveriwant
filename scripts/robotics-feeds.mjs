@@ -16,7 +16,7 @@ export function classify(text,source){
 }
 export function parseFeed(source,text){
  const $=load(text,{xmlMode:true}),items=[];
- if(!$('rss,feed').length)throw Error('Invalid feed document');
+ if(!$(source==='ros'?'rss':'feed').length||$('entry > title').toArray().some(title=>$(title).text().trim()==='Error'))throw Error('Invalid feed document');
  let valid=0;
  const ros=source==='ros',entries=$(ros?'item':'entry');
  entries.each((_,entry)=>{
