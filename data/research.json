@@ -1,20 +1,20 @@
 {
   "automation_enabled": true,
-  "attempted_at": "2026-12-21T07:56:52.488Z",
+  "attempted_at": "2026-12-22T03:56:38.889Z",
   "sources": [
     {
       "id": "openai",
       "name": "OpenAI",
       "url": "https://openai.com/news/rss.xml",
       "home": "https://openai.com/news/",
-      "attempted_at": "2026-12-21T02:10:58.586Z",
-      "last_success": "2026-12-21T02:10:58.586Z",
+      "attempted_at": "2026-12-22T03:56:38.889Z",
+      "last_success": "2026-12-22T03:56:38.889Z",
       "status": "ok",
       "endpoints": [
         {
           "url": "https://openai.com/news/rss.xml",
           "status": "ok",
-          "last_success": "2026-12-21T02:10:58.586Z"
+          "last_success": "2026-12-22T03:56:38.889Z"
         }
       ],
       "count": 60
@@ -28,19 +28,19 @@
         "https://www.anthropic.com/news"
       ],
       "home": "https://www.anthropic.com/news",
-      "attempted_at": "2026-12-21T07:56:52.488Z",
-      "last_success": "2026-12-21T07:56:52.488Z",
+      "attempted_at": "2026-12-22T03:56:38.889Z",
+      "last_success": "2026-12-22T03:56:38.889Z",
       "status": "ok",
       "endpoints": [
         {
           "url": "https://www.anthropic.com/research",
           "status": "ok",
-          "last_success": "2026-12-21T07:56:52.488Z"
+          "last_success": "2026-12-22T03:56:38.889Z"
         },
         {
           "url": "https://www.anthropic.com/news",
           "status": "ok",
-          "last_success": "2026-12-21T07:56:52.488Z"
+          "last_success": "2026-12-22T03:56:38.889Z"
         }
       ],
       "count": 60
@@ -54,20 +54,68 @@
         "cs.AI · cs.LG · cs.CL · cs.CV · cs.RO · cs.SD · cs.CR 논문",
         "cs.AI · cs.LG · cs.CL · cs.CV · cs.RO · cs.SD · cs.CR papers"
       ],
-      "attempted_at": "2026-12-21T07:17:11.690Z",
-      "last_success": "2026-12-21T07:17:11.690Z",
+      "attempted_at": "2026-12-22T03:56:38.889Z",
+      "last_success": "2026-12-22T03:56:38.889Z",
       "status": "ok",
       "endpoints": [
         {
           "url": "https://rss.arxiv.org/rss/cs.AI+cs.LG+cs.CL+cs.CV+cs.RO+cs.SD+cs.CR",
           "status": "ok",
-          "last_success": "2026-12-21T07:17:11.690Z"
+          "last_success": "2026-12-22T03:56:38.889Z"
         }
       ],
       "count": 403
     }
   ],
   "items": [
+    {
+      "source": "openai",
+      "title": "Introducing OpenAI Voyager",
+      "url": "https://openai.com/index/voyager",
+      "published_at": "2026-12-21T14:00:00.000Z",
+      "category": "Release",
+      "channel": "news",
+      "date": "2026-12-21",
+      "date_kind": "published",
+      "kind": "official",
+      "tags": [
+        "research"
+      ],
+      "excerpt": "OpenAI Voyager is a new program giving companies and researchers access to the next major leaps in AI capabilities to solve longstanding problems and achieve…",
+      "first_seen": "2026-12-22T03:56:38.889Z"
+    },
+    {
+      "source": "openai",
+      "title": "GPT-Ada helps physicists make progress on decades-old problems",
+      "url": "https://openai.com/index/gpt-ada-physics",
+      "published_at": "2026-12-21T06:00:00.000Z",
+      "category": "Science",
+      "channel": "news",
+      "date": "2026-12-21",
+      "date_kind": "published",
+      "kind": "official",
+      "tags": [
+        "research"
+      ],
+      "excerpt": "In two preprints, physicists describe how GPT-Ada helped them model an accelerating universe and move closer to simulating the Standard Model in real time.",
+      "first_seen": "2026-12-22T03:56:38.889Z"
+    },
+    {
+      "source": "openai",
+      "title": "The next generation of game development",
+      "url": "https://openai.com/index/next-generation-game-development",
+      "published_at": "2026-12-21T05:44:00.000Z",
+      "category": "Publication",
+      "channel": "news",
+      "date": "2026-12-21",
+      "date_kind": "published",
+      "kind": "official",
+      "tags": [
+        "research"
+      ],
+      "excerpt": "OpenAI used GPT-Ada to build two games in two weeks.",
+      "first_seen": "2026-12-22T03:56:38.889Z"
+    },
     {
       "source": "arxiv",
       "title": "4-round (resp. 5-round) Luby-Rackoff Construction is--indeed--a qPRP (resp. qSPRP)",
@@ -7382,6 +7430,118 @@
       "first_seen": "2026-12-21T07:17:11.690Z"
     },
     {
+      "source": "anthropic",
+      "title": "How AI is changing AI research",
+      "url": "https://www.anthropic.com/research/ai-changing-ai-research",
+      "published_at": "2026-12-21T00:00:00.000Z",
+      "category": "",
+      "channel": "research",
+      "date": "2026-12-21",
+      "date_kind": "published",
+      "kind": "official",
+      "tags": [
+        "research"
+      ],
+      "excerpt": "We share new data on how research work is changing at Anthropic.",
+      "first_seen": "2026-12-22T03:56:38.889Z"
+    },
+    {
+      "source": "anthropic",
+      "title": "Introducing Claude Opus 5.6 and Claude Sonnet 5.6",
+      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "published_at": "2026-12-21T00:00:00.000Z",
+      "category": "",
+      "channel": "news",
+      "date": "2026-12-21",
+      "date_kind": "published",
+      "kind": "official",
+      "tags": [
+        "research"
+      ],
+      "excerpt": "More intelligent models for coding, analysis, and visual work.",
+      "first_seen": "2026-12-22T03:56:38.889Z"
+    },
+    {
+      "source": "anthropic",
+      "title": "Piloting a speed limit on AI self-improvement",
+      "url": "https://www.anthropic.com/news/piloting-a-speed-limit",
+      "published_at": "2026-12-21T00:00:00.000Z",
+      "category": "",
+      "channel": "news",
+      "date": "2026-12-21",
+      "date_kind": "published",
+      "kind": "official",
+      "tags": [
+        "research"
+      ],
+      "excerpt": "What we learned from holding a new frontier model back from capabilities research for 14 days.",
+      "first_seen": "2026-12-22T03:56:38.889Z"
+    },
+    {
+      "source": "anthropic",
+      "title": "Sharing our current approach to aligning Claude",
+      "url": "https://www.anthropic.com/research/aligning-claude",
+      "published_at": "2026-12-21T00:00:00.000Z",
+      "category": "Alignment",
+      "channel": "news",
+      "date": "2026-12-21",
+      "date_kind": "published",
+      "kind": "official",
+      "tags": [
+        "safety"
+      ],
+      "excerpt": "We’re publishing two technical reports on our process for alignment.",
+      "first_seen": "2026-12-22T03:56:38.889Z"
+    },
+    {
+      "source": "anthropic",
+      "title": "Updating Claude’s constitution",
+      "url": "https://www.anthropic.com/news/updating-claudes-constitution",
+      "published_at": "2026-12-21T00:00:00.000Z",
+      "category": "",
+      "channel": "news",
+      "date": "2026-12-21",
+      "date_kind": "published",
+      "kind": "official",
+      "tags": [
+        "research"
+      ],
+      "excerpt": "We’ve updated Claude’s constitution, which describes the character and behavior we’re aiming for in training Claude.",
+      "first_seen": "2026-12-22T03:56:38.889Z"
+    },
+    {
+      "source": "openai",
+      "title": "Hebbia gets the right answer in 40% fewer steps with GPT-6.3",
+      "url": "https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra",
+      "published_at": "2026-12-21T00:00:00.000Z",
+      "category": "Startup",
+      "channel": "news",
+      "date": "2026-12-21",
+      "date_kind": "published",
+      "kind": "official",
+      "tags": [
+        "research"
+      ],
+      "excerpt": "With GPT-6.3 Astra, Hebbia helps deal teams spend less time piecing together numbers and more time weighing what they mean.",
+      "first_seen": "2026-12-22T03:56:38.889Z"
+    },
+    {
+      "source": "openai",
+      "title": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
+      "url": "https://openai.com/index/introducing-gpt-6-2-cyber",
+      "published_at": "2026-12-21T00:00:00.000Z",
+      "category": "Product",
+      "channel": "news",
+      "date": "2026-12-21",
+      "date_kind": "published",
+      "kind": "official",
+      "tags": [
+        "security"
+      ],
+      "excerpt": "Meet GPT-6.2 Cyber, OpenAI’s newest cybersecurity model for vulnerability research and binary reverse engineering, with early access through Daybreak Red.",
+      "first_seen": "2026-12-22T03:56:38.889Z"
+    },
+    {
       "source": "openai",
       "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
       "url": "https://openai.com/index/human-oversight-of-ai-research",
@@ -8007,6 +8167,22 @@
     },
     {
       "source": "openai",
+      "title": "Firmware Vulnerability Research With Codex",
+      "url": "https://openai.com/business/learn/firmware-vulnerability-research-with-codex",
+      "published_at": "2026-12-10T00:00:00.000Z",
+      "category": "Guides",
+      "channel": "news",
+      "date": "2026-12-10",
+      "date_kind": "published",
+      "kind": "official",
+      "tags": [
+        "security"
+      ],
+      "excerpt": "Learn how security teams use Codex to inspect firmware binaries, trace reachable attack paths, and validate findings on devices they’re authorized to test.",
+      "first_seen": "2026-12-22T03:56:38.889Z"
+    },
+    {
+      "source": "openai",
       "title": "OpenAI and Moonshot partner to introduce earlier interventions to help prevent violence-related harm",
       "url": "https://openai.com/index/violence-interventions-in-chatgpt",
       "published_at": "2026-12-09T18:00:00.000Z",
@@ -8202,8 +8378,8 @@
       "title": "Measuring model capabilities for pacing the frontier",
       "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
       "published_at": "2026-12-04T00:00:00.000Z",
-      "category": "Scaling laws",
-      "channel": "news",
+      "category": "",
+      "channel": "research",
       "date": "2026-12-04",
       "date_kind": "published",
       "kind": "official",
@@ -8567,86 +8743,6 @@
       "first_seen": "2026-11-25T05:27:10.591Z"
     },
     {
-      "source": "openai",
-      "title": "How iFood scales coding agents across 15,000 repositories",
-      "url": "https://openai.com/business/customer-stories/ifood",
-      "published_at": "2026-11-24T00:00:00.000Z",
-      "category": "",
-      "channel": "news",
-      "date": "2026-11-24",
-      "date_kind": "published",
-      "kind": "official",
-      "tags": [
-        "research"
-      ],
-      "excerpt": "",
-      "first_seen": "2026-11-25T05:27:10.591Z"
-    },
-    {
-      "source": "openai",
-      "title": "How Intentful uses dots to make more time for growth",
-      "url": "https://openai.com/business/customer-stories/intentful-dots",
-      "published_at": "2026-11-24T00:00:00.000Z",
-      "category": "",
-      "channel": "news",
-      "date": "2026-11-24",
-      "date_kind": "published",
-      "kind": "official",
-      "tags": [
-        "research"
-      ],
-      "excerpt": "Marina Petrova’s dot Aria helps research websites and build proposals, while proactively flagging messages and resolving issues.",
-      "first_seen": "2026-11-25T05:27:10.591Z"
-    },
-    {
-      "source": "openai",
-      "title": "OpenAI and Cisco introduce Shirudo",
-      "url": "https://openai.com/index/introducing-shirudo",
-      "published_at": "2026-11-23T21:20:00.000Z",
-      "category": "Security",
-      "channel": "news",
-      "date": "2026-11-23",
-      "date_kind": "published",
-      "kind": "official",
-      "tags": [
-        "security"
-      ],
-      "excerpt": "OpenAI and Cisco introduce Shirudo, an open-source runtime for Linux.",
-      "first_seen": "2026-11-24T06:57:49.965Z"
-    },
-    {
-      "source": "openai",
-      "title": "Connected intelligence for in-house legal",
-      "url": "https://openai.com/business/learn/connected-intelligence-for-in-house-legal",
-      "published_at": "2026-11-23T08:00:00.000Z",
-      "category": "Webinars",
-      "channel": "news",
-      "date": "2026-11-23",
-      "date_kind": "published",
-      "kind": "official",
-      "tags": [
-        "research"
-      ],
-      "excerpt": "Watch OpenAI’s Stacey Wang and Craig Bruney, Mary O’Carroll of LECG, and Cooley’s Richard Segal explore how AI can help in-house legal teams connect business…",
-      "first_seen": "2026-11-24T06:57:49.965Z"
-    },
-    {
-      "source": "openai",
-      "title": "Richpanel helps companies automate 50% of support in 30 days",
-      "url": "https://openai.com/business/customer-stories/richpanel-ai-customer-support",
-      "published_at": "2026-11-23T08:00:00.000Z",
-      "category": "Startup",
-      "channel": "news",
-      "date": "2026-11-23",
-      "date_kind": "published",
-      "kind": "official",
-      "tags": [
-        "research"
-      ],
-      "excerpt": "Richpanel uses GPT-6 Astra and GPT-6.1 Sol to equip its AI support agents with tools and procedures, and GPT-6 Luna for their conversations.",
-      "first_seen": "2026-11-24T06:57:49.965Z"
-    },
-    {
       "source": "anthropic",
       "title": "Working with AI",
       "url": "https://www.anthropic.com/research/working-with-ai",
@@ -8661,22 +8757,6 @@
       ],
       "excerpt": "We interviewed people at 58 companies that use Claude about how AI is changing their work.",
       "first_seen": "2026-12-21T07:56:52.488Z"
-    },
-    {
-      "source": "openai",
-      "title": "Perplexity and Intelligence",
-      "url": "https://openai.com/index/perplexity-and-intelligence",
-      "published_at": "2026-11-22T00:00:00.000Z",
-      "category": "Research",
-      "channel": "research",
-      "date": "2026-11-22",
-      "date_kind": "published",
-      "kind": "official",
-      "tags": [
-        "research"
-      ],
-      "excerpt": "How perplexity measures progress in AI models, and why it could help developers establish a shared approach to evaluating emerging capabilities.",
-      "first_seen": "2026-11-23T03:43:54.745Z"
     },
     {
       "source": "anthropic",
@@ -9197,38 +9277,6 @@
     },
     {
       "source": "anthropic",
-      "title": "2026 Usage Policy update",
-      "url": "https://www.anthropic.com/news/2026-usage-policy-update",
-      "published_at": "2026-10-08T00:00:00.000Z",
-      "category": "Announcements",
-      "channel": "news",
-      "date": "2026-10-08",
-      "date_kind": "published",
-      "kind": "official",
-      "tags": [
-        "research"
-      ],
-      "excerpt": "We’re publishing a new version of our Usage Policy.",
-      "first_seen": "2026-10-09T02:57:13.046Z"
-    },
-    {
-      "source": "anthropic",
-      "title": "Building on our commitment to American scientific discovery",
-      "url": "https://www.anthropic.com/news/genesis-mission-commitment",
-      "published_at": "2026-10-08T00:00:00.000Z",
-      "category": "Announcements",
-      "channel": "news",
-      "date": "2026-10-08",
-      "date_kind": "published",
-      "kind": "official",
-      "tags": [
-        "research"
-      ],
-      "excerpt": "Anthropic is committing $150 million over three years to the Genesis Mission, a federal initiative to accelerate scientific and technological discovery through AI.",
-      "first_seen": "2026-10-09T02:57:13.046Z"
-    },
-    {
-      "source": "anthropic",
       "title": "Introducing the Anthropic Cyber Mission",
       "url": "https://www.anthropic.com/news/anthropic-cyber-mission",
       "published_at": "2026-10-08T00:00:00.000Z",
@@ -9260,54 +9308,6 @@
       ],
       "excerpt": "We’re launching OSS Scanner, an opt-in vulnerability scanner for the open-source ecosystem informed by our experience using Claude to find vulnerabilities during Project Glasswing.",
       "first_seen": "2026-10-09T02:57:13.046Z"
-    },
-    {
-      "source": "anthropic",
-      "title": "The missing map of the sky",
-      "url": "https://www.anthropic.com/research/the-missing-map-of-the-sky",
-      "published_at": "2026-10-08T00:00:00.000Z",
-      "category": "Science",
-      "channel": "research",
-      "date": "2026-10-08",
-      "date_kind": "published",
-      "kind": "official",
-      "tags": [
-        "research"
-      ],
-      "excerpt": "Claude Science helped produce the first complete map of the sky in UV light",
-      "first_seen": "2026-10-09T02:57:13.046Z"
-    },
-    {
-      "source": "anthropic",
-      "title": "Introducing Claude Haiku 5.5",
-      "url": "https://www.anthropic.com/claude-haiku-5-5",
-      "published_at": "2026-10-07T00:00:00.000Z",
-      "category": "",
-      "channel": "news",
-      "date": "2026-10-07",
-      "date_kind": "published",
-      "kind": "official",
-      "tags": [
-        "research"
-      ],
-      "excerpt": "Claude Haiku 5.5 is our fastest, most capable small model.",
-      "first_seen": "2026-10-08T02:42:48.759Z"
-    },
-    {
-      "source": "anthropic",
-      "title": "Expanding the Cyber Verification Program",
-      "url": "https://www.anthropic.com/news/cyber-verification-program",
-      "published_at": "2026-10-06T00:00:00.000Z",
-      "category": "Announcements",
-      "channel": "news",
-      "date": "2026-10-06",
-      "date_kind": "published",
-      "kind": "official",
-      "tags": [
-        "security"
-      ],
-      "excerpt": "We’re launching a new, expanded version of our Cyber Verification Program (CVP), which makes advanced cyber capabilities and reduced blocking classifiers available to qualifying security…",
-      "first_seen": "2026-10-07T02:25:37.180Z"
     }
   ]
 }
