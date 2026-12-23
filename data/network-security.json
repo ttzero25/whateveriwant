@@ -1,6 +1,6 @@
 {
   "automation_enabled": true,
-  "attempted_at": "2026-12-22T03:57:11.338Z",
+  "attempted_at": "2026-12-23T03:21:32.215Z",
   "sources": [
     {
       "id": "netsec",
@@ -11,14 +11,14 @@
         "TLS·DNS·BGP·DDoS 등 네트워크 보안 프리프린트",
         "Preprints on TLS, DNS, BGP, DDoS and network security"
       ],
-      "attempted_at": "2026-12-22T03:57:11.338Z",
-      "last_success": "2026-12-22T03:57:11.338Z",
+      "attempted_at": "2026-12-23T03:21:32.215Z",
+      "last_success": "2026-12-23T03:21:32.215Z",
       "status": "ok",
       "endpoints": [
         {
           "url": "https://export.arxiv.org/api/query?search_query=%28all%3A%22network+security%22+OR+all%3A%22DNS+security%22+OR+all%3ABGP+OR+all%3ADDoS+OR+all%3A%22traffic+analysis%22+OR+all%3A%22intrusion+detection%22+OR+all%3Afirewall+OR+all%3A%22TLS+protocol%22%29+AND+%28all%3Asecurity+OR+all%3Aattack+OR+all%3Aadversarial+OR+all%3Aintrusion+OR+all%3Aspoofing+OR+all%3Avulnerability+OR+all%3Aprivacy%29&start=0&max_results=60&sortBy=submittedDate&sortOrder=descending",
           "status": "ok",
-          "last_success": "2026-12-22T03:57:11.338Z"
+          "last_success": "2026-12-23T03:21:32.215Z"
         }
       ],
       "count": 60
@@ -32,20 +32,66 @@
         "무선·셀룰러·프로토콜·익명 통신 프리프린트",
         "Preprints on wireless, cellular, protocol and anonymity security"
       ],
-      "attempted_at": "2026-12-22T03:57:11.338Z",
-      "last_success": "2026-12-22T03:57:11.338Z",
+      "attempted_at": "2026-12-23T03:21:32.215Z",
+      "last_success": "2026-12-23T03:21:32.215Z",
       "status": "ok",
       "endpoints": [
         {
           "url": "https://export.arxiv.org/api/query?search_query=%28all%3A%225G%22+OR+all%3ALTE+OR+all%3A%22Wi-Fi%22+OR+all%3ABluetooth+OR+all%3A%22wireless+security%22+OR+all%3AQUIC+OR+all%3A%22routing+security%22+OR+all%3ATor+OR+all%3Aanonymity%29+AND+%28all%3Asecurity+OR+all%3Aattack+OR+all%3Aadversarial+OR+all%3Aintrusion+OR+all%3Aspoofing+OR+all%3Avulnerability+OR+all%3Aprivacy%29&start=0&max_results=60&sortBy=submittedDate&sortOrder=descending",
           "status": "ok",
-          "last_success": "2026-12-22T03:57:11.338Z"
+          "last_success": "2026-12-23T03:21:32.215Z"
         }
       ],
       "count": 60
     }
   ],
   "items": [
+    {
+      "source": "wireless",
+      "title": "Assessing School Vulnerability to Climate Extremes and Atmospheric Pollution: A Multi-hazard Geospatial Framework",
+      "url": "https://arxiv.org/abs/2612.35588v1",
+      "date": "2026-12-21",
+      "published_at": "2026-12-21T18:35:44.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "wireless"
+      ],
+      "excerpt": "Climate-related hazards and atmospheric pollution pose substantial challenges to educational infrastructure, particularly in regions characterised by heterogeneous environmental exposure and limited institutional coping capacity.",
+      "first_seen": "2026-12-23T03:21:32.215Z"
+    },
+    {
+      "source": "netsec",
+      "title": "IDS-LLMBench: Benchmarking Different Large Language Models for Network Intrusion Detection",
+      "url": "https://arxiv.org/abs/2612.33507v1",
+      "date": "2026-12-20",
+      "published_at": "2026-12-20T17:37:31.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "defense"
+      ],
+      "excerpt": "Classical machine-learning approaches to network intrusion detection offer limited adaptability and interpretability, motivating growing interest in large language models (LLMs).",
+      "first_seen": "2026-12-23T03:21:32.215Z"
+    },
+    {
+      "source": "netsec",
+      "title": "One-Pass Certified and Adaptive Network Intrusion Detection under Cost-Weighted Threat Models",
+      "url": "https://arxiv.org/abs/2612.32884v1",
+      "date": "2026-12-20",
+      "published_at": "2026-12-20T05:34:02.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "protocol",
+        "defense"
+      ],
+      "excerpt": "Deep-learning intrusion detectors can be evaded by perturbed flows, degrade as traffic and attack families drift, and must run on edge gateways with little compute.",
+      "first_seen": "2026-12-23T03:21:32.215Z"
+    },
     {
       "source": "wireless",
       "title": "Sniffing Large Language Models Over the Air",
@@ -427,6 +473,22 @@
       ],
       "excerpt": "Network domain specific Intrusion Detection Systems(IDS) have diversified to target specific domains or specific attacks per domain, creating a large number of them.",
       "first_seen": "2026-12-12T12:20:14.386Z"
+    },
+    {
+      "source": "netsec",
+      "title": "Enhanced Scalable, Generalizable, and Transferrable Cross-Domain Invariant Network Analysis and Intrusion Detection System Using Deep Learning",
+      "url": "https://arxiv.org/abs/2612.17175v2",
+      "date": "2026-12-10",
+      "published_at": "2026-12-10T17:40:03.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "protocol",
+        "defense"
+      ],
+      "excerpt": "Network domain specific Intrusion Detection Systems(IDS) have diversified to target specific domains or specific attacks per domain, creating a large number of them.",
+      "first_seen": "2026-12-23T03:21:32.215Z"
     },
     {
       "source": "netsec",
@@ -1729,53 +1791,6 @@
       "first_seen": "2026-11-23T03:44:13.328Z"
     },
     {
-      "source": "netsec",
-      "title": "Markdown Is Not a Firewall: four coding agents, one rules file, four boundaries",
-      "url": "https://arxiv.org/abs/2611.27112v1",
-      "date": "2026-11-20",
-      "published_at": "2026-11-20T04:35:33.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "defense"
-      ],
-      "excerpt": "Teams put a one-page rules file in a repository and call it a control on coding agents.",
-      "first_seen": "2026-11-23T03:44:13.328Z"
-    },
-    {
-      "source": "netsec",
-      "title": "ZoionNET: Low-Power Animal Intrusion Detection Using an Acoustic Deep-Learning Classifier for a Cellular Remote-Sensing System",
-      "url": "https://arxiv.org/abs/2611.26112v1",
-      "date": "2026-11-19",
-      "published_at": "2026-11-19T13:40:38.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "wireless",
-        "defense"
-      ],
-      "excerpt": "Crop raiding and village intrusion by elephants and large felids impose a recurring cost on communities along forest boundaries in southern India, and existing camera-based…",
-      "first_seen": "2026-11-21T04:01:02.319Z"
-    },
-    {
-      "source": "netsec",
-      "title": "Phantom of the Masquerade: Graph Neural Network-Based Detection of Masquerade Attacks in Controller Area Networks",
-      "url": "https://arxiv.org/abs/2611.26094v1",
-      "date": "2026-11-19",
-      "published_at": "2026-11-19T13:30:46.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "protocol",
-        "defense"
-      ],
-      "excerpt": "The lack of built-in security in controller area networks (CANs) exposes modern vehicles and industrial systems to masquerade attacks that can compromise safety and reliability.",
-      "first_seen": "2026-11-21T04:01:02.319Z"
-    },
-    {
       "source": "wireless",
       "title": "A Brief Overview of Non-Terrestrial Networks (Updated 2026)",
       "url": "https://arxiv.org/abs/2611.25984v1",
@@ -1883,23 +1898,6 @@
       ],
       "excerpt": "AI is increasingly used for cybersecurity tasks such as intrusion and malware detection, in enterprise, industrial, vehicular and mobile networks.",
       "first_seen": "2026-11-24T06:58:04.632Z"
-    },
-    {
-      "source": "wireless",
-      "title": "Baryonic Keys and the Inheritance of Crypto-Assets: Revisiting the Tales From the Crypt Protocol",
-      "url": "https://arxiv.org/abs/2611.20782v1",
-      "date": "2026-11-16",
-      "published_at": "2026-11-16T09:32:07.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "protocol",
-        "traffic",
-        "privacy"
-      ],
-      "excerpt": "The inheritance of crypto-assets faces a structural obstacle: ownership is the knowledge of a key, so the key either disappears with its owner or has…",
-      "first_seen": "2026-11-18T04:25:51.358Z"
     }
   ]
 }
