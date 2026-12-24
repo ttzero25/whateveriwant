@@ -1,6 +1,6 @@
 {
   "automation_enabled": true,
-  "attempted_at": "2026-12-23T03:21:32.215Z",
+  "attempted_at": "2026-12-24T03:19:44.750Z",
   "sources": [
     {
       "id": "netsec",
@@ -11,14 +11,14 @@
         "TLS·DNS·BGP·DDoS 등 네트워크 보안 프리프린트",
         "Preprints on TLS, DNS, BGP, DDoS and network security"
       ],
-      "attempted_at": "2026-12-23T03:21:32.215Z",
-      "last_success": "2026-12-23T03:21:32.215Z",
+      "attempted_at": "2026-12-24T03:19:44.750Z",
+      "last_success": "2026-12-24T03:19:44.750Z",
       "status": "ok",
       "endpoints": [
         {
           "url": "https://export.arxiv.org/api/query?search_query=%28all%3A%22network+security%22+OR+all%3A%22DNS+security%22+OR+all%3ABGP+OR+all%3ADDoS+OR+all%3A%22traffic+analysis%22+OR+all%3A%22intrusion+detection%22+OR+all%3Afirewall+OR+all%3A%22TLS+protocol%22%29+AND+%28all%3Asecurity+OR+all%3Aattack+OR+all%3Aadversarial+OR+all%3Aintrusion+OR+all%3Aspoofing+OR+all%3Avulnerability+OR+all%3Aprivacy%29&start=0&max_results=60&sortBy=submittedDate&sortOrder=descending",
           "status": "ok",
-          "last_success": "2026-12-23T03:21:32.215Z"
+          "last_success": "2026-12-24T03:19:44.750Z"
         }
       ],
       "count": 60
@@ -32,20 +32,80 @@
         "무선·셀룰러·프로토콜·익명 통신 프리프린트",
         "Preprints on wireless, cellular, protocol and anonymity security"
       ],
-      "attempted_at": "2026-12-23T03:21:32.215Z",
-      "last_success": "2026-12-23T03:21:32.215Z",
+      "attempted_at": "2026-12-24T03:19:44.750Z",
+      "last_success": "2026-12-24T03:19:44.750Z",
       "status": "ok",
       "endpoints": [
         {
           "url": "https://export.arxiv.org/api/query?search_query=%28all%3A%225G%22+OR+all%3ALTE+OR+all%3A%22Wi-Fi%22+OR+all%3ABluetooth+OR+all%3A%22wireless+security%22+OR+all%3AQUIC+OR+all%3A%22routing+security%22+OR+all%3ATor+OR+all%3Aanonymity%29+AND+%28all%3Asecurity+OR+all%3Aattack+OR+all%3Aadversarial+OR+all%3Aintrusion+OR+all%3Aspoofing+OR+all%3Avulnerability+OR+all%3Aprivacy%29&start=0&max_results=60&sortBy=submittedDate&sortOrder=descending",
           "status": "ok",
-          "last_success": "2026-12-23T03:21:32.215Z"
+          "last_success": "2026-12-24T03:19:44.750Z"
         }
       ],
       "count": 60
     }
   ],
   "items": [
+    {
+      "source": "wireless",
+      "title": "The VoicePrivacy 2026 Challenge: Advancing Privacy and Utility in Multilingual Voice Anonymization",
+      "url": "https://arxiv.org/abs/2612.38528v1",
+      "date": "2026-12-23",
+      "published_at": "2026-12-23T08:02:36.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "protocol"
+      ],
+      "excerpt": "The 2026 edition of the VoicePrivacy Challenge evaluates voice anonymization while preserving linguistic content and emotion.",
+      "first_seen": "2026-12-24T03:19:44.750Z"
+    },
+    {
+      "source": "netsec",
+      "title": "Statistical intrusion detection in quantum key distribution through calibrated tests of channel integrity",
+      "url": "https://arxiv.org/abs/2612.37764v1",
+      "date": "2026-12-22",
+      "published_at": "2026-12-22T15:34:40.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "defense"
+      ],
+      "excerpt": "An intruder can disturb the quantum correlations used for key generation while the receivers continue to register detections at the expected rate.",
+      "first_seen": "2026-12-24T03:19:44.750Z"
+    },
+    {
+      "source": "wireless",
+      "title": "Design Space Exploration of SNOW-V Authenticated Encryption Hardware in 65nm for 5G Applications",
+      "url": "https://arxiv.org/abs/2612.37207v1",
+      "date": "2026-12-22",
+      "published_at": "2026-12-22T14:47:44.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "wireless"
+      ],
+      "excerpt": "Cellular networks have evolved from voice-centric systems to high-throughput data networks, increasing the relevance of stream ciphers for wireless security.",
+      "first_seen": "2026-12-24T03:19:44.750Z"
+    },
+    {
+      "source": "wireless",
+      "title": "SITA Anonymizer: A tool for data anonymization",
+      "url": "https://arxiv.org/abs/2612.37105v1",
+      "date": "2026-12-22",
+      "published_at": "2026-12-22T14:02:06.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "privacy"
+      ],
+      "excerpt": "The growing availability of public datasets has amplified concerns about the online exposure of personal data.",
+      "first_seen": "2026-12-24T03:19:44.750Z"
+    },
     {
       "source": "wireless",
       "title": "Assessing School Vulnerability to Climate Extremes and Atmospheric Pollution: A Multi-hazard Geospatial Framework",
@@ -1776,21 +1836,6 @@
       "first_seen": "2026-11-23T03:44:13.328Z"
     },
     {
-      "source": "netsec",
-      "title": "Enhancing Metaverse Security using Explainable AI-based Intrusion Detection Framework",
-      "url": "https://arxiv.org/abs/2611.27199v1",
-      "date": "2026-11-20",
-      "published_at": "2026-11-20T06:35:08.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "defense"
-      ],
-      "excerpt": "The MoT virtual environment, called the Metaverse of Things (MoT), combines machine learning (ML) and Internet of Things (IoT) to offer significant business opportunities in…",
-      "first_seen": "2026-11-23T03:44:13.328Z"
-    },
-    {
       "source": "wireless",
       "title": "A Brief Overview of Non-Terrestrial Networks (Updated 2026)",
       "url": "https://arxiv.org/abs/2611.25984v1",
@@ -1852,52 +1897,6 @@
       ],
       "excerpt": "This study proposes an interesting approach for vehicle-to-vehicle (V2V) communication, which integrates blockchain technology, federated learning (FL), and allocation optimization of latency and resources.",
       "first_seen": "2026-11-18T04:25:51.358Z"
-    },
-    {
-      "source": "wireless",
-      "title": "Post-Quantum Migration of Wi-Fi Key Establishment: A Hybrid ML-KEM Design for OWE and FILS, Validated on OWE with hostapd",
-      "url": "https://arxiv.org/abs/2611.21528v1",
-      "date": "2026-11-16",
-      "published_at": "2026-11-16T18:18:31.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "protocol",
-        "wireless"
-      ],
-      "excerpt": "The key agreements that protect a Wi-Fi connection rely on Diffie-Hellman, which a sufficiently capable quantum computer would break; an adversary can therefore record an…",
-      "first_seen": "2026-11-18T04:25:51.358Z"
-    },
-    {
-      "source": "wireless",
-      "title": "The Cybersecurity Dataset Observatory: Which Data for AI in Cybersecurity?",
-      "url": "https://arxiv.org/abs/2611.20812v1",
-      "date": "2026-11-16",
-      "published_at": "2026-11-16T09:58:03.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "wireless"
-      ],
-      "excerpt": "AI is increasingly used for cybersecurity tasks such as intrusion and malware detection, in enterprise, industrial, vehicular and mobile networks.",
-      "first_seen": "2026-11-18T04:25:51.358Z"
-    },
-    {
-      "source": "wireless",
-      "title": "The Cybersecurity Dataset Observatory: Which Data for AI in Cybersecurity?",
-      "url": "https://arxiv.org/abs/2611.20812v2",
-      "date": "2026-11-16",
-      "published_at": "2026-11-16T09:58:03.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "wireless"
-      ],
-      "excerpt": "AI is increasingly used for cybersecurity tasks such as intrusion and malware detection, in enterprise, industrial, vehicular and mobile networks.",
-      "first_seen": "2026-11-24T06:58:04.632Z"
     }
   ]
 }
