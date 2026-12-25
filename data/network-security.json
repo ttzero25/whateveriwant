@@ -1,6 +1,6 @@
 {
   "automation_enabled": true,
-  "attempted_at": "2026-12-24T03:19:44.750Z",
+  "attempted_at": "2026-12-25T03:10:54.931Z",
   "sources": [
     {
       "id": "netsec",
@@ -11,14 +11,14 @@
         "TLS·DNS·BGP·DDoS 등 네트워크 보안 프리프린트",
         "Preprints on TLS, DNS, BGP, DDoS and network security"
       ],
-      "attempted_at": "2026-12-24T03:19:44.750Z",
-      "last_success": "2026-12-24T03:19:44.750Z",
+      "attempted_at": "2026-12-25T03:10:54.931Z",
+      "last_success": "2026-12-25T03:10:54.931Z",
       "status": "ok",
       "endpoints": [
         {
           "url": "https://export.arxiv.org/api/query?search_query=%28all%3A%22network+security%22+OR+all%3A%22DNS+security%22+OR+all%3ABGP+OR+all%3ADDoS+OR+all%3A%22traffic+analysis%22+OR+all%3A%22intrusion+detection%22+OR+all%3Afirewall+OR+all%3A%22TLS+protocol%22%29+AND+%28all%3Asecurity+OR+all%3Aattack+OR+all%3Aadversarial+OR+all%3Aintrusion+OR+all%3Aspoofing+OR+all%3Avulnerability+OR+all%3Aprivacy%29&start=0&max_results=60&sortBy=submittedDate&sortOrder=descending",
           "status": "ok",
-          "last_success": "2026-12-24T03:19:44.750Z"
+          "last_success": "2026-12-25T03:10:54.931Z"
         }
       ],
       "count": 60
@@ -32,20 +32,51 @@
         "무선·셀룰러·프로토콜·익명 통신 프리프린트",
         "Preprints on wireless, cellular, protocol and anonymity security"
       ],
-      "attempted_at": "2026-12-24T03:19:44.750Z",
-      "last_success": "2026-12-24T03:19:44.750Z",
+      "attempted_at": "2026-12-25T03:10:54.931Z",
+      "last_success": "2026-12-25T03:10:54.931Z",
       "status": "ok",
       "endpoints": [
         {
           "url": "https://export.arxiv.org/api/query?search_query=%28all%3A%225G%22+OR+all%3ALTE+OR+all%3A%22Wi-Fi%22+OR+all%3ABluetooth+OR+all%3A%22wireless+security%22+OR+all%3AQUIC+OR+all%3A%22routing+security%22+OR+all%3ATor+OR+all%3Aanonymity%29+AND+%28all%3Asecurity+OR+all%3Aattack+OR+all%3Aadversarial+OR+all%3Aintrusion+OR+all%3Aspoofing+OR+all%3Avulnerability+OR+all%3Aprivacy%29&start=0&max_results=60&sortBy=submittedDate&sortOrder=descending",
           "status": "ok",
-          "last_success": "2026-12-24T03:19:44.750Z"
+          "last_success": "2026-12-25T03:10:54.931Z"
         }
       ],
       "count": 60
     }
   ],
   "items": [
+    {
+      "source": "netsec",
+      "title": "LLM-Assisted Resource-Aware Online AutoML for IoT Intrusion Detection",
+      "url": "https://arxiv.org/abs/2612.40143v1",
+      "date": "2026-12-24",
+      "published_at": "2026-12-24T01:17:19.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "protocol",
+        "defense"
+      ],
+      "excerpt": "IoT intrusion detection systems (IDS) must detect evolving attacks in real time while operating under strict latency and memory constraints at edge nodes and gateways.",
+      "first_seen": "2026-12-25T03:10:54.931Z"
+    },
+    {
+      "source": "netsec",
+      "title": "Timestamp Leakage in Flow-Based Intrusion Detection Datasets: Root Cause, Prevalence, and Impact",
+      "url": "https://arxiv.org/abs/2612.39747v1",
+      "date": "2026-12-23",
+      "published_at": "2026-12-23T18:54:28.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "defense"
+      ],
+      "excerpt": "Flow-based intrusion detection datasets are usually cleaned by dropping identifiers and the timestamp column.",
+      "first_seen": "2026-12-25T03:10:54.931Z"
+    },
     {
       "source": "wireless",
       "title": "The VoicePrivacy 2026 Challenge: Advancing Privacy and Utility in Multilingual Voice Anonymization",
@@ -1739,23 +1770,6 @@
       "first_seen": "2026-11-24T06:58:04.632Z"
     },
     {
-      "source": "netsec",
-      "title": "Covertness Recovery in Multi-RAT UAV Swarms Under Post-Detection Threat Escalation via Lifelong Reinforcement Learning",
-      "url": "https://arxiv.org/abs/2611.28486v1",
-      "date": "2026-11-21",
-      "published_at": "2026-11-21T02:06:52.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "protocol",
-        "wireless",
-        "traffic"
-      ],
-      "excerpt": "Unmanned aerial vehicle (UAV) swarms increasingly span multiple spectrum bands and radio access technologies (RATs), e.g., Wi-Fi, LoRa, Zigbee, and cellular.",
-      "first_seen": "2026-11-24T06:58:04.632Z"
-    },
-    {
       "source": "wireless",
       "title": "Covertness Recovery in Multi-RAT UAV Swarms Under Post-Detection Threat Escalation via Lifelong Reinforcement Learning",
       "url": "https://arxiv.org/abs/2611.28486v1",
@@ -1770,21 +1784,6 @@
         "traffic"
       ],
       "excerpt": "Unmanned aerial vehicle (UAV) swarms increasingly span multiple spectrum bands and radio access technologies (RATs), e.g., Wi-Fi, LoRa, Zigbee, and cellular.",
-      "first_seen": "2026-11-24T06:58:04.632Z"
-    },
-    {
-      "source": "netsec",
-      "title": "An LLM-Assisted Multi-Objective AutoML Framework for Efficient Network Intrusion Detection",
-      "url": "https://arxiv.org/abs/2611.28312v1",
-      "date": "2026-11-20",
-      "published_at": "2026-11-20T20:59:04.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "defense"
-      ],
-      "excerpt": "Conventional Machine Learning (ML)-based Intrusion Detection Systems (IDSs) require manual design, optimize only detection performance, and neglect inference latency and model size, which are critical…",
       "first_seen": "2026-11-24T06:58:04.632Z"
     },
     {
