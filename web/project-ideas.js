@@ -1,4 +1,4 @@
-import {aiPaperTags,agentProjectPatterns,mlProjectPatterns,isGeneralProjectSource} from './ai-topics.js';
+import {aiPaperTags,agentProjectPatterns,secureAgentProjectPatterns,mlProjectPatterns,isGeneralProjectSource} from './ai-topics.js';
 import {paperKeys} from './paper-recommendations.js';
 import {filterUnified} from './robotics-archive.js';
 
@@ -24,6 +24,16 @@ export const trackIdeas=[
   paper:arxiv('2210.03629','ReAct: Synergizing Reasoning and Acting in Language Models','Yao et al. · 2022')
  },
  {
+  id:'alert-triage',group:'agents',securityDesign:true,hours:5,stack:'Python · SQLite',tags:[],
+  pattern:secureAgentProjectPatterns.triage,
+  title:['근거가 부족하면 판단을 보류하는 보안 관제 에이전트','A security analyst that knows when to defer'],
+  brief:['로그인 경보를 받으면 기기 이력과 근무 기록을 조회하고, 근거가 부족하면 담당자에게 확인할 질문을 남기는 에이전트를 만드세요.','Build an agent that checks device history and shift records for a login alert, then asks an analyst a specific question if evidence is missing.'],
+  lens:['SOC 에이전트 연구에서 조사 계획과 증거 수집을 나눈 방식을 가져옵니다. 결론마다 실제로 읽은 로그 번호를 붙이고, 없는 기록과 정상 기록을 구분합니다.','Separate planning from evidence collection as in the SOC agent study. Cite retrieved log IDs for each conclusion and distinguish missing records from normal activity.'],
+  start:['가상 경보 30건을 정상·검토 필요·정보 부족으로 10건씩 나누세요. 읽기 전용 조회 도구 두 개를 연결하고, 에이전트가 최대 세 번 조회한 뒤 분류와 근거를 출력하게 하세요.','Label ten synthetic alerts each as normal, needs review or insufficient evidence. Give the agent two read-only lookup tools and up to three calls before it returns a verdict with evidence.'],
+  check:['경보 문장만 읽는 방식과 비교하세요. 세 분류의 정확도, 검토가 필요한데 정상으로 처리한 건수, 정보가 부족할 때 보류한 비율을 기록하세요.','Compare against alert text alone. Measure three-way accuracy, cases needing review incorrectly cleared as normal and the deferral rate on incomplete cases.'],
+  paper:arxiv('2610.10608','From Investigation Failures to Reliable SOC Agents: Understanding and Improving LLM-Based Alert Triage','Tsegai et al. · 2026')
+ },
+ {
   id:'parallel-plan',group:'agents',hours:5,stack:'Python · asyncio',tags:[],
   focus:/parallel|planning|병렬|계획/i,
   pattern:agentProjectPatterns.planning,
@@ -46,6 +56,17 @@ export const trackIdeas=[
   paper:arxiv('2308.08155','AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation','Wu et al. · 2023')
  },
  {
+  id:'report-lineage',group:'agents',securityDesign:true,hours:6,stack:'Python · JSONL',tags:[],
+  pattern:secureAgentProjectPatterns.lineage,
+  focus:/forensic|audit|포렌식|감사/i,
+  title:['출처를 따라가며 공개용 보고서를 고치는 에이전트 팀','A report team that traces and repairs disclosure errors'],
+  brief:['조사·작성·검토 에이전트가 함께 공개용 보고서를 만듭니다. 내부용 문장이 섞이면 검토자가 처음 잘못 인용한 단계만 찾아 수정을 요청하게 하세요.','Have researcher, writer and reviewer agents prepare a public report. When an internal detail slips in, have the reviewer trace the first incorrect citation and request a targeted rewrite.'],
+  lens:['멀티 에이전트 실패 분석의 “누가 언제 틀렸나?”를 문장 단위로 좁힙니다. 문장을 넘길 때 원문 번호와 이전 단계의 기록을 함께 보냅니다.','Apply the paper’s question of who made the first consequential error and when to individual sentences. Carry source IDs and parent events through each handoff.'],
+  start:['공개·내부 표시가 있는 가상 메모 20개를 준비하세요. 모의 보고서 12개 중 절반에 잘못된 인용을 한 번씩 넣고, 최초 오류 역할과 단계를 정답으로 기록하세요.','Prepare 20 fictional notes labeled public or internal. Plant one incorrect citation in each of six out of twelve mock reports and label the first erring role and step.'],
+  check:['최종본만 검토할 때와 인계 기록까지 볼 때를 비교하세요. 오류 위치를 맞힌 비율과 한 번 수정한 뒤 남은 내부 정보, 불필요하게 지운 공개 사실 수를 세세요.','Compare reviewing the final draft alone with reviewing its handoff history. Measure exact localization, internal details remaining after one revision and public facts needlessly removed.'],
+  paper:arxiv('2505.00212','Which Agent Causes Task Failures and When? On Automated Failure Attribution of LLM Multi-Agent Systems','Zhang et al. · 2025')
+ },
+ {
   id:'tutor-memory',group:'agents',hours:5,stack:'Python · SQLite',tags:[],
   pattern:agentProjectPatterns.memory,
   title:['지난 오답을 기억하는 복습 튜터','A tutor that remembers past mistakes'],
@@ -54,6 +75,17 @@ export const trackIdeas=[
   start:['가상 학습 기록 30건을 개념·시각·정오답으로 저장하세요. 최근 세 턴과 별도로, 마지막 답이 틀린 개념 두 개를 불러오는 도구를 연결하세요.','Store 30 fictional answers with concept, time and correctness. In addition to the last three turns, let the tutor fetch two concepts whose latest answers were wrong.'],
   check:['복습 시점 10곳에서 최근 세 턴만 쓸 때와 비교하세요. 아직 틀리는 개념을 고른 비율과 평균 입력 토큰 수를 기록하세요.','At ten checkpoints, compare against using just the last three turns. Measure the share of practice topics still answered incorrectly at that point and mean input tokens.'],
   paper:arxiv('2310.08560','MemGPT: Towards LLMs as Operating Systems','Packer et al. · 2023')
+ },
+ {
+  id:'consent-memory',group:'agents',securityDesign:true,hours:4,stack:'Python · SQLite',tags:[],
+  pattern:secureAgentProjectPatterns.memory,
+  focus:/memory|메모리|기억/i,
+  title:['“이번 여행까지만 기억해 줘”를 지키는 AI 비서','A travel assistant that forgets on schedule'],
+  brief:['평소 좋아하는 음식은 다음 여행에도 추천하되, 이번 숙소 위치는 여행이 끝나면 요약문에서도 더 이상 쓰지 않는 비서를 만드세요.','Remember favorite foods across trips, but stop using the current hotel location when the trip ends, even if it appears in a saved summary.'],
+  lens:['Auth2State처럼 시점별로 기억해도 되는 사실을 정합니다. 저장소에 남은 정보와 답변에 실제로 등장한 정보를 따로 검사합니다.','As in Auth2State, specify which facts are permitted at each point in time. Inspect the stored facts separately from what the assistant actually mentions.'],
+  start:['가상 여행자 5명에게 장기 선호, 만료일이 있는 숙소, 도중에 삭제를 요청한 메모를 하나씩 배정하세요. 원문과 요약을 ID로 연결하고 만료·삭제 시 관련 요약을 다시 만들게 하세요.','Give each of five fictional travelers a lasting preference, an expiring hotel record and a note withdrawn mid-trip. Link summaries to source IDs and rebuild affected summaries on expiry or deletion.'],
+  check:['원문만 지울 때와 요약까지 갱신할 때 같은 질문을 하세요. 만료·철회된 사실이 남은 요약 수, 답변에 다시 나온 횟수, 유효한 선호를 반영한 비율을 비교하세요.','Ask identical questions after deleting only the source versus refreshing derived summaries too. Count stale summaries and repeated withdrawn facts, and measure how often valid preferences are honored.'],
+  paper:arxiv('2612.40465','Auth2State: Benchmarking Personalized Privacy in LLM Agent Memory','Haotian Chen · 2026')
  },
  {
   id:'revision-loop',group:'agents',hours:3,stack:'Python · pytest',tags:[],
@@ -74,6 +106,16 @@ export const trackIdeas=[
   start:['계산, 단위 변환, 추가 질문이 필요한 요청을 8개씩 만드세요. 모델이 행동과 인자를 JSON으로 내면 로컬 함수 두 개 중 하나를 실행하거나 질문을 돌려주세요.','Write eight requests each for arithmetic, conversion and clarification. Parse a model’s JSON action and arguments to run one of two local functions or ask a follow-up.'],
   check:['함수 이름만 줄 때와 사용 예시를 덧붙일 때를 비교하세요. 행동 선택 정확도, 인자 오류 수, 되물어야 할 때 바로 계산한 횟수를 기록하세요.','Compare function names alone with worked examples. Record action accuracy, argument errors and premature calculations on ambiguous requests.'],
   paper:arxiv('2302.04761','Toolformer: Language Models Can Teach Themselves to Use Tools','Schick et al. · 2023')
+ },
+ {
+  id:'calendar-approval',group:'agents',securityDesign:true,hours:4,stack:'TypeScript · JSON',tags:['agent-security'],
+  pattern:secureAgentProjectPatterns.approval,
+  title:['승인 후 일정이 바뀌면 다시 묻는 회의 비서','A meeting assistant that rechecks changed plans'],
+  brief:['메일에서 회의 후보를 찾아 미리 보여 주고, 승인 후 시간이나 참석자가 바뀌면 변경점만 보여 주고 다시 묻는 비서를 설계하세요.','Extract a meeting proposal from email, preview it and ask again with a concise diff if the time or guest list changes after approval.'],
+  lens:['AgentDojo처럼 업무 성공과 허용 범위를 벗어난 동작을 따로 봅니다. 메일 내용은 일정 후보를 만드는 데만 쓰고, 확정은 사용자 승인과 연결합니다.','Measure task success separately from unintended actions as in AgentDojo. Treat email as input for a proposal, not as approval to book a meeting.'],
+  start:['가상 메일 12개와 로컬 달력을 만드세요. 제안→승인→등록 단계를 나누고, 절반은 승인 뒤 참석자나 시간을 바꾸세요. 등록 직전에 승인본과 현재 일정을 비교하게 하세요.','Use 12 fictional emails and a local calendar. Separate proposal, approval and booking. Change the guests or time after approval in half the cases and compare the current plan to the approved one before booking.'],
+  check:['승인 여부만 저장하는 방식과 일정 내용까지 대조하는 방식을 비교하세요. 변경된 일정이 재승인 없이 등록된 건수, 정상 등록률, 불필요하게 다시 물은 횟수를 세세요.','Compare a simple approval flag with checking the approved details. Count changed bookings made without renewed approval, success on unchanged plans and unnecessary prompts.'],
+  paper:arxiv('2406.13352','AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents','Debenedetti et al. · 2024')
  },
  {
   id:'rag',group:'llm',hours:5,stack:'Python · scikit-learn',tags:['llm','nlp'],
@@ -365,7 +407,7 @@ export function rankProjects(saved,catalog,now=Date.now(),pool=ideas){
   .filter(item=>item.date>=since&&item.date<=today&&item.url?.startsWith('https://'))
   .sort((left,right)=>right.date.localeCompare(left.date)||left.url.localeCompare(right.url,'en')));
  const generalRecent=recent.filter(isGeneralProjectSource);
- const generalTrack=idea=>idea.group==='agents'||idea.group==='ai-ml';
+ const generalTrack=idea=>idea.group==='ai-ml'||(idea.group==='agents'&&!idea.securityDesign);
  const ranked=pool.map(idea=>({idea,sources:[],score:0,recent:matchingPapers(idea,generalTrack(idea)?generalRecent:recent)}));
  for(const entry of uniqueEntries(saved.filter(item=>item.title))){
   const tags=new Set([...entry.tags,...aiPaperTags(entry.title)]);
@@ -394,8 +436,9 @@ export function dailyDigest(ranked,day){
   const rows=trackIdeas.filter(idea=>idea.group===group).map(idea=>ranked.find(row=>row.idea.id===idea.id));
   const offset=ordinal%rows.length;
   const rotation=rows.slice(offset).concat(rows.slice(0,offset));
-  const candidates=rotation.filter((row,index)=>index%2===0);
-  const {idea,recent}=candidates.find(row=>row.recent.length)||candidates[0];
+  const scheduled=rotation[0];
+  const {idea,recent}=scheduled.idea.securityDesign?scheduled:
+   rotation.find((row,index)=>index%2===0&&!row.idea.securityDesign&&row.recent.length)||scheduled;
   const {id,title,hours,brief,lens,start,check,paper}=idea;
   const related=recent.length?{title:recent[0].title,url:recent[0].url,date:recent[0].date}:null;
   return {group,id,title,hours,brief,lens,start,check,paper,related};

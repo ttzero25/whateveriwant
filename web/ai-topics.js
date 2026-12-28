@@ -15,6 +15,12 @@ export const agentProjectPatterns={
  revision:/\b(?:self[- ]refin\w*|iterative (?:revision|refinement)|writing agents?|agent(?:ic)? (?:feedback|reflection)|LLM self[- ]feedback)\b|자기 (?:피드백|수정|검토)|글쓰기 에이전트/i,
  tools:/\b(?:Toolformer|tool (?:selection|routing|calling|use)|tool[- ]using (?:LLMs?|agents?)|function calling)\b|도구 (?:선택|호출|사용)|함수 호출/i
 };
+export const secureAgentProjectPatterns={
+ triage:/\b(?:SOC agents?|alert (?:triage|investigation)|security operations cent(?:er|re)s?|security alert\w*|incident triage)\b|보안 (?:관제|경보|알림)|침해 사고 분류/i,
+ lineage:/\b(?:forensic\w*|failure attribution|provenance|audit trails?)\b.*\bagents?\b|\bagents?\b.*\b(?:forensic\w*|failure attribution|provenance|audit trails?)\b|에이전트.*(?:포렌식|출처 추적|감사 로그)/i,
+ memory:/\bAuth2State\b|(?:privacy|consent|deletion|revocation|expiration).*agent(?:ic)? memor|agent(?:ic)? memor.*(?:privacy|consent|deletion|revocation|expiration)|에이전트 (?:메모리|기억).*(?:삭제|동의|만료|개인정보)/i,
+ approval:/\bAgentDojo\b|(?:authoriz|permiss|approv|forbidden action|prompt injection).*\b(?:agents?|agentic|tools?|MCP)\b|\b(?:agents?|agentic|tools?|MCP)\b.*(?:authoriz|permiss|approv|forbidden action|prompt injection)|(?:에이전트|도구|MCP).*(?:권한|승인|프롬프트 주입)/i
+};
 export const mlProjectPatterns={
  tabular:/\b(?:tabular (?:data|models?|learning|classification|prediction)|random forests?|gradient boosting|XGBoost|CatBoost)\b|정형 데이터|표 데이터|랜덤 포레스트/i,
  forecast:/\b(?:time[- ]series (?:forecasting|prediction)|demand forecast\w*|multistep forecasting|DLinear)\b|시계열 예측|수요 예측/i,
