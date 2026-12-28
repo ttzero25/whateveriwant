@@ -12,8 +12,8 @@ function features(entry){
  return {tags,words};
 }
 
-function paperKeys(entry){
- const keys=[entry.entry_id];
+export function paperKeys(entry){
+ const keys=entry.entry_id?[entry.entry_id]:[];
  if(entry.title)keys.push('title:'+entry.title.toLowerCase().replace(/\s+/g,' ').trim());
  const arxiv=(entry.url||entry.entry_id.slice(5)).match(/^https:\/\/arxiv\.org\/abs\/(\d{4}\.\d+)(?:v\d+)?(?:[?#].*)?$/i);
  if(arxiv)keys.push('arxiv:'+arxiv[1]);

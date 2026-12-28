@@ -6,6 +6,7 @@ import {renderHomeUpdates} from './home-updates.js';
 import {renderResearch} from './research.js';
 import {renderAgents} from './agents.js';
 import {renderBookmarks} from './bookmarks.js';
+import {renderProjects} from './projects.js';
 import {bookmarkKey,loadBookmarks} from './bookmark-store.js';
 import {diagram} from './diagrams.js';
 import {translateSelection,translationButton} from './translation.js';
@@ -49,6 +50,7 @@ document.addEventListener('keydown',event=>{if(event.key==='Escape')closeMenu();
 function localizeShell(){
  document.documentElement.lang=lang;
  document.querySelector('.agents-title').textContent=t('AI 에이전트 · 보안','AI Agents & Security');
+ document.querySelector('.projects-title').textContent=t('토이 프로젝트 추천','Project ideas');
  document.querySelector('.security-news-title').textContent=t('보안 이슈 Watch','Security News Watch');
  updateAIExpansion();
  document.querySelector('.research-link').innerHTML='<span>◉</span> '+t('AI Research Watch','AI Research Watch');
@@ -73,6 +75,7 @@ window.addEventListener('storage',event=>{
  if(event.key!==bookmarkKey&&event.key!==null)return;
  window.updateBookmarkCount();
  if(location.hash==='#/bookmarks')renderBookmarks(main,lang);
+ if(location.hash==='#/projects')renderProjects(main,lang);
 });
 document.querySelectorAll('[data-language]').forEach(button=>button.addEventListener('click',()=>{lang=button.dataset.language;try{localStorage.setItem('whateveriwant-language',lang);}catch{}navigate();}));
 function card(original){const doc=view(original);return `<a class="doc-card" href="${docURL(doc)}"><div class="doc-top"><span class="doc-icon">▧</span> ${doc.topic!=='ai'?topicName(doc.topic):doc.track==='ai'?'Artificial Intelligence':trackName(doc.track)} <span class="level">${level(doc.level)}</span></div><h3>${E(doc.title)}</h3><p>${E(doc.summary)}</p><div class="doc-meta"><span>${lang==='en'?(original.en.type==='guide'?'English study guide':original.en.type==='korean'?'Korean article':original.en.type==='excerpt'?'Original source excerpt':original.en.type==='navigation'?'Site guide':'Google · original excerpt'):`${doc.minutes}분 읽기 · ${doc.date.replaceAll('-','. ')}`}</span><span>${doc.slug==='index'?t('학습 가이드','Guide'):doc.slug==='glossary'?t('용어집','Glossary'):'TL;DR ↗'}</span></div></a>`;}
@@ -106,7 +109,7 @@ function route(){
  const hash=location.hash||'#/',[,topic,slug]=hash.split('/');
  document.querySelector('.home-link').classList.toggle('active',hash==='#/');
  document.querySelector('.ai-link').classList.toggle('active',activeTopic()==='ai');
- for(const topicKey of ['security','ai-for-security','cs','os','network','vulnerabilities','crypto','algorithms','security-for-ai','agents','research','security-news','bookmarks']){
+ for(const topicKey of ['security','ai-for-security','cs','os','network','vulnerabilities','crypto','algorithms','security-for-ai','agents','research','security-news','bookmarks','projects']){
   document.querySelector('.'+topicKey+'-link').classList.toggle('active',topic===topicKey);
  }
  document.querySelector('.robotics-link').classList.toggle('active',topic==='robotics-security');
@@ -118,24 +121,26 @@ function route(){
  else if(topic==='network-security')renderNetwork(main,lang);
  else if(topic==='research')renderResearch(main,lang);
  else if(topic==='bookmarks')renderBookmarks(main,lang);
+ else if(topic==='projects')renderProjects(main,lang);
  else library();
  window.scrollTo(0,0);
 }
 let loadingDocuments=true;
+const standalone=()=>['#/bookmarks','#/projects'].includes(location.hash);
 function navigate(){
- if(documents.length||location.hash==='#/bookmarks')return route();
+ if(documents.length||standalone())return route();
  localizeShell();closeMenu();
  if(loadingDocuments){main.innerHTML=`<p class="loading">${t('문서를 불러오는 중…','Loading documents…')}</p>`;return;}
  main.innerHTML=`<div class="empty"><h1>${t('문서를 불러오지 못했어요.','Unable to load documents.')}</h1><button id="retry">${t('다시 시도','Retry')}</button></div>`;
  main.querySelector('#retry').addEventListener('click',()=>location.reload());
 }
 window.addEventListener('hashchange',navigate);
-if(location.hash==='#/bookmarks')navigate();
+if(standalone())navigate();
 fetch('./documents.json').then(response=>{
  if(!response.ok)throw Error('Load failed');
  return response.json();
 }).then(data=>{documents=data;}).catch(()=>{documents=[];}).finally(()=>{
  loadingDocuments=false;
- if(location.hash==='#/bookmarks'&&main.querySelector('#saved-entries'))localizeShell();
+ if(standalone()&&main.querySelector('#saved-entries,#project-results'))localizeShell();
  else navigate();
 });

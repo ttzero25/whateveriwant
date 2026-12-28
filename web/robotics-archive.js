@@ -59,6 +59,9 @@ function setupUnifiedFeed(container,data,lang,config){
  const inScope=item=>!config.scope||item.tags?.includes(config.scope);
  const t=(ko,en)=>lang==='en'?en:ko,items=unifiedItems(data).filter(inScope);
  const stored=[...loadBookmarks().values()].filter(item=>item.watch===container.id&&inScope(item));
+ const intro=container.parentElement.querySelector('.research-intro');
+ if(!intro.querySelector('.watch-reading'))intro.insertAdjacentHTML('beforeend','<div class="watch-reading"></div>');
+ intro.querySelector('.watch-reading').insertAdjacentHTML('beforeend',`<a href="#/projects">${t('토이 프로젝트 추천','Project ideas')} →</a>`);
  const available=[...items,...stored];
  const labels=config.scope?Object.fromEntries(Object.entries(config.labels).filter(([tag])=>available.some(item=>item.tags.includes(tag)))):config.labels;
  const sources=[...new Map([...(data.sources||[]),...archiveData(data).sources].map(s=>[s.id,s.name])).entries()]
