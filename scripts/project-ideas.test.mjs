@@ -23,9 +23,9 @@ test('each project has a unique reference, a bilingual experiment and a correspo
 
 test('project recommendations prefer saved topics, then recent papers; trend ranking is independent of bookmarks',()=>{
  assert.equal(rankProjects([],trends,now)[0].idea.id,'flow');
- const saved=[paper('Authorization for AI agents','2612.20100'),paper('Agent benchmark','2612.20101')];
+ const saved=[paper('Designing a deep research agent','2612.20100'),paper('Agent benchmark','2612.20101')];
  const ranked=rankProjects(saved,trends,now);
- assert.equal(ranked[0].idea.id,'tool-gate');
+ assert.equal(ranked[0].idea.id,'reading-agent');
  assert.equal(ranked[0].sources[0].entry,saved[0]);
  assert.equal(ranked.sort(byTrend)[0].idea.id,'flow');
  assert.equal(rankProjects([paper('Older saved talk','2201.00001','2022-01-02',['vehicle'])],[],now)[0].idea.id,'can');
@@ -45,7 +45,8 @@ test('30 UTC days of distinct dated papers exclude unrelated updates, future rec
 });
 
 test('project tracks match specific bookmark intent before broad tags',()=>{
- const samples=[['Forensic localization in multi-agent systems','trace-replay'],['Checking deletion requests in agent memory','memory-delete'],['MCP tool selection','tool-contract'],['Auditing LLM-as-a-Judge biases','judge-bias'],['Over-refusal in LLMs','refusal'],['RAG privacy controls','rag'],
+ const samples=[['Deep research agents','reading-agent'],['Parallel function calling','parallel-plan'],['멀티 에이전트 협업','study-team'],['Agent memory','tutor-memory'],['Self-Refine','revision-loop'],['MCP tool selection','tool-router'],
+  ['Auditing LLM-as-a-Judge biases','judge-bias'],['Over-refusal in LLMs','refusal'],['RAG privacy controls','rag'],
   ['정형 데이터 분석','tabular-race'],['Time series forecasting','bike-forecast'],['Semantic segmentation','shape-unet'],['영화 추천 시스템','movie-picks'],['Variational autoencoders','digit-latent'],['Knowledge distillation','tiny-student']];
  for(const [title,expected] of samples){
   const [top]=rankProjects([paper(title,'2612.10000','2026-12-25',['llm','ml'])],[],now,trackIdeas);
@@ -54,15 +55,18 @@ test('project tracks match specific bookmark intent before broad tags',()=>{
  assert.ok(trackIdeas.every(idea=>idea.lens.length===2&&idea.lens.every(Boolean)));
 });
 
-test('AI/ML excludes security matches from recent papers and bookmark tags without changing the security tracks',()=>{
+test('agent design and AI/ML exclude security papers and bookmarks while LLM security retains them',()=>{
  const catalog=[paper('Attacks on knowledge distillation','2612.10120','2026-12-25',['ml']),
   paper('Recommender systems','2612.10121','2026-12-25',['security','ml']),paper('시계열 예측 모델 보안','2612.10122'),
-  paper('MCP tool permissions','2612.10123','2026-12-25',['agent-security']),paper('LLM judge bias','2612.10124','2026-12-25',['security'])];
+  paper('MCP tool selection','2612.10123','2026-12-25',['agents','agent-security']),paper('LLM judge bias','2612.10124','2026-12-25',['security']),
+  paper('Attacks on agent memory','2612.10125'),paper('멀티 에이전트 보안','2612.10126'),paper('Tool permissions for AI agents','2612.10127')];
  const ranked=rankProjects(catalog,catalog,now,trackIdeas);
- const ml=ranked.filter(row=>row.idea.group==='ai-ml');
- assert.equal(ml.length,6);
- assert.ok(ml.every(row=>!row.recent.length&&!row.sources.length));
- for(const group of ['agents','llm'])assert.ok(ranked.some(row=>row.idea.group===group&&row.recent.length&&row.sources.length));
+ for(const group of ['agents','ai-ml']){
+  const rows=ranked.filter(row=>row.idea.group===group);
+  assert.equal(rows.length,6);
+  assert.ok(rows.every(row=>!row.recent.length&&!row.sources.length));
+ }
+ assert.ok(ranked.some(row=>row.idea.group==='llm'&&row.recent.length&&row.sources.length));
 });
 
 test('one public pick per track rotates at Korean day boundaries without leaking bookmarks',()=>{
@@ -82,7 +86,7 @@ test('one public pick per track rotates at Korean day boundaries without leaking
 });
 
 test('the daily rotation prefers matching recent papers, not unrelated or stale records',()=>{
- const catalog=[paper('Agent traces and oversight','2612.10111'),paper('LLM judge bias','2612.10112'),paper('Time-series forecasting','2612.10115'),paper('LLM judge bias in 2023','2301.10113','2023-01-03'),paper('More LLM tokens','2612.10114')];
+ const catalog=[paper('Planning for agentic workflows','2612.10111'),paper('LLM judge bias','2612.10112'),paper('Time-series forecasting','2612.10115'),paper('LLM judge bias in 2023','2301.10113','2023-01-03'),paper('More LLM tokens','2612.10114')];
  const rows=rankProjects([],catalog,now,trackIdeas);
  const {picks}=dailyDigest(rows,'2026-12-28');
  assert.deepEqual(picks.map(pick=>pick.related.url),catalog.slice(0,3).map(item=>item.url));

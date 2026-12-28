@@ -31,7 +31,7 @@ try{
  assert.equal(await cards.count(),6);
  assert.equal(await first.getAttribute('data-project'),digest.picks.find(pick=>pick.group==='ai-ml').id);
  assert.equal(await page.locator('.project-column h2').innerText(),'AI/ML');
- assert.deepEqual(await page.locator('.project-tracks a').allTextContents(),['에이전트 보안','LLM 보안','AI/ML']);
+ assert.deepEqual(await page.locator('.project-tracks a').allTextContents(),['AI 에이전트 설계','LLM 보안','AI/ML']);
  assert.doesNotMatch(await page.locator('.project-intro').innerText(),/보안/);
  assert.equal(await page.locator('[data-project="bike-forecast"]').count(),1);
  await page.locator('main a[href="#/projects/archive"]').click();await page.locator('#project-topic').waitFor();
@@ -45,23 +45,25 @@ try{
  await page.locator('[data-mode=saved]').click();await page.locator('#project-list .empty').waitFor();
  await page.goto(base+'#/agents');
  await page.locator('[data-preset=featured]').click();
- await page.locator('.research-item').filter({hasText:'AgentDojo:'}).locator('.bookmark-toggle').click();
+ await page.locator('.research-item').filter({hasText:'ReAct:'}).locator('.bookmark-toggle').click();
  await page.locator('.watch-reading a[href="#/projects/agents"]').click();await first.waitFor();
  assert.equal(await cards.count(),trackIdeas.filter(idea=>idea.group==='agents').length);
+ assert.equal(await page.locator('.project-column h2').innerText(),'AI 에이전트 설계');
+ assert.doesNotMatch(await page.locator('.project-intro').innerText(),/보안/);
  await page.locator('[data-mode=saved]').click();
- assert.equal(await first.getAttribute('data-project'),'tool-gate');
- assert.match(await first.locator('.project-seed').innerText(),/AgentDojo/);
+ assert.equal(await first.getAttribute('data-project'),'reading-agent');
+ assert.match(await first.locator('.project-seed').innerText(),/ReAct/);
  await first.locator('summary').first().click();
  const download=page.waitForEvent('download');await first.locator('button').click();
  const plan=await readFile(await (await download).path(),'utf8');
- assert.match(plan,/2406\.13352/);assert.match(plan,/\[ \] 가상 문의/);assert.match(plan,/AgentDojo처럼/);
+ assert.match(plan,/2210\.03629/);assert.match(plan,/\[ \] 초록 20편/);assert.match(plan,/ReAct처럼/);
  await page.goto(base+'#/research');await page.locator('[data-preset=featured]').click();
  await page.locator('.research-item').filter({hasText:'Retrieval-Augmented Generation for Knowledge-Intensive'}).locator('.bookmark-toggle').click();
  await page.locator('.bookmarks-link').click();await page.locator('main a[href="#/projects/saved"]').click();await first.waitFor();
  assert.equal(await page.locator('[data-mode=saved]').getAttribute('aria-pressed'),'true');assert.equal(await cards.count(),2);
  await page.locator('#project-bookmark').selectOption('1');
  assert.equal(await first.getAttribute('data-project'),'rag');assert.equal(await cards.count(),1);
- await page.locator('#project-bookmark').selectOption('0');assert.equal(await first.getAttribute('data-project'),'tool-gate');
+ await page.locator('#project-bookmark').selectOption('0');assert.equal(await first.getAttribute('data-project'),'reading-agent');
  await page.locator('[data-mode=recent]').click();assert.equal(await page.locator('.project-seed').count(),0);
  await page.locator('#theme-toggle').click();await page.setViewportSize({width:320,height:900});
  await page.locator('[data-language=en]').click();await first.waitFor();
@@ -77,8 +79,8 @@ try{
  await page.locator('[data-mode=saved]').click();assert.equal(await cards.count(),2);
  await page.unrouteAll();await page.locator('#retry-projects').click();await first.waitFor();
  assert.equal(await page.locator('#retry-projects').count(),0);
- await page.evaluate(key=>localStorage.setItem(key,JSON.stringify(['news:https://arxiv.org/abs/2406.13352'])),bookmarkKey);
- await page.reload();await first.waitFor();await page.locator('[data-mode=saved]').click();assert.equal(await first.getAttribute('data-project'),'tool-gate');
+ await page.evaluate(key=>localStorage.setItem(key,JSON.stringify(['news:https://arxiv.org/abs/2210.03629'])),bookmarkKey);
+ await page.reload();await first.waitFor();await page.locator('[data-mode=saved]').click();assert.equal(await first.getAttribute('data-project'),'reading-agent');
  await page.evaluate(key=>localStorage.setItem(key,'invalid'),bookmarkKey);
  await page.reload();await page.locator('#retry-projects').waitFor();assert.equal(await cards.count(),3);
  const savedPaper=trackIdeas.find(idea=>idea.id==='movie-picks').paper;
@@ -92,5 +94,5 @@ try{
  await first.locator('summary').first().click();
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  assert.deepEqual(errors,[]);
- console.log('PASS: daily security and AI/ML picks, track routes, archive, bookmark ranking, papers, plan download, mobile, feed retry and legacy saves.');
+ console.log('PASS: daily agent design, LLM security and AI/ML picks, track routes, archive, bookmark ranking, papers, plan download, mobile, feed retry and legacy saves.');
 }finally{await browser.close();}

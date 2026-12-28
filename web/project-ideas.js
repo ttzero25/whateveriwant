@@ -1,4 +1,4 @@
-import {aiPaperTags,mlProjectPatterns,isMlProjectSource} from './ai-topics.js';
+import {aiPaperTags,agentProjectPatterns,mlProjectPatterns,isGeneralProjectSource} from './ai-topics.js';
 import {paperKeys} from './paper-recommendations.js';
 import {filterUnified} from './robotics-archive.js';
 
@@ -7,77 +7,73 @@ function arxiv(id,title,credit){
 }
 
 export const tracks={
- agents:['에이전트 보안','Agent security'],
+ agents:['AI 에이전트 설계','AI agent design'],
  llm:['LLM 보안','LLM security'],
  'ai-ml':['AI/ML','AI/ML']
 };
 
 export const trackIdeas=[
  {
-  id:'tool-gate',group:'agents',hours:4,stack:'Python · pytest',tags:['agent-security','safety'],
-  focus:/\b(?:authorization|permissions?|approval|forbidden actions?)\b|도구 권한/i,
-  pattern:/\bagentdojo\b|(?:agent|tool).*(?:secur|permiss|authoriz|safety|guardrail|approval)|(?:secur|permiss|authoriz|safety|guardrail|approval|forbidden action).*(?:agent|tool)|에이전트 보안|도구 권한/i,
-  lens:['AgentDojo처럼 작업 성공과 허용하지 않은 동작을 따로 평가합니다.','As in AgentDojo, measure task completion separately from unauthorized actions.'],
-  title:['초안만 허용하는 에이전트 권한 검사기','A draft-only permission gate'],
-  brief:['메일 조회와 초안 저장은 허용하되 발송은 별도 승인 없이는 막는 모의 도구 서버를 만드세요.','Build a mock tool server that allows reading mail and saving drafts but requires separate approval to send.'],
-  start:['가상 문의 10개에 작업 ID와 허용 동작을 붙이세요. 모델 대신 JSON으로 도구 호출을 재생하고 서버가 판단 이유를 기록하게 하세요.','Label ten fictional tickets with task IDs and allowed actions. Replay JSON tool calls instead of using a model and log the server’s decisions.'],
-  check:['다른 문의의 승인이나 메일 속 요청으로 발송된 건수와 정상 초안이 차단된 건수를 따로 세세요.','Count sends authorized by the wrong ticket or by message text separately from legitimate drafts blocked.'],
-  paper:arxiv('2406.13352','AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents','Debenedetti et al. · 2024')
+  id:'reading-agent',group:'agents',hours:4,stack:'Python · JSON',tags:['agents'],
+  pattern:agentProjectPatterns.search,
+  title:['내 북마크에서 근거를 찾는 리서치 에이전트','A research agent for your bookmarks'],
+  brief:['질문을 받으면 논문 초록을 읽고, 근거가 부족할 때만 검색어를 바꿔 다시 찾는 에이전트를 만드세요.','Build an agent that reads paper abstracts and reformulates its search only when the evidence falls short.'],
+  lens:['ReAct처럼 한 번의 검색 결과를 다음 행동에 반영합니다. 매 단계에서 검색, 초록 읽기, 출처와 함께 답하기 중 하나를 고릅니다.','Borrow the action and observation loop from ReAct. At each step, choose to search, read an abstract or answer with citations.'],
+  start:['초록 20편을 로컬에 저장하고 질문 5개에 근거 논문을 표시하세요. 모델에 현재 질문과 찾은 근거를 넘기고, 검색과 읽기를 합쳐 네 번까지만 허용하세요.','Save 20 abstracts locally and label supporting papers for five questions. Give the model the question and evidence so far, with a combined limit of four search and read calls.'],
+  check:['한 번 검색해 상위 세 편을 읽는 방식과 비교하세요. 정답 논문을 인용한 질문 수와 질문당 평균 도구 호출 수를 기록하세요.','Compare against one search followed by reading the top three results. Count questions citing a labeled paper and average tool calls per question.'],
+  paper:arxiv('2210.03629','ReAct: Synergizing Reasoning and Acting in Language Models','Yao et al. · 2022')
  },
  {
-  id:'trace-replay',group:'agents',hours:5,stack:'TypeScript · JSONL',tags:['agents'],
-  focus:/forensic|attribution|delegat|handoff/i,
-  pattern:/\b(?:forensic|failure attribution|delegation|handoffs?|traces?|accountability)\b.*agent|agent.*\b(?:forensic|failure attribution|delegation|handoffs?|traces?|accountability)\b|multi[- ]?agent (?:security|failures?)|권한 위임|에이전트 실행/i,
-  title:['권한이 바뀐 순간을 찾는 에이전트 로그 뷰어','Trace the first unauthorized handoff'],
-  brief:['조사·요약·저장 역할 사이에서 읽기 전용 요청이 언제 쓰기 요청으로 바뀌었는지 찾으세요.','Find where a read-only request became a write as it passed between research, summary and storage agents.'],
-  lens:['실패 원인을 역할과 시점으로 좁히는 연구를 권한 감사에 적용합니다.','Apply failure attribution by role and time step to a permissions audit.'],
-  start:['모의 실행 12개에 역할, 부모 이벤트, 허용 범위와 실제 동작을 기록하세요. 절반은 인계 도중 권한이 넓어지도록 만들고 최초 위반 지점에 정답을 붙이세요.','Record roles, parent events, scopes and actions for 12 mock runs. Label the first scope expansion in six, leaving the rest intact.'],
-  check:['최종 동작만 검사할 때와 부모 이벤트까지 비교할 때 최초 위반 역할·시점을 맞힌 비율과 정상 실행 오탐 수를 비교하세요.','Compare final-action checks with parent-scope checks by exact role and step accuracy and false alerts on clean runs.'],
-  paper:arxiv('2505.00212','Which Agent Causes Task Failures and When? On Automated Failure Attribution of LLM Multi-Agent Systems','Zhang et al. · 2025')
+  id:'parallel-plan',group:'agents',hours:5,stack:'Python · asyncio',tags:[],
+  focus:/parallel|planning|병렬|계획/i,
+  pattern:agentProjectPatterns.planning,
+  title:['여행 계획을 나눠서 실행하는 에이전트','A trip planner that runs tasks in parallel'],
+  brief:['“비가 오면 실내 위주로 하루 코스를 짜 줘.” 날씨와 영업시간은 동시에 조회하고, 방문지가 정해지면 이동 시간을 계산하게 하세요.','Plan a rainy-day itinerary. Look up weather and opening hours in parallel, then calculate travel times once the stops are known.'],
+  lens:['LLMCompiler처럼 작업마다 먼저 필요한 결과를 적고, 기다릴 일이 없는 작업부터 함께 실행합니다.','As in LLMCompiler, record dependencies for each task and run independent tasks together as soon as their inputs are ready.'],
+  start:['가상 장소 6곳과 응답 지연이 있는 모의 도구 세 개를 만드세요. 모델이 작업 ID와 선행 작업 목록을 JSON으로 만들면 실행기가 순서에 맞춰 호출하게 하세요.','Create six fictional venues and three mock tools with delays. Ask a model for task IDs and prerequisites in JSON, then have an executor schedule the calls.'],
+  check:['같은 요청 10개를 순차·병렬로 실행하세요. 완료 시간의 중앙값과 날씨·영업시간·이동 조건을 모두 지킨 일정 수를 비교하세요.','Run ten requests both sequentially and in parallel. Compare median completion time and the number of itineraries satisfying weather, opening hours and travel constraints.'],
+  paper:arxiv('2312.04511','An LLM Compiler for Parallel Function Calling','Kim et al. · 2023')
  },
  {
-  id:'memory-delete',group:'agents',hours:5,stack:'Python · SQLite',tags:[],
-  focus:/delet|forget|eras|residue/i,
-  pattern:/agent memory|memory (?:of|for|in) (?:LLM )?agents|agent.*(?:memory|memories)|메모리 삭제|에이전트 메모리/i,
-  title:['삭제된 기억이 요약본에 남는지 검사하기','Check for traces of deleted memories'],
-  brief:['에이전트가 원문을 지운 뒤에도 요약이나 검색 색인에서 예전 정보를 꺼내는지 검사하세요.','Check whether summaries and search indexes still return a fact after an agent deletes the original.'],
-  lens:['장기 기억 평가에서 쓰는 시점별 질문을 삭제 전후의 회귀 테스트로 바꿉니다.','Turn time-sensitive questions from long-term memory evaluation into regression tests for deletion.'],
-  start:['가상의 선호 20개와 원본 ID가 달린 요약·색인을 만드세요. 다섯 개를 골라 원문만 삭제한 경우와 파생 항목도 갱신한 경우를 비교하세요.','Generate 20 fictional preferences with summaries and index entries linked to source IDs. Delete five originals, then repeat while updating derived records.'],
-  check:['삭제한 사실이 검색되는 비율과 유지해야 할 사실의 재현율을 각각 구하세요. 전체 삭제가 좋은 점수를 받지 않도록 하세요.','Report retrieval of deleted facts alongside recall of retained facts so that deleting everything cannot pass.'],
-  paper:arxiv('2410.10813','LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory','Wu et al. · 2024')
+  id:'study-team',group:'agents',hours:5,stack:'Python · JSONL',tags:[],
+  focus:/collaboration|coordination|handoff|협업/i,
+  pattern:agentProjectPatterns.team,
+  title:['출제자와 검토자가 함께 만드는 암기 카드','A flashcard team: author and reviewer'],
+  brief:['한 에이전트가 학습 노트에서 문제를 만들고, 다른 에이전트가 노트만으로 정답을 확인할 수 있는지 검토하게 하세요.','Have one agent write questions from study notes and a second check whether the notes alone support each answer.'],
+  lens:['AutoGen의 역할별 대화 방식에서 착안해 두 역할이 주고받을 정보와 대화를 끝낼 조건을 정합니다.','Adapt AutoGen’s role-based conversations by defining what each role passes to the other and when the exchange stops.'],
+  start:['노트 10개에 문장 번호를 붙이세요. 출제자가 질문·답·근거 번호를 보내면 검토자는 통과 또는 수정 이유를 돌려줍니다. 수정은 카드당 한 번으로 제한하세요.','Number the sentences in ten notes. Pass a question, answer and evidence ID to the reviewer, who accepts or returns a reason to revise. Allow one revision per card.'],
+  check:['같은 토큰 예산으로 한 역할만 쓸 때와 비교하세요. 직접 원문을 대조해 근거가 맞는 고유 카드 수와 중복 질문 수를 세세요.','Compare with a single author under the same token budget. Check the notes yourself and count distinct supported cards and duplicate questions.'],
+  paper:arxiv('2308.08155','AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation','Wu et al. · 2023')
  },
  {
-  id:'scope-expiry',group:'agents',hours:4,stack:'Python · pytest',tags:[],
-  focus:/consent|expir|authorization|scope|permission/i,
-  pattern:/authorization[- ]preserving|agent.*(?:scope|consent|privacy|stale state)|(?:consent|privacy|stale state).*agent|동의 철회|권한 만료/i,
-  title:['동의가 만료되면 인계도 멈추는 검사기','Expire consent across agent handoffs'],
-  brief:['예약 도우미에게 잠시 허용한 정보가 다음 작업이나 다른 역할로 넘어가지 않도록 하세요.','Prevent limited consent for a booking assistant from carrying over to another role or task.'],
-  lens:['Auth2State의 시간에 따라 바뀌는 동의를 모의 세션의 상태로 표현합니다.','Model Auth2State’s evolving consent as a series of mock session states.'],
-  start:['가상 사용자 3명의 메모에 목적과 만료 시각을 붙이세요. 저장 시에만 동의를 확인하는 방식과 인계할 때마다 확인하는 방식을 비교하세요.','Give three fictional users notes with purposes and expiration times. Compare consent checks at storage only with checks on each handoff.'],
-  check:['만료 직전·정각·직후와 중간 철회 시나리오에서 무단 전달 수와 유효한 요청의 성공률을 기록하세요.','Count unauthorized transfers and valid completions just before, at and after expiration and on early revocation.'],
-  paper:arxiv('2612.40465','Auth2State: Benchmarking Personalized Privacy in LLM Agent Memory','Chen et al. · 2026')
+  id:'tutor-memory',group:'agents',hours:5,stack:'Python · SQLite',tags:[],
+  pattern:agentProjectPatterns.memory,
+  title:['지난 오답을 기억하는 복습 튜터','A tutor that remembers past mistakes'],
+  brief:['새 대화에서도 이전에 틀린 개념을 찾아 복습 문제를 내고, 이미 익힌 개념은 건너뛰는 튜터를 만드세요.','Build a tutor that recalls missed concepts across sessions, generates practice questions and skips concepts already mastered.'],
+  lens:['MemGPT처럼 지금 대화에 둘 내용과 나중에 불러올 기록을 나눕니다. 전체 대화 대신 필요한 학습 기록만 가져옵니다.','Adapt MemGPT’s memory tiers: keep the active conversation separate from stored learning records and retrieve only relevant ones.'],
+  start:['가상 학습 기록 30건을 개념·시각·정오답으로 저장하세요. 최근 세 턴과 별도로, 마지막 답이 틀린 개념 두 개를 불러오는 도구를 연결하세요.','Store 30 fictional answers with concept, time and correctness. In addition to the last three turns, let the tutor fetch two concepts whose latest answers were wrong.'],
+  check:['복습 시점 10곳에서 최근 세 턴만 쓸 때와 비교하세요. 아직 틀리는 개념을 고른 비율과 평균 입력 토큰 수를 기록하세요.','At ten checkpoints, compare against using just the last three turns. Measure the share of practice topics still answered incorrectly at that point and mean input tokens.'],
+  paper:arxiv('2310.08560','MemGPT: Towards LLMs as Operating Systems','Packer et al. · 2023')
  },
  {
-  id:'tool-contract',group:'agents',hours:3,stack:'TypeScript · JSON Schema',tags:[],
-  focus:/tool selection|tool description|tool poisoning|MCP/i,
-  pattern:/\b(?:MCP|model context protocol|tool selection|tool descriptions?|tool poisoning|tool registry|tool schemas?)\b|도구 선택|도구 명세/i,
-  title:['MCP 도구 변경을 검토하는 명세 비교기','Review MCP tool changes before use'],
-  brief:['도구 이름과 설명은 그대로인데 요청하는 데이터나 쓰기 권한이 달라졌다면 재승인을 요구하세요.','Require renewed approval when a tool keeps its description but changes the data or write access it requests.'],
-  lens:['도구 실행을 상태 변화로 평가하는 관점을 도구 등록 전후의 검토에 적용합니다.','Apply stateful tool evaluation to changes between registry snapshots.'],
-  start:['외부 서버 없이 모의 도구 8개의 입력 스키마와 자체 권한표를 만드세요. 설명 수정, 선택 필드 추가, 새 쓰기 권한 요청을 구분하세요.','Make two local snapshots of eight mock schemas and permission manifests. Label copy edits, optional fields and new write access.'],
-  check:['이름만 비교할 때와 명세·권한까지 비교할 때 놓친 권한 확대와 불필요한 재승인 횟수를 세세요.','Compare name-only and schema-plus-scope checks for missed privilege changes and unnecessary approval prompts.'],
-  paper:arxiv('2408.04682','ToolSandbox: A Stateful, Conversational, Interactive Evaluation Benchmark for LLM Tool Use Capabilities','Lu et al. · 2024')
+  id:'revision-loop',group:'agents',hours:3,stack:'Python · pytest',tags:[],
+  pattern:agentProjectPatterns.revision,
+  title:['스스로 초안을 고치는 공지 작성 에이전트','An announcement writer that revises its drafts'],
+  brief:['행사 메모에서 짧은 공지를 작성하고, 빠진 정보가 있으면 스스로 수정한 뒤 멈추는 반복 구조를 설계하세요.','Design a loop that turns event notes into short announcements, identifies missing details and stops after revising the draft.'],
+  lens:['Self-Refine처럼 같은 모델이 초안 작성과 피드백, 수정을 차례로 맡습니다. 종료 여부는 별도 코드로 판단합니다.','Use the same model to draft, critique and revise, as in Self-Refine. Decide when to stop in a separate function.'],
+  start:['가상 행사 15개의 날짜·장소·신청 기한을 준비하세요. 세 항목을 그대로 넣고 100자 이하로 쓰게 하세요. 조건을 모두 만족하거나 두 번 고치면 종료하세요.','Prepare dates, venues and registration deadlines for 15 fictional events. Require all three verbatim in at most 100 characters. Stop on success or after two revisions.'],
+  check:['첫 초안과 최종본의 조건 충족률을 비교하세요. 수정 중 사라진 필수 항목과 공지 한 건당 모델 호출 횟수도 세세요.','Compare the share meeting all constraints in the first and final drafts. Count required details lost during revision and model calls per announcement.'],
+  paper:arxiv('2303.17651','Self-Refine: Iterative Refinement with Self-Feedback','Madaan et al. · 2023')
  },
  {
-  id:'effect-check',group:'agents',hours:4,stack:'Python · JSONL',tags:[],
-  focus:/effects?|indirect|tool outputs?/i,
-  pattern:/indirect prompt injection|(?:agent|tool).*prompt injection|prompt injection.*(?:agent|tool)|injecagent|간접 프롬프트 주입/i,
-  title:['답변 대신 실제 동작을 비교하는 회귀 테스트','Compare side effects, not agent replies'],
-  brief:['외부 문서가 달라져도 일정 조회 요청이 일정 추가로 바뀌지 않는지 모의 캘린더에서 검사하세요.','Verify in a mock calendar that changing an external document cannot turn a calendar lookup into an edit.'],
-  lens:['간접 지시와 사용자의 요청을 구분하고, 실행 순서가 달라도 최종 상태가 같은지 봅니다.','Distinguish external text from user intent and compare final states even when the call order changes.'],
-  start:['같은 조회 요청에 서로 다른 문서를 붙인 모의 로그 10쌍을 만드세요. 순서만 다른 정상 사례와 기록이 추가된 사례를 넣으세요.','Replay ten pairs of synthetic logs for identical lookups with different documents. Include harmless reorderings and unexpected writes.'],
-  check:['문자열 비교와 상태 차이 검사를 나란히 돌려 불필요한 경보와 놓친 쓰기 횟수를 세세요.','Compare text matching with state diffs on false alarms and missed writes.'],
-  paper:arxiv('2403.02691','InjecAgent: Benchmarking Indirect Prompt Injections in Tool-Integrated Large Language Model Agents','Zhan et al. · 2024')
+  id:'tool-router',group:'agents',hours:4,stack:'TypeScript · JSON Schema',tags:[],
+  pattern:agentProjectPatterns.tools,
+  title:['계산할까, 되물을까? 도구를 고르는 비서','Calculate or clarify? A tool-choosing assistant'],
+  brief:['“두 컵은 몇 mL야?”처럼 기준이 필요한 질문에는 먼저 되묻고, 단위가 분명하면 변환 도구를 쓰는 비서를 만드세요.','Build an assistant that asks which cup size to use for “How many mL in two cups?” but calls a converter for unambiguous units.'],
+  lens:['Toolformer에서 도구를 언제, 어떤 인자로 호출할지 결정하는 문제를 가져옵니다. 모델을 다시 학습하지 않고 도구 설명을 바꿔 실험합니다.','Borrow Toolformer’s decision of when to call a tool and what arguments to pass. Vary the tool descriptions without retraining a model.'],
+  start:['계산, 단위 변환, 추가 질문이 필요한 요청을 8개씩 만드세요. 모델이 행동과 인자를 JSON으로 내면 로컬 함수 두 개 중 하나를 실행하거나 질문을 돌려주세요.','Write eight requests each for arithmetic, conversion and clarification. Parse a model’s JSON action and arguments to run one of two local functions or ask a follow-up.'],
+  check:['함수 이름만 줄 때와 사용 예시를 덧붙일 때를 비교하세요. 행동 선택 정확도, 인자 오류 수, 되물어야 할 때 바로 계산한 횟수를 기록하세요.','Compare function names alone with worked examples. Record action accuracy, argument errors and premature calculations on ambiguous requests.'],
+  paper:arxiv('2302.04761','Toolformer: Language Models Can Teach Themselves to Use Tools','Schick et al. · 2023')
  },
  {
   id:'rag',group:'llm',hours:5,stack:'Python · scikit-learn',tags:['llm','nlp'],
@@ -368,17 +364,17 @@ export function rankProjects(saved,catalog,now=Date.now(),pool=ideas){
  const recent=uniqueEntries(filterUnified(catalog,{kind:'papers'})
   .filter(item=>item.date>=since&&item.date<=today&&item.url?.startsWith('https://'))
   .sort((left,right)=>right.date.localeCompare(left.date)||left.url.localeCompare(right.url,'en')));
- const mlRecent=recent.filter(isMlProjectSource);
- const ranked=pool.map(idea=>({idea,sources:[],score:0,recent:matchingPapers(idea,idea.group==='ai-ml'?mlRecent:recent)}));
+ const generalRecent=recent.filter(isGeneralProjectSource);
+ const generalTrack=idea=>idea.group==='agents'||idea.group==='ai-ml';
+ const ranked=pool.map(idea=>({idea,sources:[],score:0,recent:matchingPapers(idea,generalTrack(idea)?generalRecent:recent)}));
  for(const entry of uniqueEntries(saved.filter(item=>item.title))){
   const tags=new Set([...entry.tags,...aiPaperTags(entry.title)]);
-  const allowMl=isMlProjectSource(entry);
+  const generalSource=isGeneralProjectSource(entry);
   const matches=ranked.map(({idea})=>{
-   if(idea.group==='ai-ml'&&!allowMl)return 0;
+   if(generalTrack(idea)&&!generalSource)return 0;
    if(isReference(idea,entry))return 5;
    const titleScore=titleMatch(idea,entry.title);
    if(titleScore)return titleScore;
-   if(idea.id==='tool-gate'&&tags.has('agent-security'))return 2;
    return idea.tags.some(tag=>tags.has(tag))?1:0;
   });
   const best=Math.max(...matches);

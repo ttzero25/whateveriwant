@@ -26,7 +26,7 @@ export async function renderAgents(main,lang){
   ).join('')}</ol></section>`).join('')}</div>
   <section class="research-intro"><div class="eyebrow">AI RESEARCH WATCH</div><h2>${translate('에이전트 연구 동향','Agent research')}</h2>
   <p>${translate('AI Research Watch에서 에이전트 관련 동향과 논문을 키워드로 선별합니다.','Updates and papers selected by keyword from AI Research Watch.')}</p>
-  <div class="watch-reading"><a href="#/projects/agents">${translate('에이전트 보안 · 오늘의 실험과 참고 논문','Agent security · daily experiment and papers')} →</a></div></section>
+  <div class="watch-reading"><a href="#/projects/agents">${translate('AI 에이전트 설계 · 오늘의 프로젝트와 참고 논문','AI agent design · daily project and papers')} →</a></div></section>
   <section id="ai-feed"><p role="status">${translate('연구 동향을 불러오는 중…','Loading research updates…')}</p></section>`;
  const feed=main.querySelector('#ai-feed');
  try{

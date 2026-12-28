@@ -97,6 +97,10 @@ test('agent design and security each get a selection slot even when the primary 
  const items=['Search','Coding agents','Securing agentic systems','MCP security'].map((title,index)=>({category:'cs.AI',title,published_at:`2026-09-0${9-index}`,tags:['research'],url:`https://arxiv.org/abs/${index}`}));
  assert.deepEqual(selectArxivPapers(items,1).map(item=>item.title),['Search','Coding agents','Securing agentic systems']);
 });
+test('agent projects reserve space for design papers after the agent and security quotas fill',()=>{
+ const items=['New model','Coding agents','MCP security','Attacks on agent memory','Agentic planning','Multi-agent debate'].map((title,index)=>({category:'cs.AI',title,published_at:`2026-09-0${9-index}`,tags:['research'],url:`https://arxiv.org/abs/${index}`}));
+ assert.deepEqual(selectArxivPapers(items,1).map(item=>item.title),['New model','Coding agents','MCP security','Agentic planning']);
+});
 test('security work gets a slot after both language and LLM quotas fill',()=>{
  const items=['LLM performance','More LLM tokens','LLM over-refusal','LLM guardrails'].map((title,index)=>({category:'cs.CL',title,published_at:`2026-09-0${9-index}`,tags:['research'],url:`https://arxiv.org/abs/${index}`}));
  assert.deepEqual(selectArxivPapers(items,1).map(item=>item.title),['LLM performance','LLM over-refusal']);

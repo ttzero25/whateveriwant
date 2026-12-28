@@ -73,8 +73,9 @@ export async function renderProjects(main,lang,section){
  const single=Object.hasOwn(tracks,section);
  const title=archive?translate('일반 토이 프로젝트','General projects'):translate('토이 프로젝트 추천','Project ideas');
  const description=archive?translate('AI·로봇·네트워크의 일반 실험을 모아 두었어요.','Explore general AI, robotics and networking experiments.'):
+  section==='agents'?translate('언제 도구를 쓰고, 무엇을 기억하고, 어디서 멈출까요? AI 에이전트를 직접 만들고 설계에 따라 결과가 어떻게 달라지는지 비교해 보세요.','When should an agent use a tool, what should it remember and when should it stop? Build an AI agent and compare the results of different designs.'):
   section==='ai-ml'?translate('자전거 수요 예측부터 영화 추천까지, 직접 모델을 학습하고 결과를 비교하는 AI/ML 실험을 매일 하나씩 추천합니다.','From bike demand forecasts to movie recommendations, train models and compare their results with a new AI/ML pick each day.'):
-  translate('에이전트 보안, LLM 보안, AI/ML에서 매일 논문 기반 프로젝트를 하나씩 추천합니다.','Get one paper-inspired project each day for agent security, LLM security and AI/ML.');
+  translate('AI 에이전트 설계, LLM 보안, AI/ML에서 매일 논문 기반 프로젝트를 하나씩 추천합니다.','Get one paper-inspired project each day for AI agent design, LLM security and AI/ML.');
  document.title=`${title} — whateveriwant`;
  document.querySelector('#breadcrumb').textContent=title;
  main.innerHTML=`<header class="research-intro project-intro"><div class="eyebrow">PROJECT LAB</div><h1>${title}</h1>

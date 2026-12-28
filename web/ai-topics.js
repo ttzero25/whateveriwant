@@ -7,6 +7,14 @@ export const aiTopics={
  generative:['생성 모델','Generative models'],rl:['강화학습','Reinforcement learning'],
  robotics:['로보틱스','Robotics'],audio:['음성·오디오','Speech & audio']
 };
+export const agentProjectPatterns={
+ search:/\b(?:research agents?|search agents?|agentic (?:search|research|retrieval)|ReAct (?:agents?|framework|prompting))\b|리서치 에이전트|(?:검색|조사|연구) 에이전트|에이전트 검색/i,
+ planning:/\b(?:LLMCompiler|parallel (?:function|tool) call\w*|agent(?:ic)? (?:planning|workflows?)|planning (?:for|with) (?:agentic|(?:LLM )?agents?)|task decomposition|tool orchestration)\b|에이전트 (?:계획|워크플로)|작업 분해|병렬 도구 호출/i,
+ team:/\b(?:AutoGen|multi[- ]?agent (?:systems?|debate|collaboration|coordination|conversation|workflows?|teams?)|multi[- ]role collaboration|agent handoffs?)\b|멀티 ?에이전트|다중 에이전트|에이전트 협업/i,
+ memory:/\b(?:MemGPT|agent(?:ic)? memor(?:y|ies)|memory (?:for|in) (?:LLM |AI |conversational )?agents?|long[- ]term memory|procedural memory)\b|에이전트 (?:메모리|기억)|장기 기억/i,
+ revision:/\b(?:self[- ]refin\w*|iterative (?:revision|refinement)|writing agents?|agent(?:ic)? (?:feedback|reflection)|LLM self[- ]feedback)\b|자기 (?:피드백|수정|검토)|글쓰기 에이전트/i,
+ tools:/\b(?:Toolformer|tool (?:selection|routing|calling|use)|tool[- ]using (?:LLMs?|agents?)|function calling)\b|도구 (?:선택|호출|사용)|함수 호출/i
+};
 export const mlProjectPatterns={
  tabular:/\b(?:tabular (?:data|models?|learning|classification|prediction)|random forests?|gradient boosting|XGBoost|CatBoost)\b|정형 데이터|표 데이터|랜덤 포레스트/i,
  forecast:/\b(?:time[- ]series (?:forecasting|prediction)|demand forecast\w*|multistep forecasting|DLinear)\b|시계열 예측|수요 예측/i,
@@ -18,9 +26,9 @@ export const mlProjectPatterns={
 const agentTitle=/\b(?:agents?|agentic|multiagents?|subagents?|MCP|model context protocol|tool[- ]using (?:LLMs?|language models?))\b/i;
 const agentContext=/\b(?:(?:AI|LLM|language model|multi|web|coding|tool[- ]using)[- ]?agents?|agentic (?:AI|systems?|workflows?)|model context protocol)\b/i;
 const agentRisk=/\b(?:secur\w*|insecure|safety|privacy|attacks?|defen[cs]es?|threats?|vulnerabilit\w*|prompt injections?|jailbreak\w*|poison\w*|permissions?|authorization|unauthorized|exfiltration|sandbox\w*|hijack\w*|data leak\w*|guardrails?)\b/i;
-export function isMlProjectSource({title,tags=[]}){
+export function isGeneralProjectSource({title,tags=[]}){
  return !tags.some(tag=>['security','agent-security','privacy'].includes(tag))&&!agentRisk.test(title)&&
-  !/\b(?:cyber\w*|malware|backdoors?|intrusion|phishing|unlearning)\b|보안|공격|악성코드|개인정보|프라이버시|언러닝/i.test(title);
+  !/\b(?:cyber\w*|malware|backdoors?|intrusion|phishing|unlearning|AgentDojo|forensics?)\b|보안|공격|악성코드|개인정보|프라이버시|언러닝|권한|포렌식/i.test(title);
 }
 export function agentTags(title,excerpt=''){
  const subject=title.replace(/\b(?:user|chemical|contrast|therapeutic)[- ]agents?\b/gi,'');
