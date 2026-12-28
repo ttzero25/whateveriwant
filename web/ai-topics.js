@@ -19,8 +19,20 @@ export const secureAgentProjectPatterns={
  triage:/\b(?:SOC agents?|alert (?:triage|investigation)|security operations cent(?:er|re)s?|security alert\w*|incident triage)\b|보안 (?:관제|경보|알림)|침해 사고 분류/i,
  lineage:/\b(?:forensic\w*|failure attribution|provenance|audit trails?)\b.*\bagents?\b|\bagents?\b.*\b(?:forensic\w*|failure attribution|provenance|audit trails?)\b|에이전트.*(?:포렌식|출처 추적|감사 로그)/i,
  memory:/\bAuth2State\b|(?:privacy|consent|deletion|revocation|expiration).*agent(?:ic)? memor|agent(?:ic)? memor.*(?:privacy|consent|deletion|revocation|expiration)|에이전트 (?:메모리|기억).*(?:삭제|동의|만료|개인정보)/i,
- approval:/\bAgentDojo\b|(?:authoriz|permiss|approv|forbidden action|prompt injection).*\b(?:agents?|agentic|tools?|MCP)\b|\b(?:agents?|agentic|tools?|MCP)\b.*(?:authoriz|permiss|approv|forbidden action|prompt injection)|(?:에이전트|도구|MCP).*(?:권한|승인|프롬프트 주입)/i
+ approval:/\bAgentDojo\b|(?:authoriz|permiss|approv|forbidden action).*\b(?:agents?|agentic|tools?|MCP)\b|\b(?:agents?|agentic|tools?|MCP)\b.*(?:authoriz|permiss|approv|forbidden action)|(?:에이전트|도구|MCP).*(?:권한|승인)/i
 };
+export const offensiveAgentProjectPatterns={
+ arena:/\bDUMA-Bench\b|(?:red[- ]?team|dual[- ]control).*\bagent(?:s|ic)?\b|\bagent(?:s|ic)?\b.*(?:red[- ]?team|dual[- ]control)|레드\s?팀.*에이전트|에이전트.*레드\s?팀/i,
+ memory:/\bMemSecBench\b|(?:poison|corrupt).*agent(?:ic)? memor|agent(?:ic)? memor.*(?:poison|corrupt)|(?:메모리|기억) (?:오염|포이즈닝)/i,
+ roles:/\b(?:LieCraft|MafiaScope|social deduction|hidden[- ]role games?)\b|사회적 추론 게임|마피아 게임|숨은 역할/i,
+ effects:/prompt injection.*\b(?:agents?|agentic|tools?|MCP)\b|\b(?:agents?|agentic|tools?|MCP)\b.*prompt injection|(?:에이전트|도구|MCP).*프롬프트 (?:주입|인젝션)|프롬프트 (?:주입|인젝션).*에이전트/i,
+ reward:/\b(?:reward (?:hacking|gaming|tampering)|specification gaming|AI Safety Gridworlds)\b|보상 (?:해킹|조작)|명세 게임/i,
+ puzzle:/\b(?:ToolEmu|emulated sandbox|agent safety games?)\b|(?:CTF|capture the flag).*\bagent(?:s|ic)?\b|\bagent(?:s|ic)?\b.*(?:CTF|capture the flag)|에이전트.*(?:CTF|모의 환경)|CTF.*에이전트/i
+};
+const offensiveAgentTopics=Object.values(offensiveAgentProjectPatterns);
+export function isOffensiveProjectTitle(title){
+ return offensiveAgentTopics.some(pattern=>pattern.test(title));
+}
 export const mlProjectPatterns={
  tabular:/\b(?:tabular (?:data|models?|learning|classification|prediction)|random forests?|gradient boosting|XGBoost|CatBoost)\b|정형 데이터|표 데이터|랜덤 포레스트/i,
  forecast:/\b(?:time[- ]series (?:forecasting|prediction)|demand forecast\w*|multistep forecasting|DLinear)\b|시계열 예측|수요 예측/i,
@@ -34,6 +46,7 @@ const agentContext=/\b(?:(?:AI|LLM|language model|multi|web|coding|tool[- ]using
 const agentRisk=/\b(?:secur\w*|insecure|safety|privacy|attacks?|defen[cs]es?|threats?|vulnerabilit\w*|prompt injections?|jailbreak\w*|poison\w*|permissions?|authorization|unauthorized|exfiltration|sandbox\w*|hijack\w*|data leak\w*|guardrails?)\b/i;
 export function isGeneralProjectSource({title,tags=[]}){
  return !tags.some(tag=>['security','agent-security','privacy'].includes(tag))&&!agentRisk.test(title)&&
+  !isOffensiveProjectTitle(title)&&
   !/\b(?:cyber\w*|malware|backdoors?|intrusion|phishing|unlearning|AgentDojo|forensics?)\b|보안|공격|악성코드|개인정보|프라이버시|언러닝|권한|포렌식/i.test(title);
 }
 export function agentTags(title,excerpt=''){

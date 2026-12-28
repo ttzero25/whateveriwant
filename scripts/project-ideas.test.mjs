@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {ideas,trackIdeas,rankProjects,byTrend,dailyDigest} from '../web/project-ideas.js';
+import {agentTypes,ideas,trackIdeas,rankProjects,byTrend,dailyDigest} from '../web/project-ideas.js';
 import {seoulDay} from '../web/daily-updates.js';
 
 const now=Date.parse('2026-12-28T12:00:00Z');
@@ -55,14 +55,15 @@ test('project tracks match specific bookmark intent before broad tags',()=>{
  assert.ok(trackIdeas.every(idea=>idea.lens.length===2&&idea.lens.every(Boolean)));
 });
 
-test('only mixed agent designs and LLM security use security papers and bookmarks',()=>{
+test('general agent designs and pure AI/ML exclude security papers and bookmarks',()=>{
  const catalog=[paper('Attacks on knowledge distillation','2612.10120','2026-12-25',['ml']),
   paper('Recommender systems','2612.10121','2026-12-25',['security','ml']),paper('시계열 예측 모델 보안','2612.10122'),
   paper('MCP tool selection','2612.10123','2026-12-25',['agents','agent-security']),paper('LLM judge bias','2612.10124','2026-12-25',['security']),
-  paper('Attacks on agent memory','2612.10125'),paper('멀티 에이전트 보안','2612.10126'),paper('Tool permissions for AI agents','2612.10127')];
+  paper('Attacks on agent memory','2612.10125'),paper('멀티 에이전트 보안','2612.10126'),paper('멀티 에이전트 마피아 게임','2612.10128'),
+  paper('Reward hacking in knowledge distillation','2612.10129'),paper('Tool permissions for AI agents','2612.10127')];
  const ranked=rankProjects(catalog,catalog,now,trackIdeas);
  for(const group of ['agents','ai-ml']){
-  const rows=ranked.filter(row=>row.idea.group===group&&!row.idea.securityDesign);
+  const rows=ranked.filter(row=>row.idea.group===group&&(!row.idea.agentType||row.idea.agentType==='general'));
   assert.equal(rows.length,6);
   assert.ok(rows.every(row=>!row.recent.length&&!row.sources.length));
  }
@@ -72,14 +73,18 @@ test('only mixed agent designs and LLM security use security papers and bookmark
  assert.ok(ranked.some(row=>row.idea.group==='llm'&&row.recent.length&&row.sources.length));
 });
 
-test('mixed agent projects match specific recent papers and bookmarks without duplicating their core reference',()=>{
- const samples=[['SOC agents for alert triage','alert-triage'],['Forensic localization in multi-agent systems','report-lineage'],
-  ['Deletion requests in agent memory','consent-memory'],['AI 에이전트 일정 변경 승인','calendar-approval']];
- for(const [title,id] of samples){
+test('agent security topics match specific recent papers and bookmarks without duplicating their core reference',()=>{
+ const samples={
+  defensive:[['SOC agents for alert triage','alert-triage'],['Forensic localization in multi-agent systems','report-lineage'],
+   ['Deletion requests in agent memory','consent-memory'],['AI 에이전트 일정 변경 승인','calendar-approval']],
+  offensive:[['Red teaming AI agents','red-blue-arena'],['Agent memory poisoning','memory-conflict'],['멀티 에이전트 마피아 게임','hidden-role'],
+   ['Prompt injection in LLM agents','effect-replay'],['보상 해킹','reward-playground'],['Agent safety games','flag-puzzle']]
+ };
+ for(const [type,examples] of Object.entries(samples))for(const [title,id] of examples){
   const article=paper(title,'2612.20101','2026-12-25',['agents','agent-security','llm']);
   const [top]=rankProjects([article],[article],now,trackIdeas);
   assert.equal(top.idea.id,id);
-  assert.equal(top.idea.securityDesign,true);
+  assert.equal(top.idea.agentType,type);
   assert.deepEqual(top.recent,[article]);
   const reference={...article,...top.idea.paper};
   const [exact]=rankProjects([reference],[reference],now,trackIdeas);
@@ -90,36 +95,49 @@ test('mixed agent projects match specific recent papers and bookmarks without du
 
 test('one public pick per track rotates at Korean day boundaries without leaking bookmarks',()=>{
  const before=Date.parse('2026-12-28T14:59:59Z');
- const rows=rankProjects([paper('My private RAG project','2612.11110')],[],before,trackIdeas);
+ const rows=rankProjects([paper('My private RAG project','2612.11110'),paper('My private agent memory poisoning study','2612.11111')],[],before,trackIdeas);
  const digest=dailyDigest(rows,seoulDay(before));
  assert.equal(digest.day,'2026-12-28');
  assert.deepEqual(digest.picks.map(pick=>pick.group),['agents','llm','ai-ml']);
  assert.ok(digest.picks.every(pick=>pick.related===null&&pick.paper.url));
- assert.doesNotMatch(JSON.stringify(digest),/private RAG|2612.11110/);
+ assert.deepEqual(digest.agentPicks.map(pick=>pick.agentType),['general','offensive','defensive']);
+ assert.doesNotMatch(JSON.stringify(digest),/My private|2612.1111[01]/);
+ assert.deepEqual(digest,dailyDigest(rankProjects([],[],before,trackIdeas),digest.day));
  assert.deepEqual(digest,dailyDigest([...rows].reverse(),seoulDay(before-3600000)));
- const cycle=Array.from({length:10},(_,index)=>dailyDigest(rows,seoulDay(before+86400000*index)));
+ const cycle=Array.from({length:42},(_,index)=>dailyDigest(rows,seoulDay(before+86400000*index)));
  assert.equal(new Set(cycle.flatMap(entry=>entry.picks.map(pick=>pick.id))).size,trackIdeas.length);
  const tomorrow=dailyDigest(rows,seoulDay(before+1000));
  assert.equal(tomorrow.day,'2026-12-29');
  assert.ok(tomorrow.picks.every((pick,index)=>pick.id!==digest.picks[index].id));
+ assert.ok(tomorrow.agentPicks.every((pick,index)=>pick.id!==digest.agentPicks[index].id));
 });
 
-test('all four mixed designs get one day each per ten days even when only one has a recent paper',()=>{
- const catalog=[paper('Agent tool permissions','2612.10125'),paper('Agent memory','2612.10126')];
+test('each agent type completes its own cycle and the overview features one of its daily cards',()=>{
+ const catalog=[paper('Agent tool permissions','2612.10125'),paper('Agent memory','2612.10126'),paper('Reward gaming','2612.10127')];
  const rows=rankProjects([],catalog,now,trackIdeas);
- const cycle=Array.from({length:10},(_,index)=>dailyDigest(rows,seoulDay(now+86400000*index)).picks[0]);
- const secure=trackIdeas.filter(idea=>idea.securityDesign).map(idea=>idea.id);
- assert.equal(secure.length,4);
- assert.deepEqual(cycle.map(pick=>pick.id).filter(id=>secure.includes(id)).sort(),secure.sort());
- assert.equal(cycle.find(pick=>pick.id==='calendar-approval').related.url,catalog[0].url);
+ const week=Array.from({length:7},(_,index)=>dailyDigest(rows,seoulDay(now+86400000*index)));
+ assert.deepEqual(week.map(entry=>entry.picks[0].agentType),['general','offensive','defensive','general','offensive','general','defensive']);
+ for(const {picks,agentPicks} of week){
+  assert.equal(agentPicks.length,3);
+  assert.ok(agentPicks.every(pick=>pick.group==='agents'&&pick.paper.url&&pick.start&&pick.check));
+  assert.deepEqual(picks[0],agentPicks.find(pick=>pick.id===picks[0].id));
+ }
+ for(const type of Object.keys(agentTypes)){
+  const ids=trackIdeas.filter(idea=>idea.agentType===type).map(idea=>idea.id);
+  const cycle=week.map(entry=>entry.agentPicks.find(pick=>pick.agentType===type).id);
+  assert.deepEqual(cycle.slice(0,ids.length).sort(),ids.sort());
+  assert.equal(cycle[0],cycle[ids.length]);
+ }
+ const cycle=week.flatMap(entry=>entry.agentPicks);
+ for(const [index,id] of ['calendar-approval','tutor-memory','reward-playground'].entries())assert.equal(cycle.find(pick=>pick.id===id).related.url,catalog[index].url);
 });
 
-test('the daily rotation prefers matching recent papers, not unrelated or stale records',()=>{
- const catalog=[paper('Writing agents','2612.10111'),paper('LLM judge bias','2612.10112'),paper('Time-series forecasting','2612.10115'),paper('LLM judge bias in 2023','2301.10113','2023-01-03'),paper('More LLM tokens','2612.10114')];
+test('LLM and AI/ML rotations prefer matching recent papers, not unrelated or stale records',()=>{
+ const catalog=[paper('LLM judge bias','2612.10112'),paper('Time-series forecasting','2612.10115'),paper('LLM judge bias in 2023','2301.10113','2023-01-03'),paper('More LLM tokens','2612.10114')];
  const rows=rankProjects([],catalog,now,trackIdeas);
  const {picks}=dailyDigest(rows,'2026-12-28');
- assert.deepEqual(picks.map(pick=>pick.related.url),catalog.slice(0,3).map(item=>item.url));
- assert.deepEqual(dailyDigest(rows,'2026-12-30').picks,picks);
+ assert.deepEqual(picks.slice(1).map(pick=>pick.related.url),catalog.slice(0,2).map(item=>item.url));
+ assert.deepEqual(dailyDigest(rows,'2026-12-30').picks.slice(1),picks.slice(1));
 });
 
 test('daily references stay identical when the UI sorts same-day papers differently from the build',()=>{

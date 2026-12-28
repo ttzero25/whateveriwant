@@ -1,6 +1,6 @@
 import {excerpt} from './research-summaries.mjs';
 import {load} from 'cheerio';
-import {arxivFields,aiPaperTags,agentProjectPatterns,secureAgentProjectPatterns,mlProjectPatterns,isGeneralProjectSource} from '../web/ai-topics.js';
+import {arxivFields,aiPaperTags,agentProjectPatterns,secureAgentProjectPatterns,isOffensiveProjectTitle,mlProjectPatterns,isGeneralProjectSource} from '../web/ai-topics.js';
 const categories=Object.keys(arxivFields);
 const agentProjectTopics=Object.values(agentProjectPatterns);
 const secureAgentTopics=Object.values(secureAgentProjectPatterns);
@@ -19,7 +19,8 @@ export function selectArxivPapers(items,limit=60){
   const field=item.category.split(/\s+/).find(category=>categories.includes(category))||'other';
   const buckets=[field,...item.tags.filter(tag=>['llm','rl','agents','agent-security'].includes(tag))];
   if(secureAgentTopics.some(pattern=>pattern.test(item.title)))buckets.push('secure-agent-projects');
-  if(isGeneralProjectSource(item)){
+  if(isOffensiveProjectTitle(item.title))buckets.push('offensive-agent-projects');
+  else if(isGeneralProjectSource(item)){
    if(agentProjectTopics.some(pattern=>pattern.test(item.title)))buckets.push('agent-projects');
    if(mlProjectTopics.some(pattern=>pattern.test(item.title)))buckets.push('ml-projects');
   }

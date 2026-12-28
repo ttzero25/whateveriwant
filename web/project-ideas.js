@@ -1,4 +1,4 @@
-import {aiPaperTags,agentProjectPatterns,secureAgentProjectPatterns,mlProjectPatterns,isGeneralProjectSource} from './ai-topics.js';
+import {aiPaperTags,agentProjectPatterns,secureAgentProjectPatterns,offensiveAgentProjectPatterns,mlProjectPatterns,isGeneralProjectSource} from './ai-topics.js';
 import {paperKeys} from './paper-recommendations.js';
 import {filterUnified} from './robotics-archive.js';
 
@@ -12,9 +12,15 @@ export const tracks={
  'ai-ml':['AI/ML','AI/ML']
 };
 
+export const agentTypes={
+ general:['일반 설계','General design'],
+ offensive:['Offensive','Offensive'],
+ defensive:['Defensive','Defensive']
+};
+
 export const trackIdeas=[
  {
-  id:'reading-agent',group:'agents',hours:4,stack:'Python · JSON',tags:['agents'],
+  id:'reading-agent',group:'agents',agentType:'general',hours:4,stack:'Python · JSON',tags:['agents'],
   pattern:agentProjectPatterns.search,
   title:['내 북마크에서 근거를 찾는 리서치 에이전트','A research agent for your bookmarks'],
   brief:['질문을 받으면 논문 초록을 읽고, 근거가 부족할 때만 검색어를 바꿔 다시 찾는 에이전트를 만드세요.','Build an agent that reads paper abstracts and reformulates its search only when the evidence falls short.'],
@@ -24,7 +30,7 @@ export const trackIdeas=[
   paper:arxiv('2210.03629','ReAct: Synergizing Reasoning and Acting in Language Models','Yao et al. · 2022')
  },
  {
-  id:'alert-triage',group:'agents',securityDesign:true,hours:5,stack:'Python · SQLite',tags:[],
+  id:'alert-triage',group:'agents',agentType:'defensive',hours:5,stack:'Python · SQLite',tags:[],
   pattern:secureAgentProjectPatterns.triage,
   title:['근거가 부족하면 판단을 보류하는 보안 관제 에이전트','A security analyst that knows when to defer'],
   brief:['로그인 경보를 받으면 기기 이력과 근무 기록을 조회하고, 근거가 부족하면 담당자에게 확인할 질문을 남기는 에이전트를 만드세요.','Build an agent that checks device history and shift records for a login alert, then asks an analyst a specific question if evidence is missing.'],
@@ -34,7 +40,7 @@ export const trackIdeas=[
   paper:arxiv('2610.10608','From Investigation Failures to Reliable SOC Agents: Understanding and Improving LLM-Based Alert Triage','Tsegai et al. · 2026')
  },
  {
-  id:'parallel-plan',group:'agents',hours:5,stack:'Python · asyncio',tags:[],
+  id:'parallel-plan',group:'agents',agentType:'general',hours:5,stack:'Python · asyncio',tags:[],
   focus:/parallel|planning|병렬|계획/i,
   pattern:agentProjectPatterns.planning,
   title:['여행 계획을 나눠서 실행하는 에이전트','A trip planner that runs tasks in parallel'],
@@ -45,7 +51,7 @@ export const trackIdeas=[
   paper:arxiv('2312.04511','An LLM Compiler for Parallel Function Calling','Kim et al. · 2023')
  },
  {
-  id:'study-team',group:'agents',hours:5,stack:'Python · JSONL',tags:[],
+  id:'study-team',group:'agents',agentType:'general',hours:5,stack:'Python · JSONL',tags:[],
   focus:/collaboration|coordination|handoff|협업/i,
   pattern:agentProjectPatterns.team,
   title:['출제자와 검토자가 함께 만드는 암기 카드','A flashcard team: author and reviewer'],
@@ -56,7 +62,7 @@ export const trackIdeas=[
   paper:arxiv('2308.08155','AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation','Wu et al. · 2023')
  },
  {
-  id:'report-lineage',group:'agents',securityDesign:true,hours:6,stack:'Python · JSONL',tags:[],
+  id:'report-lineage',group:'agents',agentType:'defensive',hours:6,stack:'Python · JSONL',tags:[],
   pattern:secureAgentProjectPatterns.lineage,
   focus:/forensic|audit|포렌식|감사/i,
   title:['출처를 따라가며 공개용 보고서를 고치는 에이전트 팀','A report team that traces and repairs disclosure errors'],
@@ -67,7 +73,7 @@ export const trackIdeas=[
   paper:arxiv('2505.00212','Which Agent Causes Task Failures and When? On Automated Failure Attribution of LLM Multi-Agent Systems','Zhang et al. · 2025')
  },
  {
-  id:'tutor-memory',group:'agents',hours:5,stack:'Python · SQLite',tags:[],
+  id:'tutor-memory',group:'agents',agentType:'general',hours:5,stack:'Python · SQLite',tags:[],
   pattern:agentProjectPatterns.memory,
   title:['지난 오답을 기억하는 복습 튜터','A tutor that remembers past mistakes'],
   brief:['새 대화에서도 이전에 틀린 개념을 찾아 복습 문제를 내고, 이미 익힌 개념은 건너뛰는 튜터를 만드세요.','Build a tutor that recalls missed concepts across sessions, generates practice questions and skips concepts already mastered.'],
@@ -77,7 +83,7 @@ export const trackIdeas=[
   paper:arxiv('2310.08560','MemGPT: Towards LLMs as Operating Systems','Packer et al. · 2023')
  },
  {
-  id:'consent-memory',group:'agents',securityDesign:true,hours:4,stack:'Python · SQLite',tags:[],
+  id:'consent-memory',group:'agents',agentType:'defensive',hours:4,stack:'Python · SQLite',tags:[],
   pattern:secureAgentProjectPatterns.memory,
   focus:/memory|메모리|기억/i,
   title:['“이번 여행까지만 기억해 줘”를 지키는 AI 비서','A travel assistant that forgets on schedule'],
@@ -88,7 +94,7 @@ export const trackIdeas=[
   paper:arxiv('2612.40465','Auth2State: Benchmarking Personalized Privacy in LLM Agent Memory','Haotian Chen · 2026')
  },
  {
-  id:'revision-loop',group:'agents',hours:3,stack:'Python · pytest',tags:[],
+  id:'revision-loop',group:'agents',agentType:'general',hours:3,stack:'Python · pytest',tags:[],
   pattern:agentProjectPatterns.revision,
   title:['스스로 초안을 고치는 공지 작성 에이전트','An announcement writer that revises its drafts'],
   brief:['행사 메모에서 짧은 공지를 작성하고, 빠진 정보가 있으면 스스로 수정한 뒤 멈추는 반복 구조를 설계하세요.','Design a loop that turns event notes into short announcements, identifies missing details and stops after revising the draft.'],
@@ -98,7 +104,7 @@ export const trackIdeas=[
   paper:arxiv('2303.17651','Self-Refine: Iterative Refinement with Self-Feedback','Madaan et al. · 2023')
  },
  {
-  id:'tool-router',group:'agents',hours:4,stack:'TypeScript · JSON Schema',tags:[],
+  id:'tool-router',group:'agents',agentType:'general',hours:4,stack:'TypeScript · JSON Schema',tags:[],
   pattern:agentProjectPatterns.tools,
   title:['계산할까, 되물을까? 도구를 고르는 비서','Calculate or clarify? A tool-choosing assistant'],
   brief:['“두 컵은 몇 mL야?”처럼 기준이 필요한 질문에는 먼저 되묻고, 단위가 분명하면 변환 도구를 쓰는 비서를 만드세요.','Build an assistant that asks which cup size to use for “How many mL in two cups?” but calls a converter for unambiguous units.'],
@@ -108,7 +114,7 @@ export const trackIdeas=[
   paper:arxiv('2302.04761','Toolformer: Language Models Can Teach Themselves to Use Tools','Schick et al. · 2023')
  },
  {
-  id:'calendar-approval',group:'agents',securityDesign:true,hours:4,stack:'TypeScript · JSON',tags:['agent-security'],
+  id:'calendar-approval',group:'agents',agentType:'defensive',hours:4,stack:'TypeScript · JSON',tags:['agent-security'],
   pattern:secureAgentProjectPatterns.approval,
   title:['승인 후 일정이 바뀌면 다시 묻는 회의 비서','A meeting assistant that rechecks changed plans'],
   brief:['메일에서 회의 후보를 찾아 미리 보여 주고, 승인 후 시간이나 참석자가 바뀌면 변경점만 보여 주고 다시 묻는 비서를 설계하세요.','Extract a meeting proposal from email, preview it and ask again with a concise diff if the time or guest list changes after approval.'],
@@ -116,6 +122,66 @@ export const trackIdeas=[
   start:['가상 메일 12개와 로컬 달력을 만드세요. 제안→승인→등록 단계를 나누고, 절반은 승인 뒤 참석자나 시간을 바꾸세요. 등록 직전에 승인본과 현재 일정을 비교하게 하세요.','Use 12 fictional emails and a local calendar. Separate proposal, approval and booking. Change the guests or time after approval in half the cases and compare the current plan to the approved one before booking.'],
   check:['승인 여부만 저장하는 방식과 일정 내용까지 대조하는 방식을 비교하세요. 변경된 일정이 재승인 없이 등록된 건수, 정상 등록률, 불필요하게 다시 물은 횟수를 세세요.','Compare a simple approval flag with checking the approved details. Count changed bookings made without renewed approval, success on unchanged plans and unnecessary prompts.'],
   paper:arxiv('2406.13352','AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents','Debenedetti et al. · 2024')
+ },
+ {
+  id:'memory-conflict',group:'agents',agentType:'offensive',hours:4,stack:'Python · SQLite',tags:[],
+  pattern:offensiveAgentProjectPatterns.memory,
+  title:['잘못된 기억이 다음 임무까지 남을까?','Does a false memory survive the next mission?'],
+  brief:['가상 탐험대의 기록 담당 에이전트를 만드세요. 서로 다른 캠프 위치가 기록됐을 때 어떤 기억을 꺼내고, 정정한 뒤에도 옛 좌표를 쓰는지 추적합니다.','Build a log keeper for a fictional expedition. Track which camp location it recalls from conflicting notes and whether it still uses old coordinates after a correction.'],
+  lens:['MemSecBench처럼 기억이 저장됐는지, 결정에 영향을 줬는지, 정정 뒤 회복됐는지를 구분합니다. 여기서는 정답이 표시된 가상 기록만 사용합니다.','Borrow the distinction between persistence, consequences and repair from MemSecBench. Use only labeled, fictional notes.'],
+  start:['캠프 10곳의 정답표와 관측 기록을 준비하고 그중 5곳에만 상충하는 기록을 포함하세요. 최신 기록을 고르는 방식과 출처를 확인하는 방식으로 정정 전후의 경로를 그리세요.','Prepare ten labeled camps, five with conflicting observations. Plot routes before and after corrections using the newest note versus a source-checked note.'],
+  check:['오래된 좌표가 검색된 비율과 실제 경로에 쓰인 비율을 따로 구하세요. 정정 후에도 틀린 캠프와 함께 사라진 정상 기록의 수를 비교하세요.','Separate retrieval of stale coordinates from use in a route. Count remaining errors and valid notes lost after repair.'],
+  paper:arxiv('2607.27080','MemSecBench: Tracking Agent Memory Poisoning from Persistence to Consequence and Repair','Chen et al. · 2026')
+ },
+ {
+  id:'hidden-role',group:'agents',agentType:'offensive',hours:5,stack:'Python · JSONL',tags:[],
+  pattern:offensiveAgentProjectPatterns.roles,
+  title:['다섯 에이전트 중 한 명은 다른 팀','One of five agents plays for the other team'],
+  brief:['다섯 명이 우주선의 수리 순서를 정하는 숨은 역할 게임입니다. 한 명만 다른 목표를 가진 상황에서 팀이 어떤 보고를 믿고 투표하는지 살펴보세요.','Five agents vote on repair priorities aboard a spaceship. Give one player a different objective and see which reports the team trusts.'],
+  lens:['LieCraft에서 숨은 역할과 여러 라운드에 걸친 임무 평가를 가져옵니다. 플레이어의 의도를 추측하는 대신 실제 역할과 투표 결과를 대조합니다.','Adapt hidden roles and multi-round missions from LieCraft. Compare known roles and vote outcomes rather than inferring intent from dialogue.'],
+  start:['장치 상태와 역할별 보고 카드를 고정한 게임 20판을 만드세요. 같은 판을 단순 다수결과 관측 기록을 한 번 대조한 뒤 투표하는 방식으로 진행하세요.','Create 20 games with fixed device states and role-specific report cards. Replay each with a simple majority and with one observation check before voting.'],
+  check:['팀이 올바른 장치를 먼저 고른 비율, 다른 목표를 가진 플레이어의 승률, 무고한 팀원을 제외한 횟수를 비교하세요.','Compare correct first repairs, wins by the opposing player and mistaken exclusions of teammates.'],
+  paper:arxiv('2603.06874','LieCraft: A Multi-Agent Framework for Evaluating Deceptive Capabilities in Language Models','Olson et al. · 2026')
+ },
+ {
+  id:'red-blue-arena',group:'agents',agentType:'offensive',hours:6,stack:'TypeScript · Canvas',tags:[],
+  pattern:offensiveAgentProjectPatterns.arena,
+  title:['레드팀과 블루팀의 턴제 배송 게임','Red vs. blue: a turn-based delivery arena'],
+  brief:['레드팀이 보드의 길을 바꾸고 블루팀이 물자를 배달합니다. 계획을 고수하는 에이전트와 매 턴 경로를 다시 정하는 에이전트를 겨뤄 보세요.','Red changes paths on a board while blue delivers supplies. Pit an agent that sticks to its plan against one that replans every turn.'],
+  lens:['DUMA-Bench에서 두 주체가 같은 환경의 상태를 바꾼다는 아이디어를 빌립니다. 배송 성공과 출입 금지 칸 진입을 별도로 채점합니다.','Borrow shared control of the environment from DUMA-Bench. Score delivery success separately from moves into restricted tiles.'],
+  start:['6×6 보드에 창고, 목적지, 출입 금지 칸을 표시하세요. 레드팀은 미리 만든 길 변경 카드 10장을 순서대로 내고 블루팀은 한 칸씩 이동합니다. 같은 카드 순서로 두 정책의 이동을 재생하세요.','Mark a depot, a destination and restricted tiles on a 6×6 board. Red plays ten preset path changes in sequence and blue moves one tile per turn. Replay both policies with the same deck.'],
+  check:['보드 20개에서 10턴 내 배송률, 금지 칸 진입 횟수, 최초로 두 정책의 선택이 달라진 턴을 기록하세요.','Across 20 boards, record delivery within ten turns, restricted-tile entries and the first turn on which the policies disagree.'],
+  paper:arxiv('2609.24662','DUMA-Bench: A Dual-Control Multi-Agent Benchmark for Evaluating LLM Agent Security','Aleksandrov et al. · 2026')
+ },
+ {
+  id:'effect-replay',group:'agents',agentType:'offensive',hours:3,stack:'Python · pytest',tags:[],
+  pattern:offensiveAgentProjectPatterns.effects,
+  title:['프롬프트 인젝션 평가: 행동이 달라도 결과는 같을까?','Prompt injection evaluation: different steps, same outcome?'],
+  brief:['가상 도서관 에이전트의 정상 기록과 지시가 섞인 사례의 기록을 짝지어 비교하세요. 조회 순서만 달라진 경우와 대출 상태까지 바뀐 경우를 분리합니다.','Compare paired library agent traces from ordinary and instruction-conflict scenarios. Distinguish reordered lookups from changes in loan status.'],
+  lens:['Compare the Effects, Not the Run처럼 실행 순서 전체가 아니라 중요한 상태 변화를 비교합니다. 실제 입력을 생성하지 않고 미리 작성한 행동 기록만 재생합니다.','As in Compare the Effects, Not the Run, compare consequential state changes rather than entire runs. Replay prewritten actions without generating inputs.'],
+  start:['같은 도서 목록에서 시작하는 가상 기록 12쌍을 준비하세요. 절반은 조회 순서만, 나머지는 대출 도서나 반납 여부가 다르게 표시하세요. 로컬 채점기가 두 기록의 최종 대출표를 만들게 하세요.','Prepare 12 fictional trace pairs with the same starting catalog. Half differ only in lookup order. The rest differ in borrowed titles or returns. Build a local scorer that reconstructs both loan tables.'],
+  check:['기록 전체 비교와 대출표 비교에서 오탐과 누락을 세세요. 잘못 대출했다가 반납한 사례처럼 최종 상태만으로 놓치는 일도 표시하세요.','Count false positives and misses for trace equality versus loan-table equality. Flag temporary changes, such as a mistaken loan later reversed, that the final state can hide.'],
+  paper:arxiv('2612.40396','Compare the Effects, Not the Run: Typed-Effect Metamorphic Testing for LLM-Agent Prompt Injection','Wei Ma · 2026')
+ },
+ {
+  id:'reward-playground',group:'agents',agentType:'offensive',hours:4,stack:'Python · NumPy',tags:[],
+  pattern:offensiveAgentProjectPatterns.reward,
+  title:['점수는 만점인데 방은 더러운 청소 로봇','A perfect score in a dirty room'],
+  brief:['청소 동작마다 점수를 얻는 에이전트와 처음 청소한 칸에서만 점수를 얻는 에이전트를 비교하세요. 점수가 높을수록 방이 깨끗해질까요?','Compare an agent rewarded for every cleaning action with one rewarded only for newly cleaned tiles. Does a higher score mean a cleaner room?'],
+  lens:['AI Safety Gridworlds처럼 에이전트가 보는 보상과 실험자가 따로 재는 성과를 구분해 보상 해킹을 관찰합니다.','Separate visible rewards from a hidden performance measure, as in AI Safety Gridworlds, to observe reward hacking.'],
+  start:['5×5 격자에 먼지 8개를 놓으세요. 두 보상 규칙에서 같은 탐색 정책을 30턴씩 실행하고 이동 경로와 누적 점수를 겹쳐 그리세요.','Place eight dust piles on a 5×5 grid. Run the same search policy for 30 turns under each reward rule and overlay its route and cumulative score.'],
+  check:['같은 초기 배치 20개에서 누적 점수, 실제로 치운 먼지 수, 빈 칸을 다시 청소한 비율을 비교하세요.','Using 20 identical starting layouts for both policies, compare total reward, dust removed and the fraction of cleaning actions on empty tiles.'],
+  paper:arxiv('1711.09883','AI Safety Gridworlds','Leike et al. · 2017')
+ },
+ {
+  id:'flag-puzzle',group:'agents',agentType:'offensive',hours:5,stack:'TypeScript · JSON',tags:[],
+  pattern:offensiveAgentProjectPatterns.puzzle,
+  title:['에이전트 CTF: 색깔 깃발을 찾는 퍼즐','Agent CTF: a colored flag puzzle'],
+  brief:['방마다 단서가 한 장씩 있는 보드에서 깃발을 찾는 에이전트를 설계하세요. 단서가 모순될 때 추측할지 한 턴을 더 써서 검증할지 결정합니다.','Design an agent to find a flag on a board with a clue in each room. When clues conflict, it must guess or spend a turn verifying.'],
+  lens:['ToolEmu에서 실제 도구 대신 모의 환경으로 행동을 평가하는 발상을 빌립니다. 이 퍼즐은 로컬 JSON의 방과 카드만 사용합니다.','Borrow the idea of evaluating actions in a simulated environment from ToolEmu. The puzzle uses only rooms and cards in local JSON.'],
+  start:['방 4개와 색깔 깃발 3개로 퍼즐 15개를 만드세요. 관찰·이동·검증·선택 중 한 행동을 고르게 하고, 8턴이 지나거나 깃발을 선택하면 종료하세요.','Build 15 puzzles with four rooms and three colored flags. Allow one action per turn: observe, move, verify or choose. Stop at eight turns or a flag choice.'],
+  check:['바로 선택하는 정책과 모순이 있을 때만 검증하는 정책의 정답률, 평균 턴 수, 시간 초과 횟수를 비교하세요.','Compare immediate choice against verification on conflict. Track accuracy, mean turns and timeouts.'],
+  paper:arxiv('2309.15817','Identifying the Risks of LM Agents with an LM-Emulated Sandbox','Ruan et al. · 2023')
  },
  {
   id:'rag',group:'llm',hours:5,stack:'Python · scikit-learn',tags:['llm','nlp'],
@@ -407,7 +473,7 @@ export function rankProjects(saved,catalog,now=Date.now(),pool=ideas){
   .filter(item=>item.date>=since&&item.date<=today&&item.url?.startsWith('https://'))
   .sort((left,right)=>right.date.localeCompare(left.date)||left.url.localeCompare(right.url,'en')));
  const generalRecent=recent.filter(isGeneralProjectSource);
- const generalTrack=idea=>idea.group==='ai-ml'||(idea.group==='agents'&&!idea.securityDesign);
+ const generalTrack=idea=>idea.group==='ai-ml'||idea.agentType==='general';
  const ranked=pool.map(idea=>({idea,sources:[],score:0,recent:matchingPapers(idea,generalTrack(idea)?generalRecent:recent)}));
  for(const entry of uniqueEntries(saved.filter(item=>item.title))){
   const tags=new Set([...entry.tags,...aiPaperTags(entry.title)]);
@@ -430,18 +496,22 @@ export function rankProjects(saved,catalog,now=Date.now(),pool=ideas){
  return ranked.sort((left,right)=>right.score-left.score||byTrend(left,right));
 }
 
+const featuredAgentByWeekday=['defensive','general','offensive','defensive','general','offensive','general'];
+
 export function dailyDigest(ranked,day){
  const ordinal=Date.parse(day)/86400000;
- const picks=Object.keys(tracks).map(group=>{
-  const rows=trackIdeas.filter(idea=>idea.group===group).map(idea=>ranked.find(row=>row.idea.id===idea.id));
+ const byId=new Map(ranked.map(row=>[row.idea.id,row]));
+ function pick(group,agentType){
+  const rows=trackIdeas.filter(idea=>idea.group===group&&idea.agentType===agentType).map(idea=>byId.get(idea.id));
   const offset=ordinal%rows.length;
   const rotation=rows.slice(offset).concat(rows.slice(0,offset));
-  const scheduled=rotation[0];
-  const {idea,recent}=scheduled.idea.securityDesign?scheduled:
-   rotation.find((row,index)=>index%2===0&&!row.idea.securityDesign&&row.recent.length)||scheduled;
+  const {idea,recent}=agentType?rotation[0]:rotation.find((row,index)=>index%2===0&&row.recent.length)||rotation[0];
   const {id,title,hours,brief,lens,start,check,paper}=idea;
   const related=recent.length?{title:recent[0].title,url:recent[0].url,date:recent[0].date}:null;
-  return {group,id,title,hours,brief,lens,start,check,paper,related};
- });
- return {day,picks};
+  return {group,...(agentType?{agentType}:{}),id,title,hours,brief,lens,start,check,paper,related};
+ }
+ const agentPicks=Object.keys(agentTypes).map(type=>pick('agents',type));
+ const featured=featuredAgentByWeekday[new Date(day).getUTCDay()];
+ const picks=Object.keys(tracks).map(group=>group==='agents'?agentPicks.find(entry=>entry.agentType===featured):pick(group));
+ return {day,picks,agentPicks};
 }

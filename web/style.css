@@ -158,8 +158,11 @@
 .project-column>h2{font-size:20px;margin:0;letter-spacing:-.5px;grid-column:1/-1}
 .one-track .project-column{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr))}
 .project-filters{align-items:center;justify-content:space-between;margin-top:28px}
-.archive-filters.project-filters .project-scope{margin-right:auto;cursor:pointer;color:var(--accent);min-height:40px}
-.project-scope input{margin:0;accent-color:var(--accent);width:16px;height:16px}
+.project-types{display:flex;margin-top:22px;border-bottom:1px solid var(--line)}
+.project-types button{background:none;color:var(--muted);border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:12px 18px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.project-types button:hover,.project-types button[aria-pressed=true]{color:var(--accent);border-color:currentColor}
+.project-types+.project-filters{margin-top:18px}
+@media(max-width:600px){.project-types button{flex:auto;font-size:12px;padding:12px 2px}.project-types+.project-filters .research-pills{display:grid;width:100%;grid-template-columns:repeat(2,minmax(0,1fr))}}
 .project-bookmark[hidden]{display:none}
 .project-bookmark{width:100%;min-width:0}
 .project-bookmark select{flex:1;min-width:0;text-overflow:ellipsis}

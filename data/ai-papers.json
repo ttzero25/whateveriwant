@@ -102,6 +102,42 @@
     "en": "AgentDojo tests whether tool-using agents complete legitimate tasks and resist indirect prompt injection in simulated applications such as email and calendars."
   },
   {
+    "arxiv": "2609.24662", "date": "2026-09-21", "concept": "agent-evaluation",
+    "title": "DUMA-Bench: A Dual-Control Multi-Agent Benchmark for Evaluating LLM Agent Security", "tags": ["agents", "agent-security", "llm", "evaluation"],
+    "ko": "DUMA-Bench는 사용자와 에이전트가 같은 환경의 상태를 바꿀 수 있는 상황에서 에이전트가 작업 목표와 보안 조건을 함께 지키는지 평가한다.",
+    "en": "DUMA-Bench evaluates task performance and security when both users and language model agents can change a shared environment."
+  },
+  {
+    "arxiv": "2607.27080", "date": "2026-07-29", "concept": "agent-evaluation",
+    "title": "MemSecBench: Tracking Agent Memory Poisoning from Persistence to Consequence and Repair", "tags": ["agents", "agent-security", "evaluation"],
+    "ko": "MemSecBench는 에이전트의 장기 기억에 잘못된 정보가 남는 시점부터 이후 행동에 미치는 영향과 기억을 선별해 복구하는 과정까지 추적한다.",
+    "en": "MemSecBench follows problematic agent memories from persistence through downstream decisions and selective repair."
+  },
+  {
+    "arxiv": "2603.06874", "date": "2026-03-06", "concept": "agent-workflows",
+    "title": "LieCraft: A Multi-Agent Framework for Evaluating Deceptive Capabilities in Language Models", "tags": ["agents", "agent-security", "llm", "evaluation"],
+    "ko": "LieCraft는 여러 에이전트가 서로의 역할을 모른 채 함께 임무를 수행하는 게임이다. 여러 라운드에 걸쳐 언어 모델의 협력과 기만 행동을 관찰한다.",
+    "en": "LieCraft uses a multiplayer hidden-role game to study cooperation and deception by language models over extended missions."
+  },
+  {
+    "arxiv": "2612.40396", "date": "2026-12-24", "concept": "agent-evaluation",
+    "title": "Compare the Effects, Not the Run: Typed-Effect Metamorphic Testing for LLM-Agent Prompt Injection", "tags": ["agents", "agent-security", "llm", "evaluation"],
+    "ko": "간접 프롬프트 인젝션을 평가할 때 두 실행의 전체 과정을 비교하는 대신, 미리 정의한 중요한 상태 변화가 달라졌는지 확인하는 방법을 제안한다.",
+    "en": "This study evaluates indirect prompt injection by comparing predefined effects across paired agent runs instead of requiring identical traces."
+  },
+  {
+    "arxiv": "1711.09883", "date": "2017-11-27", "concept": "reinforcement-learning",
+    "title": "AI Safety Gridworlds", "tags": ["agents", "agent-security", "rl", "evaluation"],
+    "ko": "격자 환경에서 강화학습 에이전트가 받는 보상과 별도로 숨겨진 성과 지표를 측정해 보상 해킹, 부작용 등 안전 문제를 살펴본다.",
+    "en": "Gridworlds compare rewards with a hidden performance function to study agent safety problems such as reward gaming and side effects."
+  },
+  {
+    "arxiv": "2309.15817", "date": "2023-09-25", "concept": "agent-evaluation",
+    "title": "Identifying the Risks of LM Agents with an LM-Emulated Sandbox", "tags": ["agents", "agent-security", "llm", "evaluation"],
+    "ko": "ToolEmu는 언어 모델로 도구와 실행 환경을 모사해 실제 서비스에 연결하지 않고도 도구 사용 에이전트의 위험한 행동을 평가하는 방법이다.",
+    "en": "ToolEmu uses a language model to simulate tools and their environment for evaluating risky agent behavior without real-world actions."
+  },
+  {
     "arxiv": "2501.12948", "date": "2025-01-22", "concept": "reinforcement-learning",
     "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning", "tags": ["llm", "rl", "nlp"],
     "ko": "DeepSeek-R1-Zero는 사전학습 모델에 바로 강화학습을 적용해 추론 능력의 변화를 살폈다. R1은 읽기 어려운 출력 등을 개선하기 위해 초기 예시 학습과 여러 단계의 훈련을 결합했다.",
