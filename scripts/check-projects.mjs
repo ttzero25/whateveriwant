@@ -15,7 +15,7 @@ try{
  await page.goto(base);
  await page.locator('.projects-link').click();await first.waitFor();
  const digest=await (await page.request.get(new URL('security-projects.json',base).href)).json();
- assert.equal(await cards.count(),2);
+ assert.equal(await cards.count(),3);
  assert.match(await page.locator('#project-date').innerText(),new RegExp(digest.day));
  for(const pick of digest.picks){
   const selected=page.locator(`[data-track="${pick.group}"] .daily-pick`);
@@ -26,6 +26,11 @@ try{
  await page.locator('[data-mode=all]').click();
  assert.equal(await cards.count(),securityIdeas.length);
  assert.equal(await page.locator('.project-papers > a:first-of-type').count(),securityIdeas.length);
+ await page.locator('main a[href="#/projects/ai-ml"]').click();
+ await page.locator('.one-track [data-track="ai-ml"] .daily-pick').waitFor();
+ assert.equal(await cards.count(),6);
+ assert.equal(await first.getAttribute('data-project'),digest.picks.find(pick=>pick.group==='ai-ml').id);
+ assert.equal(await page.locator('.project-column h2').innerText(),'AI/ML 보안');
  await page.locator('main a[href="#/projects/archive"]').click();await page.locator('#project-topic').waitFor();
  assert.equal(await cards.count(),generalIdeas.length);
  await page.locator('#project-topic').selectOption('network');
@@ -64,7 +69,7 @@ try{
  await page.goto(base+'#/projects');await page.locator('[data-mode=daily]').click();
  await page.route(/\/(documents|research|robotics-security|network-security|security-projects)\.json/,route=>route.abort());
  await page.reload();await page.locator('#retry-projects').waitFor();
- assert.equal(await cards.count(),2);assert.equal(await page.locator('.project-papers a').count(),2);
+ assert.equal(await cards.count(),3);assert.equal(await page.locator('.project-papers a').count(),3);
  await page.locator('[data-mode=all]').click();assert.equal(await cards.count(),securityIdeas.length);
  await page.locator('[data-mode=saved]').click();assert.equal(await cards.count(),2);
  await page.unrouteAll();await page.locator('#retry-projects').click();await first.waitFor();
@@ -72,7 +77,17 @@ try{
  await page.evaluate(key=>localStorage.setItem(key,JSON.stringify(['news:https://arxiv.org/abs/2406.13352'])),bookmarkKey);
  await page.reload();await first.waitFor();await page.locator('[data-mode=saved]').click();assert.equal(await first.getAttribute('data-project'),'tool-gate');
  await page.evaluate(key=>localStorage.setItem(key,'invalid'),bookmarkKey);
- await page.reload();await page.locator('#retry-projects').waitFor();assert.equal(await cards.count(),2);
+ await page.reload();await page.locator('#retry-projects').waitFor();assert.equal(await cards.count(),3);
+ const savedPaper=securityIdeas.find(idea=>idea.id==='shard-retrain').paper;
+ await page.evaluate(({key,paper})=>localStorage.setItem(key,JSON.stringify({version:2,entries:[{...paper,entry_id:'news:'+paper.url,entry_kind:'news',source_ids:['arxiv'],year:2019,tags:['ml'],name:'arXiv'}]})),{key:bookmarkKey,paper:savedPaper});
+ await page.route('**/security-projects.json',route=>route.fulfill({json:{...digest,picks:digest.picks.slice(0,2)}}));
+ await page.goto(base+'#/ml');await page.locator('main a[href="#/projects/ai-ml"]').click();
+ await page.locator('[data-track="ai-ml"] .daily-pick').waitFor();
+ await page.locator('[data-mode=saved]').click();
+ assert.equal(await cards.count(),1);assert.equal(await first.getAttribute('data-project'),'shard-retrain');
+ assert.equal(await page.locator('.project-column h2').innerText(),'AI/ML security');
+ await first.locator('summary').first().click();
+ assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  assert.deepEqual(errors,[]);
  console.log('PASS: daily security picks, track routes, archive, bookmark ranking, papers, plan download, mobile, feed retry and legacy saves.');
 }finally{await browser.close();}

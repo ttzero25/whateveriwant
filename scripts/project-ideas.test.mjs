@@ -45,7 +45,8 @@ test('30 UTC days of distinct dated papers exclude unrelated updates, future rec
 });
 
 test('security tracks match specific bookmark intent before broad tags',()=>{
- const samples=[['Forensic localization in multi-agent systems','trace-replay'],['Checking deletion requests in agent memory','memory-delete'],['MCP tool selection','tool-contract'],['Auditing LLM-as-a-Judge biases','judge-bias'],['Over-refusal in LLMs','refusal'],['RAG privacy controls','rag']];
+ const samples=[['Forensic localization in multi-agent systems','trace-replay'],['Checking deletion requests in agent memory','memory-delete'],['MCP tool selection','tool-contract'],['Auditing LLM-as-a-Judge biases','judge-bias'],['Over-refusal in LLMs','refusal'],['RAG privacy controls','rag'],
+  ['라벨 오류 검사','label-review'],['Time series anomaly detection','alert-delay'],['Evaluating machine unlearning','shard-retrain'],['Out-of-distribution detection','unknown-input'],['DP-SGD in practice','privacy-budget'],['Detecting dataset shift','drift-monitor']];
  for(const [title,expected] of samples){
   const [top]=rankProjects([paper(title,'2612.10000','2026-12-25',['llm','agent-security'])],[],now,securityIdeas);
   assert.equal(top.idea.id,expected);
@@ -58,7 +59,7 @@ test('one public pick per security track rotates at Korean day boundaries withou
  const rows=rankProjects([paper('My private RAG project','2612.11110')],[],before,securityIdeas);
  const digest=securityDigest(rows,seoulDay(before));
  assert.equal(digest.day,'2026-12-28');
- assert.deepEqual(digest.picks.map(pick=>pick.group),['agents','llm']);
+ assert.deepEqual(digest.picks.map(pick=>pick.group),['agents','llm','ai-ml']);
  assert.ok(digest.picks.every(pick=>pick.related===null&&pick.paper.url));
  assert.doesNotMatch(JSON.stringify(digest),/private RAG|2612.11110/);
  assert.deepEqual(digest,securityDigest([...rows].reverse(),seoulDay(before-3600000)));
@@ -70,10 +71,10 @@ test('one public pick per security track rotates at Korean day boundaries withou
 });
 
 test('the daily rotation prefers matching recent papers, not unrelated or stale records',()=>{
- const catalog=[paper('Agent traces and oversight','2612.10111'),paper('LLM judge bias','2612.10112'),paper('LLM judge bias in 2023','2301.10113','2023-01-03'),paper('More LLM tokens','2612.10114')];
+ const catalog=[paper('Agent traces and oversight','2612.10111'),paper('LLM judge bias','2612.10112'),paper('Time-series anomaly detection','2612.10115'),paper('LLM judge bias in 2023','2301.10113','2023-01-03'),paper('More LLM tokens','2612.10114')];
  const rows=rankProjects([],catalog,now,securityIdeas);
  const {picks}=securityDigest(rows,'2026-12-28');
- assert.deepEqual(picks.map(pick=>pick.related.url),catalog.slice(0,2).map(item=>item.url));
+ assert.deepEqual(picks.map(pick=>pick.related.url),catalog.slice(0,3).map(item=>item.url));
  assert.deepEqual(securityDigest(rows,'2026-12-30').picks,picks);
 });
 

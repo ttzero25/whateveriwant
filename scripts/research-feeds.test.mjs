@@ -101,6 +101,10 @@ test('security work gets a slot after both language and LLM quotas fill',()=>{
  const items=['LLM performance','More LLM tokens','LLM over-refusal','LLM guardrails'].map((title,index)=>({category:'cs.CL',title,published_at:`2026-09-0${9-index}`,tags:['research'],url:`https://arxiv.org/abs/${index}`}));
  assert.deepEqual(selectArxivPapers(items,1).map(item=>item.title),['LLM performance','LLM over-refusal']);
 });
+test('AI/ML security titles have a dedicated slot when the general ML quota fills',()=>{
+ const items=['New model','Other model','Machine unlearning','Measuring label noise'].map((title,index)=>({category:'cs.LG',title,published_at:`2026-09-0${9-index}`,tags:['research'],url:`https://arxiv.org/abs/${index}`}));
+ assert.deepEqual(selectArxivPapers(items,1).map(item=>item.title),['New model','Machine unlearning']);
+});
 test('arXiv selection caps categories independently and keeps cross-cutting LLM and RL papers once',()=>{
  const items=[['cs.LG','New model'],['cs.LG','LLMs'],['cs.LG','RLHF'],['cs.LG','Other'],['cs.SD','Speech'],['cs.CV','Vision'],['cs.CR','Security']].map(([category,title],index)=>({category,title,published_at:`2026-09-0${9-index}`,tags:['research'],url:`https://arxiv.org/abs/${index}`}));
  assert.deepEqual(selectArxivPapers(items.reverse(),1).map(item=>item.title),['New model','LLMs','RLHF','Speech','Vision','Security']);

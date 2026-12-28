@@ -149,6 +149,7 @@
 .project-intro{max-width:780px}
 .project-tracks{display:flex;flex-wrap:wrap;gap:10px}
 .project-tracks a{border:1px solid var(--line);background:var(--white);padding:11px 19px;border-radius:14px;font-size:14px;font-weight:700}
+@media(min-width:601px){.project-tracks a::after{content:' →'}}
 .project-tracks a:hover,.project-tracks a[aria-current],.project-card.daily-pick{border-color:var(--accent)}
 .project-tracks a[aria-current],.daily-pick .project-meta strong{color:var(--accent);background:var(--green-bg)}
 .daily-pick .project-meta strong{padding:4px 10px;border-radius:12px}
@@ -183,8 +184,14 @@
 .project-papers small{display:block;color:var(--accent);font-size:11px;font-weight:600;margin-bottom:2px}
 .project-papers a:hover,.project-card summary:hover{text-decoration:underline;text-underline-offset:3px}
 .project-papers summary{padding-bottom:0;font-size:12px}
+@media(min-width:1180px){
+ #project-list:has(>.project-column:nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr))}
+ #project-list:has(>.project-column:nth-child(3)) .project-card{padding:19px}
+ #project-list:has(>.project-column:nth-child(3)) .project-title{font-size:18px}
+}
+@media(min-width:961px) and (max-width:1179px){.project-column:nth-child(3){grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:960px){#project-list,.one-track .project-column{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.project-card{padding:19px}.project-filters .chip{padding:8px 11px}.project-card .project-title{font-size:18px}.project-meta strong{width:100%}.project-status{gap:10px}.project-tracks a{padding:10px 13px;font-size:13px}}
+@media(max-width:600px){.project-card{padding:19px}.project-filters .chip{padding:8px 11px}.project-card .project-title{font-size:18px}.project-meta strong{width:100%}.project-status{gap:10px}.project-tracks{flex-wrap:nowrap;gap:6px}.project-tracks a{display:grid;place-items:center;flex:auto;padding:11px 6px;text-align:center;font-size:13px;word-break:keep-all}}
 #bookmark-recommendations{margin-top:24px;padding:20px 22px 22px;border-radius:var(--radius-panel);background:var(--green-bg)}
 .recommendation-header{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .recommendation-header h2{margin:0;font-size:17px;letter-spacing:-.4px}

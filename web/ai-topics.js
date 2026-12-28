@@ -7,6 +7,14 @@ export const aiTopics={
  generative:['생성 모델','Generative models'],rl:['강화학습','Reinforcement learning'],
  robotics:['로보틱스','Robotics'],audio:['음성·오디오','Speech & audio']
 };
+export const mlSecurityPatterns={
+ labels:/\b(?:confident learning|label (?:noise|errors?|quality|corruption)|noisy labels?|mislabeled (?:data|samples?|examples?))\b|라벨 (?:오류|노이즈|품질)|레이블 오류/i,
+ alerts:/\b(?:time[- ]series|temporal|log) anomal(?:y|ies)|anomal(?:y|ies).*time[- ]series|시계열 이상|로그 이상 탐지/i,
+ unlearning:/\b(?:(?:machine|model|data|federated|exact|approximate) unlearning|data removal in machine learning)\b|머신 언러닝|모델 언러닝/i,
+ unknown:/\b(?:out[- ]of[- ]distribution|OOD detection|open[- ]set recognition|unknown class detection)\b|분포 (?:밖|외) (?:입력|탐지)|미지 클래스/i,
+ privacy:/\b(?:DP[- ]?SGD|differentially private (?:machine learning|training|learning|deep learning|optimization|classification|federated learning)|(?:machine learning|training|deep learning) with differential privacy)\b|차등 (?:개인정보 보호|프라이버시)/i,
+ shift:/\b(?:(?:dataset|distribution|covariate) shifts?|(?:concept|data|feature) drift)\b|분포 (?:변화|이동)|데이터 드리프트/i
+};
 const agentTitle=/\b(?:agents?|agentic|multiagents?|subagents?|MCP|model context protocol|tool[- ]using (?:LLMs?|language models?))\b/i;
 const agentContext=/\b(?:(?:AI|LLM|language model|multi|web|coding|tool[- ]using)[- ]?agents?|agentic (?:AI|systems?|workflows?)|model context protocol)\b/i;
 const agentRisk=/\b(?:secur\w*|insecure|safety|privacy|attacks?|defen[cs]es?|threats?|vulnerabilit\w*|prompt injections?|jailbreak\w*|poison\w*|permissions?|authorization|unauthorized|exfiltration|sandbox\w*|hijack\w*|data leak\w*|guardrails?)\b/i;

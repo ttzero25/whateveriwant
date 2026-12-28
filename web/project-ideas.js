@@ -1,10 +1,16 @@
-import {aiPaperTags} from './ai-topics.js';
+import {aiPaperTags,mlSecurityPatterns} from './ai-topics.js';
 import {paperKeys} from './paper-recommendations.js';
 import {filterUnified} from './robotics-archive.js';
 
 function arxiv(id,title,credit){
  return {url:`https://arxiv.org/abs/${id}`,title,credit:`${credit} · arXiv:${id}`};
 }
+
+export const tracks={
+ agents:['에이전트 보안','Agent security'],
+ llm:['LLM 보안','LLM security'],
+ 'ai-ml':['AI/ML 보안','AI/ML security']
+};
 
 export const securityIdeas=[
  {
@@ -138,6 +144,66 @@ export const securityIdeas=[
   start:['인용문이 포함된 가상 공지 15개를 준비하세요. 같은 로컬 모델에 이어 붙인 입력과 구조화한 입력을 주고 제목·날짜 JSON만 요청하세요.','Use 15 fictional bulletins containing quotations. Ask the same local model for title and date JSON with concatenated versus structured inputs.'],
   check:['추가 필드·형식 오류 비율과 제목·날짜 정답률을 비교하세요. 형식이 맞아도 내용이 틀린 경우를 따로 세세요.','Measure extra fields, schema errors and title/date accuracy. Separate valid JSON with incorrect content.'],
   paper:arxiv('2402.06363','StruQ: Defending Against Prompt Injection with Structured Queries','Chen et al. · 2024')
+ },
+ {
+  id:'label-review',group:'ai-ml',hours:4,stack:'Python · scikit-learn',tags:['ml'],
+  pattern:mlSecurityPatterns.labels,
+  title:['다시 확인할 학습 라벨 고르기','Build a label review queue'],
+  brief:['보안 경보 분류기를 학습시키기 전에 잘못 붙은 정상·이상 라벨을 찾아 검토할 순서를 정하세요.','Prioritize potentially mislabeled alerts for review before training a security classifier.'],
+  lens:['Confident Learning처럼 각 샘플을 학습에 쓰지 않은 모델의 예측으로 라벨을 점검합니다. 예측이 다르다고 라벨을 자동으로 바꾸지는 않습니다.','Following Confident Learning, use out-of-sample predictions to flag questionable labels, not to overwrite them.'],
+  start:['가상 경보 500건의 원본을 보관하고 복사본에서 무작위로 라벨 25개를 뒤집으세요. 5겹 교차 검증으로 현재 라벨의 예측 확률이 가장 낮은 30건을 고르세요.','Keep a clean copy of 500 synthetic alerts. Flip 25 random labels in a copy and use five-fold cross-validation to list the 30 lowest probabilities for the assigned label.'],
+  check:['상위 30건과 무작위 30건에서 실제 오류를 몇 개씩 찾았는지 비교하고, 놓친 오류 수도 표시하세요.','Compare errors found in the top 30 against 30 random reviews. Report missed errors as well.'],
+  paper:arxiv('1911.00068','Confident Learning: Estimating Uncertainty in Dataset Labels','Northcutt et al. · 2019')
+ },
+ {
+  id:'alert-delay',group:'ai-ml',hours:3,stack:'Python · pandas',tags:[],
+  pattern:mlSecurityPatterns.alerts,
+  title:['이상 탐지기가 첫 경보를 울리기까지','Time the first anomaly alert'],
+  brief:['가상 로그인 기록에서 이상 징후를 얼마나 빨리 감지하는지 확인하세요. 긴 이상 구간의 끝에서야 울린 경보도 높은 점수를 받을까요?','Measure how quickly a detector flags unusual sign-in counts. Can a late alert still earn a high score?'],
+  lens:['시계열 이상 탐지 평가 논문을 따라, 한 번만 감지해도 구간 전체를 정답으로 치는 방식이 점수에 미치는 영향을 살펴봅니다.','Test how point adjustment changes the score when one detection gives credit for an entire incident.'],
+  start:['분 단위 가상 로그인 횟수에 길이가 다른 급증 구간 5개를 표시하세요. 별도의 정상 기록에서 정한 임계값으로 분마다 경보 여부를 기록하세요.','Mark five surges of different lengths in synthetic per-minute sign-in counts. Set a threshold on a separate normal trace and log each minute’s decision.'],
+  check:['분 단위 F1과 구간 보정 후 F1을 비교하세요. 구간별 첫 경보 지연 시간, 놓친 구간 수, 정상 시간대의 오경보 수도 함께 적으세요.','Compare raw and point-adjusted F1. Report time to first alert per event, missed events and false alerts during normal periods.'],
+  paper:arxiv('2109.05257','Towards a Rigorous Evaluation of Time-series Anomaly Detection','Kim et al. · 2021')
+ },
+ {
+  id:'shard-retrain',group:'ai-ml',hours:5,stack:'Python · scikit-learn',tags:[],
+  pattern:mlSecurityPatterns.unlearning,
+  title:['삭제 요청이 오면 어느 모델을 다시 학습할까?','Which models need retraining after deletion?'],
+  brief:['사용자 한 명의 데이터가 사라졌을 때 전체를 다시 학습하지 않고도 같은 예측 결과를 얻을 수 있는지 확인하세요.','Check whether retraining just part of an ensemble after a deletion matches a fresh rebuild.'],
+  lens:['Machine Unlearning의 SISA 방식에서 데이터를 여러 묶음으로 나눠 독립적으로 학습하는 아이디어를 가져옵니다.','Borrow the independent training shards from the SISA approach in Machine Unlearning.'],
+  start:['가상 사용자 ID별로 데이터를 네 묶음에 고정 배정하고 각 분류기의 확률을 평균하세요. 한 ID의 행을 지운 뒤 해당 묶음만 다시 학습한 결과와 네 묶음을 모두 다시 학습한 결과를 같은 시드로 비교하세요.','Assign synthetic user IDs to four fixed shards and average classifier probabilities. Remove one ID and compare rebuilding its shard with rebuilding all four using the same seeds.'],
+  check:['학습 시간과 별도 시험 데이터에서 예측 확률의 최대 차이를 기록하세요. 시험 결과가 같아도 모든 데이터 사본이 삭제됐다는 증거는 아닙니다.','Measure training time and the largest probability gap on a held-out set. Matching predictions do not prove every data copy was deleted.'],
+  paper:arxiv('1912.03817','Machine Unlearning','Bourtoule et al. · 2019')
+ },
+ {
+  id:'unknown-input',group:'ai-ml',hours:3,stack:'Python · scikit-learn',tags:['vision'],
+  pattern:mlSecurityPatterns.unknown,
+  title:['낯선 입력은 자동 판정 보류하기','Defer unfamiliar inputs for review'],
+  brief:['손글씨 분류기가 배운 적 없는 숫자도 아는 숫자처럼 처리하는지 확인하고, 확신도가 낮으면 검토로 넘기세요.','Test how often a digit classifier accepts unseen classes and route uncertain predictions to review.'],
+  lens:['분포 밖 입력 탐지 논문의 기본 방법처럼 가장 높은 클래스 확률을 보류 기준으로 사용합니다.','Use maximum class probability as a baseline for detecting out-of-distribution inputs.'],
+  start:['손글씨 0~7만 학습하세요. 별도 검증용 0~7의 95%가 통과하는 기준을 정하고, 시험용 0~7과 처음 보는 8·9에 적용하세요.','Train on digits 0–7. Choose a threshold accepting 95% of known validation digits, then test on held-out 0–7 and unseen 8–9.'],
+  check:['기준 적용 전후에 8·9를 잘못 통과시킨 비율과 0~7을 불필요하게 보류한 비율을 비교하세요.','Compare acceptance of unknown digits and unnecessary deferrals of known digits with and without the threshold.'],
+  paper:arxiv('1610.02136','A Baseline for Detecting Misclassified and Out-of-Distribution Examples in Neural Networks','Hendrycks & Gimpel · 2016')
+ },
+ {
+  id:'privacy-budget',group:'ai-ml',hours:5,stack:'PyTorch · Opacus',tags:[],
+  pattern:mlSecurityPatterns.privacy,
+  title:['개인정보 보호 예산과 정확도 비교하기','Compare privacy budgets and accuracy'],
+  brief:['같은 가상 데이터로 차등 개인정보 보호 학습의 잡음 크기를 바꿔 보며 보호 수준과 분류 정확도를 한 그래프에 그리세요.','Plot the privacy–accuracy trade-off as you change the noise level for private training on synthetic data.'],
+  lens:['DP-SGD가 샘플별 기울기의 크기를 제한하고 잡음을 더하는 방식을 사용합니다. 보호 예산은 정확도와 별개로 계산합니다.','Use DP-SGD’s per-example gradient clipping and noise. Account for privacy separately from model accuracy.'],
+  start:['가상 표 데이터 5천 건으로 작은 분류기를 만드세요. 데이터 분할·배치 크기·학습 횟수·클리핑 기준을 고정하고 Opacus의 잡음 배율만 세 단계로 바꾸세요.','Train a small classifier on 5,000 synthetic rows. Fix the split, batch size, epochs and clipping norm. Vary only the Opacus noise multiplier across three runs.'],
+  check:['같은 δ에서 각 실행의 ε와 시험 정확도를 기록하세요. 잡음 없이 학습한 모델은 정확도 비교에만 사용하세요.','At fixed δ, record ε and test accuracy for each run. Use a non-private baseline for accuracy only.'],
+  paper:arxiv('1607.00133','Deep Learning with Differential Privacy','Abadi et al. · 2016')
+ },
+ {
+  id:'drift-monitor',group:'ai-ml',hours:4,stack:'Python · SciPy',tags:['ml'],
+  pattern:mlSecurityPatterns.shift,
+  title:['보안 모델의 입력 분포 감시하기','Monitor input drift in a security model'],
+  brief:['로그 수집 방식이 바뀌면 경보 분류기의 입력도 달라집니다. 정답 라벨을 기다리지 않고 변화를 알리는 감시기를 만드세요.','Detect changes in a security classifier’s input after a logging update, before ground-truth labels arrive.'],
+  lens:['Failing Loudly처럼 기준 데이터와 새 데이터의 분포를 비교합니다. 분포 변화와 실제 성능 저하는 별도로 확인합니다.','As in Failing Loudly, compare reference and incoming samples. Check accuracy loss separately from distribution shift.'],
+  start:['가상 경보의 응답 시간을 100건씩 묶고 중간부터 일부 값을 반올림하세요. 각 묶음을 기준 표본과 비교하는 두 표본 KS 검정을 구현하세요.','Group synthetic alert response times into batches of 100. Start rounding a subset halfway through, then run a two-sample KS test against a fixed reference for each batch.'],
+  check:['변경 전 오경보율과 변경 후 첫 경보까지의 묶음 수를 구하세요. 나중에 라벨을 열어 같은 분류기의 전후 정확도도 비교하세요.','Report the pre-change false alarm rate and batches until the first alert. Reveal labels later to compare the same classifier’s accuracy before and after the shift.'],
+  paper:arxiv('1810.11953','Failing Loudly: An Empirical Study of Methods for Detecting Dataset Shift','Rabanser et al. · 2018')
  }
 ];
 
@@ -325,7 +391,7 @@ export function rankProjects(saved,catalog,now=Date.now(),pool=ideas){
 
 export function securityDigest(ranked,day){
  const ordinal=Date.parse(day)/86400000;
- const picks=['agents','llm'].map(group=>{
+ const picks=Object.keys(tracks).map(group=>{
   const rows=securityIdeas.filter(idea=>idea.group===group).map(idea=>ranked.find(row=>row.idea.id===idea.id));
   const offset=ordinal%rows.length;
   const rotation=rows.slice(offset).concat(rows.slice(0,offset));
