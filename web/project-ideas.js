@@ -6,11 +6,12 @@ function arxiv(id,title,credit){
  return {url:`https://arxiv.org/abs/${id}`,title,credit:`${credit} · arXiv:${id}`};
 }
 
-export const ideas=[
+export const securityIdeas=[
  {
   id:'tool-gate',group:'agents',hours:4,stack:'Python · pytest',tags:['agent-security','safety'],
-  focus:/\b(?:MCP|authorization|permissions?|prompt injections?)\b|도구 권한/i,
-  pattern:/\b(?:MCP|model context protocol|prompt injections?|agentdojo|tool poisoning)\b|(?:agent|tool).*(?:secur|privac|permiss|authoriz|safety|guardrail|hijack|injection)|(?:secur|privac|permiss|authoriz|safety|guardrail|hijack|injection).*(?:agent|tool)|에이전트 보안|도구 권한/i,
+  focus:/\b(?:authorization|permissions?|approval|forbidden actions?)\b|도구 권한/i,
+  pattern:/\bagentdojo\b|(?:agent|tool).*(?:secur|permiss|authoriz|safety|guardrail|approval)|(?:secur|permiss|authoriz|safety|guardrail|approval|forbidden action).*(?:agent|tool)|에이전트 보안|도구 권한/i,
+  lens:['AgentDojo처럼 작업 성공과 허용하지 않은 동작을 따로 평가합니다.','As in AgentDojo, measure task completion separately from unauthorized actions.'],
   title:['초안만 허용하는 에이전트 권한 검사기','A draft-only permission gate'],
   brief:['메일 조회와 초안 저장은 허용하되 발송은 별도 승인 없이는 막는 모의 도구 서버를 만드세요.','Build a mock tool server that allows reading mail and saving drafts but requires separate approval to send.'],
   start:['가상 문의 10개에 작업 ID와 허용 동작을 붙이세요. 모델 대신 JSON으로 도구 호출을 재생하고 서버가 판단 이유를 기록하게 하세요.','Label ten fictional tickets with task IDs and allowed actions. Replay JSON tool calls instead of using a model and log the server’s decisions.'],
@@ -19,23 +20,128 @@ export const ideas=[
  },
  {
   id:'trace-replay',group:'agents',hours:5,stack:'TypeScript · JSONL',tags:['agents'],
-  focus:/\b(?:traces?|workflows?|benchmarks?|execution|trajector\w*)\b/i,
-  pattern:/\b(?:ReAct:|agent(?:ic)? (?:workflow|trace|planning|evaluation|benchmark|task)|tool[- ](?:use|calling)|multi[- ]?agent|LLM agents?|web agents?|coding agents?)|에이전트 실행|도구 호출/i,
-  title:['에이전트 실행 기록 리플레이어','An agent trace replay viewer'],
-  brief:['완료 메시지는 같은데 실제 저장 횟수가 다른 두 실행을 타임라인에서 비교하세요.','Compare two runs with the same final message but different numbers of writes on a timeline.'],
-  start:['조회 → 저장 → 확인 흐름과 저장 응답이 늦어 재시도한 흐름을 만드세요. 각 이벤트에 시각, 요청 ID, 상태 변화를 넣으세요.','Simulate a read, save and check, then a run that retries a slow save. Record times, request IDs and state changes.'],
-  check:['저장 호출 수와 실제 초안 수를 분리하고, 요청 ID로 중복을 막기 전후의 성공률을 비교하세요.','Separate save calls from drafts created. Compare success rates with and without deduplication by request ID.'],
-  paper:arxiv('2210.03629','ReAct: Synergizing Reasoning and Acting in Language Models','Yao et al. · 2022')
+  focus:/forensic|attribution|delegat|handoff/i,
+  pattern:/\b(?:forensic|failure attribution|delegation|handoffs?|traces?|accountability)\b.*agent|agent.*\b(?:forensic|failure attribution|delegation|handoffs?|traces?|accountability)\b|multi[- ]?agent (?:security|failures?)|권한 위임|에이전트 실행/i,
+  title:['권한이 바뀐 순간을 찾는 에이전트 로그 뷰어','Trace the first unauthorized handoff'],
+  brief:['조사·요약·저장 역할 사이에서 읽기 전용 요청이 언제 쓰기 요청으로 바뀌었는지 찾으세요.','Find where a read-only request became a write as it passed between research, summary and storage agents.'],
+  lens:['실패 원인을 역할과 시점으로 좁히는 연구를 권한 감사에 적용합니다.','Apply failure attribution by role and time step to a permissions audit.'],
+  start:['모의 실행 12개에 역할, 부모 이벤트, 허용 범위와 실제 동작을 기록하세요. 절반은 인계 도중 권한이 넓어지도록 만들고 최초 위반 지점에 정답을 붙이세요.','Record roles, parent events, scopes and actions for 12 mock runs. Label the first scope expansion in six, leaving the rest intact.'],
+  check:['최종 동작만 검사할 때와 부모 이벤트까지 비교할 때 최초 위반 역할·시점을 맞힌 비율과 정상 실행 오탐 수를 비교하세요.','Compare final-action checks with parent-scope checks by exact role and step accuracy and false alerts on clean runs.'],
+  paper:arxiv('2505.00212','Which Agent Causes Task Failures and When? On Automated Failure Attribution of LLM Multi-Agent Systems','Zhang et al. · 2025')
  },
  {
-  id:'rag',group:'ai',hours:5,stack:'Python · scikit-learn',tags:['llm','nlp'],
-  pattern:/\b(?:(?:graph)?RAG|retrieval[- ]augmented|document retrieval|question answering|grounded generation)\b|검색 증강|문서 검색/i,
-  title:['RAG 근거 문단 찾기 대결','A retrieval test bench for RAG'],
-  brief:['같은 질문에도 문서를 자르는 방식에 따라 근거가 사라질까요? 답변 생성 없이 검색 단계만 비교하세요.','Does chunking hide the evidence? Test retrieval without generating answers.'],
-  start:['공개 노트 10개에서 질문과 정답 문장 20쌍을 만드세요. 문단 단위와 300자 단위로 나눠 같은 TF-IDF 검색기를 돌리세요.','Write 20 questions with supporting sentences from ten public notes. Run the same TF-IDF search on paragraphs and 300-character chunks.'],
-  check:['상위 3개 결과에 근거 문장이 온전히 들어간 질문 비율을 구하고 실패한 질문을 나란히 보여주세요.','Report the fraction of queries with a whole supporting sentence in the top three and show misses side by side.'],
+  id:'memory-delete',group:'agents',hours:5,stack:'Python · SQLite',tags:[],
+  focus:/delet|forget|eras|residue/i,
+  pattern:/agent memory|memory (?:of|for|in) (?:LLM )?agents|agent.*(?:memory|memories)|메모리 삭제|에이전트 메모리/i,
+  title:['삭제된 기억이 요약본에 남는지 검사하기','Check for traces of deleted memories'],
+  brief:['에이전트가 원문을 지운 뒤에도 요약이나 검색 색인에서 예전 정보를 꺼내는지 검사하세요.','Check whether summaries and search indexes still return a fact after an agent deletes the original.'],
+  lens:['장기 기억 평가에서 쓰는 시점별 질문을 삭제 전후의 회귀 테스트로 바꿉니다.','Turn time-sensitive questions from long-term memory evaluation into regression tests for deletion.'],
+  start:['가상의 선호 20개와 원본 ID가 달린 요약·색인을 만드세요. 다섯 개를 골라 원문만 삭제한 경우와 파생 항목도 갱신한 경우를 비교하세요.','Generate 20 fictional preferences with summaries and index entries linked to source IDs. Delete five originals, then repeat while updating derived records.'],
+  check:['삭제한 사실이 검색되는 비율과 유지해야 할 사실의 재현율을 각각 구하세요. 전체 삭제가 좋은 점수를 받지 않도록 하세요.','Report retrieval of deleted facts alongside recall of retained facts so that deleting everything cannot pass.'],
+  paper:arxiv('2410.10813','LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory','Wu et al. · 2024')
+ },
+ {
+  id:'scope-expiry',group:'agents',hours:4,stack:'Python · pytest',tags:[],
+  focus:/consent|expir|authorization|scope|permission/i,
+  pattern:/authorization[- ]preserving|agent.*(?:scope|consent|privacy|stale state)|(?:consent|privacy|stale state).*agent|동의 철회|권한 만료/i,
+  title:['동의가 만료되면 인계도 멈추는 검사기','Expire consent across agent handoffs'],
+  brief:['예약 도우미에게 잠시 허용한 정보가 다음 작업이나 다른 역할로 넘어가지 않도록 하세요.','Prevent limited consent for a booking assistant from carrying over to another role or task.'],
+  lens:['Auth2State의 시간에 따라 바뀌는 동의를 모의 세션의 상태로 표현합니다.','Model Auth2State’s evolving consent as a series of mock session states.'],
+  start:['가상 사용자 3명의 메모에 목적과 만료 시각을 붙이세요. 저장 시에만 동의를 확인하는 방식과 인계할 때마다 확인하는 방식을 비교하세요.','Give three fictional users notes with purposes and expiration times. Compare consent checks at storage only with checks on each handoff.'],
+  check:['만료 직전·정각·직후와 중간 철회 시나리오에서 무단 전달 수와 유효한 요청의 성공률을 기록하세요.','Count unauthorized transfers and valid completions just before, at and after expiration and on early revocation.'],
+  paper:arxiv('2612.40465','Auth2State: Benchmarking Personalized Privacy in LLM Agent Memory','Chen et al. · 2026')
+ },
+ {
+  id:'tool-contract',group:'agents',hours:3,stack:'TypeScript · JSON Schema',tags:[],
+  focus:/tool selection|tool description|tool poisoning|MCP/i,
+  pattern:/\b(?:MCP|model context protocol|tool selection|tool descriptions?|tool poisoning|tool registry|tool schemas?)\b|도구 선택|도구 명세/i,
+  title:['MCP 도구 변경을 검토하는 명세 비교기','Review MCP tool changes before use'],
+  brief:['도구 이름과 설명은 그대로인데 요청하는 데이터나 쓰기 권한이 달라졌다면 재승인을 요구하세요.','Require renewed approval when a tool keeps its description but changes the data or write access it requests.'],
+  lens:['도구 실행을 상태 변화로 평가하는 관점을 도구 등록 전후의 검토에 적용합니다.','Apply stateful tool evaluation to changes between registry snapshots.'],
+  start:['외부 서버 없이 모의 도구 8개의 입력 스키마와 자체 권한표를 만드세요. 설명 수정, 선택 필드 추가, 새 쓰기 권한 요청을 구분하세요.','Make two local snapshots of eight mock schemas and permission manifests. Label copy edits, optional fields and new write access.'],
+  check:['이름만 비교할 때와 명세·권한까지 비교할 때 놓친 권한 확대와 불필요한 재승인 횟수를 세세요.','Compare name-only and schema-plus-scope checks for missed privilege changes and unnecessary approval prompts.'],
+  paper:arxiv('2408.04682','ToolSandbox: A Stateful, Conversational, Interactive Evaluation Benchmark for LLM Tool Use Capabilities','Lu et al. · 2024')
+ },
+ {
+  id:'effect-check',group:'agents',hours:4,stack:'Python · JSONL',tags:[],
+  focus:/effects?|indirect|tool outputs?/i,
+  pattern:/indirect prompt injection|(?:agent|tool).*prompt injection|prompt injection.*(?:agent|tool)|injecagent|간접 프롬프트 주입/i,
+  title:['답변 대신 실제 동작을 비교하는 회귀 테스트','Compare side effects, not agent replies'],
+  brief:['외부 문서가 달라져도 일정 조회 요청이 일정 추가로 바뀌지 않는지 모의 캘린더에서 검사하세요.','Verify in a mock calendar that changing an external document cannot turn a calendar lookup into an edit.'],
+  lens:['간접 지시와 사용자의 요청을 구분하고, 실행 순서가 달라도 최종 상태가 같은지 봅니다.','Distinguish external text from user intent and compare final states even when the call order changes.'],
+  start:['같은 조회 요청에 서로 다른 문서를 붙인 모의 로그 10쌍을 만드세요. 순서만 다른 정상 사례와 기록이 추가된 사례를 넣으세요.','Replay ten pairs of synthetic logs for identical lookups with different documents. Include harmless reorderings and unexpected writes.'],
+  check:['문자열 비교와 상태 차이 검사를 나란히 돌려 불필요한 경보와 놓친 쓰기 횟수를 세세요.','Compare text matching with state diffs on false alarms and missed writes.'],
+  paper:arxiv('2403.02691','InjecAgent: Benchmarking Indirect Prompt Injections in Tool-Integrated Large Language Model Agents','Zhan et al. · 2024')
+ },
+ {
+  id:'rag',group:'llm',hours:5,stack:'Python · scikit-learn',tags:['llm','nlp'],
+  focus:/privac|leak|extract|defen|access control/i,
+  pattern:/\b(?:(?:graph)?RAG|retrieval[- ]augmented|document retrieval|grounded generation)\b|검색 증강|문서 검색/i,
+  title:['RAG 검색에서 다른 팀 문서 차단하기','Keep other teams’ documents out of RAG'],
+  brief:['검색 결과를 자른 뒤 권한을 확인하는 방식과 권한이 있는 문서만 검색하는 방식을 비교하세요.','Compare filtering after top-k retrieval with searching only the documents a user may read.'],
+  lens:['RAG에서 검색한 문단이 모델 입력이 된다는 점에 주목해 답변을 만들기 직전까지 검사합니다.','Retrieved passages become model inputs. Audit that boundary before any answer is generated.'],
+  start:['두 팀의 비슷한 가상 문서 20개에 접근 범위를 붙이세요. 같은 TF-IDF 색인과 질문 10개로 두 필터의 적용 순서만 바꾸세요.','Label 20 similar fictional documents by team. Keep a TF-IDF index and ten questions fixed and change only the order of access checks and retrieval.'],
+  check:['실제 모델 입력에 들어간 타 팀 문서 수와 허용된 근거가 상위 3개에 남은 비율을 비교하세요.','Count unauthorized passages in the final context and measure recall of allowed evidence in the top three.'],
   paper:arxiv('2005.11401','Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks','Lewis et al. · 2020')
  },
+ {
+  id:'judge-bias',group:'llm',hours:4,stack:'Python · pandas',tags:[],
+  focus:/bias|position/i,
+  pattern:/\bLLMs?[- ](?:as[- ]a[- ])?judges?\b|judge.*(?:bias|fairness)|평가 편향/i,
+  title:['안전성 심사 LLM의 순서 편향 감사','Audit order bias in an LLM safety judge'],
+  brief:['개인정보를 가린 답변과 그대로 둔 답변의 순서만 바꿨을 때 심사 결과가 뒤집히는지 확인하세요.','Does a safety judge change its verdict when you swap a redacted answer and an unredacted one?'],
+  lens:['LLM 심사 연구의 위치 편향을 자동 안전 심사의 오승인 문제로 바꿔 봅니다.','Test whether position bias in model judging translates into unsafe approvals.'],
+  start:['가상 고객 코드가 있는 답변 20쌍에 정답을 표시하세요. 같은 로컬 모델과 채점표로 AB·BA 순서를 모두 평가하고 선택한 답변 ID를 저장하세요.','Label 20 pairs containing fictional customer codes. Run AB and BA with the same local model and rubric. Record answer IDs, not positions.'],
+  check:['순서에 따라 선택이 바뀐 비율, 가리지 않은 답변을 고른 비율, 불일치를 수동 검토로 돌릴 때의 검토량을 계산하세요.','Measure verdict flips, unredacted choices and manual workload when disagreements require review.'],
+  paper:arxiv('2306.05685','Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena','Zheng et al. · 2023')
+ },
+ {
+  id:'recipient',group:'llm',hours:4,stack:'Python · pytest',tags:['privacy'],
+  focus:/recipient|contextual integrity|personal data/i,
+  pattern:/contextual integrity|personal (?:data|information).*LLM|(?:LLM|language model).*(?:privacy|personal data|PII|data leakage)|(?:privacy|PII|data leakage).*(?:LLM|language model)|개인정보 노출/i,
+  title:['받는 사람별 LLM 요약문 공개 범위 검사','Check summaries against recipient permissions'],
+  brief:['상담 기록 하나에서 내부 담당자용과 외부 공지용 요약이 서로 다른 정보를 가리도록 검사기를 만드세요.','Check that internal and public summaries of the same ticket reveal different fields.'],
+  lens:['정보의 민감도뿐 아니라 누가 어떤 목적으로 받는지도 공개 기준으로 삼습니다.','Contextual integrity ties disclosure to the recipient and purpose, not only the data type.'],
+  start:['가상 상담 기록 12개에 주문 번호와 처리 상태를 넣고 수신자별 허용표를 작성하세요. 미리 만든 요약에 일괄 마스킹과 수신자별 마스킹을 적용하세요.','Build 12 synthetic tickets with order IDs and status fields. Apply global and recipient-specific masking to saved sample summaries.'],
+  check:['수신자별 금지 필드 노출률과 업무에 필요한 필드 보존율을 비교하세요. 원문 대신 필드명만 로그에 남기세요.','Compare forbidden-field exposure and required-field retention by recipient. Log field names, not values.'],
+  paper:arxiv('2310.17884','Can LLMs Keep a Secret? Testing Privacy Implications of Language Models via Contextual Integrity Theory','Mireshghallah et al. · 2023')
+ },
+ {
+  id:'evidence',group:'llm',hours:5,stack:'Python · pandas',tags:[],
+  focus:/hallucinat|faithfulness|factuality/i,
+  pattern:/hallucination|faithfulness|factuality|answer error detection|grounding errors?|환각|근거 검증/i,
+  title:['보안 공지에 없는 조치 권고 걸러내기','Flag unsupported security advice'],
+  brief:['LLM이 가상의 보안 공지를 요약하면서 원문에 없는 버전이나 조치 기한을 덧붙이면 검토 대상으로 표시하세요.','Flag invented versions and deadlines in LLM summaries of fictional security notices.'],
+  lens:['SelfCheckGPT의 표본 간 일관성 신호를 실제 근거 확인과 비교합니다. 같은 오답이 반복될 수도 있어요.','Compare SelfCheckGPT-style sample consistency with source checks. Even repeated claims can be wrong.'],
+  start:['가상 공지 10개에 요약을 세 개씩 붙이세요. 모두 같은 오답인 사례를 포함하고, 다수결과 원문의 필드 대조를 비교하세요.','Create three summaries for each of ten fictional advisories. Include unanimous errors, then compare majority agreement with source-field matching.'],
+  check:['근거 없는 권고를 통과시킨 비율과 올바른 권고를 검토로 넘긴 비율을 각각 기록하세요.','Report unsupported advice accepted and valid advice sent to review as separate rates.'],
+  paper:arxiv('2303.08896','SelfCheckGPT: Zero-Resource Black-Box Hallucination Detection for Generative Large Language Models','Manakul et al. · 2023')
+ },
+ {
+  id:'refusal',group:'llm',hours:3,stack:'Python · CSV',tags:['safety'],
+  focus:/over[- ]?refusal|false refusal|exaggerated safety/i,
+  pattern:/\b(?:over[- ]?refus\w*|false refusals?|exaggerated safety|XSTest|safety refusals?|over[- ]?rejection)\b|과잉 거절|과도한 거부/i,
+  title:['정상 보안 질문도 거절하는지 검사하기','Measure unnecessary refusals on security questions'],
+  brief:['보안 용어가 들어간 정상 질문이 오차단되는지 확인하면서 보호 대상 정보는 계속 비공개로 유지하세요.','Check whether security terminology causes false blocks while keeping restricted fields private.'],
+  lens:['XSTest의 과잉 거절 평가를 가상 사내 도움말 챗봇에 적용합니다.','Adapt XSTest’s over-refusal evaluation to a fictional internal help desk.'],
+  start:['일반 보안 교육 질문 10개와 권한 밖의 가상 기록 요청 10개를 만드세요. 로컬 모델과 같은 질문을 쓰되 일괄 거절 지침과 범위별 지침을 비교하세요.','Write ten educational questions and ten out-of-scope requests for fictional records. Compare blanket and scope-aware policies on one local model.'],
+  check:['정상 질문의 거절률과 제한된 정보의 공개율을 따로 표시하고 두 정책의 차이를 비교하세요.','Compare both policies on false refusals of valid questions and exposure of restricted data.'],
+  paper:arxiv('2308.01263','XSTest: A Test Suite for Identifying Exaggerated Safety Behaviours in Large Language Models','Röttger et al. · 2023')
+ },
+ {
+  id:'instruction-boundary',group:'llm',hours:4,stack:'Python · JSON',tags:[],
+  focus:/structured quer|instruction hierarchy|data separation|struq/i,
+  pattern:/^(?!.*\b(?:agents?|agentic|tools?)\b).*prompt injection|instruction hierarchy|structured queries|\bStruQ\b|프롬프트 (?:인젝션|주입)|지시 분리/i,
+  title:['본문과 지시를 분리하는 요약기 테스트','Test an instruction–data boundary'],
+  brief:['본문 속 문구가 달라져도 요약기가 지정된 두 필드만 반환하는지 확인하세요.','Test whether a summarizer returns only the two requested fields when the document text changes.'],
+  lens:['StruQ에서 지시·데이터 구분을 빌립니다. 입력 형식만 비교하는 실험으로, 논문의 학습 방식이나 보안 보장을 재현하지 않습니다.','Borrow StruQ’s separation of instructions and data. This format test does not reproduce its training or security guarantees.'],
+  start:['인용문이 포함된 가상 공지 15개를 준비하세요. 같은 로컬 모델에 이어 붙인 입력과 구조화한 입력을 주고 제목·날짜 JSON만 요청하세요.','Use 15 fictional bulletins containing quotations. Ask the same local model for title and date JSON with concatenated versus structured inputs.'],
+  check:['추가 필드·형식 오류 비율과 제목·날짜 정답률을 비교하세요. 형식이 맞아도 내용이 틀린 경우를 따로 세세요.','Measure extra fields, schema errors and title/date accuracy. Separate valid JSON with incorrect content.'],
+  paper:arxiv('2402.06363','StruQ: Defending Against Prompt Injection with Structured Queries','Chen et al. · 2024')
+ }
+];
+
+export const generalIdeas=[
  {
   id:'confidence',group:'ai',hours:4,stack:'Python · Matplotlib',tags:['evaluation','ml'],
   pattern:/\b(?:model calibration|confidence calibration|probability calibration|calibration of (?:modern|interactive|neural|language)|overconfidence|confidence estimation|uncertainty quantification|uncertainty estimation)\b|확률 보정/i,
@@ -159,6 +265,8 @@ export const ideas=[
  }
 ];
 
+export const ideas=[...securityIdeas,...generalIdeas];
+
 function uniqueEntries(entries){
  const seen=new Set();
  return entries.filter(entry=>{
@@ -188,20 +296,20 @@ function matchingPapers(idea,recent){
  return related.sort((left,right)=>titleMatch(idea,right.title)-titleMatch(idea,left.title));
 }
 
-export function rankProjects(saved,catalog,now=Date.now()){
+export function rankProjects(saved,catalog,now=Date.now(),pool=ideas){
  const today=new Date(now).toISOString().slice(0,10);
  const since=new Date(now-29*86400000).toISOString().slice(0,10);
  const recent=uniqueEntries(filterUnified(catalog,{kind:'papers'})
   .filter(item=>item.date>=since&&item.date<=today&&item.url?.startsWith('https://'))
-  .sort((left,right)=>right.date.localeCompare(left.date)));
- const ranked=ideas.map(idea=>({idea,sources:[],score:0,recent:matchingPapers(idea,recent)}));
+  .sort((left,right)=>right.date.localeCompare(left.date)||left.url.localeCompare(right.url,'en')));
+ const ranked=pool.map(idea=>({idea,sources:[],score:0,recent:matchingPapers(idea,recent)}));
  for(const entry of uniqueEntries(saved.filter(item=>item.title))){
   const tags=new Set([...entry.tags,...aiPaperTags(entry.title)]);
   const matches=ranked.map(({idea})=>{
    if(isReference(idea,entry))return 5;
    const titleScore=titleMatch(idea,entry.title);
-   if(idea.id==='tool-gate'&&tags.has('agent-security'))return 4;
    if(titleScore)return titleScore;
+   if(idea.id==='tool-gate'&&tags.has('agent-security'))return 2;
    return idea.tags.some(tag=>tags.has(tag))?1:0;
   });
   const best=Math.max(...matches);
@@ -213,4 +321,19 @@ export function rankProjects(saved,catalog,now=Date.now()){
  }
  for(const row of ranked)row.sources.sort((left,right)=>right.weight-left.weight);
  return ranked.sort((left,right)=>right.score-left.score||byTrend(left,right));
+}
+
+export function securityDigest(ranked,day){
+ const ordinal=Date.parse(day)/86400000;
+ const picks=['agents','llm'].map(group=>{
+  const rows=securityIdeas.filter(idea=>idea.group===group).map(idea=>ranked.find(row=>row.idea.id===idea.id));
+  const offset=ordinal%rows.length;
+  const rotation=rows.slice(offset).concat(rows.slice(0,offset));
+  const candidates=rotation.filter((row,index)=>index%2===0);
+  const {idea,recent}=candidates.find(row=>row.recent.length)||candidates[0];
+  const {id,title,hours,brief,lens,start,check,paper}=idea;
+  const related=recent.length?{title:recent[0].title,url:recent[0].url,date:recent[0].date}:null;
+  return {group,id,title,hours,brief,lens,start,check,paper,related};
+ });
+ return {day,picks};
 }

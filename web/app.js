@@ -75,7 +75,7 @@ window.addEventListener('storage',event=>{
  if(event.key!==bookmarkKey&&event.key!==null)return;
  window.updateBookmarkCount();
  if(location.hash==='#/bookmarks')renderBookmarks(main,lang);
- if(location.hash==='#/projects')renderProjects(main,lang);
+ if(location.hash.split('/')[1]==='projects')renderProjects(main,lang,location.hash.split('/')[2]);
 });
 document.querySelectorAll('[data-language]').forEach(button=>button.addEventListener('click',()=>{lang=button.dataset.language;try{localStorage.setItem('whateveriwant-language',lang);}catch{}navigate();}));
 function card(original){const doc=view(original);return `<a class="doc-card" href="${docURL(doc)}"><div class="doc-top"><span class="doc-icon">▧</span> ${doc.topic!=='ai'?topicName(doc.topic):doc.track==='ai'?'Artificial Intelligence':trackName(doc.track)} <span class="level">${level(doc.level)}</span></div><h3>${E(doc.title)}</h3><p>${E(doc.summary)}</p><div class="doc-meta"><span>${lang==='en'?(original.en.type==='guide'?'English study guide':original.en.type==='korean'?'Korean article':original.en.type==='excerpt'?'Original source excerpt':original.en.type==='navigation'?'Site guide':'Google · original excerpt'):`${doc.minutes}분 읽기 · ${doc.date.replaceAll('-','. ')}`}</span><span>${doc.slug==='index'?t('학습 가이드','Guide'):doc.slug==='glossary'?t('용어집','Glossary'):'TL;DR ↗'}</span></div></a>`;}
@@ -88,6 +88,7 @@ function library(){
   const anchor=main.querySelector('#home-today')||main.querySelector('.track-tabs');
   anchor.insertAdjacentHTML('afterend',`<a class="agent-path-link" href="#/agents"><span class="eyebrow">LEARNING PATH</span><strong>${t('AI 에이전트 설계와 보안','AI agent design and security')}</strong><span>${t('워크플로부터 도구 권한·MCP 보안까지','From workflows to tool permissions and MCP security')}</span><span aria-hidden="true">→</span></a>`);
  }
+ if(currentTrack()==='llm')main.querySelector('.agent-path-link').insertAdjacentHTML('beforebegin',`<div class="watch-reading"><a href="#/projects/llm">${t('LLM 보안 · 오늘의 실험과 참고 논문','LLM security · daily experiment and papers')} →</a></div>`);
  if(!activeTopic()){renderDailyUpdates(document.querySelector('#home-today'),lang);renderHomeUpdates(document.querySelector('#home-updates'),lang,documents);renderSecurityBanner(document.querySelector('#home-security-news'),lang);}
 }
 function article(topic,slug){
@@ -114,19 +115,19 @@ function route(){
  }
  document.querySelector('.robotics-link').classList.toggle('active',topic==='robotics-security');
  document.querySelector('.network-watch-link').classList.toggle('active',topic==='network-security');
- if(slug)article(topic,slug);
+ if(topic==='projects')renderProjects(main,lang,slug);
+ else if(slug)article(topic,slug);
  else if(topic==='agents')renderAgents(main,lang);
  else if(topic==='security-news')renderSecurityNews(main,lang);
  else if(topic==='robotics-security')renderRobotics(main,lang);
  else if(topic==='network-security')renderNetwork(main,lang);
  else if(topic==='research')renderResearch(main,lang);
  else if(topic==='bookmarks')renderBookmarks(main,lang);
- else if(topic==='projects')renderProjects(main,lang);
  else library();
  window.scrollTo(0,0);
 }
 let loadingDocuments=true;
-const standalone=()=>['#/bookmarks','#/projects'].includes(location.hash);
+const standalone=()=>location.hash==='#/bookmarks'||location.hash.split('/')[1]==='projects';
 function navigate(){
  if(documents.length||standalone())return route();
  localizeShell();closeMenu();

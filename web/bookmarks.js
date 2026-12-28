@@ -71,7 +71,7 @@ export async function renderBookmarks(main,lang){
  document.querySelector('#breadcrumb').textContent=t('북마크','Bookmarks');
  main.innerHTML=`<section class="research-intro"><div class="eyebrow">BOOKMARKS</div><h1>${t('북마크','Bookmarks')}</h1>
   <p>${t('AI·ROS·네트워크에서 저장한 글은 수집 목록이 바뀌어도 이 브라우저에 남습니다. 기기를 옮기거나 사이트 데이터를 지우기 전에 백업하세요.','Saved AI, ROS and network entries stay in this browser even after feed updates. Back them up before changing devices or clearing site data.')}</p>
-  <div class="watch-reading"><a href="#/projects">${t('북마크로 토이 프로젝트 추천받기','Get project ideas from your bookmarks')} →</a></div>
+  <div class="watch-reading"><a href="#/projects/saved">${t('북마크로 보안 프로젝트 추천받기','Get security projects from your bookmarks')} →</a></div>
   <div class="bookmark-tools"><button class="chip" id="export-bookmarks">${t('백업 다운로드','Download backup')}</button><button class="chip" id="import-bookmarks">${t('백업 불러오기','Import backup')}</button><input type="file" id="bookmark-file" accept=".json,application/json" hidden></div>
   ${window.showOpenFilePicker?`<details class="bookmark-file-sync"><summary>${t('다른 기기와 파일로 동기화','Sync via a shared file')}</summary>
    <p>${t('개인 클라우드 폴더에 백업을 저장한 뒤 각 기기에서 같은 JSON을 선택하세요. 실행할 때마다 이 브라우저와 파일에 누락된 항목을 추가합니다. 삭제는 공유하지 않아 지운 항목이 다시 나타날 수 있습니다.','Save a backup in a private synced folder. On each device, choose that same JSON file to merge missing entries both ways. Deletions do not sync, so removed items may return.')}</p>

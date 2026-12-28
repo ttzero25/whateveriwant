@@ -1,5 +1,7 @@
 import {attachSummaries} from './research-summaries.mjs';
 import {agentTags} from '../web/ai-topics.js';
+import {rankProjects,securityDigest,securityIdeas} from '../web/project-ideas.js';
+import {seoulDay} from '../web/daily-updates.js';
 import {bookmarkHistory} from './bookmark-history.mjs';
 import fs from 'node:fs/promises';
 import {createHash} from 'node:crypto';
@@ -142,6 +144,11 @@ for(const paper of featured){
  if(!existing)research.items.push(item);
 }
 await fs.writeFile(path.join(output,'research.json'),JSON.stringify(research));
+const builtAt=Date.now();
+const projects=securityDigest(rankProjects([],research.items,builtAt,securityIdeas),seoulDay(builtAt));
+projects.last_success=research.sources.find(source=>source.id==='arxiv')?.last_success||null;
+await fs.writeFile(path.join(output,'security-projects.json'),JSON.stringify(projects));
+console.log(`Security projects (${projects.day} KST): ${projects.picks.map(pick=>pick.id).join(', ')}`);
 
 const robotics=JSON.parse(await fs.readFile(path.join(root,'data/robotics-security.json'),'utf8'));
 robotics.archive=JSON.parse(await fs.readFile(path.join(root,'data/robotics-conferences.json'),'utf8'));
@@ -161,7 +168,7 @@ let history={};
 try{history=bookmarkHistory(root);}catch(error){console.warn('Bookmark history unavailable:',error.message);}
 await fs.writeFile(path.join(output,'bookmark-history.json'),JSON.stringify(history));
 await fs.copyFile(path.join(root,'data/security-news.json'),path.join(output,'security-news.json'));
-const dataFiles=['documents.json','research.json','robotics-security.json','network-security.json','security-news.json','bookmark-history.json'];
+const dataFiles=['documents.json','research.json','security-projects.json','robotics-security.json','network-security.json','security-news.json','bookmark-history.json'];
 const dataRev=new Map();
 for(const file of dataFiles){
  const hash=createHash('sha256').update(await fs.readFile(path.join(output,file))).digest('hex').slice(0,12);

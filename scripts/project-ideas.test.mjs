@@ -1,6 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {ideas,rankProjects,byTrend} from '../web/project-ideas.js';
+import {ideas,securityIdeas,rankProjects,byTrend,securityDigest} from '../web/project-ideas.js';
+import {seoulDay} from '../web/daily-updates.js';
 
 const now=Date.parse('2026-12-28T12:00:00Z');
 function paper(title,id,date='2026-12-25',tags=[]){
@@ -41,4 +42,43 @@ test('30 UTC days of distinct dated papers exclude unrelated updates, future rec
  const result=rankProjects([],entries,now)[0];
  assert.equal(result.idea.id,'ros-queue');
  assert.deepEqual(result.recent,[latest,first]);
+});
+
+test('security tracks match specific bookmark intent before broad tags',()=>{
+ const samples=[['Forensic localization in multi-agent systems','trace-replay'],['Checking deletion requests in agent memory','memory-delete'],['MCP tool selection','tool-contract'],['Auditing LLM-as-a-Judge biases','judge-bias'],['Over-refusal in LLMs','refusal'],['RAG privacy controls','rag']];
+ for(const [title,expected] of samples){
+  const [top]=rankProjects([paper(title,'2612.10000','2026-12-25',['llm','agent-security'])],[],now,securityIdeas);
+  assert.equal(top.idea.id,expected);
+ }
+ assert.ok(securityIdeas.every(idea=>idea.lens.length===2&&idea.lens.every(Boolean)));
+});
+
+test('one public pick per security track rotates at Korean day boundaries without leaking bookmarks',()=>{
+ const before=Date.parse('2026-12-28T14:59:59Z');
+ const rows=rankProjects([paper('My private RAG project','2612.11110')],[],before,securityIdeas);
+ const digest=securityDigest(rows,seoulDay(before));
+ assert.equal(digest.day,'2026-12-28');
+ assert.deepEqual(digest.picks.map(pick=>pick.group),['agents','llm']);
+ assert.ok(digest.picks.every(pick=>pick.related===null&&pick.paper.url));
+ assert.doesNotMatch(JSON.stringify(digest),/private RAG|2612.11110/);
+ assert.deepEqual(digest,securityDigest([...rows].reverse(),seoulDay(before-3600000)));
+ const cycle=Array.from({length:6},(_,index)=>securityDigest(rows,seoulDay(before+86400000*index)));
+ assert.equal(new Set(cycle.flatMap(entry=>entry.picks.map(pick=>pick.id))).size,securityIdeas.length);
+ const tomorrow=securityDigest(rows,seoulDay(before+1000));
+ assert.equal(tomorrow.day,'2026-12-29');
+ assert.ok(tomorrow.picks.every((pick,index)=>pick.id!==digest.picks[index].id));
+});
+
+test('the daily rotation prefers matching recent papers, not unrelated or stale records',()=>{
+ const catalog=[paper('Agent traces and oversight','2612.10111'),paper('LLM judge bias','2612.10112'),paper('LLM judge bias in 2023','2301.10113','2023-01-03'),paper('More LLM tokens','2612.10114')];
+ const rows=rankProjects([],catalog,now,securityIdeas);
+ const {picks}=securityDigest(rows,'2026-12-28');
+ assert.deepEqual(picks.map(pick=>pick.related.url),catalog.slice(0,2).map(item=>item.url));
+ assert.deepEqual(securityDigest(rows,'2026-12-30').picks,picks);
+});
+
+test('daily references stay identical when the UI sorts same-day papers differently from the build',()=>{
+ const catalog=[paper('Safety of LLM judges','2612.11101'),paper('LLM judges for text','2612.11102')];
+ const digest=entries=>securityDigest(rankProjects([],entries,now,securityIdeas),'2026-12-28');
+ assert.deepEqual(digest(catalog),digest([...catalog].reverse()));
 });

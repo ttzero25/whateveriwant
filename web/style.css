@@ -147,6 +147,15 @@
 .bookmark-tools .chip:hover,.archive-filters .chip:hover,.archive-filters .chip.active{border-color:var(--accent);color:var(--accent);background:var(--green-bg)}
 .bookmark-tools .chip:disabled{opacity:.55;cursor:default}
 .project-intro{max-width:780px}
+.project-tracks{display:flex;flex-wrap:wrap;gap:10px}
+.project-tracks a{border:1px solid var(--line);background:var(--white);padding:11px 19px;border-radius:14px;font-size:14px;font-weight:700}
+.project-tracks a:hover,.project-tracks a[aria-current],.project-card.daily-pick{border-color:var(--accent)}
+.project-tracks a[aria-current],.daily-pick .project-meta strong{color:var(--accent);background:var(--green-bg)}
+.daily-pick .project-meta strong{padding:4px 10px;border-radius:12px}
+#project-date{font-size:12px;color:var(--accent);word-break:keep-all;line-height:1.8}
+.project-column{display:grid;align-items:start;gap:17px;min-width:0}
+.project-column>h2{font-size:20px;margin:0;letter-spacing:-.5px;grid-column:1/-1}
+.one-track .project-column{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr))}
 .project-filters{align-items:center;justify-content:space-between;margin-top:28px}
 .project-bookmark[hidden]{display:none}
 .project-bookmark{width:100%;min-width:0}
@@ -161,12 +170,12 @@
 .project-card{min-width:0;padding:24px 26px;background:var(--white);border:1px solid var(--line);border-radius:var(--radius-panel);box-shadow:var(--surface-shadow);overflow-wrap:anywhere;word-break:keep-all}
 .project-meta,.project-reason{display:flex;align-items:baseline;gap:6px 13px;flex-wrap:wrap;font-size:12px;color:var(--accent)}
 .project-meta strong{margin-right:auto}
-.project-card h2{margin:16px 0 9px;font-size:20px;line-height:1.45;letter-spacing:-.5px}
+.project-card .project-title{margin:16px 0 9px;font-size:20px;line-height:1.45;letter-spacing:-.5px}
 .project-card p{line-height:1.8;margin:0 0 15px}
 .project-reason{background:var(--green-bg);border-radius:12px;padding:10px 14px;line-height:1.6}
 .project-seed{width:100%;color:var(--ink)}
 .project-card summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--accent);padding:15px 0}
-.project-card h3{font-size:13px;margin:0 0 6px}
+.project-card h4{font-size:13px;margin:0 0 6px}
 .project-card details p{font-size:13px}
 .project-card .chip{background:var(--green-bg);color:var(--accent);font-size:12px;margin-bottom:16px;padding:10px 14px}
 .project-papers{border-top:1px solid var(--line);padding-top:15px}
@@ -174,8 +183,8 @@
 .project-papers small{display:block;color:var(--accent);font-size:11px;font-weight:600;margin-bottom:2px}
 .project-papers a:hover,.project-card summary:hover{text-decoration:underline;text-underline-offset:3px}
 .project-papers summary{padding-bottom:0;font-size:12px}
-@media(max-width:960px){#project-list{grid-template-columns:1fr}}
-@media(max-width:600px){.project-card{padding:19px}.project-filters .chip{padding:8px 11px}.project-card h2{font-size:18px}.project-meta strong{width:100%}.project-status{gap:10px}}
+@media(max-width:960px){#project-list,.one-track .project-column{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.project-card{padding:19px}.project-filters .chip{padding:8px 11px}.project-card .project-title{font-size:18px}.project-meta strong{width:100%}.project-status{gap:10px}.project-tracks a{padding:10px 13px;font-size:13px}}
 #bookmark-recommendations{margin-top:24px;padding:20px 22px 22px;border-radius:var(--radius-panel);background:var(--green-bg)}
 .recommendation-header{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .recommendation-header h2{margin:0;font-size:17px;letter-spacing:-.4px}

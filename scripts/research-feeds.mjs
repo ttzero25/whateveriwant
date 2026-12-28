@@ -14,7 +14,9 @@ export function selectArxivPapers(items,limit=60){
   const tags=aiPaperTags(item.title,item.category,item.excerpt);
   if(tags.length)item.tags=[...new Set([...item.tags.filter(tag=>tag!=='research'),...tags])];
   const field=item.category.split(/\s+/).find(category=>categories.includes(category))||'other';
-  for(const bucket of [field,...item.tags.filter(tag=>['llm','rl','agents','agent-security'].includes(tag))]){
+  const buckets=[field,...item.tags.filter(tag=>['llm','rl','agents','agent-security'].includes(tag))];
+  if(item.tags.includes('llm')&&(item.tags.some(tag=>['security','safety','privacy'].includes(tag))||/\b(?:guardrails?|over[- ]?refusal|data leakage|instruction hierarchy|contextual integrity|judge biases?)\b/i.test(item.title)))buckets.push('llm-security');
+  for(const bucket of buckets){
    const count=counts.get(bucket)||0;
    if(count>=limit)continue;
    selected.add(item);
