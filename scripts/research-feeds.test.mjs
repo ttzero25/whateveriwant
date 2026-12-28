@@ -86,6 +86,17 @@ test('arXiv topics retain non-LLM work, recognize overlapping fields and disting
  const [paper]=parseFeed('arxiv',xml);
  assert.ok(['evaluation','llm','nlp'].every(tag=>paper.tags.includes(tag)));
 });
+test('agent security is a subset of agent research, not every security or user-agent paper',()=>{
+ assert.deepEqual(aiPaperTags('Routing in multi-agent systems'),['agents']);
+ assert.deepEqual(aiPaperTags('MCP server permissions'),['agents','agent-security']);
+ assert.deepEqual(aiPaperTags('Safer delegation','','Prompt injection defenses for AI agents'),['agents','agent-security']);
+ assert.deepEqual(aiPaperTags('Privacy of HTTP User-Agent headers','cs.CR'),['security']);
+ assert.deepEqual(aiPaperTags('Contrast agents for imaging'),[]);
+});
+test('agent design and security each get a selection slot even when the primary field is full',()=>{
+ const items=['Search','Coding agents','Securing agentic systems','MCP security'].map((title,index)=>({category:'cs.AI',title,published_at:`2026-09-0${9-index}`,tags:['research'],url:`https://arxiv.org/abs/${index}`}));
+ assert.deepEqual(selectArxivPapers(items,1).map(item=>item.title),['Search','Coding agents','Securing agentic systems']);
+});
 test('arXiv selection caps categories independently and keeps cross-cutting LLM and RL papers once',()=>{
  const items=[['cs.LG','New model'],['cs.LG','LLMs'],['cs.LG','RLHF'],['cs.LG','Other'],['cs.SD','Speech'],['cs.CV','Vision'],['cs.CR','Security']].map(([category,title],index)=>({category,title,published_at:`2026-09-0${9-index}`,tags:['research'],url:`https://arxiv.org/abs/${index}`}));
  assert.deepEqual(selectArxivPapers(items.reverse(),1).map(item=>item.title),['New model','LLMs','RLHF','Speech','Vision','Security']);

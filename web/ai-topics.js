@@ -1,11 +1,20 @@
 export const arxivFields={'cs.AI':'ai','cs.LG':'ml','cs.CL':'nlp','cs.CV':'vision','cs.RO':'robotics','cs.SD':'audio','cs.CR':'security'};
 export const aiTopics={
  ai:['인공지능 일반','Artificial intelligence'],ml:['머신러닝·딥러닝','Machine & deep learning'],
+ agents:['AI 에이전트','AI agents'],'agent-security':['에이전트 보안','Agent security'],
  llm:['LLM·대규모 언어 모델','Large language models (LLMs)'],nlp:['자연어 처리','Natural language processing'],
  vision:['컴퓨터 비전','Computer vision'],multimodal:['멀티모달','Multimodal'],
  generative:['생성 모델','Generative models'],rl:['강화학습','Reinforcement learning'],
  robotics:['로보틱스','Robotics'],audio:['음성·오디오','Speech & audio']
 };
+const agentTitle=/\b(?:agents?|agentic|multiagents?|subagents?|MCP|model context protocol|tool[- ]using (?:LLMs?|language models?))\b/i;
+const agentContext=/\b(?:(?:AI|LLM|language model|multi|web|coding|tool[- ]using)[- ]?agents?|agentic (?:AI|systems?|workflows?)|model context protocol)\b/i;
+const agentRisk=/\b(?:secur\w*|insecure|safety|privacy|attacks?|defen[cs]es?|threats?|vulnerabilit\w*|prompt injections?|jailbreak\w*|poison\w*|permissions?|authorization|unauthorized|exfiltration|sandbox\w*|hijack\w*|data leak\w*|guardrails?)\b/i;
+export function agentTags(title,excerpt=''){
+ const subject=title.replace(/\b(?:user|chemical|contrast|therapeutic)[- ]agents?\b/gi,'');
+ if(!agentTitle.test(subject)&&!agentContext.test(excerpt))return [];
+ return agentRisk.test(title+' '+excerpt)?['agents','agent-security']:['agents'];
+}
 const patterns={
  llm:/\b(?:[mv]?llms?|large[- ]language[- ]models?|GPT[- ]?\d\w*|Llama[- ]?\d\w*|ChatGPT|Qwen\d*|DeepSeek)\b/i,
  rl:/\b(?:reinforcement learning|RLHF|RLVR|RL)\b/i,
@@ -21,5 +30,5 @@ export function aiPaperTags(title,categories='',abstract=''){
  for(const [tag,pattern] of Object.entries(patterns)){
   if(pattern.test(title)||(['llm','rl'].includes(tag)&&pattern.test(abstract)))tags.add(tag);
  }
- return [...tags];
+ return [...tags,...agentTags(title,abstract)];
 }

@@ -7,6 +7,8 @@ const docs=JSON.parse(await fs.readFile('dist/documents.json'));
 const data=JSON.parse(await fs.readFile('dist/research.json'));
 assert.equal(relatedConcepts({title:'Security Pitfalls of Next Edit Suggestions in AI-Integrated IDEs',tags:['security']},docs)[0].slug,'secure-development');
 assert.equal(relatedConcepts({title:'Agent prompt injection',tags:['security']},docs)[0].slug,'securing-ai-systems');
+assert.equal(relatedConcepts({title:'Agent prompt injection',tags:['agents','agent-security']},docs)[0].slug,'agent-security');
+assert.equal(relatedConcepts({title:'MCP security',tags:['agents','agent-security']},docs)[0].slug,'mcp-security');
 assert.deepEqual(relatedConcepts({title:'New model',tags:['ml','vision']},docs).map(doc=>doc.slug),['cnn','multimodal-models']);
 for(const item of data.items){
  const linked=relatedConcepts(item,docs);

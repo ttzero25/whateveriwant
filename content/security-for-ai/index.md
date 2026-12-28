@@ -26,13 +26,17 @@ AI 작성 해설
 | 5 | [학습 데이터 프라이버시](data-privacy-ml.md) | 모델이 학습 데이터를 얼마나 흘리는가? |
 | 6 | [LLM 프롬프트 인젝션 방어](llm-prompt-injection.md) | 콘텐츠에 숨은 지시를 어떻게 막는가? |
 | 7 | [LLM 애플리케이션 보안](llm-application-security.md) | 출력 처리·권한·노출 표면을 어떻게 통제하는가? |
-| 8 | [ML 공급망 보안](ml-supply-chain.md) | 외부 모델·데이터를 왜 그대로 믿으면 안 되는가? |
-| 9 | [AI 레드팀과 거버넌스](ai-red-teaming.md) | 적대적 관점으로 어떻게 지속 검증하는가? |
+| 8 | [AI 에이전트 보안](agent-security.md) | 초안 작성과 발송 권한을 어떻게 나누는가? |
+| 9 | [메모리 보안과 권한 위임](agent-memory.md) | 한 번 읽은 요청이 상시 규칙이 되지 않게 하려면? |
+| 10 | [MCP와 네트워크 신뢰 경계](mcp-security.md) | 읽기 전용 검색으로도 정보가 나갈 수 있는가? |
+| 11 | [ML 공급망 보안](ml-supply-chain.md) | 외부 모델·데이터를 왜 그대로 믿으면 안 되는가? |
+| 12 | [AI 레드팀과 거버넌스](ai-red-teaming.md) | 적대적 관점으로 어떻게 지속 검증하는가? |
 
 ## 목적별 읽기
 
 - 공격 이해: 적대적 ML → 데이터 오염 → 모델 추출 → 프라이버시
 - LLM 앱 보안: 프롬프트 인젝션 → LLM 애플리케이션 보안 → [AI 에이전트](../ai/ai-agents.md)
+- 에이전트 보안: [워크플로 설계](../ai/agent-workflows.md) → 실행 승인 → 메모리·위임 → MCP → [실제 결과 평가](../ai/agent-evaluation.md)
 - 파이프라인·운영: ML 공급망 → 레드팀·거버넌스 → [모델 모니터링·재학습·롤백](../ai-for-security/model-operations.md)
 - 보안 기초와 연결: [Security 학습 가이드](../security/index.md) · [암호학](../crypto/index.md)
 

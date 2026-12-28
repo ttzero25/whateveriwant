@@ -5,6 +5,9 @@ AI 작성 해설
 | 용어 | 뜻 | 상세 |
 |---|---|---|
 | AI / 인공지능 | 지능적 작업을 다루는 분야 | [기초](fundamentals.md) |
+| AI agent / AI 에이전트 | 관찰한 결과에 따라 다음 행동을 선택하는 시스템 | [에이전트 루프](ai-agents.md) |
+| Multi-agent system / 멀티 에이전트 | 여러 에이전트가 역할을 나누고 결과를 조정하는 시스템 | [설계](agent-workflows.md) |
+| Trace / 실행 기록 | 도구 호출·관찰·오류 등 수행한 단계의 기록 | [평가](agent-evaluation.md) |
 | ML / 머신러닝 | 데이터에서 패턴 학습 | [기초](fundamentals.md) |
 | Deep learning / 딥러닝 | 다층 신경망 학습 | [신경망](neural-networks.md) |
 | Supervised learning / 지도학습 | 정답을 사용한 학습 | [기초](fundamentals.md) |

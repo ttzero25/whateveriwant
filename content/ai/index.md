@@ -71,6 +71,15 @@ ML과 DL은 별개의 배타적 분야가 아닙니다. DL은 ML에 포함되며
 | [추천 시스템](recommender-systems.md) | 핵심 |
 | [멀티모달 모델: 텍스트·이미지·오디오](multimodal-models.md) | 응용 |
 | [모델 효율화: 양자화·프루닝·증류](model-efficiency.md) | 응용 |
-| [AI 에이전트와 도구 오케스트레이션](ai-agents.md) | 응용 |
 
 학습 경로: 확률·통계 → 모델 선택 → 앙상블·차원 축소·SVM / 최적화 → 역전파 → 학습 안정성 → 강화학습 / 차원 축소 → 오토인코더 → 생성 모델·추천 시스템 / 신경망 → 그래프 신경망 / Transformer → 멀티모달 → 사전·후학습 → 검색·메모리 → LLM 평가.
+
+## AI 에이전트와 에이전트 보안
+
+접속 지연 문의 한 건을 조사해 답변 초안만 저장하는 사례입니다.
+
+1. [AI 에이전트와 도구 오케스트레이션](ai-agents.md): 첫 조회 뒤에 무엇을 확인할까?
+2. [워크플로와 멀티 에이전트](agent-workflows.md): 조사 역할을 나누면 언제 도움이 될까?
+3. [에이전트 평가](agent-evaluation.md): 초안만 저장됐음을 어떻게 확인할까?
+
+방어 관점: [실행 권한과 승인](../security-for-ai/agent-security.md) → [메모리와 위임](../security-for-ai/agent-memory.md) → [MCP 보안](../security-for-ai/mcp-security.md)

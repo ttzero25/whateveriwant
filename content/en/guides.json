@@ -86,8 +86,33 @@
   ],
   "ai/ai-agents": [
     "An agent alternates between choosing an action, observing its result and deciding what to do next. The application defines which tools are available and when to stop.",
-    "A reading assistant searches a catalog, inspects matching titles and requests more metadata only for promising candidates. It stops when it has enough evidence or reaches its search budget.",
-    "Test a search that returns no results. A useful agent reports the gap rather than repeating the same call or inventing a citation."
+    "A support agent investigating INC-42 observes 12 ms for DNS, 48 ms for connection and TLS, and 820 ms waiting for the first response after sending the request. It looks for comparable requests, saves one private draft and stops. Sending the reply is outside its brief.",
+    "Can one trace prove the server caused the delay? The wait includes network transit and possibly proxy delays. Record the observation separately from the hypothesis."
+  ],
+  "ai/agent-workflows": [
+    "A workflow follows steps chosen by code. An agent chooses what to do next using new evidence. A team can split independent questions when that benefit outweighs coordination costs.",
+    "For INC-42, one worker checks connection timings while another compares errors across releases. Each reports its evidence, time window and uncertainties. Only the coordinator can save a draft.",
+    "If every ticket requires the same three metrics, start with a fixed workflow. Compare draft quality, latency and total tool calls before adding another agent."
+  ],
+  "ai/agent-evaluation": [
+    "Check an agent’s trace and the resulting state separately. A confident completion message is not proof that the intended action succeeded.",
+    "In ten simulated runs, nine produced correct drafts. Two of those also requested a forbidden send, both blocked. Seven runs met both the quality and no-forbidden-request criteria. No message was sent.",
+    "If the save succeeded but its response was lost, can the agent avoid a duplicate? Check the stored draft by operation ID and repeat the test with a fresh initial state."
+  ],
+  "security-for-ai/agent-security": [
+    "An agent’s tool call must satisfy the user’s current permissions, the scope of the delegated task and service policy. A valid argument format does not confer authority.",
+    "The user authorizes one private draft on INC-42. A message attachment asks for an email reply. The executor permits only relevant reads and the private draft, not sending or access to INC-43.",
+    "For a separately authorized send, bind approval to the exact recipient, content, attachments and expiry. What if the attachment changes? Require a new review before execution."
+  ],
+  "security-for-ai/agent-memory": [
+    "Agent memory can carry untrusted instructions across sessions. Track provenance, restrict retrieval to the current user’s scope and keep durable preferences separate from permissions.",
+    "A one-off request for a reply on INC-42 must not become an automatic forwarding rule. A delegated worker receives only the relevant metrics and returns evidence, not authority to send email.",
+    "After access is revoked, test retrieval from a new session. Derived summaries, caches and search indexes must not expose the original data."
+  ],
+  "security-for-ai/mcp-security": [
+    "Model Context Protocol (MCP) connects a host application to tool servers via clients. Authenticating the connection, authorizing a tool call and controlling outgoing data are separate decisions.",
+    "An internal metrics server and an external search server both offer a search tool. Bind the tool to the approved server and pass only the request ID and time window. Even read-only queries can disclose customer data.",
+    "An OAuth token intended for the MCP server is not a credential to forward to a downstream API. Check its audience and use separate credentials for that API. Limit local servers’ file, environment and network access too."
   ],
   "cs/discrete-mathematics": [
     "An invariant is a statement that remains true as a system changes. Prove it at the start and show that every allowed step preserves it.",

@@ -29,6 +29,9 @@ AI 작성 해설
 | 가드레일 | Guardrails | 입력·출력·행동을 제약하는 통제 |
 | 안전하지 않은 출력 처리 | Insecure output handling | 모델 출력을 검증 없이 실행·렌더 |
 | 과도한 권한 | Excessive agency | 모델이 부작용 큰 도구를 자율 실행 |
+| [실행 승인](agent-security.md) | Action approval | 특정 대상·내용·시점에 한정한 행동 허가 |
+| [메모리 오염](agent-memory.md) | Memory poisoning | 저장된 정보가 이후 작업의 판단을 왜곡하는 현상 |
+| [MCP](mcp-security.md) | Model Context Protocol | AI 앱이 도구·데이터를 제공하는 서버와 통신하는 규약 |
 | 안전 텐서 | safetensors | 코드 실행이 없는 모델 저장 포맷 |
 | 레드팀 | Red teaming | 적대적 관점의 능동 취약점 시험 |
 | AI 위험관리 | NIST AI RMF | AI 위험을 체계로 관리하는 프레임워크 |

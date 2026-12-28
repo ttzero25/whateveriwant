@@ -4,6 +4,7 @@ import {renderRobotics} from './robotics.js';
 import {renderNetwork} from './network-security.js';
 import {renderHomeUpdates} from './home-updates.js';
 import {renderResearch} from './research.js';
+import {renderAgents} from './agents.js';
 import {renderBookmarks} from './bookmarks.js';
 import {bookmarkKey,loadBookmarks} from './bookmark-store.js';
 import {diagram} from './diagrams.js';
@@ -47,6 +48,7 @@ document.addEventListener('click',event=>{if(!sidebar.contains(event.target)&&!m
 document.addEventListener('keydown',event=>{if(event.key==='Escape')closeMenu();if((event.ctrlKey||event.metaKey)&&event.key==='k'){const input=document.querySelector('#search');if(input){event.preventDefault();input.focus();}}});
 function localizeShell(){
  document.documentElement.lang=lang;
+ document.querySelector('.agents-title').textContent=t('AI 에이전트 · 보안','AI Agents & Security');
  document.querySelector('.security-news-title').textContent=t('보안 이슈 Watch','Security News Watch');
  updateAIExpansion();
  document.querySelector('.research-link').innerHTML='<span>◉</span> '+t('AI Research Watch','AI Research Watch');
@@ -79,6 +81,10 @@ function library(){
  document.title='whateveriwant — '+t('나만의 지식백과','Personal knowledge base');document.querySelector('#breadcrumb').textContent=currentTrack()!=='ai'?trackName(currentTrack()):activeTopic()?topicName(activeTopic()):'Home';
  main.innerHTML=`<section class="intro"><div class="eyebrow">A SPACE FOR CURIOUS MINDS</div><div class="intro-row"><div><h1>whateveriwant</h1></div><span class="intro-date">${t('AI · CS · OS · Network · Security','AI · CS · OS · NETWORK · SECURITY')}</span></div></section><div class="search-wrap"><span class="search-icon" aria-hidden="true">⌕</span><input type="search" id="search" aria-label="${t('개념과 용어 검색','Search concepts and terms')}" placeholder="${t('어떤 개념이 궁금한가요?  TLS, 인증, Transformer, RAG…','Search concepts in Korean or English…')}" value="${E(query)}"><kbd>⌘ K</kbd></div>${activeTopic()==='vulnerabilities'?`<section class="vulnerability-intro"><div><div class="eyebrow">VULNERABILITY STUDIES</div><h2>${t('취약점의 원인부터 수정까지','From root cause to prevention')}</h2><p>${t('웹·API·시스템의 대표 주제 23개를 사례와 방어 관점으로 학습합니다.','Explore 23 common web, API and system weaknesses through examples and defenses.')}</p></div><a class="updates-all" href="#/vulnerabilities/index">${t('학습 가이드','Learning guide')} →</a></section>`:''}${!activeTopic()?`<section id="home-today" class="home-today" aria-label="${t('오늘 업데이트',"Today’s updates")}"></section><section id="home-updates" class="home-updates" aria-label="${t('최신 이슈','Latest updates')}"></section><section id="home-security-news" class="home-security-news" aria-label="${t('국내·해외 보안 이슈','Security news')}"></section><section id="home-search-results" hidden><div class="section-head"><h2>${t('관련 개념 검색','Search concepts')}</h2></div>`:''}<nav ${activeTopic()!=='ai'?'hidden':''} class="track-tabs" aria-label="${t('AI 세부 분야','AI subtopics')}">${Object.keys(trackLabels).map(track=>`<a href="#/${track}" class="${currentTrack()===track?'active':''}" ${currentTrack()===track?'aria-current="page"':''}>${trackName(track)} <small>${count(track)}</small></a>`).join('')}</nav><div class="filters" role="group" aria-label="${t('문서 수준 필터','Filter by level')}">${Object.keys(levelNames).map(l=>`<button class="chip" data-filter="${l}" aria-pressed="false">${level(l)}</button>`).join('')}<span class="result-count" id="result-count" aria-live="polite"></span></div><div id="documents" class="document-grid"></div>${!activeTopic()?'</section>':''}`;
  document.querySelector('#search').addEventListener('input',event=>{query=event.target.value;showResults();});document.querySelectorAll('[data-filter]').forEach(button=>button.addEventListener('click',()=>{filter=button.dataset.filter;showResults();}));showResults();
+ if(!activeTopic()||activeTopic()==='security-for-ai'||(activeTopic()==='ai'&&['ai','llm'].includes(currentTrack()))){
+  const anchor=main.querySelector('#home-today')||main.querySelector('.track-tabs');
+  anchor.insertAdjacentHTML('afterend',`<a class="agent-path-link" href="#/agents"><span class="eyebrow">LEARNING PATH</span><strong>${t('AI 에이전트 설계와 보안','AI agent design and security')}</strong><span>${t('워크플로부터 도구 권한·MCP 보안까지','From workflows to tool permissions and MCP security')}</span><span aria-hidden="true">→</span></a>`);
+ }
  if(!activeTopic()){renderDailyUpdates(document.querySelector('#home-today'),lang);renderHomeUpdates(document.querySelector('#home-updates'),lang,documents);renderSecurityBanner(document.querySelector('#home-security-news'),lang);}
 }
 function article(topic,slug){
@@ -95,7 +101,26 @@ function article(topic,slug){
  if(lang==='en'&&doc.type==='korean')main.querySelector('.source-notice').insertAdjacentHTML('beforeend',translationButton('en'));
  document.querySelectorAll('[data-section]').forEach(link=>link.addEventListener('click',event=>{event.preventDefault();document.getElementById(link.dataset.section)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});}));
 }
-function route(){localizeShell();closeMenu();const hash=location.hash||'#/',[,topic,slug]=hash.split('/');document.querySelector('.home-link').classList.toggle('active',hash==='#/');document.querySelector('.ai-link').classList.toggle('active',activeTopic()==='ai');for(const topicKey of ['security','ai-for-security','cs','os','network','vulnerabilities','crypto','algorithms','security-for-ai'])document.querySelector('.'+topicKey+'-link').classList.toggle('active',topic===topicKey);document.querySelector('.research-link').classList.toggle('active',topic==='research');document.querySelector('.robotics-link').classList.toggle('active',topic==='robotics-security');document.querySelector('.network-watch-link').classList.toggle('active',topic==='network-security');document.querySelector('.security-news-link').classList.toggle('active',topic==='security-news');document.querySelector('.bookmarks-link').classList.toggle('active',topic==='bookmarks');if(topic==='security-news'&&!slug)renderSecurityNews(main,lang);else if(topic==='robotics-security'&&!slug)renderRobotics(main,lang);else if(topic==='network-security'&&!slug)renderNetwork(main,lang);else if(topic==='research'&&!slug)renderResearch(main,lang);else if(topic==='bookmarks'&&!slug)renderBookmarks(main,lang);else if(slug)article(topic,slug);else library();window.scrollTo(0,0);}
+function route(){
+ localizeShell();closeMenu();
+ const hash=location.hash||'#/',[,topic,slug]=hash.split('/');
+ document.querySelector('.home-link').classList.toggle('active',hash==='#/');
+ document.querySelector('.ai-link').classList.toggle('active',activeTopic()==='ai');
+ for(const topicKey of ['security','ai-for-security','cs','os','network','vulnerabilities','crypto','algorithms','security-for-ai','agents','research','security-news','bookmarks']){
+  document.querySelector('.'+topicKey+'-link').classList.toggle('active',topic===topicKey);
+ }
+ document.querySelector('.robotics-link').classList.toggle('active',topic==='robotics-security');
+ document.querySelector('.network-watch-link').classList.toggle('active',topic==='network-security');
+ if(slug)article(topic,slug);
+ else if(topic==='agents')renderAgents(main,lang);
+ else if(topic==='security-news')renderSecurityNews(main,lang);
+ else if(topic==='robotics-security')renderRobotics(main,lang);
+ else if(topic==='network-security')renderNetwork(main,lang);
+ else if(topic==='research')renderResearch(main,lang);
+ else if(topic==='bookmarks')renderBookmarks(main,lang);
+ else library();
+ window.scrollTo(0,0);
+}
 let loadingDocuments=true;
 function navigate(){
  if(documents.length||location.hash==='#/bookmarks')return route();

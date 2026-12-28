@@ -72,6 +72,8 @@ IP·전송 위에서 애플리케이션이 실제로 통신을 구현하는 방�
 
 ## 다른 분야와의 연결
 
+[AI 에이전트와 MCP 보안](../security-for-ai/mcp-security.md)에서는 지표 조회 요청 하나를 따라가며 TLS 인증, 도구별 인가, 외부로 나가는 연결 제한이 각각 무엇을 보호하는지 비교합니다.
+
 [CS의 네트워크 개요](../cs/networking.md)는 빠른 입문용이며 상세 원리는 이 컬렉션으로 이어집니다. [OS의 소켓·IPC](../os/ipc.md)는 프로그램이 통신을 사용하는 방식을, [분산 시스템](../cs/distributed-systems.md)은 지연·부분 장애 속의 협력을 다룹니다. 보안 정책과 공격 표면은 [Security](../security/network-security.md)에서 이어집니다.
 
 ## 출처와 문서 성격

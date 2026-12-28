@@ -1,5 +1,7 @@
 import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+const featured=JSON.parse(await readFile('data/ai-papers.json','utf8'));
 const base=process.argv[2]||'http://127.0.0.1:4173/';
 const browser=await chromium.launch({channel:'chrome',headless:true});
 try{
@@ -16,7 +18,7 @@ try{
  assert.equal((await page.locator('.research-link').innerText()).replace(/\s+/g,' '),'◉ AI Research Watch');
  await page.locator('[data-preset=featured]').click();
  assert.equal(await page.locator('#feed-kind').inputValue(),'featured');
- assert.equal(await page.locator('.paper-concept').count(),16);
+ assert.equal(await page.locator('.paper-concept').count(),Math.min(24,featured.length));
  await page.locator('[data-preset=llm]').click();
  assert.equal(await page.locator('#feed-topic').inputValue(),'llm');
  assert.equal(await page.locator('#feed-kind').inputValue(),'papers');

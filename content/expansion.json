@@ -588,6 +588,20 @@
     "track": "llm"
   },
   {
+    "topic": "ai",
+    "slug": "agent-workflows",
+    "englishTitle": "Choosing workflows, agents and multi-agent teams",
+    "level": "핵심",
+    "track": "llm"
+  },
+  {
+    "topic": "ai",
+    "slug": "agent-evaluation",
+    "englishTitle": "Evaluating agents: traces and outcomes",
+    "level": "응용",
+    "track": "llm"
+  },
+  {
     "topic": "vulnerabilities",
     "slug": "nosql-ldap-injection",
     "englishTitle": "NoSQL and LDAP injection",
@@ -628,6 +642,24 @@
     "slug": "llm-application-security",
     "englishTitle": "LLM application security",
     "level": "핵심"
+  },
+  {
+    "topic": "security-for-ai",
+    "slug": "agent-security",
+    "englishTitle": "AI agent security: permissions and approvals",
+    "level": "핵심"
+  },
+  {
+    "topic": "security-for-ai",
+    "slug": "agent-memory",
+    "englishTitle": "Agent memory security and delegation",
+    "level": "응용"
+  },
+  {
+    "topic": "security-for-ai",
+    "slug": "mcp-security",
+    "englishTitle": "MCP security: network trust boundaries",
+    "level": "응용"
   },
   {
     "topic": "security-for-ai",

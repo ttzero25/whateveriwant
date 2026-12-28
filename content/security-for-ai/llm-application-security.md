@@ -49,6 +49,8 @@ def use_model_output(text, allowed_hosts):
 
 ## 확인 질문
 
+도구를 여러 단계에 걸쳐 쓰는 경우에는 [에이전트 보안](agent-security.md)과 [MCP 서버 연결](mcp-security.md)의 사례를 함께 살펴보세요.
+
 모델 출력을 검증 없이 실행·렌더하는 지점이 있나요? RAG 검색이 요청자의 접근 권한을 반영하나요? 에이전트의 파괴적 도구에 사람 승인이 걸려 있나요?
 
 ## 참고 자료와 연결

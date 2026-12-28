@@ -1,4 +1,5 @@
 import {load} from 'cheerio';
+import {agentTags} from '../web/ai-topics.js';
 import {createHash} from 'node:crypto';
 export const conferences=[
  {id:'ieee-sp',name:'IEEE S&P',group:'security',year:2026,url:'https://sp2026.ieee-security.org/accepted-papers.html'},
@@ -9,7 +10,7 @@ export const conferences=[
 ];
 const clean=s=>String(s||'').replace(/\s+/g,' ').trim();
 const relevant=/\b(LLMs?|language models?|AI agents?|agentic|machine learning|deep learning|neural|prompt injection|jailbreak\w*|model (?:safety|security)|membership inference|unlearning)\b/i;
-export function parseConference(source,text,{matches=title=>relevant.test(title),limit=8,allowEmpty=false}={}){
+export function parseConference(source,text,{matches=title=>relevant.test(title)||agentTags(title).length>0,limit=8,allowEmpty=false}={}){
  let candidates=0;
  const items=[],$=source.id==='icml'?null:load(text);
  function add(title,url,description='',basis='title'){

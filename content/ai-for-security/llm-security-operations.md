@@ -38,6 +38,8 @@ SOC(Security Operations Center)는 보안 이벤트를 관측하고 조사·대�
 
 ## 도구 사용과 대응 권한
 
+문의 조사를 맡긴 에이전트가 조회와 초안 작성까지만 수행하는지 [실행 승인 사례](../security-for-ai/agent-security.md)와 [도구 기록·결과 평가](../ai/agent-evaluation.md)에서 확인해 보세요.
+
 로그와 티켓 본문은 분석할 데이터이며 운영 지시가 아닙니다. LLM 출력이 도구 호출 인자가 되면 도구 서버에서 요청자의 권한, 허용 대상, 인자 형식과 범위를 다시 검증합니다. 문서 요약에 필요한 읽기 권한과 계정 비활성화 권한은 분리합니다.
 
 영향이 큰 작업에는 구체적인 대상·변경 내용·근거를 검토할 수 있는 승인 절차와 실행 이력, 복구 방법을 둡니다. 프롬프트에 금지 문구를 넣는 것만으로 도구 권한 통제를 대신할 수 없습니다. [OWASP LLM Prompt Injection Prevention](https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html)

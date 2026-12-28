@@ -638,6 +638,21 @@
         "level": "핵심"
       },
       {
+        "slug": "agent-security",
+        "englishTitle": "AI agent security: permissions and approvals",
+        "level": "핵심"
+      },
+      {
+        "slug": "agent-memory",
+        "englishTitle": "Agent memory security and delegation",
+        "level": "응용"
+      },
+      {
+        "slug": "mcp-security",
+        "englishTitle": "MCP security: network trust boundaries",
+        "level": "응용"
+      },
+      {
         "slug": "ml-supply-chain",
         "englishTitle": "ML supply-chain security",
         "level": "핵심"

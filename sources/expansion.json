@@ -215,12 +215,86 @@
     {
       "title": "OWASP AI Agent Security",
       "url": "https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html",
-      "checked_on": "2026-09-10",
+      "checked_on": "2026-12-28",
       "usage": "reference_link_and_original_explanation",
       "full_text_imported": false,
       "documents": [
-        "content/ai/llm-evaluation-tools.md"
+        "content/ai/llm-evaluation-tools.md",
+        "content/security-for-ai/agent-security.md",
+        "content/security-for-ai/agent-memory.md"
       ]
+    },
+    {
+      "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+      "url": "https://arxiv.org/abs/2210.03629",
+      "checked_on": "2026-12-28",
+      "usage": "reference_link_and_original_explanation",
+      "full_text_imported": false,
+      "documents": ["content/ai/ai-agents.md"]
+    },
+    {
+      "title": "Anthropic: Building effective agents",
+      "url": "https://www.anthropic.com/research/building-effective-agents",
+      "checked_on": "2026-12-28",
+      "usage": "reference_link_and_original_explanation",
+      "full_text_imported": false,
+      "documents": ["content/ai/ai-agents.md", "content/ai/agent-workflows.md"]
+    },
+    {
+      "title": "Anthropic: How we built our multi-agent research system",
+      "url": "https://www.anthropic.com/research/multi-agent-research-system",
+      "checked_on": "2026-12-28",
+      "usage": "reference_link_and_original_explanation",
+      "full_text_imported": false,
+      "documents": ["content/ai/agent-workflows.md", "content/security-for-ai/agent-memory.md"]
+    },
+    {
+      "title": "Anthropic: Demystifying evals for AI agents",
+      "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+      "checked_on": "2026-12-28",
+      "usage": "reference_link_and_original_explanation",
+      "full_text_imported": false,
+      "documents": ["content/ai/agent-evaluation.md"]
+    },
+    {
+      "title": "AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents",
+      "url": "https://arxiv.org/abs/2406.13352",
+      "checked_on": "2026-12-28",
+      "usage": "reference_link_and_original_explanation",
+      "full_text_imported": false,
+      "documents": ["content/ai/agent-evaluation.md", "content/security-for-ai/agent-security.md"]
+    },
+    {
+      "title": "MCP: Security Best Practices",
+      "url": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices",
+      "checked_on": "2026-12-28",
+      "usage": "reference_link_and_original_explanation",
+      "full_text_imported": false,
+      "documents": ["content/security-for-ai/mcp-security.md"]
+    },
+    {
+      "title": "MCP: Architecture overview",
+      "url": "https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture",
+      "checked_on": "2026-12-28",
+      "usage": "reference_link_and_original_explanation",
+      "full_text_imported": false,
+      "documents": ["content/security-for-ai/mcp-security.md"]
+    },
+    {
+      "title": "MCP: Authorization",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization",
+      "checked_on": "2026-12-28",
+      "usage": "reference_link_and_original_explanation",
+      "full_text_imported": false,
+      "documents": ["content/security-for-ai/mcp-security.md"]
+    },
+    {
+      "title": "MCP: Tools",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/server/tools",
+      "checked_on": "2026-12-28",
+      "usage": "reference_link_and_original_explanation",
+      "full_text_imported": false,
+      "documents": ["content/security-for-ai/mcp-security.md"]
     },
     {
       "title": "MITRE ATT&CK",

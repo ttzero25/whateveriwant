@@ -22,7 +22,7 @@ npm run preview
 ## 관리
 
 - `content/`: 개념 문서
-- `content/en/guides.json`: AI·CS·OS 영어 학습 가이드(핵심 개념, 예시, 확인할 점). 한국어 전체 글과 구분하며 원문 출처는 해당 한국어 문서에서 연결합니다.
+- `content/en/guides.json`: AI·Security for AI·CS·OS 영어 학습 가이드(핵심 개념, 예시, 확인할 점). 한국어 전체 글과 구분하며 원문 출처는 해당 한국어 문서에서 연결합니다.
 - `web/`: 화면과 스타일
 - `sources/`: 참고 출처
 - `data/research.json`: OpenAI · Anthropic · arXiv 소식과 짧은 원문 발췌
@@ -77,11 +77,17 @@ ROS Watch의 **보안 학회 아카이브**는 IEEE S&P, USENIX Security, ACM CC
 - `node scripts/update-security-news.mjs`: 수동 수집. 일일 `update:research` 작업에 포함됩니다.
 - `node --test scripts/security-news-feeds.test.mjs`, 미리보기 후 `node scripts/check-security-news.mjs`: 날짜·링크·필터와 배너/메뉴 동작 검증
 
+## AI 에이전트 설계와 보안
+
+`#/agents`에서 접속 지연 문의를 조사하는 가상 사례를 두 경로로 읽을 수 있습니다. AI에서는 도구 호출·워크플로·평가를, Security for AI에서는 실행 승인·메모리와 권한 위임·MCP 연결을 다룹니다. 홈과 사이드바, AI·LLM·Security for AI 목록, Network Security Watch에서 접근할 수 있습니다.
+
+하단의 연구 목록은 AI Research Watch의 에이전트 항목만 표시하고 북마크와 추천을 공유합니다. 제목과 초록·발췌 키워드로 선별하므로 오분류나 누락이 있을 수 있습니다. **에이전트 보안**은 **AI 에이전트**의 하위 주제로 안전성 연구도 포함합니다. **대표 논문**에서 ReAct와 AgentDojo를 관련 문서와 함께 읽을 수 있습니다.
+
 ## AI·LLM 논문
 
 `#/research` 상단의 **논문 전체**는 기관 동향을 제외합니다. **대표 논문**에서 기초 논문의 한영 요약과 관련 개념을 보거나, **LLM 논문**으로 좁힌 뒤 출처·연도·주제·유형을 조합할 수 있습니다. 학회 논문은 개별 게시일을 추정하지 않고 학회 연도로 정렬합니다.
 
-- arXiv의 `cs.AI`, `cs.LG`, `cs.CL`, `cs.CV`, `cs.RO`, `cs.SD`, `cs.CR`을 함께 구독합니다. 공고일이 최신인 순서로 첫 번째 해당 분야별 60편, LLM·강화학습 각 60편을 선별해 중복을 제거합니다. 여러 분야에 걸친 논문은 여러 주제로 검색할 수 있으며, 분류 코드와 키워드 기반이므로 전체 목록은 아닙니다.
+- arXiv의 `cs.AI`, `cs.LG`, `cs.CL`, `cs.CV`, `cs.RO`, `cs.SD`, `cs.CR`을 함께 구독합니다. 공고일이 최신인 순서로 첫 번째 해당 분야와 LLM·강화학습·에이전트·에이전트 보안 주제별로 최대 60편씩 선별해 중복을 제거합니다. 여러 분야에 걸친 논문은 여러 주제로 검색할 수 있으며, 분류 코드와 키워드 기반이므로 전체 목록은 아닙니다.
 - 매일 기존 워크플로에서 갱신합니다. 수동으로 arXiv만 갱신하려면 `node scripts/update-research.mjs --arxiv` 후 `npm run build`를 실행합니다. 대표 논문은 빌드 때 합치며 동일한 arXiv URL을 두 번 표시하지 않습니다.
 
 ## 북마크 유지와 복원

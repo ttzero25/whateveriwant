@@ -9,7 +9,7 @@ const rules=[
  [/hate speech|cross.script/i,['ai-for-security/security-data','ai-for-security/detection-evaluation']],
  [/\bcode\b|\bcoding\b|\bides?\b|next edit|software|vulnerabilit/i,['security/secure-development','security/software-supply-chain']],
  [/retrieval|\brag\b/i,['ai/rag','ai/context-retrieval']],
- [/agent|tool.use/i,['ai/ai-agents','ai/llm-evaluation-tools']],
+ [/tool.use/i,['ai/ai-agents','ai/llm-evaluation-tools']],
  [/align|safety|harm/i,['security-for-ai/securing-ai-systems','ai/evaluation']],
  [/quantization|pruning|distillation|compression|kv cache/i,['ai/model-efficiency','ai/llm-inference']],
  [/graph neural|\bgnn\b/i,['ai/graph-neural-networks','algorithms/graphs-search']],
@@ -24,8 +24,11 @@ const topicLinks={
  evaluation:['ai/evaluation','ai/data-and-generalization'],ml:['ai/training','ai/neural-networks']
 };
 export function relatedConcepts(item,documents){
+ const agentLinks=/\bMCP\b|model context protocol/i.test(item.title)?['security-for-ai/mcp-security','security-for-ai/agent-security']:
+  item.tags.includes('agent-security')?['security-for-ai/agent-security','ai/agent-evaluation']:
+  item.tags.includes('agents')?['ai/ai-agents','ai/agent-workflows']:[];
  const defaults=Object.entries(topicLinks).filter(([tag])=>item.tags.includes(tag)).flatMap(([,links])=>links);
- const keys=[...(item.concept?['ai/'+item.concept.slug]:[]),...(rules.find(([pattern])=>pattern.test(item.title))?.[1]||[]),...defaults,'ai/fundamentals','ai/model-selection-features'];
+ const keys=[...(item.concept?['ai/'+item.concept.slug]:[]),...agentLinks,...(rules.find(([pattern])=>pattern.test(item.title))?.[1]||[]),...defaults,'ai/fundamentals','ai/model-selection-features'];
  return [...new Set(keys)].map(key=>documents.find(d=>`${d.topic}/${d.slug}`===key)).filter(Boolean).slice(0,2);
 }
 export async function renderHomeUpdates(container,lang,documents){

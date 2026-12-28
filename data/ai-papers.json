@@ -90,6 +90,18 @@
     "en": "Diffusion Policy generates robot action sequences by denoising with visual observations, accommodating several valid ways to perform a manipulation task."
   },
   {
+    "arxiv": "2210.03629", "date": "2022-10-06", "concept": "ai-agents",
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models", "tags": ["agents", "llm"],
+    "ko": "ReAct는 언어 모델이 추론과 행동을 번갈아 수행하고 외부에서 얻은 관찰로 다음 단계를 조정하는 방법이다. 질의응답과 상호작용 과제에서 이 방식을 평가했다.",
+    "en": "ReAct interleaves reasoning with actions, letting language models use observations to revise plans in question answering and interactive tasks."
+  },
+  {
+    "arxiv": "2406.13352", "date": "2024-06-19", "concept": "agent-evaluation",
+    "title": "AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents", "tags": ["agents", "agent-security", "security", "llm", "evaluation"],
+    "ko": "AgentDojo는 메일·일정 등 모의 업무 환경에서 에이전트의 정상 작업 수행과 간접 프롬프트 인젝션에 대한 방어를 함께 평가한다. 보안 통제가 업무 수행을 방해하는지도 비교할 수 있다.",
+    "en": "AgentDojo tests whether tool-using agents complete legitimate tasks and resist indirect prompt injection in simulated applications such as email and calendars."
+  },
+  {
     "arxiv": "2501.12948", "date": "2025-01-22", "concept": "reinforcement-learning",
     "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning", "tags": ["llm", "rl", "nlp"],
     "ko": "DeepSeek-R1-Zero는 사전학습 모델에 바로 강화학습을 적용해 추론 능력의 변화를 살폈다. R1은 읽기 어려운 출력 등을 개선하기 위해 초기 예시 학습과 여러 단계의 훈련을 결합했다.",

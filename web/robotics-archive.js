@@ -56,11 +56,14 @@ export function researchCard(i,name,labels,lang,bookmarked){
   ${i.concept?`<a class="paper-concept" href="#/ai/${escape(i.concept.slug)}">${t('관련 개념','Related concept')} · ${escape(t(i.concept.ko,i.concept.en))} →</a>`:''}</article>`;
 }
 function setupUnifiedFeed(container,data,lang,config){
- const labels=config.labels;
- const t=(ko,en)=>lang==='en'?en:ko,items=unifiedItems(data);
- const sources=[...new Map([...(data.sources||[]),...archiveData(data).sources].map(s=>[s.id,s.name])).entries()];
- const stored=[...loadBookmarks().values()].filter(item=>item.watch===container.id);
- const years=[...new Set([...items,...stored].map(item=>item.year))].sort((a,b)=>b-a);
+ const inScope=item=>!config.scope||item.tags?.includes(config.scope);
+ const t=(ko,en)=>lang==='en'?en:ko,items=unifiedItems(data).filter(inScope);
+ const stored=[...loadBookmarks().values()].filter(item=>item.watch===container.id&&inScope(item));
+ const available=[...items,...stored];
+ const labels=config.scope?Object.fromEntries(Object.entries(config.labels).filter(([tag])=>available.some(item=>item.tags.includes(tag)))):config.labels;
+ const sources=[...new Map([...(data.sources||[]),...archiveData(data).sources].map(s=>[s.id,s.name])).entries()]
+  .filter(([id])=>!config.scope||available.some(item=>item.source_ids.includes(id)));
+ const years=[...new Set(available.map(item=>item.year))].sort((a,b)=>b-a);
  const kinds=config.paperFilters?[
   ['all',t('동향 + 논문','Updates + papers')],['papers',t('논문 전체','All papers')],
   ['featured',t('대표 논문','Key papers')],['preprint',t('프리프린트','Preprints')],
@@ -86,7 +89,7 @@ function setupUnifiedFeed(container,data,lang,config){
  function update(reset=true){
   const bookmarks=loadBookmarks();
   if(reset)visible=24;
-  const candidates=state.bookmarked?[...bookmarks.values()].map(entry=>records.get(entry.entry_id)||(entry.watch===container.id?entry:null)).filter(Boolean)
+  const candidates=state.bookmarked?[...bookmarks.values()].map(entry=>records.get(entry.entry_id)||(entry.watch===container.id&&inScope(entry)?entry:null)).filter(Boolean)
    .sort((left,right)=>right.year-left.year||(right.date||'').localeCompare(left.date||'')):items;
   const matches=filterUnified(candidates,state);
   const bookmarkButton=container.querySelector('#feed-bookmarks');
@@ -118,7 +121,16 @@ function setupUnifiedFeed(container,data,lang,config){
  container.querySelector('#feed-reset').addEventListener('click',()=>reset());
  if(config.paperFilters){
   const shortcuts=document.createElement('div');shortcuts.className='research-pills paper-shortcuts';
-  for(const [label,preset] of [[t('논문 전체','All papers'),{kind:'papers'}],[t('대표 논문','Key papers'),{kind:'featured'}],[t('LLM 논문','LLM papers'),{kind:'papers',topic:'llm'}]]){
+  const presets=config.scope?[
+   [t('에이전트 전체','All agent updates'),{topic:'all'}],
+   [t('에이전트 보안','Agent security'),{topic:'agent-security'}],
+   [t('대표 논문','Key papers'),{kind:'featured'}]
+  ]:[
+   [t('논문 전체','All papers'),{kind:'papers'}],[t('대표 논문','Key papers'),{kind:'featured'}],
+   [t('LLM 논문','LLM papers'),{kind:'papers',topic:'llm'}],
+   [t('AI 에이전트','AI agents'),{topic:'agents'}],[t('에이전트 보안','Agent security'),{topic:'agent-security'}]
+  ];
+  for(const [label,preset] of presets){
    const button=document.createElement('button');button.className='chip';button.dataset.preset=preset.topic||preset.kind;
    button.textContent=`${label} · ${filterUnified(items,preset).length}`;
    button.addEventListener('click',()=>{
@@ -131,13 +143,21 @@ function setupUnifiedFeed(container,data,lang,config){
  update();
 }
 
+export function setupAgentFeed(container,data,lang){
+ setupUnifiedFeed(container,data,lang,{scope:'agents',paperFilters:true,labels:allLabels,coverage:[
+  'AI Research Watch에서 에이전트 관련 글을 제목·발췌 키워드로 선별합니다. 보안 주제에는 안전성 연구도 포함되며 분류에 누락이나 오차가 있을 수 있습니다. arXiv는 프리프린트입니다.',
+  'Selected from AI Research Watch using title and excerpt keywords. Agent security includes safety research. Classification is approximate and arXiv entries are preprints.'
+ ]});
+}
 export function setupRoboticsFeed(container,data,lang){
  setupUnifiedFeed(container,data,lang,{labels:roboticsLabels,coverage:['ROS 동향과 arXiv, 보안 4대 학회·VehicleSec의 관련 연구를 함께 검색합니다. 학회 목록은 2025년 이후와 NDSS 2024를 포함합니다. 주제는 키워드 분류이며 arXiv는 프리프린트입니다. 한국어 요약과 짧은 원문 발췌는 제공되는 항목에 표시합니다. 수집 실패 시 저장 목록을 유지합니다.','Search ROS updates, arXiv, four security conferences and VehicleSec together. Conference coverage includes 2025 onward and NDSS 2024. Topics are keyword-based; arXiv is a preprint source. Available summaries or short original excerpts are shown. Saved entries survive collection failures.']});
 }
 const networkLabels={protocol:['프로토콜·TLS·DNS','Protocols · TLS · DNS'],routing:['라우팅·BGP','Routing · BGP'],wireless:['무선·5G·WiFi','Wireless · 5G · WiFi'],defense:['DDoS·침입탐지','DDoS & intrusion detection'],traffic:['트래픽 분석·검열','Traffic analysis & censorship'],privacy:['익명성·Tor·VPN','Anonymity · Tor · VPN'],security:['네트워크 보안','Network security']};
 export function setupNetworkFeed(container,data,lang){
+ container.parentElement.querySelector('.research-intro').insertAdjacentHTML('beforeend',`<div class="watch-reading"><a href="#/security-for-ai/mcp-security">${lang==='en'?'MCP and network trust boundaries':'MCP와 네트워크 신뢰 경계'} →</a><a href="#/agents">${lang==='en'?'AI agents & security':'AI 에이전트와 보안'} →</a></div>`);
  setupUnifiedFeed(container,data,lang,{labels:networkLabels,coverage:['arXiv 네트워크 보안 프리프린트와 IEEE S&P·USENIX Security·ACM CCS·NDSS의 네트워크 보안 관련 논문을 함께 검색합니다. 학회 목록은 2025년 이후와 NDSS 2024를 포함하며 제목 키워드로 선별하므로 전체 논문 목록은 아닙니다. arXiv는 프리프린트입니다. 한국어 요약과 짧은 원문 발췌는 제공되는 항목에 표시합니다. 수집 실패 시 저장 목록을 유지합니다.','Search arXiv network-security preprints alongside network-security papers from IEEE S&P, USENIX Security, ACM CCS and NDSS. Conference coverage includes 2025 onward and NDSS 2024, selected by title keywords rather than complete proceedings. arXiv is a preprint source. Available summaries or short original excerpts are shown. Saved entries survive collection failures.']});
 }
 export function setupAIResearchFeed(container,data,lang){
- setupUnifiedFeed(container,data,lang,{paperFilters:true,labels:{...aiTopics,security:['AI 보안','AI security'],safety:['안전성·정렬','Safety & alignment'],evaluation:['평가·신뢰성','Evaluation'],research:['기타 연구·동향','Other research & updates']},coverage:['OpenAI·Anthropic·arXiv 동향과 IEEE S&P·USENIX Security·ACM CCS·NDSS·ICML의 AI 관련 선별 논문을 함께 검색합니다. arXiv 7개 분야와 LLM·강화학습의 최근 공고를 선별합니다. 주제는 분류 코드와 키워드 기반이며 여러 주제가 겹칠 수 있습니다. 학회 목록은 현재 2026년 선별 목록으로 전체 논문 목록이 아닙니다. 대표 논문은 최초 제출일과 한영 요약을, 그 외 arXiv 논문은 공고일과 짧은 원문 발췌를 표시합니다. 수집 실패 시 저장 목록을 유지합니다.','Search OpenAI, Anthropic and arXiv alongside selected AI papers from IEEE S&P, USENIX Security, ACM CCS, NDSS and ICML. Recent arXiv preprints span seven categories, with additional selection for LLMs and reinforcement learning. Topics can overlap. Conference entries are a selected 2026 collection, not complete proceedings. Key papers have bilingual summaries and first submission dates. Other arXiv entries use announcement dates and short excerpts. Saved entries survive collection failures.']});
+ container.parentElement.querySelector('.research-intro').insertAdjacentHTML('beforeend',`<div class="watch-reading"><a href="#/agents">${lang==='en'?'Study AI agents & security':'AI 에이전트와 보안 학습하기'} →</a></div>`);
+ setupUnifiedFeed(container,data,lang,{paperFilters:true,labels:{...aiTopics,security:['AI 보안','AI security'],safety:['안전성·정렬','Safety & alignment'],evaluation:['평가·신뢰성','Evaluation'],research:['기타 연구·동향','Other research & updates']},coverage:['OpenAI·Anthropic·arXiv 동향과 IEEE S&P·USENIX Security·ACM CCS·NDSS·ICML의 AI 관련 선별 논문을 함께 검색합니다. arXiv 7개 분야와 LLM·강화학습·에이전트·에이전트 보안의 최근 공고를 선별합니다. 주제는 분류 코드와 키워드 기반이며 여러 주제가 겹칠 수 있습니다. 학회 목록은 현재 2026년 선별 목록으로 전체 논문 목록이 아닙니다. 대표 논문은 최초 제출일과 한영 요약을, 그 외 arXiv 논문은 공고일과 짧은 원문 발췌를 표시합니다. 수집 실패 시 저장 목록을 유지합니다.','Search OpenAI, Anthropic and arXiv alongside selected AI papers from IEEE S&P, USENIX Security, ACM CCS, NDSS and ICML. Recent arXiv preprints span seven categories, with additional selection for LLMs, reinforcement learning, agents and agent security. Topics can overlap. Conference entries are a selected 2026 collection, not complete proceedings. Key papers have bilingual summaries and first submission dates. Other arXiv entries use announcement dates and short excerpts. Saved entries survive collection failures.']});
 }
