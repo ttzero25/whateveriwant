@@ -89,7 +89,7 @@ function library(){
   anchor.insertAdjacentHTML('afterend',`<a class="agent-path-link" href="#/agents"><span class="eyebrow">LEARNING PATH</span><strong>${t('AI 에이전트 설계와 보안','AI agent design and security')}</strong><span>${t('워크플로부터 도구 권한·MCP 보안까지','From workflows to tool permissions and MCP security')}</span><span aria-hidden="true">→</span></a>`);
  }
  if(currentTrack()==='llm')main.querySelector('.agent-path-link').insertAdjacentHTML('beforebegin',`<div class="watch-reading"><a href="#/projects/llm">${t('LLM 보안 · 오늘의 실험과 참고 논문','LLM security · daily experiment and papers')} →</a></div>`);
- if(['ml','dl'].includes(currentTrack()))main.querySelector('.track-tabs').insertAdjacentHTML('afterend',`<div class="watch-reading"><a href="#/projects/ai-ml">${t('AI/ML 보안 · 오늘의 실험과 참고 논문','AI/ML security · daily experiment and papers')} →</a></div>`);
+ if(['ml','dl'].includes(currentTrack()))main.querySelector('.track-tabs').insertAdjacentHTML('afterend',`<div class="watch-reading"><a href="#/projects/ai-ml">${t('AI/ML · 오늘의 실험과 참고 논문','AI/ML · daily experiment and papers')} →</a></div>`);
  if(!activeTopic()){renderDailyUpdates(document.querySelector('#home-today'),lang);renderHomeUpdates(document.querySelector('#home-updates'),lang,documents);renderSecurityBanner(document.querySelector('#home-security-news'),lang);}
 }
 function article(topic,slug){

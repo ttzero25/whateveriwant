@@ -1,4 +1,4 @@
-import {aiPaperTags,mlSecurityPatterns} from './ai-topics.js';
+import {aiPaperTags,mlProjectPatterns,isMlProjectSource} from './ai-topics.js';
 import {paperKeys} from './paper-recommendations.js';
 import {filterUnified} from './robotics-archive.js';
 
@@ -9,10 +9,10 @@ function arxiv(id,title,credit){
 export const tracks={
  agents:['에이전트 보안','Agent security'],
  llm:['LLM 보안','LLM security'],
- 'ai-ml':['AI/ML 보안','AI/ML security']
+ 'ai-ml':['AI/ML','AI/ML']
 };
 
-export const securityIdeas=[
+export const trackIdeas=[
  {
   id:'tool-gate',group:'agents',hours:4,stack:'Python · pytest',tags:['agent-security','safety'],
   focus:/\b(?:authorization|permissions?|approval|forbidden actions?)\b|도구 권한/i,
@@ -146,64 +146,64 @@ export const securityIdeas=[
   paper:arxiv('2402.06363','StruQ: Defending Against Prompt Injection with Structured Queries','Chen et al. · 2024')
  },
  {
-  id:'label-review',group:'ai-ml',hours:4,stack:'Python · scikit-learn',tags:['ml'],
-  pattern:mlSecurityPatterns.labels,
-  title:['다시 확인할 학습 라벨 고르기','Build a label review queue'],
-  brief:['보안 경보 분류기를 학습시키기 전에 잘못 붙은 정상·이상 라벨을 찾아 검토할 순서를 정하세요.','Prioritize potentially mislabeled alerts for review before training a security classifier.'],
-  lens:['Confident Learning처럼 각 샘플을 학습에 쓰지 않은 모델의 예측으로 라벨을 점검합니다. 예측이 다르다고 라벨을 자동으로 바꾸지는 않습니다.','Following Confident Learning, use out-of-sample predictions to flag questionable labels, not to overwrite them.'],
-  start:['가상 경보 500건의 원본을 보관하고 복사본에서 무작위로 라벨 25개를 뒤집으세요. 5겹 교차 검증으로 현재 라벨의 예측 확률이 가장 낮은 30건을 고르세요.','Keep a clean copy of 500 synthetic alerts. Flip 25 random labels in a copy and use five-fold cross-validation to list the 30 lowest probabilities for the assigned label.'],
-  check:['상위 30건과 무작위 30건에서 실제 오류를 몇 개씩 찾았는지 비교하고, 놓친 오류 수도 표시하세요.','Compare errors found in the top 30 against 30 random reviews. Report missed errors as well.'],
-  paper:arxiv('1911.00068','Confident Learning: Estimating Uncertainty in Dataset Labels','Northcutt et al. · 2019')
+  id:'tabular-race',group:'ai-ml',hours:3,stack:'Python · scikit-learn',tags:['ml'],
+  pattern:mlProjectPatterns.tabular,
+  title:['표 데이터 대결: 랜덤 포레스트 vs 신경망','Random forest vs. neural net on tabular data'],
+  brief:['와인의 성분으로 품종을 맞히는 두 모델을 만들고, 훈련 데이터가 늘어날수록 어느 쪽이 더 빨리 나아지는지 그려 보세요.','Predict wine varieties from chemical measurements and plot how much each model gains from more training examples.'],
+  lens:['트리 모델과 딥러닝을 비교한 논문에서 같은 데이터와 평가 조건을 쓰는 원칙을 가져옵니다. 작은 데이터셋 하나로 전체 모델의 우열을 정하지는 마세요.','Borrow the paper’s controlled comparison of trees and neural networks. Treat results as specific to this small dataset.'],
+  start:['scikit-learn의 Wine 데이터를 품종 비율에 맞춰 학습용과 시험용으로 나누세요. 학습 데이터의 25·50·100%를 두 모델에 똑같이 주고 신경망의 표준화는 학습 표본에만 맞추세요.','Stratify the scikit-learn Wine dataset into train and test sets. Train both models on the same 25%, 50% and 100% subsets, fitting the neural net’s scaler on each training subset only.'],
+  check:['시드 5개로 반복해 학습량별 시험 정확도의 평균과 표준편차를 그리세요. 가장 자주 혼동한 품종 쌍도 표시하세요.','Across five seeds, plot mean test accuracy and standard deviation against training size. Highlight the most confused pair of classes.'],
+  paper:arxiv('2207.08815','Why do tree-based models still outperform deep learning on tabular data?','Grinsztajn et al. · 2022')
  },
  {
-  id:'alert-delay',group:'ai-ml',hours:3,stack:'Python · pandas',tags:[],
-  pattern:mlSecurityPatterns.alerts,
-  title:['이상 탐지기가 첫 경보를 울리기까지','Time the first anomaly alert'],
-  brief:['가상 로그인 기록에서 이상 징후를 얼마나 빨리 감지하는지 확인하세요. 긴 이상 구간의 끝에서야 울린 경보도 높은 점수를 받을까요?','Measure how quickly a detector flags unusual sign-in counts. Can a late alert still earn a high score?'],
-  lens:['시계열 이상 탐지 평가 논문을 따라, 한 번만 감지해도 구간 전체를 정답으로 치는 방식이 점수에 미치는 영향을 살펴봅니다.','Test how point adjustment changes the score when one detection gives credit for an entire incident.'],
-  start:['분 단위 가상 로그인 횟수에 길이가 다른 급증 구간 5개를 표시하세요. 별도의 정상 기록에서 정한 임계값으로 분마다 경보 여부를 기록하세요.','Mark five surges of different lengths in synthetic per-minute sign-in counts. Set a threshold on a separate normal trace and log each minute’s decision.'],
-  check:['분 단위 F1과 구간 보정 후 F1을 비교하세요. 구간별 첫 경보 지연 시간, 놓친 구간 수, 정상 시간대의 오경보 수도 함께 적으세요.','Compare raw and point-adjusted F1. Report time to first alert per event, missed events and false alerts during normal periods.'],
-  paper:arxiv('2109.05257','Towards a Rigorous Evaluation of Time-series Anomaly Detection','Kim et al. · 2021')
+  id:'bike-forecast',group:'ai-ml',hours:4,stack:'pandas · scikit-learn',tags:['ml'],
+  pattern:mlProjectPatterns.forecast,
+  title:['내일 자전거가 가장 많이 필요한 시간은?','When will bike demand peak tomorrow?'],
+  brief:['지난 일주일의 대여 기록으로 내일의 시간대별 수요를 예측하고, 실제 대여량과 나란히 그려 보세요.','Predict tomorrow’s hourly bike rentals from the previous week and overlay the forecast on the actual counts.'],
+  lens:['시계열 예측 논문의 단순한 선형 모델처럼 과거 구간에서 미래의 여러 시점을 한 번에 예측합니다.','Use the paper’s simple linear baseline to predict multiple future steps directly from a window of past observations.'],
+  start:['UCI Bike Sharing의 시간별 대여량을 시간순으로 정렬하세요. 자정마다 직전 168시간과 다음 24시간이 온전한 구간을 짝지으세요. 마지막 4주는 시험용으로 남기고 그 이전 기록만으로 선형 회귀를 학습하세요.','Order UCI Bike Sharing hourly counts by time. At each midnight, pair 168 complete past hours with the next 24. Reserve the final four weeks for testing and fit a linear regression only on earlier windows.'],
+  check:['지난주 같은 요일·시간의 값을 그대로 쓰는 방법과 비교하세요. 시간당 평균 절대 오차와 하루 최고 수요 시각을 한 시간 이내로 맞힌 날의 비율을 구하세요.','Compare with copying the same hour from last week. Report hourly mean absolute error and the share of days whose peak was predicted within one hour.'],
+  paper:arxiv('2205.13504','Are Transformers Effective for Time Series Forecasting?','Zeng et al. · 2022')
  },
  {
-  id:'shard-retrain',group:'ai-ml',hours:5,stack:'Python · scikit-learn',tags:[],
-  pattern:mlSecurityPatterns.unlearning,
-  title:['삭제 요청이 오면 어느 모델을 다시 학습할까?','Which models need retraining after deletion?'],
-  brief:['사용자 한 명의 데이터가 사라졌을 때 전체를 다시 학습하지 않고도 같은 예측 결과를 얻을 수 있는지 확인하세요.','Check whether retraining just part of an ensemble after a deletion matches a fresh rebuild.'],
-  lens:['Machine Unlearning의 SISA 방식에서 데이터를 여러 묶음으로 나눠 독립적으로 학습하는 아이디어를 가져옵니다.','Borrow the independent training shards from the SISA approach in Machine Unlearning.'],
-  start:['가상 사용자 ID별로 데이터를 네 묶음에 고정 배정하고 각 분류기의 확률을 평균하세요. 한 ID의 행을 지운 뒤 해당 묶음만 다시 학습한 결과와 네 묶음을 모두 다시 학습한 결과를 같은 시드로 비교하세요.','Assign synthetic user IDs to four fixed shards and average classifier probabilities. Remove one ID and compare rebuilding its shard with rebuilding all four using the same seeds.'],
-  check:['학습 시간과 별도 시험 데이터에서 예측 확률의 최대 차이를 기록하세요. 시험 결과가 같아도 모든 데이터 사본이 삭제됐다는 증거는 아닙니다.','Measure training time and the largest probability gap on a held-out set. Matching predictions do not prove every data copy was deleted.'],
-  paper:arxiv('1912.03817','Machine Unlearning','Bourtoule et al. · 2019')
+  id:'shape-unet',group:'ai-ml',hours:5,stack:'PyTorch · Pillow',tags:['vision'],
+  pattern:mlProjectPatterns.segmentation,
+  title:['미니 U-Net으로 도형의 윤곽 복원하기','Recover shape boundaries with a tiny U-Net'],
+  brief:['직접 그린 원과 삼각형을 픽셀 단위로 구분하는 모델을 만드세요. 작은 도형의 가장자리를 얼마나 잘 살리는지 확인할 수 있어요.','Train a model to label circles and triangles pixel by pixel, then inspect how well it preserves the edges of small shapes.'],
+  lens:['U-Net의 인코더에서 디코더로 특징을 바로 전달하는 연결이 세부 모양을 복원하는 데 어떤 역할을 하는지 비교합니다.','Isolate how U-Net’s skip connections pass fine spatial detail from the encoder to the decoder.'],
+  start:['64×64 그림 600장과 정답 마스크를 함께 생성하세요. 500장으로 작은 U-Net을 학습하고, 같은 조건에서 건너뛰기 연결만 끈 모델도 학습하세요.','Generate 600 paired 64×64 images and masks. Train a tiny U-Net on 500 pairs and train a second version without skip connections under the same conditions.'],
+  check:['남은 100장에서 도형별 IoU를 비교하세요. 작은 도형에서 틀린 픽셀만 원본에 색으로 겹쳐 보세요.','Compare per-shape intersection over union on the remaining 100 images. Overlay misclassified pixels on the smallest shapes.'],
+  paper:arxiv('1505.04597','U-Net: Convolutional Networks for Biomedical Image Segmentation','Ronneberger et al. · 2015')
  },
  {
-  id:'unknown-input',group:'ai-ml',hours:3,stack:'Python · scikit-learn',tags:['vision'],
-  pattern:mlSecurityPatterns.unknown,
-  title:['낯선 입력은 자동 판정 보류하기','Defer unfamiliar inputs for review'],
-  brief:['손글씨 분류기가 배운 적 없는 숫자도 아는 숫자처럼 처리하는지 확인하고, 확신도가 낮으면 검토로 넘기세요.','Test how often a digit classifier accepts unseen classes and route uncertain predictions to review.'],
-  lens:['분포 밖 입력 탐지 논문의 기본 방법처럼 가장 높은 클래스 확률을 보류 기준으로 사용합니다.','Use maximum class probability as a baseline for detecting out-of-distribution inputs.'],
-  start:['손글씨 0~7만 학습하세요. 별도 검증용 0~7의 95%가 통과하는 기준을 정하고, 시험용 0~7과 처음 보는 8·9에 적용하세요.','Train on digits 0–7. Choose a threshold accepting 95% of known validation digits, then test on held-out 0–7 and unseen 8–9.'],
-  check:['기준 적용 전후에 8·9를 잘못 통과시킨 비율과 0~7을 불필요하게 보류한 비율을 비교하세요.','Compare acceptance of unknown digits and unnecessary deferrals of known digits with and without the threshold.'],
-  paper:arxiv('1610.02136','A Baseline for Detecting Misclassified and Out-of-Distribution Examples in Neural Networks','Hendrycks & Gimpel · 2016')
+  id:'movie-picks',group:'ai-ml',hours:6,stack:'PyTorch · pandas',tags:[],
+  pattern:mlProjectPatterns.recommendation,
+  title:['인기 순위를 이기는 영화 추천기 만들기','Can personalized movies beat a popularity chart?'],
+  brief:['사용자의 취향을 벡터로 표현해 아직 보지 않은 영화 열 편을 추천하세요. 모두에게 인기작만 보여 주는 방식과 겨뤄 보세요.','Learn taste vectors to recommend ten unseen films per viewer and compare them with one popularity chart for everyone.'],
+  lens:['신경망 협업 필터링 논문처럼 사용자와 영화의 임베딩을 작은 신경망에 함께 넣어 선호 점수를 학습합니다.','Following Neural Collaborative Filtering, feed user and film embeddings to a small neural network that learns a preference score.'],
+  start:['MovieLens 100K에서 4점 이상을 다섯 번 이상 준 사용자마다 마지막으로 좋아한 영화 한 편을 숨기세요. 나머지 선호 기록과 평점이 없는 영화 표본으로 모델을 학습하세요.','On MovieLens 100K, keep viewers with at least five ratings of 4 or above. Hold out their last liked film. Train on earlier likes and sampled unrated films.'],
+  check:['학습 기록에 있는 영화는 추천에서 빼세요. 숨긴 영화가 상위 10개 안에 든 사용자 비율과 추천 목록에 등장한 서로 다른 영화 수를 두 방법에서 비교하세요.','Exclude training interactions from recommendations. Compare the fraction of users whose held-out film appears in the top ten and the number of unique films recommended.'],
+  paper:arxiv('1708.05031','Neural Collaborative Filtering','He et al. · 2017')
  },
  {
-  id:'privacy-budget',group:'ai-ml',hours:5,stack:'PyTorch · Opacus',tags:[],
-  pattern:mlSecurityPatterns.privacy,
-  title:['개인정보 보호 예산과 정확도 비교하기','Compare privacy budgets and accuracy'],
-  brief:['같은 가상 데이터로 차등 개인정보 보호 학습의 잡음 크기를 바꿔 보며 보호 수준과 분류 정확도를 한 그래프에 그리세요.','Plot the privacy–accuracy trade-off as you change the noise level for private training on synthetic data.'],
-  lens:['DP-SGD가 샘플별 기울기의 크기를 제한하고 잡음을 더하는 방식을 사용합니다. 보호 예산은 정확도와 별개로 계산합니다.','Use DP-SGD’s per-example gradient clipping and noise. Account for privacy separately from model accuracy.'],
-  start:['가상 표 데이터 5천 건으로 작은 분류기를 만드세요. 데이터 분할·배치 크기·학습 횟수·클리핑 기준을 고정하고 Opacus의 잡음 배율만 세 단계로 바꾸세요.','Train a small classifier on 5,000 synthetic rows. Fix the split, batch size, epochs and clipping norm. Vary only the Opacus noise multiplier across three runs.'],
-  check:['같은 δ에서 각 실행의 ε와 시험 정확도를 기록하세요. 잡음 없이 학습한 모델은 정확도 비교에만 사용하세요.','At fixed δ, record ε and test accuracy for each run. Use a non-private baseline for accuracy only.'],
-  paper:arxiv('1607.00133','Deep Learning with Differential Privacy','Abadi et al. · 2016')
+  id:'digit-latent',group:'ai-ml',hours:4,stack:'PyTorch · Matplotlib',tags:['generative'],
+  pattern:mlProjectPatterns.latent,
+  title:['손글씨 3이 8로 변하는 잠재 공간 지도','Map the path from a handwritten 3 to an 8'],
+  brief:['손글씨 숫자를 좌표 두 개로 압축한 뒤 지도 위를 조금씩 움직여 새로운 글씨를 만들어 보세요.','Compress each handwritten digit to two coordinates, then move across the map to generate new handwriting.'],
+  lens:['변분 오토인코더(VAE)의 재매개변수화 기법을 이용해 하나의 좌표 대신 좌표의 분포를 학습합니다.','Use the variational autoencoder’s reparameterization trick to learn a distribution over coordinates rather than one fixed point.'],
+  start:['scikit-learn의 손글씨 숫자 픽셀을 0~1로 바꾸고 잠재 차원이 2인 VAE를 학습하세요. 시험용 3과 8의 잠재 평균 사이에서 좌표 11개를 골라 이미지로 복원하세요.','Scale scikit-learn digits to [0, 1] and train a VAE with two latent dimensions. Decode 11 evenly spaced points between the latent means of a held-out 3 and 8.'],
+  check:['픽셀을 직접 섞은 결과와 두 줄로 나란히 표시하세요. 시험 데이터의 평균 제곱 복원 오차와 숫자별 좌표 분포도 함께 기록하세요.','Show the sequence alongside a direct pixel blend. Report mean squared reconstruction error on the test split and color the latent map by digit.'],
+  paper:arxiv('1312.6114','Auto-Encoding Variational Bayes','Kingma & Welling · 2013')
  },
  {
-  id:'drift-monitor',group:'ai-ml',hours:4,stack:'Python · SciPy',tags:['ml'],
-  pattern:mlSecurityPatterns.shift,
-  title:['보안 모델의 입력 분포 감시하기','Monitor input drift in a security model'],
-  brief:['로그 수집 방식이 바뀌면 경보 분류기의 입력도 달라집니다. 정답 라벨을 기다리지 않고 변화를 알리는 감시기를 만드세요.','Detect changes in a security classifier’s input after a logging update, before ground-truth labels arrive.'],
-  lens:['Failing Loudly처럼 기준 데이터와 새 데이터의 분포를 비교합니다. 분포 변화와 실제 성능 저하는 별도로 확인합니다.','As in Failing Loudly, compare reference and incoming samples. Check accuracy loss separately from distribution shift.'],
-  start:['가상 경보의 응답 시간을 100건씩 묶고 중간부터 일부 값을 반올림하세요. 각 묶음을 기준 표본과 비교하는 두 표본 KS 검정을 구현하세요.','Group synthetic alert response times into batches of 100. Start rounding a subset halfway through, then run a two-sample KS test against a fixed reference for each batch.'],
-  check:['변경 전 오경보율과 변경 후 첫 경보까지의 묶음 수를 구하세요. 나중에 라벨을 열어 같은 분류기의 전후 정확도도 비교하세요.','Report the pre-change false alarm rate and batches until the first alert. Reveal labels later to compare the same classifier’s accuracy before and after the shift.'],
-  paper:arxiv('1810.11953','Failing Loudly: An Empirical Study of Methods for Detecting Dataset Shift','Rabanser et al. · 2018')
+  id:'tiny-student',group:'ai-ml',hours:5,stack:'PyTorch · torchvision',tags:[],
+  pattern:mlProjectPatterns.distillation,
+  title:['큰 모델의 예측으로 작은 옷 분류기 가르치기','Teach a tiny clothing classifier with a larger model'],
+  brief:['티셔츠와 셔츠를 구분할 때 정답뿐 아니라 큰 모델이 고민한 다른 후보의 확률까지 알려 주면 도움이 될까요?','Can a small model distinguish shirts from T-shirts better if it also learns how a larger model scores the alternatives?'],
+  lens:['지식 증류 논문처럼 온도를 높여 부드럽게 만든 교사 모델의 확률 분포를 학생 모델의 학습 목표에 더합니다.','Add the teacher’s temperature-softened probability distribution to the student’s training objective, as in knowledge distillation.'],
+  start:['Fashion-MNIST에서 교사 CNN을 먼저 학습하세요. 같은 초기값의 작은 학생 모델 두 개를 준비해 하나는 정답만, 다른 하나는 정답과 교사의 예측을 함께 주고 같은 횟수만큼 학습하세요.','Train a teacher CNN on Fashion-MNIST. Initialize two identical smaller students. Train one on labels and the other on labels plus teacher predictions for the same number of epochs.'],
+  check:['학생 두 모델의 시험 정확도와 셔츠·티셔츠 혼동 횟수를 비교하세요. 교사와 학생의 파라미터 수도 적으세요.','Compare student test accuracy and shirt versus T-shirt confusions. Report teacher and student parameter counts.'],
+  paper:arxiv('1503.02531','Distilling the Knowledge in a Neural Network','Hinton et al. · 2015')
  }
 ];
 
@@ -331,7 +331,7 @@ export const generalIdeas=[
  }
 ];
 
-export const ideas=[...securityIdeas,...generalIdeas];
+export const ideas=[...trackIdeas,...generalIdeas];
 
 function uniqueEntries(entries){
  const seen=new Set();
@@ -368,10 +368,13 @@ export function rankProjects(saved,catalog,now=Date.now(),pool=ideas){
  const recent=uniqueEntries(filterUnified(catalog,{kind:'papers'})
   .filter(item=>item.date>=since&&item.date<=today&&item.url?.startsWith('https://'))
   .sort((left,right)=>right.date.localeCompare(left.date)||left.url.localeCompare(right.url,'en')));
- const ranked=pool.map(idea=>({idea,sources:[],score:0,recent:matchingPapers(idea,recent)}));
+ const mlRecent=recent.filter(isMlProjectSource);
+ const ranked=pool.map(idea=>({idea,sources:[],score:0,recent:matchingPapers(idea,idea.group==='ai-ml'?mlRecent:recent)}));
  for(const entry of uniqueEntries(saved.filter(item=>item.title))){
   const tags=new Set([...entry.tags,...aiPaperTags(entry.title)]);
+  const allowMl=isMlProjectSource(entry);
   const matches=ranked.map(({idea})=>{
+   if(idea.group==='ai-ml'&&!allowMl)return 0;
    if(isReference(idea,entry))return 5;
    const titleScore=titleMatch(idea,entry.title);
    if(titleScore)return titleScore;
@@ -389,10 +392,10 @@ export function rankProjects(saved,catalog,now=Date.now(),pool=ideas){
  return ranked.sort((left,right)=>right.score-left.score||byTrend(left,right));
 }
 
-export function securityDigest(ranked,day){
+export function dailyDigest(ranked,day){
  const ordinal=Date.parse(day)/86400000;
  const picks=Object.keys(tracks).map(group=>{
-  const rows=securityIdeas.filter(idea=>idea.group===group).map(idea=>ranked.find(row=>row.idea.id===idea.id));
+  const rows=trackIdeas.filter(idea=>idea.group===group).map(idea=>ranked.find(row=>row.idea.id===idea.id));
   const offset=ordinal%rows.length;
   const rotation=rows.slice(offset).concat(rows.slice(0,offset));
   const candidates=rotation.filter((row,index)=>index%2===0);

@@ -1,6 +1,6 @@
 import {attachSummaries} from './research-summaries.mjs';
 import {agentTags} from '../web/ai-topics.js';
-import {rankProjects,securityDigest,securityIdeas} from '../web/project-ideas.js';
+import {rankProjects,dailyDigest,trackIdeas} from '../web/project-ideas.js';
 import {seoulDay} from '../web/daily-updates.js';
 import {bookmarkHistory} from './bookmark-history.mjs';
 import fs from 'node:fs/promises';
@@ -145,10 +145,10 @@ for(const paper of featured){
 }
 await fs.writeFile(path.join(output,'research.json'),JSON.stringify(research));
 const builtAt=Date.now();
-const projects=securityDigest(rankProjects([],research.items,builtAt,securityIdeas),seoulDay(builtAt));
+const projects=dailyDigest(rankProjects([],research.items,builtAt,trackIdeas),seoulDay(builtAt));
 projects.last_success=research.sources.find(source=>source.id==='arxiv')?.last_success||null;
 await fs.writeFile(path.join(output,'security-projects.json'),JSON.stringify(projects));
-console.log(`Security projects (${projects.day} KST): ${projects.picks.map(pick=>pick.id).join(', ')}`);
+console.log(`Daily projects (${projects.day} KST): ${projects.picks.map(pick=>pick.id).join(', ')}`);
 
 const robotics=JSON.parse(await fs.readFile(path.join(root,'data/robotics-security.json'),'utf8'));
 robotics.archive=JSON.parse(await fs.readFile(path.join(root,'data/robotics-conferences.json'),'utf8'));

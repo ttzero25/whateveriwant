@@ -1,6 +1,6 @@
 import {readBookmarks} from './bookmark-store.js';
 import {loadCatalog,recoverBookmarks} from './bookmarks.js';
-import {rankProjects,byTrend,tracks,securityIdeas,generalIdeas,securityDigest} from './project-ideas.js';
+import {rankProjects,byTrend,tracks,trackIdeas,generalIdeas,dailyDigest} from './project-ideas.js';
 import {seoulDay} from './daily-updates.js';
 
 const groups={ai:['AI · ML','AI & ML'],robotics:['로봇 · 차량','Robotics & vehicles'],network:['네트워크 · 보안','Network & security']};
@@ -9,7 +9,7 @@ async function loadDigest(){
  const response=await fetch('./security-projects.json',{cache:'no-cache',signal:AbortSignal.timeout(10000)});
  if(!response.ok)throw Error('Project digest unavailable');
  const digest=await response.json();
- if(!Object.keys(tracks).every(group=>digest.picks.some(pick=>pick.group===group)))throw Error('Incomplete project digest');
+ if(!Object.keys(tracks).every(group=>digest.picks.some(pick=>pick.group===group&&trackIdeas.some(idea=>idea.group===group&&idea.id===pick.id))))throw Error('Outdated or incomplete project digest');
  return digest;
 }
 
@@ -71,14 +71,16 @@ export async function renderProjects(main,lang,section){
  const translate=(ko,en)=>lang==='en'?en:ko;
  const archive=section==='archive';
  const single=Object.hasOwn(tracks,section);
- const title=archive?translate('일반 토이 프로젝트','General projects'):translate('보안 토이 프로젝트','Security projects');
- const description=archive?translate('AI·로봇·네트워크의 일반 실험을 모아 두었어요.','Explore general AI, robotics and networking experiments.'):translate('에이전트의 행동, LLM의 답변, AI/ML 모델과 데이터를 점검하는 논문 기반 보안 실험을 매일 분야별로 하나씩 추천합니다.','Try one paper-inspired security experiment per track each day: agent actions, LLM responses, and AI/ML models and data.');
+ const title=archive?translate('일반 토이 프로젝트','General projects'):translate('토이 프로젝트 추천','Project ideas');
+ const description=archive?translate('AI·로봇·네트워크의 일반 실험을 모아 두었어요.','Explore general AI, robotics and networking experiments.'):
+  section==='ai-ml'?translate('자전거 수요 예측부터 영화 추천까지, 직접 모델을 학습하고 결과를 비교하는 AI/ML 실험을 매일 하나씩 추천합니다.','From bike demand forecasts to movie recommendations, train models and compare their results with a new AI/ML pick each day.'):
+  translate('에이전트 보안, LLM 보안, AI/ML에서 매일 논문 기반 프로젝트를 하나씩 추천합니다.','Get one paper-inspired project each day for agent security, LLM security and AI/ML.');
  document.title=`${title} — whateveriwant`;
  document.querySelector('#breadcrumb').textContent=title;
  main.innerHTML=`<header class="research-intro project-intro"><div class="eyebrow">PROJECT LAB</div><h1>${title}</h1>
   <p>${description}</p>
   <div class="watch-reading">${single||archive?`<a href="#/projects">← ${translate('분야별 일일 추천','All daily picks')}</a>`:''}<a href="#/bookmarks">${translate('내 북마크','My bookmarks')} →</a><a href="#/research">AI Research Watch →</a>${archive?'<a href="#/robotics-security">ROS Watch →</a><a href="#/network-security">Network Watch →</a>':''}</div></header>
-  ${archive?'':`<nav class="project-tracks" aria-label="${translate('보안 분야','Security track')}">${Object.entries(tracks).map(([key,label])=>`<a href="#/projects/${key}" ${section===key?'aria-current="page"':''}>${translate(...label)}</a>`).join('')}</nav>`}
+  ${archive?'':`<nav class="project-tracks" aria-label="${translate('프로젝트 분야','Project track')}">${Object.entries(tracks).map(([key,label])=>`<a href="#/projects/${key}" ${section===key?'aria-current="page"':''}>${translate(...label)}</a>`).join('')}</nav>`}
   <section id="project-results"><p role="status">${translate('북마크와 연구 동향을 비교하고 있어요…','Matching bookmarks and research…')}</p></section>`;
  const results=main.querySelector('#project-results');
  const [{items,partial},digest]=await Promise.all([loadCatalog(),archive?null:loadDigest().catch(()=>null)]);
@@ -92,9 +94,9 @@ export async function renderProjects(main,lang,section){
  const bookmarks=[...saved.filter(entry=>entry.title),...recovered];
  const now=Date.now();
  const catalog=archive?items:items.filter(item=>item.watch==='ai-feed');
- const rank=entries=>rankProjects(entries,catalog,now,archive?generalIdeas:securityIdeas);
+ const rank=entries=>rankProjects(entries,catalog,now,archive?generalIdeas:trackIdeas);
  const ranked=rank(bookmarks);
- const daily=archive?null:digest||securityDigest(ranked,seoulDay(now));
+ const daily=archive?null:digest||dailyDigest(ranked,seoulDay(now));
  const dailyPicks=new Map(daily?.picks.map(pick=>[pick.id,pick]));
  const modes={all:translate('전체 주제','All topics'),saved:translate('북마크 기반','From bookmarks'),recent:translate('최근 연구','Recent research')};
  const filters=archive||single?modes:{daily:translate('일일 추천','Daily picks'),...modes};

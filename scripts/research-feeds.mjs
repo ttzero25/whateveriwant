@@ -1,8 +1,8 @@
 import {excerpt} from './research-summaries.mjs';
 import {load} from 'cheerio';
-import {arxivFields,aiPaperTags,mlSecurityPatterns} from '../web/ai-topics.js';
+import {arxivFields,aiPaperTags,mlProjectPatterns,isMlProjectSource} from '../web/ai-topics.js';
 const categories=Object.keys(arxivFields);
-const mlSecurityTopics=Object.values(mlSecurityPatterns);
+const mlProjectTopics=Object.values(mlProjectPatterns);
 export const sources=[
  {id:'openai',name:'OpenAI',url:'https://openai.com/news/rss.xml',home:'https://openai.com/news/'},
  {id:'anthropic',name:'Anthropic',url:'https://www.anthropic.com/research',urls:['https://www.anthropic.com/research','https://www.anthropic.com/news'],home:'https://www.anthropic.com/news'},
@@ -16,7 +16,7 @@ export function selectArxivPapers(items,limit=60){
   if(tags.length)item.tags=[...new Set([...item.tags.filter(tag=>tag!=='research'),...tags])];
   const field=item.category.split(/\s+/).find(category=>categories.includes(category))||'other';
   const buckets=[field,...item.tags.filter(tag=>['llm','rl','agents','agent-security'].includes(tag))];
-  if(mlSecurityTopics.some(pattern=>pattern.test(item.title)))buckets.push('ml-security');
+  if(isMlProjectSource(item)&&mlProjectTopics.some(pattern=>pattern.test(item.title)))buckets.push('ml-projects');
   if(item.tags.includes('llm')&&(item.tags.some(tag=>['security','safety','privacy'].includes(tag))||/\b(?:guardrails?|over[- ]?refusal|data leakage|instruction hierarchy|contextual integrity|judge biases?)\b/i.test(item.title)))buckets.push('llm-security');
   for(const bucket of buckets){
    const count=counts.get(bucket)||0;

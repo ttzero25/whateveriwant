@@ -7,17 +7,21 @@ export const aiTopics={
  generative:['생성 모델','Generative models'],rl:['강화학습','Reinforcement learning'],
  robotics:['로보틱스','Robotics'],audio:['음성·오디오','Speech & audio']
 };
-export const mlSecurityPatterns={
- labels:/\b(?:confident learning|label (?:noise|errors?|quality|corruption)|noisy labels?|mislabeled (?:data|samples?|examples?))\b|라벨 (?:오류|노이즈|품질)|레이블 오류/i,
- alerts:/\b(?:time[- ]series|temporal|log) anomal(?:y|ies)|anomal(?:y|ies).*time[- ]series|시계열 이상|로그 이상 탐지/i,
- unlearning:/\b(?:(?:machine|model|data|federated|exact|approximate) unlearning|data removal in machine learning)\b|머신 언러닝|모델 언러닝/i,
- unknown:/\b(?:out[- ]of[- ]distribution|OOD detection|open[- ]set recognition|unknown class detection)\b|분포 (?:밖|외) (?:입력|탐지)|미지 클래스/i,
- privacy:/\b(?:DP[- ]?SGD|differentially private (?:machine learning|training|learning|deep learning|optimization|classification|federated learning)|(?:machine learning|training|deep learning) with differential privacy)\b|차등 (?:개인정보 보호|프라이버시)/i,
- shift:/\b(?:(?:dataset|distribution|covariate) shifts?|(?:concept|data|feature) drift)\b|분포 (?:변화|이동)|데이터 드리프트/i
+export const mlProjectPatterns={
+ tabular:/\b(?:tabular (?:data|models?|learning|classification|prediction)|random forests?|gradient boosting|XGBoost|CatBoost)\b|정형 데이터|표 데이터|랜덤 포레스트/i,
+ forecast:/\b(?:time[- ]series (?:forecasting|prediction)|demand forecast\w*|multistep forecasting|DLinear)\b|시계열 예측|수요 예측/i,
+ segmentation:/\b(?:(?:image|semantic|instance) segmentation|U-?Net)\b|이미지 분할|영상 분할|의미 분할/i,
+ recommendation:/\b(?:collaborative filtering|recommender systems?|sequential recommendation|movie recommendation|recommendation models?)\b|협업 필터링|추천 시스템|영화 추천/i,
+ latent:/\b(?:variational auto[- ]?encoders?|VAEs?|latent space interpolation)\b(?!-free)|변이형 오토인코더|변분 오토인코더|잠재 공간/i,
+ distillation:/\b(?:knowledge distillation|model distillation|teacher[- ]student|soft targets?|self[- ]distillation)\b|지식 증류|모델 증류/i
 };
 const agentTitle=/\b(?:agents?|agentic|multiagents?|subagents?|MCP|model context protocol|tool[- ]using (?:LLMs?|language models?))\b/i;
 const agentContext=/\b(?:(?:AI|LLM|language model|multi|web|coding|tool[- ]using)[- ]?agents?|agentic (?:AI|systems?|workflows?)|model context protocol)\b/i;
 const agentRisk=/\b(?:secur\w*|insecure|safety|privacy|attacks?|defen[cs]es?|threats?|vulnerabilit\w*|prompt injections?|jailbreak\w*|poison\w*|permissions?|authorization|unauthorized|exfiltration|sandbox\w*|hijack\w*|data leak\w*|guardrails?)\b/i;
+export function isMlProjectSource({title,tags=[]}){
+ return !tags.some(tag=>['security','agent-security','privacy'].includes(tag))&&!agentRisk.test(title)&&
+  !/\b(?:cyber\w*|malware|backdoors?|intrusion|phishing|unlearning)\b|보안|공격|악성코드|개인정보|프라이버시|언러닝/i.test(title);
+}
 export function agentTags(title,excerpt=''){
  const subject=title.replace(/\b(?:user|chemical|contrast|therapeutic)[- ]agents?\b/gi,'');
  if(!agentTitle.test(subject)&&!agentContext.test(excerpt))return [];
