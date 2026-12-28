@@ -1,6 +1,6 @@
 {
   "automation_enabled": true,
-  "attempted_at": "2026-12-27T02:38:10.147Z",
+  "attempted_at": "2026-12-28T02:53:05.570Z",
   "sources": [
     {
       "id": "boannews",
@@ -13,8 +13,8 @@
         "www.boannews.com",
         "boannews.com"
       ],
-      "attempted_at": "2026-12-27T02:38:10.147Z",
-      "last_success": "2026-12-27T02:38:10.147Z",
+      "attempted_at": "2026-12-28T02:53:05.570Z",
+      "last_success": "2026-12-28T02:53:05.570Z",
       "status": "ok",
       "count": 150
     },
@@ -29,8 +29,8 @@
         "www.dailysecu.com",
         "dailysecu.com"
       ],
-      "attempted_at": "2026-12-27T02:38:10.147Z",
-      "last_success": "2026-12-27T02:38:10.147Z",
+      "attempted_at": "2026-12-28T02:53:05.570Z",
+      "last_success": "2026-12-28T02:53:05.570Z",
       "status": "ok",
       "count": 150
     },
@@ -44,8 +44,8 @@
       "hosts": [
         "thehackernews.com"
       ],
-      "attempted_at": "2026-12-27T02:38:10.147Z",
-      "last_success": "2026-12-27T02:38:10.147Z",
+      "attempted_at": "2026-12-28T02:53:05.570Z",
+      "last_success": "2026-12-28T02:53:05.570Z",
       "status": "ok",
       "count": 150
     },
@@ -60,13 +60,413 @@
         "www.cisa.gov",
         "cisa.gov"
       ],
-      "attempted_at": "2026-12-27T02:38:10.147Z",
-      "last_success": "2026-12-27T02:38:10.147Z",
+      "attempted_at": "2026-12-28T02:53:05.570Z",
+      "last_success": "2026-12-28T02:53:05.570Z",
       "status": "ok",
       "count": 150
     }
   ],
   "items": [
+    {
+      "source": "boannews",
+      "region": "kr",
+      "lang": "ko",
+      "title": "국제송금 웹사이트에 외부인 무단 접속... 일본 유초은행, 송금인·수취인 739명 정보 유출",
+      "url": "https://www.boannews.com/news/articleView.html?idxno=148259",
+      "published_at": "2026-12-28T02:00:00.000Z",
+      "date": "2026-12-28",
+      "tags": [
+        "incident"
+      ],
+      "excerpt": "일본 유초은행(Japan Post Bank)은 국제송금 웹 서비스에 외부인이 무단 접속해 고객 정보가 빠져나갔다고 25일 밝혔다.",
+      "first_seen": "2026-12-28T02:53:05.570Z"
+    },
+    {
+      "source": "dailysecu",
+      "region": "kr",
+      "lang": "ko",
+      "title": "금융보안원, 침해사고 조사 2개 팀으로 확대…금융권 위협 대응·보안평가 분리",
+      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210543",
+      "published_at": "2026-12-28T01:29:52.000Z",
+      "date": "2026-12-28",
+      "tags": [
+        "incident",
+        "vulnerability"
+      ],
+      "excerpt": "금융보안원(원장 박상원)이 2027년 조직개편을 통해 기존 사이버대응본부를 보안위협대응본부와 금융보안평가본부로 나눈다.",
+      "first_seen": "2026-12-28T02:53:05.570Z"
+    },
+    {
+      "source": "dailysecu",
+      "region": "kr",
+      "lang": "ko",
+      "title": "티오리, 병원정보보안협회와 MOU 체결…AI 기반 의료기관 사이버보안 강화",
+      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210540",
+      "published_at": "2026-12-27T23:06:37.000Z",
+      "date": "2026-12-27",
+      "tags": [
+        "incident",
+        "malware"
+      ],
+      "excerpt": "AI 기반 오펜시브 사이버보안 전문기업 티오리(Theori, 대표 박세준)가 병원정보보안협회(회장 김진응)와 의료 분야 정보보호 발전을 위한 업무협약(MOU)을 체결했다고 28일 밝혔다.이번 협약은 양 기관의 보안 전문성과 기술…",
+      "first_seen": "2026-12-28T02:53:05.570Z"
+    },
+    {
+      "source": "dailysecu",
+      "region": "kr",
+      "lang": "ko",
+      "title": "글로벌 커피 거래 플랫폼 티피카, 고객정보 2,101건 유출…계약 종료된 위탁업체에 개인정보 남아 있었다",
+      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210539",
+      "published_at": "2026-12-27T21:33:54.000Z",
+      "date": "2026-12-27",
+      "tags": [
+        "incident",
+        "vulnerability"
+      ],
+      "excerpt": "한국에서도 사업을 운영하는 글로벌 커피 생두 직거래 플랫폼 티피카(TYPICA)가 이전 위탁업체의 해킹으로 고객정보 2,101건이 외부에 유출된 사실을 확인했다.",
+      "first_seen": "2026-12-28T02:53:05.570Z"
+    },
+    {
+      "source": "dailysecu",
+      "region": "kr",
+      "lang": "ko",
+      "title": "[단독] 게임사 웹젠, ‘뮤 모나크’ 이어 글로벌 ‘뮤 온라인’도 해킹…계정 아이디·이메일 유출 확인",
+      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210538",
+      "published_at": "2026-12-27T21:29:20.000Z",
+      "date": "2026-12-27",
+      "tags": [
+        "incident"
+      ],
+      "excerpt": "국내 게임기업 웹젠(WEBZEN)이 모바일 게임 ‘뮤 모나크’에 이어 글로벌 온라인 게임 ‘뮤 온라인(MU Online)’에서도 외부 해킹 공격으로 이용자 개인정보가 유출된 사실을 확인했다.28일 데일리시큐가 글로벌 뮤…",
+      "first_seen": "2026-12-28T02:53:05.570Z"
+    },
+    {
+      "source": "dailysecu",
+      "region": "kr",
+      "lang": "ko",
+      "title": "한국수산회 수산식품 수출지원 플랫폼 침해…28일간 개인정보 유출 가능성",
+      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210537",
+      "published_at": "2026-12-27T21:21:03.000Z",
+      "date": "2026-12-27",
+      "tags": [
+        "incident"
+      ],
+      "excerpt": "국내 수산식품 기업의 해외시장 진출과 수출을 지원하는 한국수산회의 수산식품 수출지원 플랫폼에서 외부 침입 정황이 확인됐다.한국수산회는 지난 25일 수산식품 수출지원 플랫폼 공식 공지사항을 통해 개인정보 유출…",
+      "first_seen": "2026-12-28T02:53:05.570Z"
+    },
+    {
+      "source": "dailysecu",
+      "region": "kr",
+      "lang": "ko",
+      "title": "영화·드라마 소품 렌탈업체 더프롭 해킹…고객정보에 근무자 출근기록·근무표까지 유출",
+      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210536",
+      "published_at": "2026-12-27T21:19:36.000Z",
+      "date": "2026-12-27",
+      "tags": [
+        "incident"
+      ],
+      "excerpt": "영화와 드라마, 광고, 전시 등에 사용되는 촬영 소품 전문 렌탈기업 더프롭에서 개인정보 유출 사고가 발생했다.",
+      "first_seen": "2026-12-28T02:53:05.570Z"
+    },
+    {
+      "source": "dailysecu",
+      "region": "kr",
+      "lang": "ko",
+      "title": "서울전차 운영사 위라이드, 홈페이지 침해사고…6개월 전부터 비인가 파일 설치 흔적",
+      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210535",
+      "published_at": "2026-12-27T21:17:06.000Z",
+      "date": "2026-12-27",
+      "tags": [
+        "incident"
+      ],
+      "excerpt": "서울 도심 관광 서비스 서울전차(Seoul Tram)를 운영하는 위라이드에서 홈페이지 서버 침해사고가 발생해 이용자 개인정보가 유출됐을 가능성이 제기됐다.28일 데일리시큐가 서울전차 공식 홈페이지를 확인한 결과, 위라이드는 지난…",
+      "first_seen": "2026-12-28T02:53:05.570Z"
+    },
+    {
+      "source": "dailysecu",
+      "region": "kr",
+      "lang": "ko",
+      "title": "블루칩스 기프트코인, 1년 넘게 세 차례 침해…회원 거래내역·매장 비밀키 유출",
+      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210534",
+      "published_at": "2026-12-27T21:15:16.000Z",
+      "date": "2026-12-27",
+      "tags": [
+        "incident"
+      ],
+      "excerpt": "카페와 음식점의 선결제 및 기프트카드 관리 플랫폼 기프트코인(GiftCoin)을 운영하는 블루칩스에서 외부인의 반복적인 시스템 무단 접근으로 회원과 매장 정보가 유출된 사실이 확인됐다.28일 데일리시큐가 블루칩스의 공식 개인정보…",
+      "first_seen": "2026-12-28T02:53:05.570Z"
+    },
+    {
+      "source": "dailysecu",
+      "region": "kr",
+      "lang": "ko",
+      "title": "LG CNS, 기업용 챗GPT·스마트팩토리 기술지원 시스템 해킹…개인정보 유출 우려",
+      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210533",
+      "published_at": "2026-12-27T21:04:53.000Z",
+      "date": "2026-12-27",
+      "tags": [
+        "incident"
+      ],
+      "excerpt": "LG CNS에서 기업용 인공지능과 스마트팩토리 등 주요 IT 서비스의 기술지원 시스템에 대한 외부 침해 정황이 확인됐다.",
+      "first_seen": "2026-12-28T02:53:05.570Z"
+    },
+    {
+      "source": "dailysecu",
+      "region": "kr",
+      "lang": "ko",
+      "title": "[이혁중 CISO 칼럼-금융보안] 제1부. 과거의 유산: ‘철옹성’과 ‘규제’가 만든 금융보안의 기원(1)",
+      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210532",
+      "published_at": "2026-12-27T20:50:22.000Z",
+      "date": "2026-12-27",
+      "tags": [
+        "policy"
+      ],
+      "excerpt": "금융보안은 기술의 진화와 규제의 변화 속에서 금융산업의 신뢰를 지탱하는 핵심 기반으로 발전해 왔다.데일리시큐는 이혁중 CISO의 금융보안 전문 칼럼을 총 4부 12회에 걸쳐 연재하며, 금융보안의 역사부터…",
+      "first_seen": "2026-12-28T02:53:05.570Z"
+    },
+    {
+      "source": "dailysecu",
+      "region": "kr",
+      "lang": "ko",
+      "title": "티맥스티베로·티맥스소프트 개인정보 유출 가능성…관계사 시스템 침해 여파 주목",
+      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210531",
+      "published_at": "2026-12-27T13:48:31.000Z",
+      "date": "2026-12-27",
+      "tags": [
+        "incident"
+      ],
+      "excerpt": "국내 데이터베이스관리시스템(DBMS) 전문기업 티맥스티베로(TmaxTibero)의 사내 업무시스템 침해사고와 관련해 기업용 소프트웨어 전문기업 티맥스소프트(TmaxSoft)도 개인정보 유출 가능성을 공식 안내한 사실이 확인됐다.27일 데일리시큐가 양사의 공식 홈페이지에 게시된 개인정보…",
+      "first_seen": "2026-12-28T02:53:05.570Z"
+    },
+    {
+      "source": "dailysecu",
+      "region": "kr",
+      "lang": "ko",
+      "title": "티맥스소프트, 관계사 시스템 침해로 개인정보 유출 가능성…사번·비밀번호 등 5개 항목",
+      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210530",
+      "published_at": "2026-12-27T13:04:42.000Z",
+      "date": "2026-12-27",
+      "tags": [
+        "incident"
+      ],
+      "excerpt": "국내 기업용 소프트웨어 전문기업 티맥스소프트(TmaxSoft)가 관계사에서 운영하는 서비스의 데이터베이스에 대한 비인가 조회로 개인정보가 유출됐을 가능성이 있다고 밝혔다.27일 데일리시큐가 티맥스소프트 공식 홈페이지에 게시된 개인정보 유출 가능성…",
+      "first_seen": "2026-12-28T02:53:05.570Z"
+    },
+    {
+      "source": "dailysecu",
+      "region": "kr",
+      "lang": "ko",
+      "title": "스펙트라 해킹 여파 교원웰스까지…카카오 상담 고객 개인정보 유출 가능성",
+      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210529",
+      "published_at": "2026-12-27T12:55:38.000Z",
+      "date": "2026-12-27",
+      "tags": [
+        "incident"
+      ],
+      "excerpt": "생활가전 렌탈 전문 브랜드 교원웰스(Wells)가 고객 상담 솔루션 위탁업체인 스펙트라(Spectra)의 해킹 사고로 고객 개인정보 유출 가능성을 공식 안내한 사실이 확인됐다.27일 데일리시큐가 교원웰스 공식 홈페이지를 확인한…",
+      "first_seen": "2026-12-28T02:53:05.570Z"
+    },
+    {
+      "source": "dailysecu",
+      "region": "kr",
+      "lang": "ko",
+      "title": "[단독] 네이버·야놀자·여기어때 연계 숙박관리업체 스테이매니지먼트 해킹…예약정보 유출 가능성",
+      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210528",
+      "published_at": "2026-12-27T11:26:45.000Z",
+      "date": "2026-12-27",
+      "tags": [
+        "incident"
+      ],
+      "excerpt": "네이버·야놀자·여기어때·에어비앤비 등 국내외 주요 숙박 예약 플랫폼과 연계해 숙박시설의 예약·판매를 관리하는 스테이매니지먼트(Stay Management)가 외부 해킹 공격을 받은 것으로 확인됐다.공격자가 내부 관리 시스템에 침입해 인공지능(AI) 서비스…",
+      "first_seen": "2026-12-28T02:53:05.570Z"
+    },
+    {
+      "source": "dailysecu",
+      "region": "kr",
+      "lang": "ko",
+      "title": "개인정보보호 서비스 기업마저 해킹…지키다, 고객 개인정보 유출",
+      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210527",
+      "published_at": "2026-12-27T10:32:42.000Z",
+      "date": "2026-12-27",
+      "tags": [
+        "incident",
+        "policy"
+      ],
+      "excerpt": "개인정보 보호 관련 서비스를 제공하는 지키다(ZIKIDA)에서 외부 해킹 공격으로 개인정보가 유출되는 사고가 발생했다.지키다가 공식 홈페이지를 통해 공개한 개인정보 유출 안내 및 사과문에 따르면 지난 12월…",
+      "first_seen": "2026-12-28T02:53:05.570Z"
+    },
+    {
+      "source": "dailysecu",
+      "region": "kr",
+      "lang": "ko",
+      "title": "플릿튠 해킹 불똥…푸드케어 고객 배송지·공동현관 출입정보 유출",
+      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210526",
+      "published_at": "2026-12-27T10:20:42.000Z",
+      "date": "2026-12-27",
+      "tags": [
+        "incident"
+      ],
+      "excerpt": "기업용 운송관리시스템(TMS) 플릿튠 해킹으로 이유식 전문기업 푸드케어 클레 고객들의 개인정보가 유출됐다.",
+      "first_seen": "2026-12-28T02:53:05.570Z"
+    },
+    {
+      "source": "boannews",
+      "region": "kr",
+      "lang": "ko",
+      "title": "삼성전자, 협력사 해킹에 개인정보 1600여건 유출... 개인정보위 조사 착수",
+      "url": "https://www.boannews.com/news/articleView.html?idxno=148255",
+      "published_at": "2026-12-27T09:49:18.000Z",
+      "date": "2026-12-27",
+      "tags": [
+        "incident",
+        "policy"
+      ],
+      "excerpt": "삼성전자 반도체 사업 부문의 외부 협력사가 해킹을 당하면서 삼성전자 임직원들의 개인정보가 외부로 유출되는 사고가 발생했다.",
+      "first_seen": "2026-12-28T02:53:05.570Z"
+    },
+    {
+      "source": "dailysecu",
+      "region": "kr",
+      "lang": "ko",
+      "title": "의료기기 기업 스카이랩스 해킹…환자 리포트 343건 유출",
+      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210525",
+      "published_at": "2026-12-27T09:20:59.000Z",
+      "date": "2026-12-27",
+      "tags": [
+        "incident",
+        "vulnerability"
+      ],
+      "excerpt": "웨어러블 의료기기 전문기업 스카이랩스(Sky Labs)가 외부 비정상 접근으로 환자 리포트 343건이 유출되는 침해사고를 당했다.",
+      "first_seen": "2026-12-28T02:53:05.570Z"
+    },
+    {
+      "source": "dailysecu",
+      "region": "kr",
+      "lang": "ko",
+      "title": "일본 취리히생명, 고객·대리점 포털 침해…개인정보 최대 150만 건 유출 가능성",
+      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210524",
+      "published_at": "2026-12-27T08:37:33.000Z",
+      "date": "2026-12-27",
+      "tags": [
+        "incident"
+      ],
+      "excerpt": "일본 취리히생명보험은 계약자용 포털 ‘마이페이지/Z-Life’와 보험대리점용 포털 ‘Z-Navi’에서 무단 접근이 발생해 개인정보 일부가 유출됐다고 12월 25일 밝혔다.",
+      "first_seen": "2026-12-28T02:53:05.570Z"
+    },
+    {
+      "source": "dailysecu",
+      "region": "kr",
+      "lang": "ko",
+      "title": "공격자, 탈취 의심 계정으로 AI 로그인 시도…메일 도메인 344곳 ‘인증 성공’ 기록",
+      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210523",
+      "published_at": "2026-12-27T08:31:39.000Z",
+      "date": "2026-12-27",
+      "tags": [
+        "incident",
+        "malware"
+      ],
+      "excerpt": "공격자가 AI를 이용해 훔친 것으로 추정되는 아이디와 비밀번호로 메일 로그인을 시도한 정황이 드러났다.",
+      "first_seen": "2026-12-28T02:53:05.570Z"
+    },
+    {
+      "source": "dailysecu",
+      "region": "kr",
+      "lang": "ko",
+      "title": "오리온 상생협력포털 해킹…주민등록번호·여권번호·계좌번호 등 개인정보 유출",
+      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210522",
+      "published_at": "2026-12-27T07:55:46.000Z",
+      "date": "2026-12-27",
+      "tags": [
+        "incident"
+      ],
+      "excerpt": "국내 식품기업 오리온이 운영하는 상생협력포털이 외부 해킹 공격을 받아 협력사 관계자와 신규 거래 및 대리점 모집 신청자 등의 개인정보가 유출됐다.",
+      "first_seen": "2026-12-28T02:53:05.570Z"
+    },
+    {
+      "source": "dailysecu",
+      "region": "kr",
+      "lang": "ko",
+      "title": "웅진, 임직원 개인정보 유출 이어 ERP 고객지원 서버도 악성코드 감염",
+      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210521",
+      "published_at": "2026-12-27T07:09:22.000Z",
+      "date": "2026-12-27",
+      "tags": [
+        "incident",
+        "malware"
+      ],
+      "excerpt": "웅진그룹 계열사들의 잇따른 개인정보 유출 사고에 이어 지주사인 ㈜웅진에서도 전·현직 임직원의 개인정보가 유출된 사실이 확인됐다.",
+      "first_seen": "2026-12-28T02:53:05.570Z"
+    },
+    {
+      "source": "boannews",
+      "region": "kr",
+      "lang": "ko",
+      "title": "연세대, 해킹 정황 있더니 결국 개인정보 유출... 2달 새 또 유출사고",
+      "url": "https://www.boannews.com/news/articleView.html?idxno=148254",
+      "published_at": "2026-12-27T07:01:14.000Z",
+      "date": "2026-12-27",
+      "tags": [
+        "incident"
+      ],
+      "excerpt": "연세대에서 홈페이지 접속 장애 등 외부 사이버 공격 정황이 포착된 이후 개인정보가 유출된 것으로 확인됐다.연세대 정보통신처는 27일 교내 구성원들에게 문자메시지를 통해 “외부 비인가자가 본교 대표홈페이지,…",
+      "first_seen": "2026-12-28T02:53:05.570Z"
+    },
+    {
+      "source": "dailysecu",
+      "region": "kr",
+      "lang": "ko",
+      "title": "레디스, 개발 시스템에서 노출된 인증정보로 무단 접속 확인",
+      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210520",
+      "published_at": "2026-12-27T06:59:50.000Z",
+      "date": "2026-12-27",
+      "tags": [
+        "incident"
+      ],
+      "excerpt": "레디스(Redis)는 개발 시스템 침해 당시 노출된 인증정보 가운데 일부가 실제 무단 접속에 사용됐다고 밝혔다.",
+      "first_seen": "2026-12-28T02:53:05.570Z"
+    },
+    {
+      "source": "dailysecu",
+      "region": "kr",
+      "lang": "ko",
+      "title": "토스, 美 보안기업 ‘나이트폴 AI’ 해킹 여파로 개인정보 유출…보안 솔루션 공급망 침해",
+      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210519",
+      "published_at": "2026-12-27T06:09:39.000Z",
+      "date": "2026-12-27",
+      "tags": [
+        "incident"
+      ],
+      "excerpt": "금융권에서 사이버 침해사고가 잇따르는 가운데 토스가 이용하는 외부 보안 솔루션 업체가 해킹당하면서 토스 계열사와 제휴업체 임직원의 개인정보가 유출되는 사고가 발생했다.",
+      "first_seen": "2026-12-28T02:53:05.570Z"
+    },
+    {
+      "source": "boannews",
+      "region": "kr",
+      "lang": "ko",
+      "title": "美 보안업체 해킹에 토스 불똥... 임직원·제휴사 직원 개인정보 유출",
+      "url": "https://www.boannews.com/news/articleView.html?idxno=148253",
+      "published_at": "2026-12-27T06:04:25.000Z",
+      "date": "2026-12-27",
+      "tags": [
+        "incident"
+      ],
+      "excerpt": "토스가 이용하는 미국 보안 솔루션 업체 나이트폴이 해킹 공격을 당하면서 토스와 제휴사 임직원 4507명의 개인정보가 유출됐다.",
+      "first_seen": "2026-12-28T02:53:05.570Z"
+    },
+    {
+      "source": "boannews",
+      "region": "kr",
+      "lang": "ko",
+      "title": "이메일 발송 창구가 뚫렸다... 피델리티인터내셔널 고객 정보 유출",
+      "url": "https://www.boannews.com/news/articleView.html?idxno=148218",
+      "published_at": "2026-12-27T04:35:00.000Z",
+      "date": "2026-12-27",
+      "tags": [
+        "incident"
+      ],
+      "excerpt": "자산운용사 피델리티인터내셔널(Fidelity International)이 고객에게 이메일을 보낼 때 쓰는 플랫폼을 통해 일부 개인투자(Personal Investing) 고객의 개인정보가 새어 나갔다고 밝혔다.",
+      "first_seen": "2026-12-28T02:53:05.570Z"
+    },
     {
       "source": "dailysecu",
       "region": "kr",
@@ -865,8 +1265,9 @@
         "incident",
         "malware"
       ],
-      "excerpt": "SGI서울보증, 인하대 등을 공격했던 랜섬웨어 조직 ‘건라’(GUNRA)가 한국직업능력연구원이 운영하는 진로·진학 정보 플랫폼 커리어넷을 공격, 내부 데이터·회원 개인정보를 탈취했다.",
-      "first_seen": "2026-12-25T03:11:08.589Z"
+      "excerpt": "SGI서울보증, 인하대 등을 공격했던 랜섬웨어 조직 ‘건라’(GUNRA)가 커리어넷을 공격, 내부 데이터·회원 개인정보를 탈취했다.",
+      "first_seen": "2026-12-25T03:11:08.589Z",
+      "updated_at": "2026-12-28T02:53:05.570Z"
     },
     {
       "source": "boannews",
@@ -3375,35 +3776,6 @@
       "first_seen": "2026-12-20T01:57:46.929Z"
     },
     {
-      "source": "dailysecu",
-      "region": "kr",
-      "lang": "ko",
-      "title": "키스톤시큐리티, 美 캘리포니아주 상원의원 연말 행사 초청…현지 사업 협력 모색",
-      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210359",
-      "published_at": "2026-12-19T03:55:03.000Z",
-      "date": "2026-12-19",
-      "tags": [
-        "phishing",
-        "policy"
-      ],
-      "excerpt": "정보보안 전문기업 키스톤시큐리티가 지난 12월 2일(현지시간) 미국 캘리포니아주 오렌지카운티 어바인시에서 열린 캘리포니아주 상원의원의 크리스마스 오픈하우스 행사에 초청받았다.키스톤시큐리티는 이번 행사를 계기로 현지 네트워크를 확대하고 개인정보 노출…",
-      "first_seen": "2026-12-20T01:57:46.929Z"
-    },
-    {
-      "source": "dailysecu",
-      "region": "kr",
-      "lang": "ko",
-      "title": "한컴위드 해킹으로 개인정보 2만5,903건 유출…홈페이지·이메일 백업 서버 침해",
-      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210358",
-      "published_at": "2026-12-19T02:15:02.000Z",
-      "date": "2026-12-19",
-      "tags": [
-        "incident"
-      ],
-      "excerpt": "정보보안 전문기업 한컴위드가 외부 해킹 공격으로 홈페이지 서버와 미사용 외부 이메일 백업 서버에 보관돼 있던 개인정보를 유출당한 것으로 확인됐다.",
-      "first_seen": "2026-12-20T01:57:46.929Z"
-    },
-    {
       "source": "boannews",
       "region": "kr",
       "lang": "ko",
@@ -3431,20 +3803,6 @@
       ],
       "excerpt": "보안 기업 이셋(ESET)이 가짜 투자 플랫폼 ‘오로라EX’(AuroraEx)에서 퍼진 안드로이드 악성코드 ‘고스트브로커’(GhostBroker)의 분석 결과를 17일(현지시각) 공개했다.",
       "first_seen": "2026-12-20T01:57:46.929Z"
-    },
-    {
-      "source": "dailysecu",
-      "region": "kr",
-      "lang": "ko",
-      "title": "저축은행중앙회 광고심의시스템 해킹…회원사 임직원 개인정보 유출",
-      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210356",
-      "published_at": "2026-12-18T18:17:52.000Z",
-      "date": "2026-12-18",
-      "tags": [
-        "incident"
-      ],
-      "excerpt": "저축은행중앙회의 광고심의시스템이 해킹 공격을 받아 회원사인 저축은행 임직원들의 개인정보가 유출됐다.저축은행중앙회는 지난 11월 28일 광고심의시스템에서 발생한 침해사고와 관련해 12월 18일 회원사에 개인정보 유출 사실을 통지했다.외부 공격자는…",
-      "first_seen": "2026-12-19T02:15:53.004Z"
     },
     {
       "source": "thehackernews",
@@ -3487,20 +3845,6 @@
         "malware"
       ],
       "excerpt": "동성제약에서 고객 개인정보가 유출됐다.",
-      "first_seen": "2026-12-19T02:15:53.004Z"
-    },
-    {
-      "source": "dailysecu",
-      "region": "kr",
-      "lang": "ko",
-      "title": "경희대 포털·인포21 개인정보 유출…주민등록번호·외국인등록번호도 유출 항목에",
-      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210355",
-      "published_at": "2026-12-18T12:15:37.000Z",
-      "date": "2026-12-18",
-      "tags": [
-        "incident"
-      ],
-      "excerpt": "경희대학교 포털과 인포21 시스템에 외부인이 비정상적으로 접근해 대학 구성원의 개인정보가 유출됐다.",
       "first_seen": "2026-12-19T02:15:53.004Z"
     },
     {
@@ -3590,21 +3934,6 @@
       "first_seen": "2026-12-19T02:15:53.004Z"
     },
     {
-      "source": "dailysecu",
-      "region": "kr",
-      "lang": "ko",
-      "title": "자이닉스 콘텐츠관리시스템 해킹…장로회신학대학교 개인정보 유출 피해",
-      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210354",
-      "published_at": "2026-12-18T08:15:33.000Z",
-      "date": "2026-12-18",
-      "tags": [
-        "incident",
-        "vulnerability"
-      ],
-      "excerpt": "교육 솔루션 공급업체 자이닉스(Xinics)의 콘텐츠관리시스템(CMS)이 해킹 공격을 받아 장로회신학대학교 이용자들의 개인정보가 유출됐다.장로회신학대학교는 지난 16일 e강의실 콘텐츠관리시스템 개인정보 유출 관련 공지를 통해 사고 사실을 공개했다.외부 공격자는…",
-      "first_seen": "2026-12-19T02:15:53.004Z"
-    },
-    {
       "source": "boannews",
       "region": "kr",
       "lang": "ko",
@@ -3633,21 +3962,6 @@
       "first_seen": "2026-12-19T02:15:53.004Z"
     },
     {
-      "source": "dailysecu",
-      "region": "kr",
-      "lang": "ko",
-      "title": "[단독] 랜섬웨어 조직 킬린, 국내 코스닥 상장사 반도체 장비기업 해킹 주장…진위 파악 필요",
-      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210353",
-      "published_at": "2026-12-18T07:14:38.000Z",
-      "date": "2026-12-18",
-      "tags": [
-        "incident",
-        "malware"
-      ],
-      "excerpt": "랜섬웨어 공격 조직 킬린(Qilin)이 국내 반도체 장비 전문기업을 해킹했다고 주장하며 다크웹 피해 기업 명단에 올린 것으로 파악됐다.",
-      "first_seen": "2026-12-19T02:15:53.004Z"
-    },
-    {
       "source": "boannews",
       "region": "kr",
       "lang": "ko",
@@ -3660,20 +3974,6 @@
         "policy"
       ],
       "excerpt": "포스코이앤씨의 대표 아파트 브랜드 ‘더샵’(THE SHARP)에서 개인정보 유출 사고가 발생했다.",
-      "first_seen": "2026-12-19T02:15:53.004Z"
-    },
-    {
-      "source": "dailysecu",
-      "region": "kr",
-      "lang": "ko",
-      "title": "학원 관리 플랫폼 ‘에듀클릭’, 개인정보 유출 사고 여파로 홈페이지 축소 운영",
-      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210352",
-      "published_at": "2026-12-18T06:00:57.000Z",
-      "date": "2026-12-18",
-      "tags": [
-        "incident"
-      ],
-      "excerpt": "학원 학생관리 및 운영관리 솔루션 ‘에듀클릭(EduClick)’이 개인정보 유출 사고에 따른 전체 시스템 점검을 위해 공식 홈페이지를 축소 운영하고 있다.데일리시큐가 18일 에듀클릭 공식 홈페이지를 확인한 결과,…",
       "first_seen": "2026-12-19T02:15:53.004Z"
     },
     {
@@ -3735,34 +4035,6 @@
       "first_seen": "2026-12-19T02:15:53.004Z"
     },
     {
-      "source": "dailysecu",
-      "region": "kr",
-      "lang": "ko",
-      "title": "행사장비 렌탈 플랫폼 ‘한칸’ 해킹…고객정보·입점업체 정산계좌까지 유출",
-      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210351",
-      "published_at": "2026-12-18T05:54:59.000Z",
-      "date": "2026-12-18",
-      "tags": [
-        "incident"
-      ],
-      "excerpt": "행사·전시 장비 렌탈 플랫폼 ‘한칸’이 외부 해킹 공격을 받아 회원과 주문 고객, 입점업체의 개인정보 및 금융정보가 유출된 것으로 확인됐다.",
-      "first_seen": "2026-12-19T02:15:53.004Z"
-    },
-    {
-      "source": "dailysecu",
-      "region": "kr",
-      "lang": "ko",
-      "title": "골프존카운티·골프존클라우드 잇따라 해킹…고객 연락처·라운드 일정·동반자 정보 유출 우려",
-      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210350",
-      "published_at": "2026-12-18T05:43:51.000Z",
-      "date": "2026-12-18",
-      "tags": [
-        "incident"
-      ],
-      "excerpt": "골프존그룹 계열사인 골프존카운티와 골프존클라우드에서 잇따라 해킹 사고가 발생해 고객 개인정보가 유출됐을 가능성이 확인됐다.",
-      "first_seen": "2026-12-19T02:15:53.004Z"
-    },
-    {
       "source": "thehackernews",
       "region": "global",
       "lang": "en",
@@ -3802,20 +4074,6 @@
         "vulnerability"
       ],
       "excerpt": "Broadcom on Thursday released updates to address 13 security vulnerabilities impacting VMware ESX, vCenter, Workstation, Fusion, and Remote Console, including three critical-severity issues that could…",
-      "first_seen": "2026-12-19T02:15:53.004Z"
-    },
-    {
-      "source": "dailysecu",
-      "region": "kr",
-      "lang": "ko",
-      "title": "상상인플러스저축은행 해킹 피해 확대…고객 통장 비밀번호까지 유출",
-      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210349",
-      "published_at": "2026-12-18T05:13:55.000Z",
-      "date": "2026-12-18",
-      "tags": [
-        "incident"
-      ],
-      "excerpt": "상상인플러스저축은행이 지난 11월 발생한 해킹 사고와 관련해 고객의 통장 비밀번호까지 유출된 사실을 추가로 파악한 것으로 알려졌다.",
       "first_seen": "2026-12-19T02:15:53.004Z"
     },
     {
@@ -3861,20 +4119,6 @@
         "policy"
       ],
       "excerpt": "금융권 망분리 규제가 완화되며 ‘AI 공격을 AI로 막는’ 방어 체계 전환이 본격화됐다.",
-      "first_seen": "2026-12-19T02:15:53.004Z"
-    },
-    {
-      "source": "dailysecu",
-      "region": "kr",
-      "lang": "ko",
-      "title": "KISIA, 일본·유럽 정보보호 규제 대응 실무 세미나 개최",
-      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210343",
-      "published_at": "2026-12-18T03:56:55.000Z",
-      "date": "2026-12-18",
-      "tags": [
-        "policy"
-      ],
-      "excerpt": "한국정보보호산업협회(KISIA, 회장 김진수)가 과학기술정보통신부 지원으로 지난 15일 '2026년 정보보호 기업 일본·유럽 해외진출 전략 세미나'를 열었다.",
       "first_seen": "2026-12-19T02:15:53.004Z"
     },
     {
@@ -3934,50 +4178,6 @@
       "first_seen": "2026-12-19T02:15:53.004Z"
     },
     {
-      "source": "dailysecu",
-      "region": "kr",
-      "lang": "ko",
-      "title": "정부, AI 해킹 확산에 범정부 사이버보안 종합대책 발표…해커 무력화·처벌 강화·상시 능동 방어 추진",
-      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210342",
-      "published_at": "2026-12-18T02:56:45.000Z",
-      "date": "2026-12-18",
-      "tags": [
-        "incident",
-        "policy"
-      ],
-      "excerpt": "인공지능을 활용한 사이버 공격이 급속히 확산되고 산업 전반에서 해킹과 개인정보 유출 사고가 잇따르자 정부가 국가 사이버보안 및 개인정보보호 체계의 전면적인 개편에 나섰다.",
-      "first_seen": "2026-12-19T02:15:53.004Z"
-    },
-    {
-      "source": "dailysecu",
-      "region": "kr",
-      "lang": "ko",
-      "title": "북한 해커, 올해 80억 달러 규모 디지털자산 탈취…역대 최대",
-      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210341",
-      "published_at": "2026-12-18T02:45:48.000Z",
-      "date": "2026-12-18",
-      "tags": [
-        "incident"
-      ],
-      "excerpt": "북한 연계 해커들이 2026년 41건의 해킹을 통해 약 80억 달러 규모의 디지털자산을 탈취한 것으로 추정됐다.",
-      "first_seen": "2026-12-19T02:15:53.004Z"
-    },
-    {
-      "source": "dailysecu",
-      "region": "kr",
-      "lang": "ko",
-      "title": "플레인비트, KISA 사이버보안전문단 4년 연속 우수 연구 선정…올해 최우수·우수 동시 수상",
-      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210340",
-      "published_at": "2026-12-18T02:34:53.000Z",
-      "date": "2026-12-18",
-      "tags": [
-        "incident",
-        "malware"
-      ],
-      "excerpt": "디지털 포렌식 및 침해사고 대응 전문기업 플레인비트(대표 김진국)가 한국인터넷진흥원(KISA) 사이버보안전문단에서 4년 연속 우수 연구 성과를 인정받았다.",
-      "first_seen": "2026-12-19T02:15:53.004Z"
-    },
-    {
       "source": "boannews",
       "region": "kr",
       "lang": "ko",
@@ -3990,20 +4190,6 @@
       ],
       "excerpt": "인공지능(AI)의 발전과 디지털 전환은 우리 사회에 새로운 성장의 기회를 제공하는 동시에 사이버 위협의 양상을 근본적으로 변화시키고 있다.이러한 상황에서 정부가 선제적 예방관리, 신속한 사고 대응, 피해…",
       "first_seen": "2026-12-19T02:15:53.004Z"
-    },
-    {
-      "source": "dailysecu",
-      "region": "kr",
-      "lang": "ko",
-      "title": "부킹닷컴 본인확인 위탁사 침해…신분증 정보·인증용 이미지 노출 가능성",
-      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210339",
-      "published_at": "2026-12-18T02:21:17.000Z",
-      "date": "2026-12-18",
-      "tags": [
-        "incident"
-      ],
-      "excerpt": "온라인 여행 예약 플랫폼 부킹닷컴이 외부 본인확인 업체에서 침해 사고가 발생해 이용자가 제출한 개인정보에 제3자가 접근했을 가능성을 고객에게 알렸다.",
-      "first_seen": "2026-12-18T02:25:04.471Z"
     },
     {
       "source": "boannews",
@@ -4020,35 +4206,6 @@
       "first_seen": "2026-12-18T02:25:04.471Z"
     },
     {
-      "source": "dailysecu",
-      "region": "kr",
-      "lang": "ko",
-      "title": "PHP, 아파치 연동 모듈의 치명적 취약점 2건 수정…웹서버 권한으로 코드 실행 가능",
-      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210338",
-      "published_at": "2026-12-18T02:06:42.000Z",
-      "date": "2026-12-18",
-      "tags": [
-        "vulnerability"
-      ],
-      "excerpt": "PHP 프로젝트가 12월 17일 아파치(Apache) 웹서버에서 PHP를 직접 실행하는 모듈인 ‘mod_php’의 취약점 2건을 수정했다.",
-      "first_seen": "2026-12-18T02:25:04.471Z"
-    },
-    {
-      "source": "dailysecu",
-      "region": "kr",
-      "lang": "ko",
-      "title": "바라쿠다 이메일 보안 장비 취약점 실제 악용…공격자가 관리자 권한 얻고 로그 삭제",
-      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210337",
-      "published_at": "2026-12-18T02:02:54.000Z",
-      "date": "2026-12-18",
-      "tags": [
-        "vulnerability",
-        "malware"
-      ],
-      "excerpt": "바라쿠다는 자사 이메일 시큐리티 게이트웨이(ESG) 일부에서 새로운 취약점을 악용한 공격을 확인했다고 12월 16일 밝혔다.",
-      "first_seen": "2026-12-18T02:25:04.471Z"
-    },
-    {
       "source": "boannews",
       "region": "kr",
       "lang": "ko",
@@ -4061,49 +4218,6 @@
         "policy"
       ],
       "excerpt": "정부가 내년부터 침해사고 신고와 유출사고 신고 절차를 하나로 통합하는 체계를 시범 도입한다.",
-      "first_seen": "2026-12-18T02:25:04.471Z"
-    },
-    {
-      "source": "dailysecu",
-      "region": "kr",
-      "lang": "ko",
-      "title": "외교부, 해외안전여행 앱 여권번호 수집 중단…개인정보 보관기간 2년서 72시간으로 단축",
-      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210336",
-      "published_at": "2026-12-18T00:10:36.000Z",
-      "date": "2026-12-18",
-      "tags": [
-        "incident"
-      ],
-      "excerpt": "외교부가 해외안전여행 애플리케이션 이용자의 개인정보 유출 위험을 줄이기 위해 개인정보 수집 항목을 축소하고 보관기간을 대폭 단축한다.외교부는 17일 공식 홈페이지를 통해 여행일정 등록 서비스인 ‘동행’의 이용약관을…",
-      "first_seen": "2026-12-18T02:25:04.471Z"
-    },
-    {
-      "source": "dailysecu",
-      "region": "kr",
-      "lang": "ko",
-      "title": "콘텐츠 플랫폼 라이키, 믹스패널 해킹 여파로 이용자 개인정보 유출",
-      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210335",
-      "published_at": "2026-12-17T23:43:54.000Z",
-      "date": "2026-12-17",
-      "tags": [
-        "incident",
-        "vulnerability"
-      ],
-      "excerpt": "크리에이터와 팬을 연결하는 콘텐츠 플랫폼 라이키(LIKEY)에서 외부 데이터 분석 서비스의 해킹 사고로 이용자 60명의 개인정보가 유출됐다.라이키의 공식 공지에 따르면, 운영사인 티피씨(TPC)는 서비스 이용 분석 업무를…",
-      "first_seen": "2026-12-18T02:25:04.471Z"
-    },
-    {
-      "source": "dailysecu",
-      "region": "kr",
-      "lang": "ko",
-      "title": "게임사 모비릭스 해킹…임직원·게임 이용자 개인정보 유출",
-      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210334",
-      "published_at": "2026-12-17T23:32:13.000Z",
-      "date": "2026-12-17",
-      "tags": [
-        "incident"
-      ],
-      "excerpt": "코스닥 상장 모바일 게임 개발·퍼블리싱 기업 모비릭스(MOBIRIX)가 외부 해킹 공격을 받아 임직원과 게임 이용자의 개인정보가 유출된 사실을 공개했다.모비릭스 공식 홈페이지의 개인정보 유출 안내문을 확인한 결과,…",
       "first_seen": "2026-12-18T02:25:04.471Z"
     },
     {
@@ -4135,34 +4249,6 @@
       "first_seen": "2026-12-18T02:25:04.471Z"
     },
     {
-      "source": "dailysecu",
-      "region": "kr",
-      "lang": "ko",
-      "title": "다크웹에 국내 대형 이커머스 S사 관련 대량 개인정보 판매 게시물 올라와...진위 확인 필요",
-      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210333",
-      "published_at": "2026-12-17T15:32:00.000Z",
-      "date": "2026-12-17",
-      "tags": [
-        "incident"
-      ],
-      "excerpt": "S 그룹에서 운영하는 국내 대형 이커머스 S사의 고객정보와 주문·결제 내역 등 대량의 데이터를 확보했다는 주장이 다크웹 해킹 포럼에 등장했다.",
-      "first_seen": "2026-12-18T02:25:04.471Z"
-    },
-    {
-      "source": "dailysecu",
-      "region": "kr",
-      "lang": "ko",
-      "title": "랜섬웨어보다 무서운 데이터 파괴 공격…이스라엘 기업 노린 ‘랜드리퍼’",
-      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210332",
-      "published_at": "2026-12-17T14:56:37.000Z",
-      "date": "2026-12-17",
-      "tags": [
-        "malware"
-      ],
-      "excerpt": "이스라엘 방위산업과 연관된 기업을 대상으로 컴퓨터의 데이터를 파괴하고 시스템을 작동 불능 상태로 만드는 새로운 악성코드가 발견됐다.",
-      "first_seen": "2026-12-18T02:25:04.471Z"
-    },
-    {
       "source": "thehackernews",
       "region": "global",
       "lang": "en",
@@ -4175,20 +4261,6 @@
         "policy"
       ],
       "excerpt": "The PHP development team has fixed 15 security flaws across all supported versions of the language, five of them rated critical.",
-      "first_seen": "2026-12-18T02:25:04.471Z"
-    },
-    {
-      "source": "dailysecu",
-      "region": "kr",
-      "lang": "ko",
-      "title": "미국 대형 보험사 잇따라 해킹…메트라이프·애신·올스테이트 침해사고 공개",
-      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210331",
-      "published_at": "2026-12-17T14:50:20.000Z",
-      "date": "2026-12-17",
-      "tags": [
-        "incident"
-      ],
-      "excerpt": "미국 대형 보험회사 메트라이프, 애신, 올스테이트가 잇따라 사이버 침해사고를 공개했다.",
       "first_seen": "2026-12-18T02:25:04.471Z"
     },
     {
@@ -6013,48 +6085,6 @@
       "first_seen": "2026-12-14T10:47:19.947Z"
     },
     {
-      "source": "boannews",
-      "region": "kr",
-      "lang": "ko",
-      "title": "미국 국가사이버국장 후보 “앞으로 12~18개월 순탄치 않을 것”... AI 공격 증가 경고",
-      "url": "https://www.boannews.com/news/articleView.html?idxno=147935",
-      "published_at": "2026-12-14T00:19:00.000Z",
-      "date": "2026-12-14",
-      "tags": [
-        "policy"
-      ],
-      "excerpt": "키어스틴 데이비스(Kirsten Davies) 미국 국가사이버국장 후보자가 상원 국토안보위원회 인준 청문회에서 “앞으로 12~18개월은 계속 순탄치 않을 것”이라며 데이터가 보여 주듯 인공지능(AI)을 활용한 공격이 지금 늘고 있다고…",
-      "first_seen": "2026-12-14T10:47:19.947Z"
-    },
-    {
-      "source": "boannews",
-      "region": "kr",
-      "lang": "ko",
-      "title": "사흘간 이어진 공격에 접수 양식 뚫려... 일본 국민민주당, 최대 924명 개인정보 유출",
-      "url": "https://www.boannews.com/news/articleView.html?idxno=147897",
-      "published_at": "2026-12-14T00:10:00.000Z",
-      "date": "2026-12-14",
-      "tags": [
-        "incident"
-      ],
-      "excerpt": "일본 야당 국민민주당이 사이버 공격으로 924명의 개인정보가 유출됐거나 유출됐을 가능성이 있다고 밝혔다.",
-      "first_seen": "2026-12-14T10:47:19.947Z"
-    },
-    {
-      "source": "boannews",
-      "region": "kr",
-      "lang": "ko",
-      "title": "식약처, 공공데이터 개방 과정서 개인정보 118건 노출",
-      "url": "https://www.boannews.com/news/articleView.html?idxno=147965",
-      "published_at": "2026-12-13T06:15:39.000Z",
-      "date": "2026-12-13",
-      "tags": [
-        "incident"
-      ],
-      "excerpt": "식품의약품안전처가 공공데이터를 외부에 개방하는 과정에서 개인정보 118건이 유출된 사실을 확인했다.13일 식약처에 따르면 지난 8일 식의약데이터 포털을 통해 오픈 응용프로그램 인터페이스(API) 형태로 제공하던 의료제품 행정처분 정보의…",
-      "first_seen": "2026-12-13T10:00:43.610Z"
-    },
-    {
       "source": "thehackernews",
       "region": "global",
       "lang": "en",
@@ -6066,35 +6096,6 @@
         "phishing"
       ],
       "excerpt": "A China-nexus threat actor has been observed leveraging lures related to the August 2026 Nepal-Tibet floods to target Tibetan organizations with an aim to deliver…",
-      "first_seen": "2026-12-13T10:00:43.610Z"
-    },
-    {
-      "source": "boannews",
-      "region": "kr",
-      "lang": "ko",
-      "title": "한국정보보호학회 송년회 성료... 2027년 학회장 이정현 교수 추대",
-      "url": "https://www.boannews.com/news/articleView.html?idxno=147966",
-      "published_at": "2026-12-13T05:00:00.000Z",
-      "date": "2026-12-13",
-      "tags": [
-        "incident"
-      ],
-      "excerpt": "한국정보보호학회(회장 김호원)가 올해 학술대회 흥행과 함께 산업 현장 전반에서 높아진 보안 수요를 확인하며 2027년 새 집행부 체제로 전환한다.12월 11일 열린 정기총회 및 송년회에서 김호원 회장을…",
-      "first_seen": "2026-12-13T10:00:43.610Z"
-    },
-    {
-      "source": "boannews",
-      "region": "kr",
-      "lang": "ko",
-      "title": "직원 사칭한 해커에 클라우드 기록 털려... 미국 텍사스 은행, 고객정보 유출에 금전 협박까지",
-      "url": "https://www.boannews.com/news/articleView.html?idxno=147899",
-      "published_at": "2026-12-13T03:45:00.000Z",
-      "date": "2026-12-13",
-      "tags": [
-        "incident",
-        "phishing"
-      ],
-      "excerpt": "미국 텍사스의 인터내셔널뱅크오브커머스(International Bank of Commerce)가 직원을 사칭한 해커에게 고객 정보를 빼앗기고 금전 협박까지 받았다.",
       "first_seen": "2026-12-13T10:00:43.610Z"
     },
     {
