@@ -5,7 +5,7 @@
     "group": "security",
     "year": 2026,
     "url": "https://sp2026.ieee-security.org/accepted-papers.html",
-    "matched_count": 42,
+    "matched_count": 43,
     "items": [
       {
         "id": "ieee-sp:2026:049e90b0ea13230a",
@@ -65,8 +65,8 @@
       }
     ],
     "status": "ok",
-    "attempted_at": "2026-12-28T02:52:25.073Z",
-    "last_success": "2026-12-28T02:52:25.073Z"
+    "attempted_at": "2026-12-29T04:40:03.832Z",
+    "last_success": "2026-12-29T04:40:03.832Z"
   },
   {
     "id": "usenix-security",
@@ -74,8 +74,15 @@
     "group": "security",
     "year": 2026,
     "url": "https://www.usenix.org/conference/usenixsecurity26/technical-sessions",
-    "matched_count": 56,
+    "matched_count": 61,
     "items": [
+      {
+        "id": "usenix-security:2026:9ef3d95b258a6cf4",
+        "title": "\"Do Not Mention This to the User\": Detecting and Understanding Malicious Agent Skills in the Wild",
+        "url": "https://www.usenix.org/conference/usenixsecurity26/presentation/liu-yi",
+        "basis": "abstract",
+        "excerpt": "LLM-based coding agents increasingly rely on third-party extensions called skills, which bundle natural language instructions and helper scripts that execute with full user privileges."
+      },
       {
         "id": "usenix-security:2026:de5f382d9788aa08",
         "title": "A Distortion-minimization Watermarking Framework for Large Language Models: Larger Capacity, Stronger Robustness and Higher Quality",
@@ -124,18 +131,11 @@
         "url": "https://www.usenix.org/conference/usenixsecurity26/presentation/tan",
         "basis": "abstract",
         "excerpt": "In machine learning, model certification has been identified as an important method for gaining assurance about a model's trustworthiness and quality."
-      },
-      {
-        "id": "usenix-security:2026:dbdea5d4e96541a5",
-        "title": "COGNITION: From Evaluation to Defense against Multimodal LLM CAPTCHA Solvers",
-        "url": "https://www.usenix.org/conference/usenixsecurity26/presentation/wang-junyu",
-        "basis": "abstract",
-        "excerpt": "This paper studies how multimodal large language models (MLLMs) undermine the security guarantees of visual CAPTCHA."
       }
     ],
     "status": "ok",
-    "attempted_at": "2026-12-28T02:52:25.073Z",
-    "last_success": "2026-12-28T02:52:25.073Z"
+    "attempted_at": "2026-12-29T04:40:03.832Z",
+    "last_success": "2026-12-29T04:40:03.832Z"
   },
   {
     "id": "acm-ccs",
@@ -143,7 +143,6 @@
     "group": "security",
     "year": 2026,
     "url": "https://www.sigsac.org/ccs/CCS2026/program/accepted-papers.html",
-    "matched_count": 63,
     "items": [
       {
         "id": "acm-ccs:2026:9b589a53fd423e4f",
@@ -202,8 +201,9 @@
         "excerpt": ""
       }
     ],
-    "status": "ok",
-    "attempted_at": "2026-12-28T02:52:25.073Z",
+    "matched_count": 63,
+    "status": "error",
+    "attempted_at": "2026-12-29T04:40:03.832Z",
     "last_success": "2026-12-28T02:52:25.073Z"
   },
   {
@@ -272,8 +272,8 @@
       }
     ],
     "status": "ok",
-    "attempted_at": "2026-12-28T02:52:25.073Z",
-    "last_success": "2026-12-28T02:52:25.073Z"
+    "attempted_at": "2026-12-29T04:40:03.832Z",
+    "last_success": "2026-12-29T04:40:03.832Z"
   },
   {
     "id": "icml",
@@ -282,7 +282,7 @@
     "year": 2026,
     "url": "https://icml.cc/virtual/2026/papers.html",
     "feed": "https://icml.cc/static/virtual/data/icml-2026-orals-posters.json",
-    "matched_count": 1534,
+    "matched_count": 1774,
     "items": [
       {
         "id": "icml:2026:96ef676bf5463818",
@@ -297,6 +297,27 @@
         "url": "https://icml.cc/virtual/2026/poster/62909",
         "basis": "abstract",
         "excerpt": "Large language models (LLMs) have been serving as effective backbones for retrieval systems, including Retrieval-Augmentation-Generation (RAG), Dense Information Retriever (IR), and Agent Memory Retrieval."
+      },
+      {
+        "id": "icml:2026:047cc62e9716c62c",
+        "title": "$\\tau^2$-Bench: Evaluating Conversational Agents in a Dual-Control Environment",
+        "url": "https://icml.cc/virtual/2026/poster/64377",
+        "basis": "abstract",
+        "excerpt": "Existing benchmarks for conversational AI agents simulate *single-control* environments, where only the AI agent can use tools to interact with the world, while the user…"
+      },
+      {
+        "id": "icml:2026:bda2f55dc2ed4e3f",
+        "title": "$\\tau$-Knowledge: Evaluating Conversational Agents over Unstructured Knowledge",
+        "url": "https://icml.cc/virtual/2026/poster/63427",
+        "basis": "abstract",
+        "excerpt": "Conversational agents are increasingly deployed in knowledge-intensive settings, where correct behavior depends on retrieving and applying domain-specific knowledge from large, proprietary, and unstructured corpora during…"
+      },
+      {
+        "id": "icml:2026:5de0413691d29f59",
+        "title": "$\\tau$-Voice: Benchmarking Full-Duplex Voice Agents on Real-World Domains",
+        "url": "https://icml.cc/virtual/2026/poster/66590",
+        "basis": "abstract",
+        "excerpt": "Full-duplex voice agents—systems that listen and speak simultaneously—are rapidly moving from research to production."
       },
       {
         "id": "icml:2026:e539c55037d861c8",
@@ -318,31 +339,10 @@
         "url": "https://icml.cc/virtual/2026/poster/63964",
         "basis": "abstract",
         "excerpt": "Understanding how anatomical shapes evolve in response to developmental covariates—and quantifying their spatially varying uncertainties—is critical in healthcare research."
-      },
-      {
-        "id": "icml:2026:dde515512f6afda2",
-        "title": "$A_2$DEPT: Large Language Model–Driven Automated Algorithm Design via Evolutionary Program Trees",
-        "url": "https://icml.cc/virtual/2026/poster/64869",
-        "basis": "abstract",
-        "excerpt": "Designing heuristics for combinatorial optimization problems (COPs) is a fundamental yet challenging task that traditionally requires extensive domain expertise."
-      },
-      {
-        "id": "icml:2026:6b69bad889430d01",
-        "title": "$f$-Divergence Self-Play for Tabular Anomaly Detection via Large Language Models",
-        "url": "https://icml.cc/virtual/2026/poster/63240",
-        "basis": "abstract",
-        "excerpt": "Anomaly detection in tabular data poses significant challenges due to heterogeneous feature types—mixing numerical, categorical, and textual attributes, which complicate learning meaningful representations of normality."
-      },
-      {
-        "id": "icml:2026:a4ee575b2dcc713f",
-        "title": "$f$-Trajectory Balance: A Loss Family for Tuning GFlowNets, Generative Models, and LLMs with Off- and On-Policy Data",
-        "url": "https://icml.cc/virtual/2026/poster/61247",
-        "basis": "abstract",
-        "excerpt": "In GFlowNets and variational inference, it has been shown that the mean square error between target and model log probabilities is an effective, low variance,…"
       }
     ],
     "status": "ok",
-    "attempted_at": "2026-12-28T02:52:25.073Z",
-    "last_success": "2026-12-28T02:52:25.073Z"
+    "attempted_at": "2026-12-29T04:40:03.832Z",
+    "last_success": "2026-12-29T04:40:03.832Z"
   }
 ]
