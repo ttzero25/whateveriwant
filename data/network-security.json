@@ -1,6 +1,6 @@
 {
   "automation_enabled": true,
-  "attempted_at": "2026-12-29T04:40:29.656Z",
+  "attempted_at": "2026-12-30T03:33:01.649Z",
   "sources": [
     {
       "id": "netsec",
@@ -11,14 +11,14 @@
         "TLS·DNS·BGP·DDoS 등 네트워크 보안 프리프린트",
         "Preprints on TLS, DNS, BGP, DDoS and network security"
       ],
-      "attempted_at": "2026-12-29T04:40:29.656Z",
-      "last_success": "2026-12-29T04:40:29.656Z",
+      "attempted_at": "2026-12-30T03:33:01.649Z",
+      "last_success": "2026-12-30T03:33:01.649Z",
       "status": "ok",
       "endpoints": [
         {
           "url": "https://export.arxiv.org/api/query?search_query=%28all%3A%22network+security%22+OR+all%3A%22DNS+security%22+OR+all%3ABGP+OR+all%3ADDoS+OR+all%3A%22traffic+analysis%22+OR+all%3A%22intrusion+detection%22+OR+all%3Afirewall+OR+all%3A%22TLS+protocol%22%29+AND+%28all%3Asecurity+OR+all%3Aattack+OR+all%3Aadversarial+OR+all%3Aintrusion+OR+all%3Aspoofing+OR+all%3Avulnerability+OR+all%3Aprivacy%29&start=0&max_results=60&sortBy=submittedDate&sortOrder=descending",
           "status": "ok",
-          "last_success": "2026-12-29T04:40:29.656Z"
+          "last_success": "2026-12-30T03:33:01.649Z"
         }
       ],
       "count": 60
@@ -32,20 +32,143 @@
         "무선·셀룰러·프로토콜·익명 통신 프리프린트",
         "Preprints on wireless, cellular, protocol and anonymity security"
       ],
-      "attempted_at": "2026-12-29T04:40:29.656Z",
-      "last_success": "2026-12-29T04:40:29.656Z",
+      "attempted_at": "2026-12-30T03:33:01.649Z",
+      "last_success": "2026-12-30T03:33:01.649Z",
       "status": "ok",
       "endpoints": [
         {
           "url": "https://export.arxiv.org/api/query?search_query=%28all%3A%225G%22+OR+all%3ALTE+OR+all%3A%22Wi-Fi%22+OR+all%3ABluetooth+OR+all%3A%22wireless+security%22+OR+all%3AQUIC+OR+all%3A%22routing+security%22+OR+all%3ATor+OR+all%3Aanonymity%29+AND+%28all%3Asecurity+OR+all%3Aattack+OR+all%3Aadversarial+OR+all%3Aintrusion+OR+all%3Aspoofing+OR+all%3Avulnerability+OR+all%3Aprivacy%29&start=0&max_results=60&sortBy=submittedDate&sortOrder=descending",
           "status": "ok",
-          "last_success": "2026-12-29T04:40:29.656Z"
+          "last_success": "2026-12-30T03:33:01.649Z"
         }
       ],
       "count": 60
     }
   ],
   "items": [
+    {
+      "source": "netsec",
+      "title": "Benchmark Choices Can Reverse Detector Rankings: A Measurement Study of Network Intrusion Detection",
+      "url": "https://arxiv.org/abs/2612.46376v1",
+      "date": "2026-12-29",
+      "published_at": "2026-12-29T10:47:02.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "defense"
+      ],
+      "excerpt": "Public benchmarks underpin comparisons of network intrusion detection systems, yet a dataset name and a score do not fully describe the comparison being made.",
+      "first_seen": "2026-12-30T03:33:01.649Z"
+    },
+    {
+      "source": "netsec",
+      "title": "ENS-LLM-IDS: Ensembles of Large Language Models for Network Intrusion Detection",
+      "url": "https://arxiv.org/abs/2612.45647v1",
+      "date": "2026-12-28",
+      "published_at": "2026-12-28T23:05:24.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "wireless",
+        "defense"
+      ],
+      "excerpt": "Network attacks continue to grow in number and complexity, which calls for accurate and adaptable intrusion detection.",
+      "first_seen": "2026-12-30T03:33:01.649Z"
+    },
+    {
+      "source": "wireless",
+      "title": "ENS-LLM-IDS: Ensembles of Large Language Models for Network Intrusion Detection",
+      "url": "https://arxiv.org/abs/2612.45647v1",
+      "date": "2026-12-28",
+      "published_at": "2026-12-28T23:05:24.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "wireless",
+        "defense"
+      ],
+      "excerpt": "Network attacks continue to grow in number and complexity, which calls for accurate and adaptable intrusion detection.",
+      "first_seen": "2026-12-30T03:33:01.649Z"
+    },
+    {
+      "source": "netsec",
+      "title": "Don't Let the Agent Choose the Evidence: AgentBounds for Preventing Out-of-Scope Actions",
+      "url": "https://arxiv.org/abs/2612.45306v1",
+      "date": "2026-12-28",
+      "published_at": "2026-12-28T18:23:32.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "defense"
+      ],
+      "excerpt": "LLM agents may execute out-of-scope actions: tool calls permitted at the capability level but violating task-specific authorization constraints, whether induced by adversarial manipulation or spontaneous…",
+      "first_seen": "2026-12-30T03:33:01.649Z"
+    },
+    {
+      "source": "netsec",
+      "title": "TinyCAN-LLM: A Lightweight Language Model Framework for CAN Bus Intrusion Detection in Internet of Vehicles",
+      "url": "https://arxiv.org/abs/2612.44823v1",
+      "date": "2026-12-28",
+      "published_at": "2026-12-28T13:13:34.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "defense"
+      ],
+      "excerpt": "The Internet of Vehicles (IoV) relies on secure invehicle and vehicle-to-infrastructure communication to support connected vehicular services.",
+      "first_seen": "2026-12-30T03:33:01.649Z"
+    },
+    {
+      "source": "netsec",
+      "title": "Behavior-Aware Explainable AI for IoMT Intrusion Detection Under Cross-Attack-Family and Cross-Dataset Shift",
+      "url": "https://arxiv.org/abs/2612.44242v1",
+      "date": "2026-12-28",
+      "published_at": "2026-12-28T04:41:08.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "wireless",
+        "defense"
+      ],
+      "excerpt": "The reported effectiveness of Internet of Medical Things (IoMT) intrusion detectors can depend substantially on the composition of unseen attack families.",
+      "first_seen": "2026-12-30T03:33:01.649Z"
+    },
+    {
+      "source": "netsec",
+      "title": "EGAT-KAN: Edge-Aware Graph Attention Kolmogorov-Arnold Network for Intrusion Detection",
+      "url": "https://arxiv.org/abs/2612.43469v1",
+      "date": "2026-12-27",
+      "published_at": "2026-12-27T11:39:53.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "defense"
+      ],
+      "excerpt": "As large-scale and dynamic IoT networks continue to grow, detecting malicious network activity remains challenging because attacks are often expressed through patterns of related communications…",
+      "first_seen": "2026-12-30T03:33:01.649Z"
+    },
+    {
+      "source": "netsec",
+      "title": "HideOut: Hiding Workflow Outlines via Overhead-Constrained Padding",
+      "url": "https://arxiv.org/abs/2612.43081v1",
+      "date": "2026-12-26",
+      "published_at": "2026-12-26T23:57:43.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "traffic"
+      ],
+      "excerpt": "Modern applications frequently embody the microservice architecture, decomposing a single, monolithic application into many smaller, individual services with application functionality expressed as workflows over these…",
+      "first_seen": "2026-12-30T03:33:01.649Z"
+    },
     {
       "source": "netsec",
       "title": "SGuard: A Semantic Firewall for LLM Agents at the Network Gateway",
@@ -1417,22 +1540,6 @@
       "first_seen": "2026-12-02T18:15:28.066Z"
     },
     {
-      "source": "netsec",
-      "title": "Prior Shift in Disguise: Rethinking the Evaluation of Data Augmentation for Rare-Attack Network Intrusion Detection",
-      "url": "https://arxiv.org/abs/2612.00810v1",
-      "date": "2026-12-01",
-      "published_at": "2026-12-01T03:02:45.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "protocol",
-        "defense"
-      ],
-      "excerpt": "Rare attack classes such as web injections, backdoors and worms are the hardest for flow-based network intrusion detectors and have the fewest labelled flows, which…",
-      "first_seen": "2026-12-02T18:15:28.066Z"
-    },
-    {
       "source": "wireless",
       "title": "Hybrid Physical-Layer and ML-KEM-768 Key Establishment for 5G NR: Composing Entropy-Bounded Channel Keys with a Post-Quantum KEM over RRC",
       "url": "https://arxiv.org/abs/2612.00403v1",
@@ -1511,66 +1618,6 @@
       "first_seen": "2026-12-01T11:53:54.329Z"
     },
     {
-      "source": "netsec",
-      "title": "JANUS: Permission-Guided Intrusion Detection in Kubernetes via Cross-Modal Association",
-      "url": "https://arxiv.org/abs/2611.36899v1",
-      "date": "2026-11-27",
-      "published_at": "2026-11-27T05:01:22.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "defense"
-      ],
-      "excerpt": "Kubernetes has become a widely adopted platform for deploying and orchestrating cloud-native applications that support critical services.",
-      "first_seen": "2026-12-01T11:53:54.329Z"
-    },
-    {
-      "source": "netsec",
-      "title": "Resolving Multi-Goal Trade-Offs in Single-Pass Decision Models: Selten's Aspiration Adaptation and the Bartleby Refusal",
-      "url": "https://arxiv.org/abs/2611.36690v1",
-      "date": "2026-11-26",
-      "published_at": "2026-11-26T22:09:52.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "defense"
-      ],
-      "excerpt": "Single-pass decision models evaluate typed readout heads (choice, noul, score) in one O(1) forward pass.",
-      "first_seen": "2026-11-30T04:16:27.200Z"
-    },
-    {
-      "source": "netsec",
-      "title": "Observability, Not Placement: A PyCPS-IDS Simulation Study of Edge, Fog, Cloud, and Hybrid Intrusion Detection in Smart-City IoT",
-      "url": "https://arxiv.org/abs/2611.36602v1",
-      "date": "2026-11-26",
-      "published_at": "2026-11-26T19:35:30.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "defense"
-      ],
-      "excerpt": "Where should intrusion detection run in a smart-city IoT network: on the device, at the district gateway (fog), in the cloud, or across tiers?",
-      "first_seen": "2026-11-30T04:16:27.200Z"
-    },
-    {
-      "source": "netsec",
-      "title": "An Empirical Evaluation of Validation Practices for Machine Learning-Based Network Intrusion Detection",
-      "url": "https://arxiv.org/abs/2611.36399v1",
-      "date": "2026-11-26",
-      "published_at": "2026-11-26T17:07:08.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "defense"
-      ],
-      "excerpt": "Machine Learning (ML) techniques have attracted significant research interest in this domain, with numerous studies reporting near-perfect results on widely used intrusion datasets.",
-      "first_seen": "2026-11-30T04:16:27.200Z"
-    },
-    {
       "source": "wireless",
       "title": "Context-Aware Trust Management for Autonomous Networks: A Modular Framework toward 6G",
       "url": "https://arxiv.org/abs/2611.36221v1",
@@ -1616,21 +1663,6 @@
       "first_seen": "2026-11-26T05:07:52.399Z"
     },
     {
-      "source": "netsec",
-      "title": "An Ensemble Machine Learning Approach for Detecting Intrusion using Advance Feature Selection Technique",
-      "url": "https://arxiv.org/abs/2611.35058v1",
-      "date": "2026-11-25",
-      "published_at": "2026-11-25T15:48:08.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "defense"
-      ],
-      "excerpt": "The growing number of cyberattacks has increased the demand for effective Network Intrusion Detection Systems (NIDSs).",
-      "first_seen": "2026-11-30T04:16:27.200Z"
-    },
-    {
       "source": "wireless",
       "title": "Small Leaks Sink Great Ships: Automated Analysis of Protocols That Tolerate Low-Entropy Keys",
       "url": "https://arxiv.org/abs/2611.33595v1",
@@ -1645,21 +1677,6 @@
       ],
       "excerpt": "Modern cryptographic protocols such as WPA2-PSK, Bluetooth Low Energy (BLE), and Bluetooth Classic (BC) tolerate low-entropy keys for user-friendliness, backward compatibility, or resource-constrained deployment, yet…",
       "first_seen": "2026-11-26T05:07:52.399Z"
-    },
-    {
-      "source": "netsec",
-      "title": "FOL-Proof: Verifying LLM Text-to-Logic Translations via Deterministic Semantics",
-      "url": "https://arxiv.org/abs/2611.33078v1",
-      "date": "2026-11-24",
-      "published_at": "2026-11-24T18:13:28.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "defense"
-      ],
-      "excerpt": "Large Language Models (LLMs) are increasingly used to translate natural-language statements into first-order logic (FOL) to improve reasoning.",
-      "first_seen": "2026-11-25T05:27:35.321Z"
     },
     {
       "source": "wireless",
@@ -1878,22 +1895,6 @@
         "privacy"
       ],
       "excerpt": "A mix-network (mixnet) is a routing network that breaks source-to-destination message trackability by indistinguishably mixing the routes of concurrently transmitted messages, thus providing anonymity to…",
-      "first_seen": "2026-11-18T04:25:51.358Z"
-    },
-    {
-      "source": "wireless",
-      "title": "V2V Communications Using Blockchain-Enabled 6G Technology and Federated Learning",
-      "url": "https://arxiv.org/abs/2611.21932v1",
-      "date": "2026-11-16",
-      "published_at": "2026-11-16T21:46:07.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "wireless",
-        "privacy"
-      ],
-      "excerpt": "This study proposes an interesting approach for vehicle-to-vehicle (V2V) communication, which integrates blockchain technology, federated learning (FL), and allocation optimization of latency and resources.",
       "first_seen": "2026-11-18T04:25:51.358Z"
     }
   ]
