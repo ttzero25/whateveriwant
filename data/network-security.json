@@ -1,6 +1,6 @@
 {
   "automation_enabled": true,
-  "attempted_at": "2026-12-30T03:33:01.649Z",
+  "attempted_at": "2026-12-31T03:43:58.409Z",
   "sources": [
     {
       "id": "netsec",
@@ -11,14 +11,14 @@
         "TLS·DNS·BGP·DDoS 등 네트워크 보안 프리프린트",
         "Preprints on TLS, DNS, BGP, DDoS and network security"
       ],
-      "attempted_at": "2026-12-30T03:33:01.649Z",
-      "last_success": "2026-12-30T03:33:01.649Z",
+      "attempted_at": "2026-12-31T03:43:58.409Z",
+      "last_success": "2026-12-31T03:43:58.409Z",
       "status": "ok",
       "endpoints": [
         {
           "url": "https://export.arxiv.org/api/query?search_query=%28all%3A%22network+security%22+OR+all%3A%22DNS+security%22+OR+all%3ABGP+OR+all%3ADDoS+OR+all%3A%22traffic+analysis%22+OR+all%3A%22intrusion+detection%22+OR+all%3Afirewall+OR+all%3A%22TLS+protocol%22%29+AND+%28all%3Asecurity+OR+all%3Aattack+OR+all%3Aadversarial+OR+all%3Aintrusion+OR+all%3Aspoofing+OR+all%3Avulnerability+OR+all%3Aprivacy%29&start=0&max_results=60&sortBy=submittedDate&sortOrder=descending",
           "status": "ok",
-          "last_success": "2026-12-30T03:33:01.649Z"
+          "last_success": "2026-12-31T03:43:58.409Z"
         }
       ],
       "count": 60
@@ -32,20 +32,111 @@
         "무선·셀룰러·프로토콜·익명 통신 프리프린트",
         "Preprints on wireless, cellular, protocol and anonymity security"
       ],
-      "attempted_at": "2026-12-30T03:33:01.649Z",
-      "last_success": "2026-12-30T03:33:01.649Z",
+      "attempted_at": "2026-12-31T03:43:58.409Z",
+      "last_success": "2026-12-31T03:43:58.409Z",
       "status": "ok",
       "endpoints": [
         {
           "url": "https://export.arxiv.org/api/query?search_query=%28all%3A%225G%22+OR+all%3ALTE+OR+all%3A%22Wi-Fi%22+OR+all%3ABluetooth+OR+all%3A%22wireless+security%22+OR+all%3AQUIC+OR+all%3A%22routing+security%22+OR+all%3ATor+OR+all%3Aanonymity%29+AND+%28all%3Asecurity+OR+all%3Aattack+OR+all%3Aadversarial+OR+all%3Aintrusion+OR+all%3Aspoofing+OR+all%3Avulnerability+OR+all%3Aprivacy%29&start=0&max_results=60&sortBy=submittedDate&sortOrder=descending",
           "status": "ok",
-          "last_success": "2026-12-30T03:33:01.649Z"
+          "last_success": "2026-12-31T03:43:58.409Z"
         }
       ],
       "count": 60
     }
   ],
   "items": [
+    {
+      "source": "netsec",
+      "title": "Silent Mixed-Record Linkage in Network Security Telemetry: Packet-Truth Evaluation of Flow and Alert Correlation Under Observability Contracts",
+      "url": "https://arxiv.org/abs/2612.48033v1",
+      "date": "2026-12-30",
+      "published_at": "2026-12-30T08:57:03.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "defense"
+      ],
+      "excerpt": "Network monitoring and security operations routinely join flow-export records with intrusion-detection alerts and treat a single surviving match as a same-session label.",
+      "first_seen": "2026-12-31T03:43:58.409Z"
+    },
+    {
+      "source": "wireless",
+      "title": "MixTom: Observability-Guided Non-Intrusive Identification of Malicious Nodes in Mixnets",
+      "url": "https://arxiv.org/abs/2612.47776v1",
+      "date": "2026-12-30",
+      "published_at": "2026-12-30T05:10:58.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "protocol",
+        "privacy"
+      ],
+      "excerpt": "While mixnets conceal communication relationships, the same anonymity mechanisms also hinder the attribution of malicious forwarding behaviors.",
+      "first_seen": "2026-12-31T03:43:58.409Z"
+    },
+    {
+      "source": "wireless",
+      "title": "Regulating Privacy-Enhancing Crypto-Assets: A Selective Transparency Model",
+      "url": "https://arxiv.org/abs/2612.47487v1",
+      "date": "2026-12-29",
+      "published_at": "2026-12-29T23:51:14.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "privacy"
+      ],
+      "excerpt": "The legal status of privacy-enhancing crypto-assets under European Union financial law remains unsettled.",
+      "first_seen": "2026-12-31T03:43:58.409Z"
+    },
+    {
+      "source": "netsec",
+      "title": "Human-in-the-Loop, Telemetry-Assisted Risk Assessment for Cyber and AI Risks",
+      "url": "https://arxiv.org/abs/2612.47437v1",
+      "date": "2026-12-29",
+      "published_at": "2026-12-29T22:44:39.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "defense"
+      ],
+      "excerpt": "We have entered an era where, alongside traditional cyber risks, new and even more sophisticated AI-related risks have emerged.",
+      "first_seen": "2026-12-31T03:43:58.409Z"
+    },
+    {
+      "source": "netsec",
+      "title": "Toward Resilient Network Security: A Deep Learning Approach to Predicting DDoS-Induced Server Downtime",
+      "url": "https://arxiv.org/abs/2612.47364v1",
+      "date": "2026-12-29",
+      "published_at": "2026-12-29T20:59:56.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "defense"
+      ],
+      "excerpt": "Distributed Denial-of-Service (DDoS) attacks can overwhelm servers with malicious traffic and cause sudden downtime that is difficult to anticipate with conventional monitoring.",
+      "first_seen": "2026-12-31T03:43:58.409Z"
+    },
+    {
+      "source": "netsec",
+      "title": "SeamForge: Closing the Formal-to-Physical Seam via Automated Dimensional-Nullspace Obstruction Synthesis, Symmetry-Breaking Retraction, and Anti-Gaming Verification",
+      "url": "https://arxiv.org/abs/2612.47360v1",
+      "date": "2026-12-29",
+      "published_at": "2026-12-29T20:58:00.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "defense"
+      ],
+      "excerpt": "Formal verification frameworks for mechanics, physical design, and quantum computation certify analytical laws inside theorem provers while evaluating artifacts in numerical simulators.",
+      "first_seen": "2026-12-31T03:43:58.409Z"
+    },
     {
       "source": "netsec",
       "title": "Benchmark Choices Can Reverse Detector Rankings: A Measurement Study of Network Intrusion Detection",
@@ -1388,36 +1479,6 @@
       "first_seen": "2026-12-04T11:33:18.307Z"
     },
     {
-      "source": "netsec",
-      "title": "QuickSign: Translating Network Intrusion Detection Models into Signature Rules",
-      "url": "https://arxiv.org/abs/2612.02701v1",
-      "date": "2026-12-01",
-      "published_at": "2026-12-01T20:10:18.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "defense"
-      ],
-      "excerpt": "Neural Networks (NNs) are state-of-the-art in Network Intrusion Detection Systems (NIDSs).",
-      "first_seen": "2026-12-04T11:33:18.307Z"
-    },
-    {
-      "source": "netsec",
-      "title": "QuickSign: Translating Network Intrusion Detection Models into Signature Rules",
-      "url": "https://arxiv.org/abs/2612.02701v2",
-      "date": "2026-12-01",
-      "published_at": "2026-12-01T20:10:18.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "defense"
-      ],
-      "excerpt": "Neural Networks (NNs) are state-of-the-art in Network Intrusion Detection Systems (NIDSs).",
-      "first_seen": "2026-12-10T11:18:25.273Z"
-    },
-    {
       "source": "wireless",
       "title": "Heracles: An AI-Enabled Hybrid Cyber Range for OT Security",
       "url": "https://arxiv.org/abs/2612.01987v1",
@@ -1431,21 +1492,6 @@
         "wireless"
       ],
       "excerpt": "An autonomous defender can isolate a device on an industrial network while the physical process continues to operate at an unintended setpoint.",
-      "first_seen": "2026-12-02T18:15:28.066Z"
-    },
-    {
-      "source": "netsec",
-      "title": "DiffuVader: Validity-Constrained Discrete Diffusion for Flow-Level NIDS Red Teaming",
-      "url": "https://arxiv.org/abs/2612.01796v1",
-      "date": "2026-12-01",
-      "published_at": "2026-12-01T13:35:20.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "defense"
-      ],
-      "excerpt": "Machine-learning-based network intrusion detection systems (NIDS) are increasingly evaluated with synthetic adversarial traffic, yet reported evasion rates often do not distinguish between structurally infeasible flow…",
       "first_seen": "2026-12-02T18:15:28.066Z"
     },
     {
@@ -1507,21 +1553,6 @@
       ],
       "excerpt": "In this article, we introduce a novel quantum algorithm that exploits multipartite entanglement to enable one group of participants, the Senders, to collectively convey information…",
       "first_seen": "2026-12-02T18:15:28.066Z"
-    },
-    {
-      "source": "netsec",
-      "title": "Energy-Aware Intrusion Detection Granularity for IoT Gateways",
-      "url": "https://arxiv.org/abs/2612.02529v1",
-      "date": "2026-12-01",
-      "published_at": "2026-12-01T07:37:40.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "defense"
-      ],
-      "excerpt": "As IoT deployments grow, network intrusion detection has become critical to edge security, and a gateway detector can output a binary alarm, an attack family,…",
-      "first_seen": "2026-12-04T11:33:18.307Z"
     },
     {
       "source": "wireless",
@@ -1864,38 +1895,6 @@
       ],
       "excerpt": "This article extends the 2023 preprint \\emph{A brief introduction to satellite communications for Non-Terrestrial Networks (NTN)} (\\href{https://arxiv.org/abs/2305.04590v1}{arXiv:2305.04590v1}) with a revision of its foundations, tables and…",
       "first_seen": "2026-11-20T04:00:16.146Z"
-    },
-    {
-      "source": "wireless",
-      "title": "Slice Isolation-as-a-Service: An Isolation Mechanism to Proactively Defend Cross-Slice Attacks in 5G-Advanced and Beyond",
-      "url": "https://arxiv.org/abs/2611.23826v1",
-      "date": "2026-11-18",
-      "published_at": "2026-11-18T04:26:33.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "protocol",
-        "wireless"
-      ],
-      "excerpt": "As cellular networks transition toward 5G-Advanced and Sixth Generation (6G) architectures, Network Slicing (NS) remains essential for multiplexing heterogeneous services over shared physical infrastructure.",
-      "first_seen": "2026-11-19T04:14:31.294Z"
-    },
-    {
-      "source": "wireless",
-      "title": "Provable Mixing Properties of Parallel Mixnets Revisited",
-      "url": "https://arxiv.org/abs/2611.22732v1",
-      "date": "2026-11-17",
-      "published_at": "2026-11-17T13:02:51.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "routing",
-        "privacy"
-      ],
-      "excerpt": "A mix-network (mixnet) is a routing network that breaks source-to-destination message trackability by indistinguishably mixing the routes of concurrently transmitted messages, thus providing anonymity to…",
-      "first_seen": "2026-11-18T04:25:51.358Z"
     }
   ]
 }
