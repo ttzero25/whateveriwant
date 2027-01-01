@@ -1,6 +1,6 @@
 {
   "automation_enabled": true,
-  "attempted_at": "2026-12-31T03:43:30.854Z",
+  "attempted_at": "2027-01-01T03:49:40.200Z",
   "sources": [
     {
       "id": "ros",
@@ -11,14 +11,14 @@
         "Open Robotics 커뮤니티 · security 태그",
         "Open Robotics community · security tag"
       ],
-      "attempted_at": "2026-12-31T03:43:30.854Z",
-      "last_success": "2026-12-31T03:43:30.854Z",
+      "attempted_at": "2027-01-01T03:49:40.200Z",
+      "last_success": "2027-01-01T03:49:40.200Z",
       "status": "ok",
       "endpoints": [
         {
           "url": "https://discourse.openrobotics.org/tag/security.rss",
           "status": "ok",
-          "last_success": "2026-12-31T03:43:30.854Z"
+          "last_success": "2027-01-01T03:49:40.200Z"
         }
       ],
       "count": 31
@@ -32,14 +32,14 @@
         "ROS·로봇 보안 관련 프리프린트",
         "Preprints on ROS and robotics security"
       ],
-      "attempted_at": "2026-12-31T03:43:30.854Z",
-      "last_success": "2026-12-31T03:43:30.854Z",
+      "attempted_at": "2027-01-01T03:49:40.200Z",
+      "last_success": "2027-01-01T03:49:40.200Z",
       "status": "ok",
       "endpoints": [
         {
           "url": "https://export.arxiv.org/api/query?search_query=%28ti%3Arobot+OR+ti%3Arobotics+OR+all%3A%22Robot+Operating+System%22+OR+all%3A%22ROS+2%22+OR+all%3ASROS2%29+AND+%28all%3Asecurity+OR+all%3Aattack+OR+all%3Aadversarial+OR+all%3Aintrusion+OR+all%3Aspoofing+OR+all%3Avulnerability%29&start=0&max_results=60&sortBy=submittedDate&sortOrder=descending",
           "status": "ok",
-          "last_success": "2026-12-31T03:43:30.854Z"
+          "last_success": "2027-01-01T03:49:40.200Z"
         }
       ],
       "count": 60
@@ -53,20 +53,68 @@
         "자율주행·차량·센서 보안 프리프린트",
         "Preprints on autonomous vehicles and sensor security"
       ],
-      "attempted_at": "2026-12-31T03:43:30.854Z",
-      "last_success": "2026-12-31T03:43:30.854Z",
+      "attempted_at": "2027-01-01T03:49:40.200Z",
+      "last_success": "2027-01-01T03:49:40.200Z",
       "status": "ok",
       "endpoints": [
         {
           "url": "https://export.arxiv.org/api/query?search_query=%28all%3A%22autonomous+driving%22+OR+all%3A%22autonomous+vehicle%22+OR+all%3A%22connected+vehicle%22+OR+all%3A%22in-vehicle%22+OR+all%3ALiDAR%29+AND+%28all%3Asecurity+OR+all%3Aattack+OR+all%3Aadversarial+OR+all%3Aintrusion+OR+all%3Aspoofing+OR+all%3Avulnerability%29&start=0&max_results=60&sortBy=submittedDate&sortOrder=descending",
           "status": "ok",
-          "last_success": "2026-12-31T03:43:30.854Z"
+          "last_success": "2027-01-01T03:49:40.200Z"
         }
       ],
       "count": 60
     }
   ],
   "items": [
+    {
+      "source": "robotics",
+      "title": "Learning transferable aerodynamic laws across heterogeneous flapping-wing platforms: from simulation to a dynamically scaled robotic wing",
+      "url": "https://arxiv.org/abs/2612.50116v1",
+      "date": "2026-12-31",
+      "published_at": "2026-12-31T09:23:01.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "security"
+      ],
+      "excerpt": "Model-based control, estimation and design of flapping-wing robots require instantaneous aerodynamic force models, yet identifying one on a new platform demands intrusive force measurement in…",
+      "first_seen": "2027-01-01T03:49:40.200Z"
+    },
+    {
+      "source": "autonomy",
+      "title": "Privacy-Preserving Control of Vehicle Platoon Target State Using Encryption and Information Separation",
+      "url": "https://arxiv.org/abs/2612.49596v1",
+      "date": "2026-12-31",
+      "published_at": "2026-12-31T02:20:00.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "security",
+        "autonomy",
+        "sensors"
+      ],
+      "excerpt": "In vehicle platoon control, cybersecurity measures are becoming increasingly important.",
+      "first_seen": "2027-01-01T03:49:40.200Z"
+    },
+    {
+      "source": "autonomy",
+      "title": "Separating Detection and Dissemination Agents for V2X Misbehavior Alerts Without a Roadside Unit",
+      "url": "https://arxiv.org/abs/2612.48833v1",
+      "date": "2026-12-30",
+      "published_at": "2026-12-30T16:45:56.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "security",
+        "autonomy"
+      ],
+      "excerpt": "When no roadside unit is in reach, connected vehicles that detect misbehavior have to warn each other directly over V2V, and each receiver must decide…",
+      "first_seen": "2027-01-01T03:49:40.200Z"
+    },
     {
       "source": "autonomy",
       "title": "Saliency-Guided Dual Watermarking in Multi-Resolution 3D Meshes for Secure HD Map Transmission in V2X Networks",
@@ -1432,38 +1480,6 @@
       "first_seen": "2026-12-01T11:53:33.956Z"
     },
     {
-      "source": "autonomy",
-      "title": "WorldOcc: A Real-Time Occupancy Simulator Towards Closed-Loop Evaluation with Diverse and Learnable Traffic Behaviors",
-      "url": "https://arxiv.org/abs/2611.36881v1",
-      "date": "2026-11-27",
-      "published_at": "2026-11-27T04:27:21.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "security",
-        "autonomy"
-      ],
-      "excerpt": "Closed-loop simulation for autonomous driving has garnered widespread attention in recent years, yet, to our knowledge, no occupancy simulator is at once real-time, high-fidelity, long-horizon,…",
-      "first_seen": "2026-12-01T11:53:33.956Z"
-    },
-    {
-      "source": "autonomy",
-      "title": "Fluid Antenna-Enabled Secure UAV Communication Systems Under Uncertain Eavesdropper Locations",
-      "url": "https://arxiv.org/abs/2611.35898v1",
-      "date": "2026-11-26",
-      "published_at": "2026-11-26T10:53:44.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "security",
-        "autonomy"
-      ],
-      "excerpt": "Conventional uncrewed aerial vehicle (UAV)-enabled secure communication systems generally rely on fixed-position antennas (FPAs), which limit antenna-level spatial reconfigurability and the available degrees of freedom…",
-      "first_seen": "2026-11-30T04:16:21.330Z"
-    },
-    {
       "source": "robotics",
       "title": "One Patch, Many Policies: Object-Associated Physical Patch Attacks on Robotic Manipulation",
       "url": "https://arxiv.org/abs/2611.34360v1",
@@ -1972,21 +1988,6 @@
       ],
       "excerpt": "When a team of robots delegates planning and mutual trust to LLM agents, a single compromised robot can corrupt the shared outcome.",
       "first_seen": "2026-10-06T03:01:34.197Z"
-    },
-    {
-      "source": "robotics",
-      "title": "Building Trustworthy Household Robots through Open-World Safety",
-      "url": "https://arxiv.org/abs/2610.14034v1",
-      "date": "2026-10-01",
-      "published_at": "2026-10-01T05:51:27.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "security"
-      ],
-      "excerpt": "Foundation models are expanding robot capabilities, enabling robots to handle more diverse objects, follow sophisticated instructions, and operate in complex environments.",
-      "first_seen": "2026-10-14T01:55:20.377Z"
     },
     {
       "source": "ros",
