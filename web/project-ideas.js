@@ -437,6 +437,25 @@ export const generalIdeas=[
 
 export const ideas=[...trackIdeas,...generalIdeas];
 
+const starterIds=new Set(['reading-agent','revision-loop','effect-replay','refusal','tabular-race','bike-forecast','sensor-sync','dns','redaction','paper-map']);
+const advancedIds=new Set(['report-lineage','red-blue-arena','flag-puzzle','rag','shape-unet','movie-picks','tiny-student','image-search','reward','flow']);
+export const difficulty=idea=>starterIds.has(idea.id)?'starter':advancedIds.has(idea.id)?'advanced':'intermediate';
+
+export function dailyOptions(picks,rows,agents,offset){
+ const selected=new Map();
+ let hasMore=false;
+ for(const pick of picks){
+  const options=rows.filter(({idea})=>agents?idea.agentType===pick.agentType:idea.group===pick.group);
+  if(!options.length)continue;
+  const first=options.findIndex(row=>row.idea.id===pick.id);
+  if(first>0)options.unshift(...options.splice(first,1));
+  const {idea}=options[offset%options.length];
+  selected.set(idea.id,idea.id===pick.id?pick:{id:idea.id});
+  if(options.length>1)hasMore=true;
+ }
+ return {selected,hasMore};
+}
+
 function uniqueEntries(entries){
  const seen=new Set();
  return entries.filter(entry=>{

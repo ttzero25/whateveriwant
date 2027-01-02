@@ -25,6 +25,10 @@ try{
  await page.locator('#robotics-feed').evaluate(el=>el.scrollIntoView({block:'start'}));await page.screenshot({path:'.preview/unified-robotics-desktop.png'});
  await page.locator('#theme-toggle').click();for(const width of [390,320]){await page.setViewportSize({width,height:844});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));}
  await page.locator('#robotics-feed').evaluate(el=>el.scrollIntoView({block:'start'}));await page.screenshot({path:'.preview/unified-robotics-mobile.png'});
- await page.locator('.archive-sources summary').click();assert.equal(await page.locator('.archive-sources a').count(),14);
+ const data=await (await page.request.get(new URL('robotics-security.json',base).href)).json();
+ const sources=[...data.sources,...data.archive.sources];
+ assert.ok(data.sources.length&&data.archive.sources.length);
+ await page.locator('.archive-sources summary').click();
+ assert.deepEqual(await page.locator('.archive-sources a').evaluateAll(links=>links.map(link=>link.getAttribute('href'))),sources.map(source=>source.home||source.url));
  assert.deepEqual(errors,[]);console.log('PASS: unified card list, search and source/year/topic/type filters, chronology, pagination, languages, mobile and source status');
 }finally{await browser.close();}

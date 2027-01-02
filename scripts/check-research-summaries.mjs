@@ -19,6 +19,11 @@ try{
  await page.locator('[data-preset=featured]').click();await page.locator('#feed-search').fill('잔차');
  assert.match(await page.locator('.research-item h3').first().innerText(),/Residual/);
  await page.locator('[data-language=en]').click();await page.waitForSelector('.research-item');
+ assert.equal(await page.locator('#feed-search').inputValue(),'잔차');
+ assert.equal(await page.locator('#feed-kind').inputValue(),'featured');
+ assert.match(await page.locator('.research-item h3').first().innerText(),/Residual/);
+ assert.match(await page.locator('.research-item .research-tldr').first().innerText(),/AI summary/);
+ await page.locator('#feed-reset').click();
  assert.match(await page.locator('.research-item .research-tldr').first().innerText(),/Original excerpt/);
  await page.locator('[data-preset=featured]').click();
  assert.match(await page.locator('.research-item .research-tldr').first().innerText(),/AI summary/);

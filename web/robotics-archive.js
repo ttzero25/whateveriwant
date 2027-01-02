@@ -1,4 +1,5 @@
 import {renderTLDR} from './research-tldr.js';
+import {rememberView,restoreFilters} from './view-state.js';
 import {aiTopics,aiPaperTags} from './ai-topics.js';
 import {loadBookmarks,mergeBookmarks,setBookmark,snapshot} from './bookmark-store.js';
 const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -92,6 +93,7 @@ function setupUnifiedFeed(container,data,lang,config){
  function update(reset=true){
   const bookmarks=loadBookmarks();
   if(reset)visible=24;
+  rememberView({...state,visible});
   const candidates=state.bookmarked?[...bookmarks.values()].map(entry=>records.get(entry.entry_id)||(entry.watch===container.id&&inScope(entry)?entry:null)).filter(Boolean)
    .sort((left,right)=>right.year-left.year||(right.date||'').localeCompare(left.date||'')):items;
   const matches=filterUnified(candidates,state);
@@ -143,7 +145,8 @@ function setupUnifiedFeed(container,data,lang,config){
   }
   container.parentElement.querySelector('.research-intro').append(shortcuts);
  }
- update();
+ visible=restoreFilters(container,'feed',state);
+ update(false);
 }
 
 export function setupAgentFeed(container,data,lang){

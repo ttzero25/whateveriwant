@@ -1,5 +1,7 @@
 import {feedEntries,researchCard,allLabels} from './robotics-archive.js';
-import {mergeBookmarks,parseBookmarks,readBookmarks,serializeBookmarks,setBookmark,snapshot,syncBookmarkFile} from './bookmark-store.js';
+import {mergeBookmarks,readBookmarks,serializeBookmarks,setBookmark,snapshot,syncBookmarkFile} from './bookmark-store.js';
+import {exportPersonal,parseBackup,restorePersonal} from './personal-backup.js';
+import {mountPapers} from './study.js';
 import {recommendPapers} from './paper-recommendations.js';
 import {loadResearch} from './research.js';
 import {loadRobotics} from './robotics.js';
@@ -72,8 +74,9 @@ export async function renderBookmarks(main,lang){
  main.innerHTML=`<section class="research-intro"><div class="eyebrow">BOOKMARKS</div><h1>${t('북마크','Bookmarks')}</h1>
   <p>${t('AI·ROS·네트워크에서 저장한 글은 수집 목록이 바뀌어도 이 브라우저에 남습니다. 기기를 옮기거나 사이트 데이터를 지우기 전에 백업하세요.','Saved AI, ROS and network entries stay in this browser even after feed updates. Back them up before changing devices or clearing site data.')}</p>
   <div class="watch-reading"><a href="#/projects/saved">${t('북마크로 토이 프로젝트 추천받기','Get project ideas from your bookmarks')} →</a></div>
-  <div class="bookmark-tools"><button class="chip" id="export-bookmarks">${t('백업 다운로드','Download backup')}</button><button class="chip" id="import-bookmarks">${t('백업 불러오기','Import backup')}</button><input type="file" id="bookmark-file" accept=".json,application/json" hidden></div>
-  ${window.showOpenFilePicker?`<details class="bookmark-file-sync"><summary>${t('다른 기기와 파일로 동기화','Sync via a shared file')}</summary>
+  <div class="bookmark-tools"><button class="chip active" id="export-personal">${t('통합 백업 다운로드','Download personal backup')}</button><button class="chip" id="import-bookmarks">${t('백업 불러오기','Import backup')}</button><button class="chip" id="export-bookmarks">${t('북마크만 다운로드','Bookmarks only')}</button><input type="file" id="bookmark-file" accept=".json,application/json" hidden></div>
+  <small>${t('통합 백업은 북마크, 프로젝트 상태·메모, 방문 당시 추천과 학습 기록을 담은 평문 파일입니다. 불러올 때 중복된 기록은 이 브라우저의 내용을 우선합니다.','Personal backups are plain text and include bookmarks, projects, notes, local picks and learning history. Existing local records take precedence on import.')}</small>
+  ${window.showOpenFilePicker?`<details class="bookmark-file-sync"><summary>${t('다른 기기와 파일로 동기화 · 북마크 전용','Sync via a shared file · Bookmarks only')}</summary>
    <p>${t('개인 클라우드 폴더에 백업을 저장한 뒤 각 기기에서 같은 JSON을 선택하세요. 실행할 때마다 이 브라우저와 파일에 누락된 항목을 추가합니다. 삭제는 공유하지 않아 지운 항목이 다시 나타날 수 있습니다.','Save a backup in a private synced folder. On each device, choose that same JSON file to merge missing entries both ways. Deletions do not sync, so removed items may return.')}</p>
    <button class="chip" id="sync-bookmarks">${t('백업 파일 선택 및 병합','Choose backup and merge')}</button></details>`:''}
   <small role="status" id="bookmark-status"></small></section>
@@ -109,6 +112,7 @@ export async function renderBookmarks(main,lang){
   if(!saved.length){container.replaceChildren();return;}
   container.innerHTML=`<div class="section-head"><h2>${t('저장한 글','Saved entries')}</h2><span aria-live="polite">${t(`${saved.length}개 항목`,`${saved.length} entries`)}</span></div><div id="bookmark-results" class="research-results">${saved.filter(entry=>entry.title).map(entry=>researchCard(entry,entry.name,allLabels,lang,true)).join('')}</div>`;
   const results=container.querySelector('#bookmark-results');
+  mountPapers(results,t);
   for(const entry of saved)if(!entry.title)results.append(unresolvedCard(entry.entry_id,t));
  }
  async function refresh(){
@@ -166,14 +170,17 @@ export async function renderBookmarks(main,lang){
   const button=event.target.closest('.bookmark-toggle');if(!button)return;
   try{setBookmark(button.dataset.id,null);status.textContent='';refresh();}catch{status.textContent=storageError;}
  });
- download.addEventListener('click',()=>{
+ function downloadBackup(personal){
   try{
    const link=document.createElement('a');
-   link.href=URL.createObjectURL(new Blob([serializeBookmarks(readBookmarks())],{type:'application/json'}));
-   link.download=`whateveriwant-bookmarks-${new Date().toISOString().slice(0,10)}.json`;
+   const content=personal?exportPersonal():serializeBookmarks(readBookmarks());
+   link.href=URL.createObjectURL(new Blob([content],{type:'application/json'}));
+   link.download=`whateveriwant-${personal?'personal':'bookmarks'}-${new Date().toISOString().slice(0,10)}.json`;
    link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
   }catch{status.textContent=storageError;}
- });
+ }
+ download.addEventListener('click',()=>downloadBackup(false));
+ main.querySelector('#export-personal').addEventListener('click',()=>downloadBackup(true));
  main.querySelector('#import-bookmarks').addEventListener('click',()=>file.click());
  const sync=main.querySelector('#sync-bookmarks');
  sync?.addEventListener('click',async()=>{
@@ -192,12 +199,18 @@ export async function renderBookmarks(main,lang){
  file.addEventListener('change',async()=>{
   const selected=file.files[0];if(!selected)return;
   file.value='';
-  let entries;
-  try{entries=parseBookmarks(await selected.text());}
+  let backup;
+  try{backup=parseBackup(await selected.text());}
   catch{status.textContent=t('올바른 북마크 백업 파일이 아닙니다.','Invalid bookmark backup.');return;}
   try{
-   const added=mergeBookmarks(entries.values());
-   status.textContent=t(`기존 목록을 유지하고 ${added}개를 추가했습니다.`,`Kept existing bookmarks and added ${added}.`);
+   if(!file.isConnected)return;
+   if(backup.learning){
+    restorePersonal(backup);
+    status.textContent=t('통합 백업을 복원했습니다. 기존 기록은 유지했어요.','Personal backup restored. Existing records were kept.');
+   }else{
+    const added=mergeBookmarks(backup.bookmarks.values());
+    status.textContent=t(`기존 목록을 유지하고 ${added}개를 추가했습니다.`,`Kept existing bookmarks and added ${added}.`);
+   }
    await refresh();
   }catch{status.textContent=storageError;}
  });

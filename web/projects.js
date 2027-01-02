@@ -1,10 +1,12 @@
 import {readBookmarks} from './bookmark-store.js';
 import {loadCatalog,recoverBookmarks} from './bookmarks.js';
-import {rankProjects,byTrend,tracks,agentTypes,ideas,trackIdeas,generalIdeas,dailyDigest} from './project-ideas.js';
-import {pastProjects,readProgress,setProgress} from './project-store.js';
+import {rankProjects,byTrend,tracks,agentTypes,ideas,trackIdeas,generalIdeas,dailyDigest,dailyOptions,difficulty} from './project-ideas.js';
+import {currentView,rememberView} from './view-state.js';
+import {pastProjects,readProgress,setProgress,rememberAlternatives} from './project-store.js';
 import {seoulDay} from './daily-updates.js';
 
 const groups={ai:['AI · ML','AI & ML'],robotics:['로봇 · 차량','Robotics & vehicles'],network:['네트워크 · 보안','Network & security']};
+const levels={starter:['초급','Beginner'],intermediate:['중급','Intermediate'],advanced:['고급','Advanced']};
 
 async function loadDigest(){
  const response=await fetch('./security-projects.json',{cache:'no-cache',signal:AbortSignal.timeout(10000)});
@@ -56,13 +58,14 @@ function projectCard({idea,sources,recent},mode,translate,pick,status){
  const why=personalized?translate(`★ 북마크 ${sources.length}건`,`★ Saved: ${sources.length}`):recent.length?trend:translate('기본 제안','Starter idea');
  const label=historical?translate('지난 추천','Past pick'):pick?translate('일일 추천','Daily pick'):translate(...(tracks[idea.group]||groups[idea.group]));
  const subtype=idea.agentType?` · ${translate(...agentTypes[idea.agentType])}`:'';
- card.innerHTML=`<div class="project-meta"><strong>${label}${subtype}</strong><span>${translate(`약 ${idea.hours}시간`,`~${idea.hours} h`)}</span><span>${idea.stack}</span></div>
+ card.innerHTML=`<div class="project-meta"><strong>${label}${subtype}</strong><span>${translate(...levels[difficulty(idea)])} · ${translate(`약 ${idea.hours}시간`,`~${idea.hours} h`)}</span><span>${idea.stack}</span></div>
   <h3 class="project-title">${translate(...idea.title)}</h3><p>${translate(...idea.brief)}</p>
   <div class="project-reason"><strong>${why}</strong>${personalized&&recent.length?`<span>${trend}</span>`:''}
    <div class="project-actions" role="group" aria-label="${translate('프로젝트 상태','Project status')}">
     <button type="button" class="chip project-progress" data-status="progress"></button>
     <button type="button" class="chip project-complete" data-status="completed"></button>
    </div></div>
+  <a class="work-open" href="#/projects/work/${idea.id}">${translate('작업 공간 열기','Open workspace')} →</a>
   <details><summary>${translate('실험 계획 보기','Experiment plan')}</summary>
    ${idea.lens?`<h4>${translate('논문에서 가져온 아이디어','From paper to experiment')}</h4><p>${translate(...idea.lens)}</p>`:''}
    <h4>${translate('첫 구현','First build')}</h4><p>${translate(...idea.start)}</p>
@@ -95,7 +98,7 @@ function projectCard({idea,sources,recent},mode,translate,pick,status){
  return card;
 }
 
-function setupProgress(results,ranked,translate){
+function setupProgress(results,ranked,translate,onChange){
  const panel=results.querySelector('.progress-panel');
  const message=results.querySelector('#progress-error');
  let current=new Map();
@@ -134,6 +137,7 @@ function setupProgress(results,ranked,translate){
   try{current=setProgress(id,current.get(id)===status?null:status);}catch{message.hidden=false;return;}
   message.hidden=true;
   refresh();
+  onChange();
   for(const toggle of results.querySelectorAll(`[data-project="${id}"] [data-status]`))progressLabel(toggle,current.get(id),translate);
   if(!button.isConnected){
    const target=panel.querySelector(`#project-progress [data-id="${id}"]>summary, #project-completed:not([hidden])>summary`)
@@ -206,13 +210,25 @@ export async function renderProjects(main,lang,section){
    ${archive?`<label>${translate('분야','Topic')}<select id="project-topic"><option value="all">${translate('전체','All')}</option>${Object.entries(groups).map(([key,label])=>`<option value="${key}">${translate(...label)}</option>`).join('')}</select></label>`:`<span id="project-date"></span><label class="project-history" hidden>${translate('추천일','Picks')}<select id="project-day"></select> KST</label>`}
    <label class="project-bookmark" hidden>${translate('기준 글','Seed')}<select id="project-bookmark"><option value="">${translate('모든 북마크','All bookmarks')}</option></select></label></div>
   <div class="project-status"><span role="status" id="project-count"></span><details><summary>${translate('추천 기준','How this works')}</summary><p>${methodology} ${translate('북마크는 이 브라우저에서 원 논문·제목·태그 순으로 비교합니다. 최근 연구는 30일(UTC) 안에 게시·공고된 논문의 제목을 자동 매칭해 중복 없이 많은 순으로 표시합니다.','Bookmarks are matched locally by reference, title and tags. Recent research ranks topics by distinct title matches published or announced in the past 30 days (UTC).')}</p></details></div>
+  <div class="archive-filters project-options">
+   <label>${translate('난이도','Difficulty')} <select id="project-level"><option value="">${translate('전체','All')}</option>${Object.entries(levels).map(([key,label])=>`<option value="${key}">${translate(...label)}</option>`).join('')}</select></label>
+   <label>${translate('소요 시간','Duration')} <select id="project-hours"><option value="">${translate('전체','All')}</option>${[3,4,5,6].map(hours=>`<option value="${hours}">${translate(`${hours}시간 이내`,`Up to ${hours}h`)}</option>`).join('')}</select></label>
+   <div class="daily-options">
+    <label><input type="checkbox" id="skip-progress" checked> ${translate('진행 중 제외','Skip in progress')}</label>
+    <label><input type="checkbox" id="skip-completed" checked> ${translate('완료 제외','Skip completed')}</label>
+    <button class="chip" id="next-projects">${translate('다른 추천','Other picks')} ↻</button>
+   </div>
+  </div>
   <div class="research-results" id="project-list"></div>
   ${archive?'':`<div class="watch-reading"><a href="#/projects/archive">${translate('일반 프로젝트 모음 · AI, 로봇, 네트워크','General projects · AI, robotics and networking')} →</a></div>`}`;
- const statusOf=setupProgress(results,ranked,translate);
+ const statusOf=setupProgress(results,ranked,translate,()=>{if(mode==='daily'){offset=0;update();}});
  const day=results.querySelector('#project-day');
  if(daily){
   for(const [key,entry] of past){
-   const label=key===entry.day?entry.day:`${entry.day} · ${translate('방문 당시','As seen')}`;
+   const extra=key.endsWith(':alternatives');
+   if(extra&&!(agents?entry.agentPicks:entry.picks).some(pick=>!single||trackIdeas.find(idea=>idea.id===pick.id)?.group===section))continue;
+   const suffix=extra?translate('다른 추천','Other picks'):translate('방문 당시','As seen');
+   const label=key===entry.day?entry.day:`${entry.day} · ${suffix}`;
    day.add(new Option(label,key));
   }
   day.addEventListener('change',update);
@@ -223,8 +239,28 @@ export async function renderProjects(main,lang,section){
  const seed=results.querySelector('#project-bookmark');
  const typeButtons=results.querySelectorAll('[data-agent-type]');
  bookmarks.forEach((entry,index)=>seed.add(new Option(entry.title,String(index))));
- let mode=section==='saved'?'saved':archive||single?'all':'daily';
+ const savedView=currentView();
+ let mode=Object.hasOwn(filters,savedView.mode)?savedView.mode:section==='saved'?'saved':archive||single?'all':'daily';
+ if(unreadable&&mode==='saved')mode=single||archive?'all':'daily';
+ const level=results.querySelector('#project-level'),hours=results.querySelector('#project-hours');
+ const progress=results.querySelector('#skip-progress'),completed=results.querySelector('#skip-completed');
+ const next=results.querySelector('#next-projects');
+ for(const input of [topic,day,level,hours]){
+  if(input===day&&mode!=='history'&&savedView.date!==today)continue;
+  if(input&&[...input.options].some(option=>option.value===savedView[input.id]))input.value=savedView[input.id];
+ }
+ const savedIndex=bookmarks.findIndex(entry=>entry.entry_id===savedView.seed);
+ if(savedIndex>=0)seed.value=String(savedIndex);
+ progress.checked=savedView.progress!==false;
+ completed.checked=savedView.completed!==false;
+ let offset=savedView.date===today?savedView.offset||0:0;
+ next.addEventListener('click',()=>{offset++;update();});
+ for(const input of [level,hours,progress,completed])input.addEventListener('change',()=>{offset=0;update();});
  function update(){
+  rememberView({mode,date:today,offset,seed:bookmarks[seed.value]?.entry_id,progress:progress.checked,completed:completed.checked,
+   'project-level':level.value,'project-hours':hours.value,'project-day':day?.value,'project-topic':topic?.value});
+  results.querySelector('.daily-options').hidden=mode!=='daily';
+  results.querySelector('.project-options').hidden=mode==='history';
   seed.parentElement.hidden=mode!=='saved'||bookmarks.length<2;
   if(day){
    day.parentElement.hidden=mode!=='history'||!past.size;
@@ -234,14 +270,29 @@ export async function renderProjects(main,lang,section){
   const active=single?section:topic?.value||'all';
   const selected=mode==='history'?past.get(day.value):mode==='all'||mode==='daily'?daily:null;
   const featured=agents?selected?.agentPicks:selected?.picks;
-  const picks=new Map(featured?.map(pick=>[pick.id,pick]));
-  const matches=rows.filter(row=>{
+  let picks=new Map(featured?.map(pick=>[pick.id,pick]));
+  let matches=rows.filter(row=>{
    if(active!=='all'&&row.idea.group!==active)return false;
    if(agents&&agentType!=='all'&&row.idea.agentType!==agentType)return false;
-   if(mode==='daily'||mode==='history')return picks.has(row.idea.id);
+   if(mode==='history')return picks.has(row.idea.id);
+   if(level.value&&level.value!==difficulty(row.idea)||hours.value&&row.idea.hours>Number(hours.value))return false;
+   if(mode==='daily'){
+    const status=statusOf(row.idea.id);
+    return !(progress.checked&&status==='progress'||completed.checked&&status==='completed');
+   }
    if(mode==='saved')return row.sources.length;
    return mode!=='recent'||row.recent.length;
   });
+  if(mode==='daily'){
+   const options=dailyOptions(featured,matches,agents,offset);
+   picks=options.selected;
+   next.disabled=!options.hasMore;
+   matches=matches.filter(row=>picks.has(row.idea.id));
+   if(!storageError&&matches.some(row=>!featured.some(pick=>pick.id===row.idea.id))){
+    try{rememberAlternatives(today,matches,agents);}
+    catch{results.querySelector('#progress-error').hidden=false;}
+   }
+  }
   if(mode==='recent')matches.sort(byTrend);
   if(single&&mode==='all')matches.sort((left,right)=>Number(picks.has(right.idea.id))-Number(picks.has(left.idea.id)));
   for(const button of typeButtons)button.setAttribute('aria-pressed',String(button.dataset.agentType===agentType));
@@ -263,6 +314,7 @@ export async function renderProjects(main,lang,section){
   list.classList.toggle('one-track',!archive&&list.childElementCount===1);
   if(matches.length)return;
   const message=mode==='history'?translate('아직 지난 추천이 없어요. 날짜가 바뀌면 오늘의 추천을 여기서 다시 볼 수 있어요.','No past picks yet. Today’s picks will be here tomorrow.'):
+   mode==='daily'||level.value||hours.value?translate('조건에 맞는 프로젝트가 없어요. 필터를 변경하거나 전체 주제를 살펴보세요.','No matching projects. Change the filters or browse all topics.'):
    mode==='saved'?translate('이 분야와 연결된 북마크가 없어요. Watch에서 관심 있는 글에 ☆를 눌러 보세요.','No bookmarks match this topic. Save a Watch entry with ☆ to get started.'):translate('최근 30일간 일치하는 논문이 없어요. 전체 주제에서 기본 실험을 살펴보세요.','No matching papers in the last 30 days. Choose All topics for starter ideas.');
   list.innerHTML=`<div class="empty">${message}</div>`;
  }

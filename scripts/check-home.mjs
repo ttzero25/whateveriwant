@@ -35,6 +35,8 @@ try{
   }
   await page.screenshot({path:`.preview/home-updates-${width}.png`,fullPage:true});
   await page.locator('#search').fill('CAN');await page.waitForSelector('.doc-card');
+  assert.ok(await page.locator('#home-today').isHidden());
+  assert.ok((await page.locator('#home-search-results').boundingBox()).y<500);
   assert.equal(await page.locator('.doc-card[href="#/network/can-bus"]').count(),1);
   await page.locator('#search').fill('zz-no-match-9911');assert.equal(await page.locator('.doc-card').count(),0);
   await page.locator('#search').fill('');assert.equal(await page.locator('#home-search-results').isVisible(),false);

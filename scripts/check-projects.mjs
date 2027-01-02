@@ -26,9 +26,19 @@ async function checkProjectHistory(digest){
  assert.equal(await days.inputValue(),dates[0]);
  assert.deepEqual(await ids(),digest.history[dates[0]].picks);
  await days.selectOption(dates.at(-1));
+ await page.reload();await days.waitFor();
+ assert.equal(await days.inputValue(),dates.at(-1));
  assert.deepEqual(await ids(),digest.history[dates.at(-1)].picks);
  await page.locator('[data-mode=daily]').click();
+ assert.ok(!(await ids()).includes(digest.picks[0].id));
+ await page.locator('#skip-progress').uncheck();
  const initial=await ids();
+ await page.locator('#next-projects').click();
+ const alternatives=await ids();
+ assert.ok(alternatives.length&&alternatives.every(id=>!initial.includes(id)));
+ await page.locator('#project-hours').selectOption('3');
+ assert.ok((await ids()).every(id=>trackIdeas.find(idea=>idea.id===id).hours<=3));
+ await page.locator('#project-hours').selectOption('');
  const progress=list.locator('.project-progress').first();
  assert.equal(await progress.getAttribute('aria-pressed'),'true');
  assert.equal(await panel.locator('summary').innerText(),await list.locator('.project-title').first().innerText());
@@ -37,6 +47,8 @@ async function checkProjectHistory(digest){
  await panel.locator('summary').click();
  await panel.locator('.project-complete').click();
  assert.ok(await panel.isHidden());
+ assert.ok(!(await ids()).includes(initial[0]));
+ await page.locator('#skip-completed').uncheck();
  assert.equal(await progress.getAttribute('aria-pressed'),'false');
  assert.equal(await complete.innerText(),'✓ 완료');
  assert.equal(await completed.locator('h2').innerText(),'완료한 프로젝트 1개');
@@ -48,6 +60,10 @@ async function checkProjectHistory(digest){
  await history.click();
  assert.equal(await days.inputValue(),digest.day);
  assert.deepEqual(await ids(),initial);
+ await days.selectOption(`${digest.day}:alternatives`);
+ const archived=await ids();
+ assert.ok(alternatives.every(id=>archived.includes(id)));
+ await days.selectOption(digest.day);
  for(const pick of digest.picks){
   const links=list.locator(`[data-project="${pick.id}"] .project-papers a`);
   assert.deepEqual(await links.evaluateAll(anchors=>anchors.map(link=>link.getAttribute('href'))),[pick.paper.url,...(pick.related?[pick.related.url]:[])]);
@@ -152,6 +168,9 @@ try{
  assert.equal(new URL(page.url()).hash,'#/projects/agents/offensive');
  await page.reload();await first.waitFor();
  assert.equal(await typeButton('offensive').getAttribute('aria-pressed'),'true');
+ assert.equal(await page.locator('[data-mode=daily]').getAttribute('aria-pressed'),'true');
+ assert.equal(await cards.count(),1);
+ await page.locator('[data-mode=all]').click();
  assert.equal(await cards.count(),6);
  assert.equal(await cards.locator('.project-meta strong').filter({hasText:'Offensive'}).count(),6);
  assert.equal(await first.getAttribute('data-project'),digest.agentPicks.find(pick=>pick.agentType==='offensive').id);

@@ -181,6 +181,7 @@ for(const file of dataFiles){
  dataRev.set(file,`${file}?v=${hash}`);
 }
 const webFiles=['index.html','style.css','app.js','agents.js','projects.js','project-ideas.js','project-store.js','diagrams.js','theme.js','research.js','robotics.js','network-security.js','robotics-archive.js','ai-topics.js','bookmark-store.js','bookmarks.js','paper-recommendations.js','daily-updates.js','security-news.js','home-updates.js','research-tldr.js','translation.js'];
+webFiles.push('view-state.js','learning-store.js','personal-backup.js','workspace.js','study.js','search.js');
 const webContents=new Map(await Promise.all(webFiles.map(async file=>[file,await fs.readFile(path.join(root,'web',file),'utf8')])));
 const revision=createHash('sha256').update([...webContents.values(),...dataRev.values()].join('\0')).digest('hex').slice(0,12);
 const assetNames=new Map(webFiles.filter(file=>file!=='index.html').map(file=>[file,file.replace(/(\.[^.]+)$/,`.${revision}$1`)]));
