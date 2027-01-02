@@ -29,14 +29,20 @@ function downloadPlan(idea,papers,translate){
  link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
 }
 
-function progressLabel(button,active,translate){
+function progressLabel(button,status,translate){
+ const active=button.dataset.status===status;
  button.setAttribute('aria-pressed',String(active));
- button.textContent=active?translate('✓ 진행 중','✓ In progress'):translate('진행 중으로 표시','Mark in progress');
- button.title=active?translate('진행 중 표시 해제','Remove from in progress'):button.textContent;
+ if(button.dataset.status==='completed'){
+  button.textContent=active?translate('✓ 완료','✓ Completed'):translate('완료로 표시','Mark complete');
+  button.title=active?translate('완료 표시 해제','Remove from completed'):button.textContent;
+ }else{
+  button.textContent=active?translate('✓ 진행 중','✓ In progress'):translate('진행 중으로 표시','Mark in progress');
+  button.title=active?translate('진행 중 표시 해제','Remove from in progress'):button.textContent;
+ }
  button.setAttribute('aria-label',button.title);
 }
 
-function projectCard({idea,sources,recent},mode,translate,pick,active){
+function projectCard({idea,sources,recent},mode,translate,pick,status){
  const card=document.createElement('article');
  card.className='project-card';card.dataset.project=idea.id;
  const historical=mode==='history';
@@ -52,7 +58,11 @@ function projectCard({idea,sources,recent},mode,translate,pick,active){
  const subtype=idea.agentType?` · ${translate(...agentTypes[idea.agentType])}`:'';
  card.innerHTML=`<div class="project-meta"><strong>${label}${subtype}</strong><span>${translate(`약 ${idea.hours}시간`,`~${idea.hours} h`)}</span><span>${idea.stack}</span></div>
   <h3 class="project-title">${translate(...idea.title)}</h3><p>${translate(...idea.brief)}</p>
-  <div class="project-reason"><strong>${why}</strong>${personalized&&recent.length?`<span>${trend}</span>`:''}<button type="button" class="chip project-progress"></button></div>
+  <div class="project-reason"><strong>${why}</strong>${personalized&&recent.length?`<span>${trend}</span>`:''}
+   <div class="project-actions" role="group" aria-label="${translate('프로젝트 상태','Project status')}">
+    <button type="button" class="chip project-progress" data-status="progress"></button>
+    <button type="button" class="chip project-complete" data-status="completed"></button>
+   </div></div>
   <details><summary>${translate('실험 계획 보기','Experiment plan')}</summary>
    ${idea.lens?`<h4>${translate('논문에서 가져온 아이디어','From paper to experiment')}</h4><p>${translate(...idea.lens)}</p>`:''}
    <h4>${translate('첫 구현','First build')}</h4><p>${translate(...idea.start)}</p>
@@ -80,22 +90,22 @@ function projectCard({idea,sources,recent},mode,translate,pick,active){
   summary.textContent=translate(`관련 논문 ${recent.length-1}편 더 보기`,`More related papers (${recent.length-1})`);
   extra.prepend(summary);references.append(extra);
  }
- progressLabel(card.querySelector('.project-progress'),active,translate);
+ for(const button of card.querySelectorAll('[data-status]'))progressLabel(button,status,translate);
  card.querySelector('.project-download').addEventListener('click',()=>downloadPlan(idea,papers,translate));
  return card;
 }
 
 function setupProgress(results,ranked,translate){
- const panel=results.querySelector('#project-progress');
+ const panel=results.querySelector('.progress-panel');
  const message=results.querySelector('#progress-error');
- let current=new Set();
+ let current=new Map();
  try{current=readProgress();}catch{message.hidden=false;}
- function refresh(){
-  panel.hidden=!current.size;
-  panel.querySelector('h2').textContent=translate(`진행 중인 프로젝트 ${current.size}개`,`In progress (${current.size})`);
-  const entries=panel.querySelector('.progress-entries');
-  for(const entry of entries.querySelectorAll('details[data-id]'))if(!current.has(entry.dataset.id))entry.remove();
-  for(const id of current){
+ function refreshGroup(status){
+  const group=panel.querySelector(`#project-${status}`);
+  const entries=group.querySelector('.progress-entries');
+  for(const entry of entries.querySelectorAll('details[data-id]'))if(current.get(entry.dataset.id)!==status)entry.remove();
+  for(const [id,value] of current){
+   if(value!==status)continue;
    if(entries.querySelector(`[data-id="${id}"]`))continue;
    const idea=ideas.find(item=>item.id===id);
    const entry=document.createElement('details');entry.dataset.id=id;
@@ -104,22 +114,36 @@ function setupProgress(results,ranked,translate){
    entry.addEventListener('toggle',()=>{
     if(!entry.open||entry.querySelector('.project-card'))return;
     const row=ranked.find(item=>item.idea.id===id)||{idea,sources:[],recent:[]};
-    entry.append(projectCard(row,'progress',translate,null,true));
+    entry.append(projectCard(row,'progress',translate,null,status));
    });
   }
+  const count=entries.childElementCount;
+  group.hidden=!count;
+  group.querySelector('h2').textContent=status==='completed'?translate(`완료한 프로젝트 ${count}개`,`Completed (${count})`):translate(`진행 중인 프로젝트 ${count}개`,`In progress (${count})`);
+ }
+ function refresh(){
+  panel.hidden=!current.size;
+  refreshGroup('progress');
+  refreshGroup('completed');
  }
  results.addEventListener('click',event=>{
-  const button=event.target.closest('.project-progress');
+  const button=event.target.closest('.project-actions [data-status]');
   if(!button)return;
   const id=button.closest('[data-project]').dataset.project;
-  try{current=setProgress(id,!current.has(id));}catch{message.hidden=false;return;}
+  const status=button.dataset.status;
+  try{current=setProgress(id,current.get(id)===status?null:status);}catch{message.hidden=false;return;}
   message.hidden=true;
   refresh();
-  for(const toggle of results.querySelectorAll(`[data-project="${id}"] .project-progress`))progressLabel(toggle,current.has(id),translate);
-  if(!button.isConnected)results.querySelector(`[data-project="${id}"] .project-progress, #project-progress summary, [data-mode][aria-pressed=true]`)?.focus({preventScroll:true});
+  for(const toggle of results.querySelectorAll(`[data-project="${id}"] [data-status]`))progressLabel(toggle,current.get(id),translate);
+  if(!button.isConnected){
+   const target=panel.querySelector(`#project-progress [data-id="${id}"]>summary, #project-completed:not([hidden])>summary`)
+    ||results.querySelector(`#project-list [data-project="${id}"] [data-status="${status}"]`)
+    ||results.querySelector('[data-mode][aria-pressed=true]');
+   target?.focus({preventScroll:true});
+  }
  });
  refresh();
- return id=>current.has(id);
+ return id=>current.get(id);
 }
 
 export async function renderProjects(main,lang,section){
@@ -170,7 +194,11 @@ export async function renderProjects(main,lang,section){
  const methodology=archive?translate('북마크와 일치하는 주제가 없으면 논문 지도를 제안합니다. 일반 실험은 세 Watch의 논문을 참고합니다.','Unmatched bookmarks suggest a research map. General projects draw on all three Watch feeds.'):translate('한국 날짜를 기준으로 에이전트 설계는 유형별로 한 주제씩 순환합니다. 전체 추천에는 월·목·토에 일반 설계, 화·금에 Offensive, 수·일에 Defensive를 소개합니다. LLM 보안과 AI/ML은 최근 관련 논문이 있는 주제를 우선합니다. 공고일은 최초 제출일과 다를 수 있어요.','Agent picks rotate daily by type on Korean time. The overview features General design on Mon/Thu/Sat, Offensive on Tue/Fri and Defensive on Wed/Sun. LLM security and AI/ML favor recent matches. Announcement dates may differ from first submission.');
  results.innerHTML=`${warnings.length?`<p class="feed-warning" role="alert">${warnings.join(' ')} <button class="chip" id="retry-projects">${translate('다시 시도','Retry')}</button></p>`:''}
   <p id="progress-error" class="feed-warning" role="alert" hidden>${translate('이 브라우저에서 진행 상태를 읽거나 저장할 수 없어요.','Could not read or save progress in this browser.')}</p>
-  <section id="project-progress" hidden><div class="progress-heading"><h2></h2><span>${translate('이 브라우저에만 저장','Saved in this browser only')}</span></div><div class="progress-entries"></div></section>
+  <div class="progress-panel" hidden>
+   <section id="project-progress" hidden><h2></h2><div class="progress-entries"></div></section>
+   <details id="project-completed" hidden><summary><h2></h2></summary><div class="progress-entries"></div></details>
+   <span>${translate('이 브라우저에만 저장','Saved in this browser only')}</span>
+  </div>
   ${agents?`<div class="project-types" role="group" aria-label="${translate('에이전트 설계 유형','Agent design type')}">
    ${Object.entries(types).map(([key,label])=>`<button type="button" data-agent-type="${key}">${translate(...label)}</button>`).join('')}</div>`:''}
   <div class="archive-filters project-filters"><div class="research-pills" role="group" aria-label="${translate('추천 기준','Recommendation source')}">
@@ -180,7 +208,7 @@ export async function renderProjects(main,lang,section){
   <div class="project-status"><span role="status" id="project-count"></span><details><summary>${translate('추천 기준','How this works')}</summary><p>${methodology} ${translate('북마크는 이 브라우저에서 원 논문·제목·태그 순으로 비교합니다. 최근 연구는 30일(UTC) 안에 게시·공고된 논문의 제목을 자동 매칭해 중복 없이 많은 순으로 표시합니다.','Bookmarks are matched locally by reference, title and tags. Recent research ranks topics by distinct title matches published or announced in the past 30 days (UTC).')}</p></details></div>
   <div class="research-results" id="project-list"></div>
   ${archive?'':`<div class="watch-reading"><a href="#/projects/archive">${translate('일반 프로젝트 모음 · AI, 로봇, 네트워크','General projects · AI, robotics and networking')} →</a></div>`}`;
- const isActive=setupProgress(results,ranked,translate);
+ const statusOf=setupProgress(results,ranked,translate);
  const day=results.querySelector('#project-day');
  if(daily){
   for(const [key,entry] of past){
@@ -222,7 +250,7 @@ export async function renderProjects(main,lang,section){
    button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));
   }
   results.querySelector('#project-count').textContent=translate(`프로젝트 ${matches.length}개`,`${matches.length} project${matches.length===1?'':'s'}`);
-  const makeCard=row=>projectCard(row,mode,translate,picks.get(row.idea.id),isActive(row.idea.id));
+  const makeCard=row=>projectCard(row,mode,translate,picks.get(row.idea.id),statusOf(row.idea.id));
   list.replaceChildren();
   if(archive)list.append(...matches.map(makeCard));
   else for(const [key,label] of Object.entries(agents?agentTypes:tracks)){

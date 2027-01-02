@@ -170,16 +170,19 @@
 }
 .project-bookmark[hidden],.project-history[hidden]{display:none}
 .project-history select{min-height:40px;font:inherit}
-#project-progress{margin-top:22px;background:var(--white);border:1px solid var(--line);border-radius:var(--radius-card);padding:0 20px 4px}
-.progress-heading{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;padding:15px 0;color:var(--accent)}
-.progress-heading h2{font-size:16px;letter-spacing:-.3px;margin:0 auto 0 0}
-.progress-heading span{font-size:12px}
+.progress-panel{margin-top:22px;background:var(--white);border:1px solid var(--line);border-radius:var(--radius-card);padding:0 20px 14px}
+.progress-panel h2{font-size:16px;letter-spacing:-.3px;margin:0;color:var(--accent)}
+#project-progress>h2,#project-completed>summary{padding:15px 0}
+#project-progress:not([hidden])+#project-completed{border-top:1px solid var(--line)}
+#project-completed>summary{cursor:pointer;color:var(--accent)}
+#project-completed h2{display:inline}
+.progress-panel>span{display:block;font-size:12px;color:var(--accent)}
 .progress-entries>details{border-top:1px solid var(--line)}
 .progress-entries>details>summary{cursor:pointer;font-weight:600;line-height:1.6;padding:12px 0;word-break:keep-all;overflow-wrap:anywhere}
 .progress-entries>details>summary::marker,.progress-entries>details>summary:hover{color:var(--accent)}
-#project-progress .project-card{padding:0 0 18px;border:0;box-shadow:none}
-#project-progress .project-title{display:none}
-#project-progress .project-meta{margin-bottom:10px}
+.progress-panel .project-card{padding:0 0 18px;border:0;box-shadow:none}
+.progress-panel .project-title{display:none}
+.progress-panel .project-meta{margin-bottom:10px}
 .project-bookmark{width:100%;min-width:0}
 .project-bookmark select{flex:1;min-width:0;text-overflow:ellipsis}
 .project-status{display:flex;align-items:baseline;gap:20px;margin:0 0 14px;font-size:13px;color:var(--accent)}
@@ -200,9 +203,11 @@
 .project-card h4{font-size:13px;margin:0 0 6px}
 .project-card details p{font-size:13px}
 .project-card .chip{background:var(--green-bg);color:var(--accent);font-size:12px;margin-bottom:16px;padding:10px 14px}
-.project-card .project-progress{background:var(--white);border-color:var(--line);margin:0 0 0 auto;padding:7px 11px;font-weight:600;line-height:1.5}
-.project-progress:hover{border-color:var(--accent)}
-.project-progress[aria-pressed=true]{background:var(--accent);color:var(--white);border-color:var(--accent)}
+.project-actions{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+.project-actions .chip{background:var(--white);border-color:var(--line);margin:0;padding:7px 10px;font-weight:600;line-height:1.5}
+.project-actions .chip:hover{border-color:var(--accent)}
+.project-actions .chip[aria-pressed=true]{background:var(--accent);color:var(--white);border-color:var(--accent)}
+@media(max-width:375px){.project-card .project-actions .chip{padding-inline:6px}}
 .project-papers{border-top:1px solid var(--line);padding-top:15px}
 .project-papers a{display:block;font-size:13px;margin-top:9px;line-height:1.55}
 .project-papers small{display:block;color:var(--accent);font-size:11px;font-weight:600;margin-bottom:2px}

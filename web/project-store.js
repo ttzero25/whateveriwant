@@ -2,20 +2,24 @@ import {ideas,trackIdeas} from './project-ideas.js';
 
 export const progressKey='whateveriwant-projects-in-progress';
 const historyKey='whateveriwant-project-history';
+const statuses=new Set(['progress','completed']);
 const knownIds=new Set(ideas.map(idea=>idea.id));
 const dailyIds=new Set(trackIdeas.map(idea=>idea.id));
 
 export function readProgress(){
- const ids=JSON.parse(localStorage.getItem(progressKey)??'[]');
- if(!Array.isArray(ids))throw Error('Invalid project progress');
- return new Set(ids.filter(id=>knownIds.has(id)));
+ const saved=JSON.parse(localStorage.getItem(progressKey)??'{}');
+ if(!saved||typeof saved!=='object')throw Error('Invalid project progress');
+ const entries=Array.isArray(saved)?saved.map(id=>[id,'progress']):Object.entries(saved);
+ if(entries.some(([,status])=>!statuses.has(status)))throw Error('Invalid project status');
+ return new Map(entries.filter(([id])=>knownIds.has(id)));
 }
 
-export function setProgress(id,active){
+export function setProgress(id,status){
+ if(!knownIds.has(id)||status!==null&&!statuses.has(status))throw Error('Invalid project status');
  const current=readProgress();
- if(active)current.add(id);
+ if(status)current.set(id,status);
  else current.delete(id);
- localStorage.setItem(progressKey,JSON.stringify([...current]));
+ localStorage.setItem(progressKey,JSON.stringify(Object.fromEntries(current)));
  return current;
 }
 

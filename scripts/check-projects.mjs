@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {bookmarkKey} from '../web/bookmark-store.js';
 import {trackIdeas,generalIdeas} from '../web/project-ideas.js';
+import {progressKey} from '../web/project-store.js';
 
 const base=process.argv[2]||'http://127.0.0.1:4173/';
 const browser=await chromium.launch({channel:'chrome',headless:true});
@@ -18,6 +19,8 @@ async function checkProjectHistory(digest){
  const ids=()=>list.locator('.project-card').evaluateAll(cards=>cards.map(card=>card.dataset.project));
  const history=page.locator('[data-mode=history]');
  const dates=Object.keys(digest.history).sort().reverse();
+ await page.goto(base);
+ await page.evaluate(({key,id})=>localStorage.setItem(key,JSON.stringify([id])),{key:progressKey,id:digest.picks[0].id});
  await page.goto(base+'#/projects');
  await history.click();
  assert.equal(await days.inputValue(),dates[0]);
@@ -27,9 +30,17 @@ async function checkProjectHistory(digest){
  await page.locator('[data-mode=daily]').click();
  const initial=await ids();
  const progress=list.locator('.project-progress').first();
- await progress.click();
  assert.equal(await progress.getAttribute('aria-pressed'),'true');
  assert.equal(await panel.locator('summary').innerText(),await list.locator('.project-title').first().innerText());
+ const completed=page.locator('#project-completed');
+ const complete=list.locator('.project-complete').first();
+ await panel.locator('summary').click();
+ await panel.locator('.project-complete').click();
+ assert.ok(await panel.isHidden());
+ assert.equal(await progress.getAttribute('aria-pressed'),'false');
+ assert.equal(await complete.innerText(),'✓ 완료');
+ assert.equal(await completed.locator('h2').innerText(),'완료한 프로젝트 1개');
+ await list.locator('.project-progress').nth(1).click();
  await page.clock.setFixedTime(new Date(midnight));
  await page.route('**/security-projects.json*',route=>route.abort());
  await page.reload();await panel.waitFor();
@@ -41,7 +52,16 @@ async function checkProjectHistory(digest){
   const links=list.locator(`[data-project="${pick.id}"] .project-papers a`);
   assert.deepEqual(await links.evaluateAll(anchors=>anchors.map(link=>link.getAttribute('href'))),[pick.paper.url,...(pick.related?[pick.related.url]:[])]);
  }
+ assert.equal(await complete.getAttribute('aria-pressed'),'true');
+ assert.equal(await list.locator('.project-progress').nth(1).getAttribute('aria-pressed'),'true');
+ await completed.locator(':scope > summary').click();
+ await completed.locator('.progress-entries summary').click();
+ assert.equal(await completed.locator('.project-card').getAttribute('data-project'),initial[0]);
+ await completed.locator('.project-progress').click();
+ assert.ok(await completed.isHidden());
+ assert.equal(await complete.getAttribute('aria-pressed'),'false');
  assert.equal(await progress.getAttribute('aria-pressed'),'true');
+ await list.locator('.project-progress').nth(1).click();
  await page.goto(base+'#/projects/agents');await history.click();
  assert.deepEqual(await ids(),digest.agentPicks.map(pick=>pick.id));
  await page.goto(base+'#/projects/archive');await progress.click();
@@ -56,8 +76,12 @@ async function checkProjectHistory(digest){
  await history.click();
  assert.equal(await progress.getAttribute('aria-pressed'),'false');
  await panel.locator('summary').click();await panel.locator('.project-progress').click();
+ await complete.click();
+ assert.equal(await completed.locator('h2').innerText(),'Completed (1)');
+ await complete.click();
  await page.reload();await history.waitFor();
  assert.ok(await panel.isHidden());
+ assert.ok(await completed.isHidden());
  await page.unrouteAll();
  const revised=digest.picks.map(pick=>pick.group==='llm'?trackIdeas.find(idea=>idea.group==='llm'&&idea.id!==pick.id):pick);
  await page.route('**/security-projects.json*',route=>route.fulfill({json:{...digest,picks:revised}}));
@@ -209,5 +233,5 @@ try{
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  assert.deepEqual(errors,[]);
  await checkProjectHistory(digest);
- console.log('PASS: KST pick history, project progress, daily agent picks, LLM security and AI/ML, track routes, archive, bookmarks, papers, plan download, mobile, retry and legacy data.');
+ console.log('PASS: KST pick history, project progress and completion, daily agent picks, LLM security and AI/ML, track routes, archive, bookmarks, papers, plan download, mobile, retry and legacy data.');
 }finally{await browser.close();}
