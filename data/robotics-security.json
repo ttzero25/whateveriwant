@@ -1,6 +1,6 @@
 {
   "automation_enabled": true,
-  "attempted_at": "2027-01-01T03:49:40.200Z",
+  "attempted_at": "2027-01-02T03:30:53.575Z",
   "sources": [
     {
       "id": "ros",
@@ -11,14 +11,14 @@
         "Open Robotics 커뮤니티 · security 태그",
         "Open Robotics community · security tag"
       ],
-      "attempted_at": "2027-01-01T03:49:40.200Z",
-      "last_success": "2027-01-01T03:49:40.200Z",
+      "attempted_at": "2027-01-02T03:30:53.575Z",
+      "last_success": "2027-01-02T03:30:53.575Z",
       "status": "ok",
       "endpoints": [
         {
           "url": "https://discourse.openrobotics.org/tag/security.rss",
           "status": "ok",
-          "last_success": "2027-01-01T03:49:40.200Z"
+          "last_success": "2027-01-02T03:30:53.575Z"
         }
       ],
       "count": 31
@@ -32,14 +32,14 @@
         "ROS·로봇 보안 관련 프리프린트",
         "Preprints on ROS and robotics security"
       ],
-      "attempted_at": "2027-01-01T03:49:40.200Z",
-      "last_success": "2027-01-01T03:49:40.200Z",
+      "attempted_at": "2027-01-02T03:30:53.575Z",
+      "last_success": "2027-01-02T03:30:53.575Z",
       "status": "ok",
       "endpoints": [
         {
           "url": "https://export.arxiv.org/api/query?search_query=%28ti%3Arobot+OR+ti%3Arobotics+OR+all%3A%22Robot+Operating+System%22+OR+all%3A%22ROS+2%22+OR+all%3ASROS2%29+AND+%28all%3Asecurity+OR+all%3Aattack+OR+all%3Aadversarial+OR+all%3Aintrusion+OR+all%3Aspoofing+OR+all%3Avulnerability%29&start=0&max_results=60&sortBy=submittedDate&sortOrder=descending",
           "status": "ok",
-          "last_success": "2027-01-01T03:49:40.200Z"
+          "last_success": "2027-01-02T03:30:53.575Z"
         }
       ],
       "count": 60
@@ -53,20 +53,52 @@
         "자율주행·차량·센서 보안 프리프린트",
         "Preprints on autonomous vehicles and sensor security"
       ],
-      "attempted_at": "2027-01-01T03:49:40.200Z",
-      "last_success": "2027-01-01T03:49:40.200Z",
+      "attempted_at": "2027-01-02T03:30:53.575Z",
+      "last_success": "2027-01-02T03:30:53.575Z",
       "status": "ok",
       "endpoints": [
         {
           "url": "https://export.arxiv.org/api/query?search_query=%28all%3A%22autonomous+driving%22+OR+all%3A%22autonomous+vehicle%22+OR+all%3A%22connected+vehicle%22+OR+all%3A%22in-vehicle%22+OR+all%3ALiDAR%29+AND+%28all%3Asecurity+OR+all%3Aattack+OR+all%3Aadversarial+OR+all%3Aintrusion+OR+all%3Aspoofing+OR+all%3Avulnerability%29&start=0&max_results=60&sortBy=submittedDate&sortOrder=descending",
           "status": "ok",
-          "last_success": "2027-01-01T03:49:40.200Z"
+          "last_success": "2027-01-02T03:30:53.575Z"
         }
       ],
       "count": 60
     }
   ],
   "items": [
+    {
+      "source": "robotics",
+      "title": "SafeRuna: A Benchmark for Safe Robot Motion Execution under Dynamic Human Intrusions",
+      "url": "https://arxiv.org/abs/2612.50642v1",
+      "date": "2026-12-31",
+      "published_at": "2026-12-31T15:00:26.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "security"
+      ],
+      "excerpt": "Executing prescribed whole-body motions in environments shared with people requires humanoid robots to ensure human safety while preserving the intended motion as much as possible.",
+      "first_seen": "2027-01-02T03:30:53.575Z"
+    },
+    {
+      "source": "autonomy",
+      "title": "Beyond Attacker Identification: Robust Collaborative Perception via Benign Adversarial Perturbation",
+      "url": "https://arxiv.org/abs/2612.50442v1",
+      "date": "2026-12-31",
+      "published_at": "2026-12-31T13:10:51.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "security",
+        "autonomy",
+        "sensors"
+      ],
+      "excerpt": "In collaborative perception, connected vehicles transmit intermediate features to extend their individual sensing ranges and detect occluded objects.",
+      "first_seen": "2027-01-02T03:30:53.575Z"
+    },
     {
       "source": "robotics",
       "title": "Learning transferable aerodynamic laws across heterogeneous flapping-wing platforms: from simulation to a dynamically scaled robotic wing",
@@ -1463,23 +1495,6 @@
       "first_seen": "2026-12-02T18:15:14.358Z"
     },
     {
-      "source": "autonomy",
-      "title": "Agent-OBJ: Prompt-Driven 3D Adversaries for Multi-modal Perception",
-      "url": "https://arxiv.org/abs/2611.37251v1",
-      "date": "2026-11-27",
-      "published_at": "2026-11-27T10:58:49.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "security",
-        "autonomy",
-        "sensors"
-      ],
-      "excerpt": "Modern autonomous driving systems increasingly rely on tightly coupled Camera-LiDAR fusion pipelines to achieve robust scene understanding.",
-      "first_seen": "2026-12-01T11:53:33.956Z"
-    },
-    {
       "source": "robotics",
       "title": "One Patch, Many Policies: Object-Associated Physical Patch Attacks on Robotic Manipulation",
       "url": "https://arxiv.org/abs/2611.34360v1",
@@ -1973,21 +1988,6 @@
       ],
       "excerpt": "Reinforcement Learning (RL) has enabled legged robots to perform a range of skills in single-task settings.",
       "first_seen": "2026-10-09T02:57:17.455Z"
-    },
-    {
-      "source": "robotics",
-      "title": "Lie Rarely, Lie Big: Stealthy Insider Attacks on LLM Robot Teams",
-      "url": "https://arxiv.org/abs/2610.04744v1",
-      "date": "2026-10-03",
-      "published_at": "2026-10-03T20:20:57.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "security"
-      ],
-      "excerpt": "When a team of robots delegates planning and mutual trust to LLM agents, a single compromised robot can corrupt the shared outcome.",
-      "first_seen": "2026-10-06T03:01:34.197Z"
     },
     {
       "source": "ros",

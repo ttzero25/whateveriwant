@@ -1,6 +1,6 @@
 {
   "automation_enabled": true,
-  "attempted_at": "2027-01-01T03:50:01.942Z",
+  "attempted_at": "2027-01-02T03:31:15.621Z",
   "sources": [
     {
       "id": "netsec",
@@ -11,14 +11,14 @@
         "TLS·DNS·BGP·DDoS 등 네트워크 보안 프리프린트",
         "Preprints on TLS, DNS, BGP, DDoS and network security"
       ],
-      "attempted_at": "2027-01-01T03:50:01.942Z",
-      "last_success": "2027-01-01T03:50:01.942Z",
+      "attempted_at": "2027-01-02T03:31:15.621Z",
+      "last_success": "2027-01-02T03:31:15.621Z",
       "status": "ok",
       "endpoints": [
         {
           "url": "https://export.arxiv.org/api/query?search_query=%28all%3A%22network+security%22+OR+all%3A%22DNS+security%22+OR+all%3ABGP+OR+all%3ADDoS+OR+all%3A%22traffic+analysis%22+OR+all%3A%22intrusion+detection%22+OR+all%3Afirewall+OR+all%3A%22TLS+protocol%22%29+AND+%28all%3Asecurity+OR+all%3Aattack+OR+all%3Aadversarial+OR+all%3Aintrusion+OR+all%3Aspoofing+OR+all%3Avulnerability+OR+all%3Aprivacy%29&start=0&max_results=60&sortBy=submittedDate&sortOrder=descending",
           "status": "ok",
-          "last_success": "2027-01-01T03:50:01.942Z"
+          "last_success": "2027-01-02T03:31:15.621Z"
         }
       ],
       "count": 60
@@ -32,20 +32,51 @@
         "무선·셀룰러·프로토콜·익명 통신 프리프린트",
         "Preprints on wireless, cellular, protocol and anonymity security"
       ],
-      "attempted_at": "2027-01-01T03:50:01.942Z",
-      "last_success": "2027-01-01T03:50:01.942Z",
+      "attempted_at": "2027-01-02T03:31:15.621Z",
+      "last_success": "2027-01-02T03:31:15.621Z",
       "status": "ok",
       "endpoints": [
         {
           "url": "https://export.arxiv.org/api/query?search_query=%28all%3A%225G%22+OR+all%3ALTE+OR+all%3A%22Wi-Fi%22+OR+all%3ABluetooth+OR+all%3A%22wireless+security%22+OR+all%3AQUIC+OR+all%3A%22routing+security%22+OR+all%3ATor+OR+all%3Aanonymity%29+AND+%28all%3Asecurity+OR+all%3Aattack+OR+all%3Aadversarial+OR+all%3Aintrusion+OR+all%3Aspoofing+OR+all%3Avulnerability+OR+all%3Aprivacy%29&start=0&max_results=60&sortBy=submittedDate&sortOrder=descending",
           "status": "ok",
-          "last_success": "2027-01-01T03:50:01.942Z"
+          "last_success": "2027-01-02T03:31:15.621Z"
         }
       ],
       "count": 60
     }
   ],
   "items": [
+    {
+      "source": "netsec",
+      "title": "Impact of Attack-Contaminated Traffic History on Unsupervised IoT Intrusion Detection",
+      "url": "https://arxiv.org/abs/2612.50930v1",
+      "date": "2026-12-31",
+      "published_at": "2026-12-31T17:13:47.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "defense"
+      ],
+      "excerpt": "Unsupervised intrusion detectors for the Internet of Things (IoT) often use the recent traffic history of a device to evaluate a new flow.",
+      "first_seen": "2027-01-02T03:31:15.621Z"
+    },
+    {
+      "source": "netsec",
+      "title": "A NetFlow Benchmark House of Cards? Cumulative Feature Ablation in Intrusion Detection",
+      "url": "https://arxiv.org/abs/2612.50347v1",
+      "date": "2026-12-31",
+      "published_at": "2026-12-31T12:15:44.000Z",
+      "date_kind": "published",
+      "kind": "preprint",
+      "channel": "papers",
+      "tags": [
+        "protocol",
+        "defense"
+      ],
+      "excerpt": "A field that separates attack traffic from benign traffic in flow-based network intrusion detection can also reflect the service layout or attack schedule of the…",
+      "first_seen": "2027-01-02T03:31:15.621Z"
+    },
     {
       "source": "netsec",
       "title": "Chance or Volume: What Redrawing a Random Committee Buys in Intrusion Detection",
@@ -1427,38 +1458,6 @@
         "protocol"
       ],
       "excerpt": "An LLM agent that follows instructions hidden in a tool result can misuse a tool it is authorized to call.",
-      "first_seen": "2026-12-04T11:33:18.307Z"
-    },
-    {
-      "source": "netsec",
-      "title": "Can AI Coding Agents Automate the Generation of Intrusion Detection Datasets for SDNs?",
-      "url": "https://arxiv.org/abs/2612.03566v1",
-      "date": "2026-12-02",
-      "published_at": "2026-12-02T10:22:40.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "defense"
-      ],
-      "excerpt": "Traditionally, creating a realistic intrusion detection dataset requires significant effort to prepare a testbed with appropriate per-device configurations.",
-      "first_seen": "2026-12-04T11:33:18.307Z"
-    },
-    {
-      "source": "netsec",
-      "title": "ZeroSphere: Multi-Evidence Open-Set Recognition for Wi-Fi Intrusion Detection",
-      "url": "https://arxiv.org/abs/2612.03530v1",
-      "date": "2026-12-02",
-      "published_at": "2026-12-02T09:52:26.000Z",
-      "date_kind": "published",
-      "kind": "preprint",
-      "channel": "papers",
-      "tags": [
-        "protocol",
-        "wireless",
-        "defense"
-      ],
-      "excerpt": "Machine-learning-based wireless intrusion detection systems (WIDS) achieve near-perfect accuracy on IEEE 802.11 benchmarks under closed-set evaluation, yet unseen attack families remain hard to detect in…",
       "first_seen": "2026-12-04T11:33:18.307Z"
     },
     {
