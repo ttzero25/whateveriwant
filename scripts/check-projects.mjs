@@ -6,6 +6,69 @@ import {trackIdeas,generalIdeas} from '../web/project-ideas.js';
 
 const base=process.argv[2]||'http://127.0.0.1:4173/';
 const browser=await chromium.launch({channel:'chrome',headless:true});
+
+async function checkProjectHistory(digest){
+ const page=await browser.newPage({viewport:{width:320,height:900},reducedMotion:'reduce'});
+ page.setDefaultTimeout(8000);
+ const midnight=Date.parse(`${digest.day}T23:59:59+09:00`)+1000;
+ await page.clock.setFixedTime(new Date(midnight-1000));
+ const list=page.locator('#project-list');
+ const panel=page.locator('#project-progress');
+ const days=page.locator('#project-day');
+ const ids=()=>list.locator('.project-card').evaluateAll(cards=>cards.map(card=>card.dataset.project));
+ const history=page.locator('[data-mode=history]');
+ const dates=Object.keys(digest.history).sort().reverse();
+ await page.goto(base+'#/projects');
+ await history.click();
+ assert.equal(await days.inputValue(),dates[0]);
+ assert.deepEqual(await ids(),digest.history[dates[0]].picks);
+ await days.selectOption(dates.at(-1));
+ assert.deepEqual(await ids(),digest.history[dates.at(-1)].picks);
+ await page.locator('[data-mode=daily]').click();
+ const initial=await ids();
+ const progress=list.locator('.project-progress').first();
+ await progress.click();
+ assert.equal(await progress.getAttribute('aria-pressed'),'true');
+ assert.equal(await panel.locator('summary').innerText(),await list.locator('.project-title').first().innerText());
+ await page.clock.setFixedTime(new Date(midnight));
+ await page.route('**/security-projects.json*',route=>route.abort());
+ await page.reload();await panel.waitFor();
+ assert.notDeepEqual(await ids(),initial);
+ await history.click();
+ assert.equal(await days.inputValue(),digest.day);
+ assert.deepEqual(await ids(),initial);
+ for(const pick of digest.picks){
+  const links=list.locator(`[data-project="${pick.id}"] .project-papers a`);
+  assert.deepEqual(await links.evaluateAll(anchors=>anchors.map(link=>link.getAttribute('href'))),[pick.paper.url,...(pick.related?[pick.related.url]:[])]);
+ }
+ assert.equal(await progress.getAttribute('aria-pressed'),'true');
+ await page.goto(base+'#/projects/agents');await history.click();
+ assert.deepEqual(await ids(),digest.agentPicks.map(pick=>pick.id));
+ await page.goto(base+'#/projects/archive');await progress.click();
+ assert.equal(await panel.locator('summary').count(),2);
+ await page.goto(base+'#/projects');await panel.waitFor();
+ await page.locator('[data-language=en]').click();await panel.waitFor();
+ assert.equal(await panel.locator('h2').innerText(),'In progress (2)');
+ await panel.locator('summary').first().click();
+ assert.equal(await panel.locator('.project-card').getAttribute('data-project'),initial[0]);
+ assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ await panel.locator('.project-progress').click();
+ await history.click();
+ assert.equal(await progress.getAttribute('aria-pressed'),'false');
+ await panel.locator('summary').click();await panel.locator('.project-progress').click();
+ await page.reload();await history.waitFor();
+ assert.ok(await panel.isHidden());
+ await page.unrouteAll();
+ const revised=digest.picks.map(pick=>pick.group==='llm'?trackIdeas.find(idea=>idea.group==='llm'&&idea.id!==pick.id):pick);
+ await page.route('**/security-projects.json*',route=>route.fulfill({json:{...digest,picks:revised}}));
+ await page.reload();await history.click();
+ assert.deepEqual(await ids(),revised.map(pick=>pick.id));
+ await days.selectOption(`${digest.day}:local`);
+ assert.deepEqual(await ids(),initial);
+ assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ await page.close();
+}
+
 try{
  const page=await browser.newPage({viewport:{width:1366,height:900},reducedMotion:'reduce'});
  page.setDefaultTimeout(8000);
@@ -82,7 +145,7 @@ try{
  assert.equal(await first.getAttribute('data-project'),'reading-agent');
  assert.match(await first.locator('.project-seed').innerText(),/ReAct/);
  await first.locator('summary').first().click();
- const download=page.waitForEvent('download');await first.locator('button').click();
+ const download=page.waitForEvent('download');await first.locator('.project-download').click();
  const plan=await readFile(await (await download).path(),'utf8');
  assert.match(plan,/2210\.03629/);assert.match(plan,/\[ \] 초록 20편/);assert.match(plan,/ReAct처럼/);
  await page.goto(base+'#/agents');await page.locator('[data-preset=featured]').click();
@@ -145,5 +208,6 @@ try{
  await first.locator('summary').first().click();
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  assert.deepEqual(errors,[]);
- console.log('PASS: daily General, Offensive and Defensive agent picks, LLM security and AI/ML, track routes, archive, bookmarks, papers, plan download, mobile, retry and legacy data.');
+ await checkProjectHistory(digest);
+ console.log('PASS: KST pick history, project progress, daily agent picks, LLM security and AI/ML, track routes, archive, bookmarks, papers, plan download, mobile, retry and legacy data.');
 }finally{await browser.close();}

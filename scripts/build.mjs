@@ -1,6 +1,7 @@
 import {attachSummaries} from './research-summaries.mjs';
 import {agentTags} from '../web/ai-topics.js';
 import {rankProjects,dailyDigest,trackIdeas} from '../web/project-ideas.js';
+import {projectSnapshot} from '../web/project-store.js';
 import {seoulDay} from '../web/daily-updates.js';
 import {bookmarkHistory} from './bookmark-history.mjs';
 import fs from 'node:fs/promises';
@@ -147,6 +148,11 @@ await fs.writeFile(path.join(output,'research.json'),JSON.stringify(research));
 const builtAt=Date.now();
 const projects=dailyDigest(rankProjects([],research.items,builtAt,trackIdeas),seoulDay(builtAt));
 projects.last_success=research.sources.find(source=>source.id==='arxiv')?.last_success||null;
+const projectHistoryFile=path.join(root,'data/project-history.json');
+const projectHistory=JSON.parse(await fs.readFile(projectHistoryFile,'utf8'));
+projectHistory[projects.day]=projectSnapshot(projects);
+if(process.env.SAVE_PROJECT_HISTORY==='true')await fs.writeFile(projectHistoryFile,JSON.stringify(projectHistory,null,2)+'\n');
+projects.history=Object.fromEntries(Object.entries(projectHistory).filter(([day])=>day<projects.day));
 await fs.writeFile(path.join(output,'security-projects.json'),JSON.stringify(projects));
 console.log(`Daily projects (${projects.day} KST): ${projects.picks.map(pick=>pick.id).join(', ')}`);
 
@@ -174,7 +180,7 @@ for(const file of dataFiles){
  const hash=createHash('sha256').update(await fs.readFile(path.join(output,file))).digest('hex').slice(0,12);
  dataRev.set(file,`${file}?v=${hash}`);
 }
-const webFiles=['index.html','style.css','app.js','agents.js','projects.js','project-ideas.js','diagrams.js','theme.js','research.js','robotics.js','network-security.js','robotics-archive.js','ai-topics.js','bookmark-store.js','bookmarks.js','paper-recommendations.js','daily-updates.js','security-news.js','home-updates.js','research-tldr.js','translation.js'];
+const webFiles=['index.html','style.css','app.js','agents.js','projects.js','project-ideas.js','project-store.js','diagrams.js','theme.js','research.js','robotics.js','network-security.js','robotics-archive.js','ai-topics.js','bookmark-store.js','bookmarks.js','paper-recommendations.js','daily-updates.js','security-news.js','home-updates.js','research-tldr.js','translation.js'];
 const webContents=new Map(await Promise.all(webFiles.map(async file=>[file,await fs.readFile(path.join(root,'web',file),'utf8')])));
 const revision=createHash('sha256').update([...webContents.values(),...dataRev.values()].join('\0')).digest('hex').slice(0,12);
 const assetNames=new Map(webFiles.filter(file=>file!=='index.html').map(file=>[file,file.replace(/(\.[^.]+)$/,`.${revision}$1`)]));

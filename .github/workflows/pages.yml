@@ -30,6 +30,8 @@ jobs:
         if: github.event_name != 'push'
         run: npm run update:research
       - name: Build and validate before saving the snapshot
+        env:
+          SAVE_PROJECT_HISTORY: ${{ github.event_name != 'push' }}
         run: npm run verify
       - name: Check browser interactions on code changes
         if: github.event_name == 'push'
@@ -44,7 +46,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add data/research.json data/conferences.json data/robotics-security.json data/robotics-conferences.json data/network-security.json data/network-conferences.json data/security-news.json
+          git add data/research.json data/conferences.json data/robotics-security.json data/robotics-conferences.json data/network-security.json data/network-conferences.json data/security-news.json data/project-history.json
           if ! git diff --cached --quiet; then
             git commit -m 'Update official AI research snapshot'
             git pull --rebase origin main

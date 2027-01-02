@@ -1,6 +1,7 @@
 import {readBookmarks} from './bookmark-store.js';
 import {loadCatalog,recoverBookmarks} from './bookmarks.js';
-import {rankProjects,byTrend,tracks,agentTypes,trackIdeas,generalIdeas,dailyDigest} from './project-ideas.js';
+import {rankProjects,byTrend,tracks,agentTypes,ideas,trackIdeas,generalIdeas,dailyDigest} from './project-ideas.js';
+import {pastProjects,readProgress,setProgress} from './project-store.js';
 import {seoulDay} from './daily-updates.js';
 
 const groups={ai:['AI · ML','AI & ML'],robotics:['로봇 · 차량','Robotics & vehicles'],network:['네트워크 · 보안','Network & security']};
@@ -28,26 +29,35 @@ function downloadPlan(idea,papers,translate){
  link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
 }
 
-function projectCard({idea,sources,recent},mode,translate,pick){
+function progressLabel(button,active,translate){
+ button.setAttribute('aria-pressed',String(active));
+ button.textContent=active?translate('✓ 진행 중','✓ In progress'):translate('진행 중으로 표시','Mark in progress');
+ button.title=active?translate('진행 중 표시 해제','Remove from in progress'):button.textContent;
+ button.setAttribute('aria-label',button.title);
+}
+
+function projectCard({idea,sources,recent},mode,translate,pick,active){
  const card=document.createElement('article');
  card.className='project-card';card.dataset.project=idea.id;
+ const historical=mode==='history';
+ if(historical)recent=[];
  if(pick){
   card.classList.add('daily-pick');
   if(!recent.length&&pick.related)recent=[{...pick.related,kind:'preprint'}];
  }
- const personalized=sources.length>0&&mode!=='recent'&&mode!=='daily';
- const trend=translate(`최근 30일 · 관련 ${recent.length}편`,`${recent.length} related in 30 days`);
+ const personalized=sources.length>0&&(mode==='saved'||mode==='all');
+ const trend=historical?translate('추천 당시 관련 논문','Related at the time'):translate(`최근 30일 · 관련 ${recent.length}편`,`${recent.length} related in 30 days`);
  const why=personalized?translate(`★ 북마크 ${sources.length}건`,`★ Saved: ${sources.length}`):recent.length?trend:translate('기본 제안','Starter idea');
- const label=pick?translate('일일 추천','Daily pick'):translate(...(tracks[idea.group]||groups[idea.group]));
+ const label=historical?translate('지난 추천','Past pick'):pick?translate('일일 추천','Daily pick'):translate(...(tracks[idea.group]||groups[idea.group]));
  const subtype=idea.agentType?` · ${translate(...agentTypes[idea.agentType])}`:'';
  card.innerHTML=`<div class="project-meta"><strong>${label}${subtype}</strong><span>${translate(`약 ${idea.hours}시간`,`~${idea.hours} h`)}</span><span>${idea.stack}</span></div>
   <h3 class="project-title">${translate(...idea.title)}</h3><p>${translate(...idea.brief)}</p>
-  <div class="project-reason"><strong>${why}</strong>${personalized&&recent.length?`<span>${trend}</span>`:''}</div>
+  <div class="project-reason"><strong>${why}</strong>${personalized&&recent.length?`<span>${trend}</span>`:''}<button type="button" class="chip project-progress"></button></div>
   <details><summary>${translate('실험 계획 보기','Experiment plan')}</summary>
    ${idea.lens?`<h4>${translate('논문에서 가져온 아이디어','From paper to experiment')}</h4><p>${translate(...idea.lens)}</p>`:''}
    <h4>${translate('첫 구현','First build')}</h4><p>${translate(...idea.start)}</p>
    <h4>${translate('무엇을 측정할까?','What to measure')}</h4><p>${translate(...idea.check)}</p>
-   <button type="button" class="chip">${translate('계획서 다운로드','Download plan')} .md ↓</button></details>
+   <button type="button" class="chip project-download">${translate('계획서 다운로드','Download plan')} .md ↓</button></details>
   <div class="project-papers"><h4>${translate('참고 논문','References')}</h4></div>`;
  if(personalized){
   const example=document.createElement('span');example.className='project-seed';
@@ -70,8 +80,46 @@ function projectCard({idea,sources,recent},mode,translate,pick){
   summary.textContent=translate(`관련 논문 ${recent.length-1}편 더 보기`,`More related papers (${recent.length-1})`);
   extra.prepend(summary);references.append(extra);
  }
- card.querySelector('button').addEventListener('click',()=>downloadPlan(idea,papers,translate));
+ progressLabel(card.querySelector('.project-progress'),active,translate);
+ card.querySelector('.project-download').addEventListener('click',()=>downloadPlan(idea,papers,translate));
  return card;
+}
+
+function setupProgress(results,ranked,translate){
+ const panel=results.querySelector('#project-progress');
+ const message=results.querySelector('#progress-error');
+ let current=new Set();
+ try{current=readProgress();}catch{message.hidden=false;}
+ function refresh(){
+  panel.hidden=!current.size;
+  panel.querySelector('h2').textContent=translate(`진행 중인 프로젝트 ${current.size}개`,`In progress (${current.size})`);
+  const entries=panel.querySelector('.progress-entries');
+  for(const entry of entries.querySelectorAll('details[data-id]'))if(!current.has(entry.dataset.id))entry.remove();
+  for(const id of current){
+   if(entries.querySelector(`[data-id="${id}"]`))continue;
+   const idea=ideas.find(item=>item.id===id);
+   const entry=document.createElement('details');entry.dataset.id=id;
+   const summary=document.createElement('summary');summary.textContent=translate(...idea.title);
+   entry.append(summary);entries.append(entry);
+   entry.addEventListener('toggle',()=>{
+    if(!entry.open||entry.querySelector('.project-card'))return;
+    const row=ranked.find(item=>item.idea.id===id)||{idea,sources:[],recent:[]};
+    entry.append(projectCard(row,'progress',translate,null,true));
+   });
+  }
+ }
+ results.addEventListener('click',event=>{
+  const button=event.target.closest('.project-progress');
+  if(!button)return;
+  const id=button.closest('[data-project]').dataset.project;
+  try{current=setProgress(id,!current.has(id));}catch{message.hidden=false;return;}
+  message.hidden=true;
+  refresh();
+  for(const toggle of results.querySelectorAll(`[data-project="${id}"] .project-progress`))progressLabel(toggle,current.has(id),translate);
+  if(!button.isConnected)results.querySelector(`[data-project="${id}"] .project-progress, #project-progress summary, [data-mode][aria-pressed=true]`)?.focus({preventScroll:true});
+ });
+ refresh();
+ return id=>current.has(id);
 }
 
 export async function renderProjects(main,lang,section){
@@ -107,30 +155,39 @@ export async function renderProjects(main,lang,section){
  const ranked=rank(bookmarks);
  const today=seoulDay(now);
  const daily=archive?null:digest?.day===today?digest:dailyDigest(ranked,today);
- const featured=agents?daily.agentPicks:daily?.picks||[];
- const dailyPicks=new Map(featured.map(pick=>[pick.id,pick]));
+ const {past,storageError}=daily?pastProjects(digest,daily):{past:new Map()};
  const modes={all:translate('전체 주제','All topics'),saved:translate('북마크 기반','From bookmarks'),recent:translate('최근 연구','Recent research')};
- const filters=archive||(single&&!agents)?modes:{daily:translate('일일 추천','Daily picks'),...modes};
+ const filters=archive?modes:{daily:translate('일일 추천','Daily picks'),history:translate('지난 추천','Past picks'),...modes};
  const types={all:['전체','All'],...agentTypes};
  const route=location.hash.split('/')[3];
  let agentType=route==='security'?'defensive':Object.hasOwn(agentTypes,route)?route:'all';
  const warnings=[];
+ if(storageError)warnings.push(translate('이 브라우저의 추천 기록을 읽거나 저장할 수 없어요.','Could not read or save picks in this browser.'));
  if(unreadable)warnings.push(translate('북마크를 읽을 수 없어 개인화를 제외했어요.','Could not read bookmarks. Personalization is off.'));
  if(recovered.length<missingCount)warnings.push(translate('제목을 찾지 못한 예전 북마크는 제외했어요.','Older bookmarks without titles were skipped.'));
  if(partial)warnings.push(translate('일부 연구 목록을 불러오지 못했어요. 기본 논문과 읽을 수 있는 자료만 표시합니다.','Some feeds are unavailable. Showing core references and available matches.'));
  if(!archive&&!digest)warnings.push(translate('배포된 추천을 읽지 못해 보유한 자료로 다시 골랐어요.','The published picks are unavailable. Using local matches.'));
  const methodology=archive?translate('북마크와 일치하는 주제가 없으면 논문 지도를 제안합니다. 일반 실험은 세 Watch의 논문을 참고합니다.','Unmatched bookmarks suggest a research map. General projects draw on all three Watch feeds.'):translate('한국 날짜를 기준으로 에이전트 설계는 유형별로 한 주제씩 순환합니다. 전체 추천에는 월·목·토에 일반 설계, 화·금에 Offensive, 수·일에 Defensive를 소개합니다. LLM 보안과 AI/ML은 최근 관련 논문이 있는 주제를 우선합니다. 공고일은 최초 제출일과 다를 수 있어요.','Agent picks rotate daily by type on Korean time. The overview features General design on Mon/Thu/Sat, Offensive on Tue/Fri and Defensive on Wed/Sun. LLM security and AI/ML favor recent matches. Announcement dates may differ from first submission.');
  results.innerHTML=`${warnings.length?`<p class="feed-warning" role="alert">${warnings.join(' ')} <button class="chip" id="retry-projects">${translate('다시 시도','Retry')}</button></p>`:''}
+  <p id="progress-error" class="feed-warning" role="alert" hidden>${translate('이 브라우저에서 진행 상태를 읽거나 저장할 수 없어요.','Could not read or save progress in this browser.')}</p>
+  <section id="project-progress" hidden><div class="progress-heading"><h2></h2><span>${translate('이 브라우저에만 저장','Saved in this browser only')}</span></div><div class="progress-entries"></div></section>
   ${agents?`<div class="project-types" role="group" aria-label="${translate('에이전트 설계 유형','Agent design type')}">
    ${Object.entries(types).map(([key,label])=>`<button type="button" data-agent-type="${key}">${translate(...label)}</button>`).join('')}</div>`:''}
   <div class="archive-filters project-filters"><div class="research-pills" role="group" aria-label="${translate('추천 기준','Recommendation source')}">
    ${Object.entries(filters).map(([key,label])=>`<button type="button" class="chip" data-mode="${key}">${label}</button>`).join('')}</div>
-   ${archive?`<label>${translate('분야','Topic')}<select id="project-topic"><option value="all">${translate('전체','All')}</option>${Object.entries(groups).map(([key,label])=>`<option value="${key}">${translate(...label)}</option>`).join('')}</select></label>`:'<span id="project-date"></span>'}
+   ${archive?`<label>${translate('분야','Topic')}<select id="project-topic"><option value="all">${translate('전체','All')}</option>${Object.entries(groups).map(([key,label])=>`<option value="${key}">${translate(...label)}</option>`).join('')}</select></label>`:`<span id="project-date"></span><label class="project-history" hidden>${translate('추천일','Picks')}<select id="project-day"></select> KST</label>`}
    <label class="project-bookmark" hidden>${translate('기준 글','Seed')}<select id="project-bookmark"><option value="">${translate('모든 북마크','All bookmarks')}</option></select></label></div>
   <div class="project-status"><span role="status" id="project-count"></span><details><summary>${translate('추천 기준','How this works')}</summary><p>${methodology} ${translate('북마크는 이 브라우저에서 원 논문·제목·태그 순으로 비교합니다. 최근 연구는 30일(UTC) 안에 게시·공고된 논문의 제목을 자동 매칭해 중복 없이 많은 순으로 표시합니다.','Bookmarks are matched locally by reference, title and tags. Recent research ranks topics by distinct title matches published or announced in the past 30 days (UTC).')}</p></details></div>
   <div class="research-results" id="project-list"></div>
   ${archive?'':`<div class="watch-reading"><a href="#/projects/archive">${translate('일반 프로젝트 모음 · AI, 로봇, 네트워크','General projects · AI, robotics and networking')} →</a></div>`}`;
+ const isActive=setupProgress(results,ranked,translate);
+ const day=results.querySelector('#project-day');
  if(daily){
+  for(const [key,entry] of past){
+   const label=key===entry.day?entry.day:`${entry.day} · ${translate('방문 당시','As seen')}`;
+   day.add(new Option(label,key));
+  }
+  day.addEventListener('change',update);
   const refreshed=digest?.last_success?` · ${translate('arXiv 수집','arXiv checked')} ${seoulDay(digest.last_success)}`:'';
   results.querySelector('#project-date').textContent=`${translate('추천일','Picks')} ${daily.day} KST${refreshed}`;
  }
@@ -141,13 +198,19 @@ export async function renderProjects(main,lang,section){
  let mode=section==='saved'?'saved':archive||single?'all':'daily';
  function update(){
   seed.parentElement.hidden=mode!=='saved'||bookmarks.length<2;
+  if(day){
+   day.parentElement.hidden=mode!=='history'||!past.size;
+   results.querySelector('#project-date').hidden=mode==='history';
+  }
   const rows=mode==='saved'&&seed.value?rank([bookmarks[Number(seed.value)]]):ranked;
   const active=single?section:topic?.value||'all';
-  const picks=mode==='all'||mode==='daily'?dailyPicks:new Map();
+  const selected=mode==='history'?past.get(day.value):mode==='all'||mode==='daily'?daily:null;
+  const featured=agents?selected?.agentPicks:selected?.picks;
+  const picks=new Map(featured?.map(pick=>[pick.id,pick]));
   const matches=rows.filter(row=>{
    if(active!=='all'&&row.idea.group!==active)return false;
    if(agents&&agentType!=='all'&&row.idea.agentType!==agentType)return false;
-   if(mode==='daily')return picks.has(row.idea.id);
+   if(mode==='daily'||mode==='history')return picks.has(row.idea.id);
    if(mode==='saved')return row.sources.length;
    return mode!=='recent'||row.recent.length;
   });
@@ -159,7 +222,7 @@ export async function renderProjects(main,lang,section){
    button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));
   }
   results.querySelector('#project-count').textContent=translate(`프로젝트 ${matches.length}개`,`${matches.length} project${matches.length===1?'':'s'}`);
-  const makeCard=row=>projectCard(row,mode,translate,picks.get(row.idea.id));
+  const makeCard=row=>projectCard(row,mode,translate,picks.get(row.idea.id),isActive(row.idea.id));
   list.replaceChildren();
   if(archive)list.append(...matches.map(makeCard));
   else for(const [key,label] of Object.entries(agents?agentTypes:tracks)){
@@ -171,7 +234,8 @@ export async function renderProjects(main,lang,section){
   }
   list.classList.toggle('one-track',!archive&&list.childElementCount===1);
   if(matches.length)return;
-  const message=mode==='saved'?translate('이 분야와 연결된 북마크가 없어요. Watch에서 관심 있는 글에 ☆를 눌러 보세요.','No bookmarks match this topic. Save a Watch entry with ☆ to get started.'):translate('최근 30일간 일치하는 논문이 없어요. 전체 주제에서 기본 실험을 살펴보세요.','No matching papers in the last 30 days. Choose All topics for starter ideas.');
+  const message=mode==='history'?translate('아직 지난 추천이 없어요. 날짜가 바뀌면 오늘의 추천을 여기서 다시 볼 수 있어요.','No past picks yet. Today’s picks will be here tomorrow.'):
+   mode==='saved'?translate('이 분야와 연결된 북마크가 없어요. Watch에서 관심 있는 글에 ☆를 눌러 보세요.','No bookmarks match this topic. Save a Watch entry with ☆ to get started.'):translate('최근 30일간 일치하는 논문이 없어요. 전체 주제에서 기본 실험을 살펴보세요.','No matching papers in the last 30 days. Choose All topics for starter ideas.');
   list.innerHTML=`<div class="empty">${message}</div>`;
  }
  topic?.addEventListener('change',update);

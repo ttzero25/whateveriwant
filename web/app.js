@@ -7,6 +7,7 @@ import {renderResearch} from './research.js';
 import {renderAgents} from './agents.js';
 import {renderBookmarks} from './bookmarks.js';
 import {renderProjects} from './projects.js';
+import {progressKey} from './project-store.js';
 import {bookmarkKey,loadBookmarks} from './bookmark-store.js';
 import {diagram} from './diagrams.js';
 import {translateSelection,translationButton} from './translation.js';
@@ -72,9 +73,10 @@ function localizeShell(){
 }
 window.updateBookmarkCount=()=>{const el=document.querySelector('.bookmarks-link .nav-count');if(el)el.textContent=loadBookmarks().size||'';};
 window.addEventListener('storage',event=>{
- if(event.key!==bookmarkKey&&event.key!==null)return;
- window.updateBookmarkCount();
- if(location.hash==='#/bookmarks')renderBookmarks(main,lang);
+ if(event.key===bookmarkKey||event.key===null){
+  window.updateBookmarkCount();
+  if(location.hash==='#/bookmarks')renderBookmarks(main,lang);
+ }else if(event.key!==progressKey)return;
  if(location.hash.split('/')[1]==='projects')renderProjects(main,lang,location.hash.split('/')[2]);
 });
 document.querySelectorAll('[data-language]').forEach(button=>button.addEventListener('click',()=>{lang=button.dataset.language;try{localStorage.setItem('whateveriwant-language',lang);}catch{}navigate();}));

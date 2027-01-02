@@ -1,6 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {agentTypes,ideas,trackIdeas,rankProjects,byTrend,dailyDigest} from '../web/project-ideas.js';
+import {projectSnapshot} from '../web/project-store.js';
 import {seoulDay} from '../web/daily-updates.js';
 
 const now=Date.parse('2026-12-28T12:00:00Z');
@@ -144,4 +145,18 @@ test('daily references stay identical when the UI sorts same-day papers differen
  const catalog=[paper('Safety of LLM judges','2612.11101'),paper('LLM judges for text','2612.11102')];
  const digest=entries=>dailyDigest(rankProjects([],entries,now,trackIdeas),'2026-12-28');
  assert.deepEqual(digest(catalog),digest([...catalog].reverse()));
+});
+
+test('the project archive keeps both rotations and the original paper, not bookmark or progress data',()=>{
+ const reference=paper('LLM judge bias','2612.10112');
+ const digest=dailyDigest(rankProjects([reference],[reference],now,trackIdeas),'2026-12-28');
+ const pick=digest.picks.find(item=>item.related);
+ pick.related.privateNote='private';
+ pick.inProgress=true;
+ const snapshot=projectSnapshot(digest);
+ assert.deepEqual(snapshot.picks,digest.picks.map(item=>item.id));
+ assert.deepEqual(snapshot.agentPicks,digest.agentPicks.map(item=>item.id));
+ const {title,url,date}=reference;
+ assert.deepEqual(snapshot.related,{[pick.id]:{title,url,date}});
+ assert.doesNotMatch(JSON.stringify(snapshot),/private|inProgress|sources/);
 });

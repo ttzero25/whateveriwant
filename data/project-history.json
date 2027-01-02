@@ -1,0 +1,177 @@
+{
+  "2026-12-29": {
+    "picks": [
+      "red-blue-arena",
+      "recipient",
+      "shape-unet"
+    ],
+    "agentPicks": [
+      "study-team",
+      "red-blue-arena",
+      "alert-triage"
+    ],
+    "related": {
+      "recipient": {
+        "title": "Proposed ROI: A Novel Tool for Identifying Personal Data Recipients in Organisations Leveraging LLMs",
+        "url": "https://arxiv.org/abs/2612.41037",
+        "date": "2026-12-25"
+      },
+      "shape-unet": {
+        "title": "WithinGRPO: Adaptive Within-View Policy Optimization for Medical Image Segmentation",
+        "url": "https://arxiv.org/abs/2612.40407",
+        "date": "2026-12-25"
+      },
+      "study-team": {
+        "title": "MRC-MMAgent: Reinforcement Learning for Multi-Role Collaboration in Multimodal Tool-Using Agents",
+        "url": "https://arxiv.org/abs/2610.39324",
+        "date": "2026-12-25"
+      }
+    }
+  },
+  "2026-12-30": {
+    "picks": [
+      "report-lineage",
+      "evidence",
+      "tiny-student"
+    ],
+    "agentPicks": [
+      "tutor-memory",
+      "effect-replay",
+      "report-lineage"
+    ],
+    "related": {
+      "report-lineage": {
+        "title": "Forensic Localization in Multi-Agent Systems",
+        "url": "https://arxiv.org/abs/2612.09438",
+        "date": "2026-12-25"
+      },
+      "evidence": {
+        "title": "Where Does the Video Go? Tracing and Steering Visual Evidence Flow for Hallucination Mitigation in VideoLLMs",
+        "url": "https://arxiv.org/abs/2612.44641",
+        "date": "2026-12-29"
+      },
+      "tiny-student": {
+        "title": "Label Semantic Knowledge Distillation for Unbiased Scene Graph Generation",
+        "url": "https://arxiv.org/abs/2208.03763",
+        "date": "2026-12-29"
+      },
+      "tutor-memory": {
+        "title": "HIMM: Human-Inspired Long-Term Memory Modeling for Embodied Exploration and Question Answering",
+        "url": "https://arxiv.org/abs/2602.15513",
+        "date": "2026-12-29"
+      },
+      "effect-replay": {
+        "title": "Who Guards the Guardrail? Stress-Testing Step-Level Agent Monitors against Prompt Injection",
+        "url": "https://arxiv.org/abs/2612.43005",
+        "date": "2026-12-29"
+      }
+    }
+  },
+  "2026-12-31": {
+    "picks": [
+      "revision-loop",
+      "rag",
+      "digit-latent"
+    ],
+    "agentPicks": [
+      "revision-loop",
+      "reward-playground",
+      "consent-memory"
+    ],
+    "related": {
+      "revision-loop": {
+        "title": "From Flags to Fixes: What Should Verifiers Tell LLM Writing Agents?",
+        "url": "https://arxiv.org/abs/2612.40515",
+        "date": "2026-12-25"
+      },
+      "rag": {
+        "title": "PATH: Policy Learning for Audio-Grounded Tool Use in Hop-Aware Agentic Retrieval-Augmented Spoken Question Answering",
+        "url": "https://arxiv.org/abs/2612.46021",
+        "date": "2026-12-30"
+      },
+      "digit-latent": {
+        "title": "DA-VAE: Plug-in Latent Compression for Diffusion via Detail Alignment",
+        "url": "https://arxiv.org/abs/2603.22125",
+        "date": "2026-12-29"
+      },
+      "reward-playground": {
+        "title": "Scoring Higher, Answering Worse: Mitigating Reward Hacking in Rubric-Based RL via Protocol-Level Rubrics",
+        "url": "https://arxiv.org/abs/2609.38847",
+        "date": "2026-12-25"
+      },
+      "consent-memory": {
+        "title": "Decomposing the Residue of Deletion Requests in Agent Memory",
+        "url": "https://arxiv.org/abs/2612.41075",
+        "date": "2026-12-25"
+      }
+    }
+  },
+  "2027-01-01": {
+    "picks": [
+      "flag-puzzle",
+      "instruction-boundary",
+      "tiny-student"
+    ],
+    "agentPicks": [
+      "tool-router",
+      "flag-puzzle",
+      "calendar-approval"
+    ],
+    "related": {
+      "instruction-boundary": {
+        "title": "FlashRT: Towards Computationally and Memory-Efficient Red-Teaming for Prompt Injection and Knowledge Corruption",
+        "url": "https://arxiv.org/abs/2604.28157",
+        "date": "2026-12-31"
+      },
+      "tiny-student": {
+        "title": "Search-E1: Self-Distillation Drives Self-Evolution in Search-Augmented Reasoning",
+        "url": "https://arxiv.org/abs/2605.22511",
+        "date": "2026-12-31"
+      },
+      "tool-router": {
+        "title": "AgentNoiseBench: Benchmarking Robustness of Tool-Using LLM Agents Under Noisy Condition",
+        "url": "https://arxiv.org/abs/2602.11348",
+        "date": "2026-12-31"
+      },
+      "calendar-approval": {
+        "title": "SignoffBench: What Do LLM Agents Say When They Ask for Approval?",
+        "url": "https://arxiv.org/abs/2612.47438",
+        "date": "2026-12-31"
+      }
+    }
+  },
+  "2027-01-02": {
+    "picks": [
+      "reading-agent",
+      "rag",
+      "tabular-race"
+    ],
+    "agentPicks": [
+      "reading-agent",
+      "memory-conflict",
+      "alert-triage"
+    ],
+    "related": {
+      "reading-agent": {
+        "title": "OpenSearch-VL: An Open Recipe for Frontier Multimodal Search Agents",
+        "url": "https://arxiv.org/abs/2605.05185",
+        "date": "2027-01-01"
+      },
+      "rag": {
+        "title": "Prefill-Only Inference-Cost Attacks and Defenses in Reasoning RAG via Conflict-Induced Hesitation",
+        "url": "https://arxiv.org/abs/2612.50090",
+        "date": "2027-01-01"
+      },
+      "tabular-race": {
+        "title": "Adaptive Random Forests from Online Learning and Testing by Betting",
+        "url": "https://arxiv.org/abs/2612.48424",
+        "date": "2026-12-31"
+      },
+      "memory-conflict": {
+        "title": "TimingAttack: Repair-Resilient Targeted Poisoning of Dynamic Graph-Based Agent Memory",
+        "url": "https://arxiv.org/abs/2612.45072",
+        "date": "2026-12-29"
+      }
+    }
+  }
+}
