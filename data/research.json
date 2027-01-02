@@ -1,20 +1,20 @@
 {
   "automation_enabled": true,
-  "attempted_at": "2027-01-02T04:47:45.821Z",
+  "attempted_at": "2027-01-02T14:36:12.574Z",
   "sources": [
     {
       "id": "openai",
       "name": "OpenAI",
       "url": "https://openai.com/news/rss.xml",
       "home": "https://openai.com/news/",
-      "attempted_at": "2027-01-02T04:47:45.821Z",
-      "last_success": "2027-01-02T04:47:45.821Z",
+      "attempted_at": "2027-01-02T14:36:12.574Z",
+      "last_success": "2027-01-02T14:36:12.574Z",
       "status": "ok",
       "endpoints": [
         {
           "url": "https://openai.com/news/rss.xml",
           "status": "ok",
-          "last_success": "2027-01-02T04:47:45.821Z"
+          "last_success": "2027-01-02T14:36:12.574Z"
         }
       ],
       "count": 60
@@ -28,19 +28,19 @@
         "https://www.anthropic.com/news"
       ],
       "home": "https://www.anthropic.com/news",
-      "attempted_at": "2027-01-02T04:47:45.821Z",
-      "last_success": "2027-01-02T04:47:45.821Z",
+      "attempted_at": "2027-01-02T14:36:12.574Z",
+      "last_success": "2027-01-02T14:36:12.574Z",
       "status": "ok",
       "endpoints": [
         {
           "url": "https://www.anthropic.com/research",
           "status": "ok",
-          "last_success": "2027-01-02T04:47:45.821Z"
+          "last_success": "2027-01-02T14:36:12.574Z"
         },
         {
           "url": "https://www.anthropic.com/news",
           "status": "ok",
-          "last_success": "2027-01-02T04:47:45.821Z"
+          "last_success": "2027-01-02T14:36:12.574Z"
         }
       ],
       "count": 60
@@ -54,14 +54,14 @@
         "cs.AI · cs.LG · cs.CL · cs.CV · cs.RO · cs.SD · cs.CR 논문",
         "cs.AI · cs.LG · cs.CL · cs.CV · cs.RO · cs.SD · cs.CR papers"
       ],
-      "attempted_at": "2027-01-02T04:47:45.821Z",
-      "last_success": "2027-01-02T04:47:45.821Z",
+      "attempted_at": "2027-01-02T14:36:12.574Z",
+      "last_success": "2027-01-02T14:36:12.574Z",
       "status": "ok",
       "endpoints": [
         {
           "url": "https://rss.arxiv.org/rss/cs.AI+cs.LG+cs.CL+cs.CV+cs.RO+cs.SD+cs.CR",
           "status": "ok",
-          "last_success": "2027-01-02T04:47:45.821Z"
+          "last_success": "2027-01-02T14:36:12.574Z"
         }
       ],
       "count": 669
