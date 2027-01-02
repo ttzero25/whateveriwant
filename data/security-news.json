@@ -1,6 +1,6 @@
 {
   "automation_enabled": true,
-  "attempted_at": "2027-01-02T03:31:27.793Z",
+  "attempted_at": "2027-01-02T04:48:34.362Z",
   "sources": [
     {
       "id": "boannews",
@@ -13,8 +13,8 @@
         "www.boannews.com",
         "boannews.com"
       ],
-      "attempted_at": "2027-01-02T03:31:27.793Z",
-      "last_success": "2027-01-02T03:31:27.793Z",
+      "attempted_at": "2027-01-02T04:48:34.362Z",
+      "last_success": "2027-01-02T04:48:34.362Z",
       "status": "ok",
       "count": 150
     },
@@ -29,8 +29,8 @@
         "www.dailysecu.com",
         "dailysecu.com"
       ],
-      "attempted_at": "2027-01-02T03:31:27.793Z",
-      "last_success": "2027-01-02T03:31:27.793Z",
+      "attempted_at": "2027-01-02T04:48:34.362Z",
+      "last_success": "2027-01-02T04:48:34.362Z",
       "status": "ok",
       "count": 150
     },
@@ -44,8 +44,8 @@
       "hosts": [
         "thehackernews.com"
       ],
-      "attempted_at": "2027-01-02T03:31:27.793Z",
-      "last_success": "2027-01-02T03:31:27.793Z",
+      "attempted_at": "2027-01-02T04:48:34.362Z",
+      "last_success": "2027-01-02T04:48:34.362Z",
       "status": "ok",
       "count": 150
     },
@@ -60,8 +60,8 @@
         "www.cisa.gov",
         "cisa.gov"
       ],
-      "attempted_at": "2027-01-02T03:31:27.793Z",
-      "last_success": "2027-01-02T03:31:27.793Z",
+      "attempted_at": "2027-01-02T04:48:34.362Z",
+      "last_success": "2027-01-02T04:48:34.362Z",
       "status": "ok",
       "count": 150
     }
